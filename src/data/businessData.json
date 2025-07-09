@@ -7,9 +7,8 @@
     "email": "info@baolongscrap.vn",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "A17-36A Đường số 02, Khu Nam An Hòa, Phường An Hòa",
-      "addressLocality": "Thành phố Rạch Giá",
-      "addressRegion": "Tỉnh Kiên Giang",
+      "streetAddress": "A17-36A đường số 02, khu Nam An Hòa, phường Rạch Giá",
+      "addressRegion": " Tỉnh An Giang.",
       "postalCode": "920000",
       "addressCountry": "VN"
     },

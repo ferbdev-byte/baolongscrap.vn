@@ -11,7 +11,7 @@ module.exports = {
       colors: {
         dark: "#1b1b1b",
         light: "#fff",
-        accent: "#7B00D3",
+        accent: "#000000",
         accentDark: "#F7C566",
         gray: "#747474",
       },

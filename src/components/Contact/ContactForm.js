@@ -15,21 +15,27 @@ export default function ContactForm() {
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   useEffect(() => {
-    emailjs.init("BKW-oapRfTXpxNYeT");
+    emailjs.init("M4ZJ-05EBdx05uk-D");
   }, []);
 
   const onSubmit = (data) => {
-    console.log("Form data:", data);
+    const payload = {
+      subject: "Contact from website", // hoặc lấy từ input nếu bạn muốn
+      name: data.name,
+      email: data.email,
+      message: `
+      Số điện thoại: ${data["phone number"] || ""}
+      Nội dung: ${data["project details"] || ""}
+    `,
+    };
     emailjs
-      .send("baolongscrap", "template_fi6z8jn", data, "BKW-oapRfTXpxNYeT")
+      .send("service_6x1v9gw", "template_5mrucsw", payload, "M4ZJ-05EBdx05uk-D")
       .then(
         (result) => {
-          console.log("Email sent successfully!", result.text);
           setIsSubmitted(true);
           reset();
         },
         (error) => {
-          console.error("Failed to send email:", error.text);
           alert(`Failed to send request: ${error.text}`);
         }
       );

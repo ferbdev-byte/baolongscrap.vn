@@ -19,12 +19,10 @@ import Script from "next/script";
 const Header = () => {
   const [mode, setMode] = useThemeSwitch();
   const [click, setClick] = useState(false);
-  const [showImages, setShowImages] = useState(false);
   const [showEcolong, setShowEcolong] = useState(false);
 
-  const toggle = () => setClick(!click);
-  const toggleImages = () => setShowImages(!showImages);
-  const toggleEcolong = () => setShowEcolong(!showEcolong);
+  const handleToggle = () => setClick(!click);
+  const handleToggleEcolong = () => setShowEcolong(!showEcolong);
 
   const navClass = cx(
     "w-max py-2 px-6 border border-solid border-dark rounded-full font-medium capitalize items-center fixed top-6 right-1/2 translate-x-1/2 bg-white/90 backdrop-blur-sm z-50 transition-all ease duration-300",
@@ -62,8 +60,10 @@ const Header = () => {
       {/* Hamburger Menu */}
       <button
         className="inline-block sm:hidden z-50"
-        onClick={toggle}
+        onClick={handleToggle}
         aria-label="Hamburger Menu"
+        tabIndex={0}
+        onKeyDown={(e) => e.key === "Enter" && handleToggle()}
       >
         <div className="w-8 cursor-pointer transition-all ease duration-300">
           <div className="relative">
@@ -104,30 +104,30 @@ const Header = () => {
           <Link href="/" className={linkClass}>
             Trang Chủ
           </Link>
+          <button
+            onClick={handleToggleEcolong}
+            className={`${imageButtonClass} uppercase`}
+            aria-label="Show Ecolong project details"
+            tabIndex={0}
+            onKeyDown={(e) => e.key === "Enter" && handleToggleEcolong()}
+          >
+            Ecolong
+          </button>
           <Link href="/about" className={linkClass}>
             Giới Thiệu
           </Link>
           <Link href="/contact" className={linkClass}>
             Liên Hệ
           </Link>
-          <button
-            onClick={toggleEcolong}
-            className={`${imageButtonClass} uppercase`}
-            aria-label="Show Ecolong project details"
-          >
-            ECOLONG
-          </button>
-          <button
-            onClick={toggleImages}
-            className={imageButtonClass}
-            aria-label="Show ISO certificates"
-          >
-            Chứng Chỉ ISO
-          </button>
+          <Link href="/careers" className={linkClass}>
+            Tuyển Dụng
+          </Link>
           <button
             onClick={() => setMode(mode === "light" ? "dark" : "light")}
             className={themeButtonClass}
-            aria-label="theme-switcher"
+            aria-label="Chuyển đổi giao diện sáng/tối"
+            tabIndex={0}
+            onKeyDown={(e) => e.key === "Enter" && setMode(mode === "light" ? "dark" : "light")}
           >
             {mode === "light" ? (
               <MoonIcon className="fill-dark" />
@@ -137,9 +137,11 @@ const Header = () => {
           </button>
         </div>
         <button
-          onClick={toggle}
+          onClick={handleToggle}
           className="mt-2 py-1 px-3 rounded-full text-sm font-medium transition-colors duration-200 text-black"
-          aria-label="Close menu"
+          aria-label="Đóng menu"
+          tabIndex={0}
+          onKeyDown={(e) => e.key === "Enter" && handleToggle()}
         >
           Đóng
         </button>
@@ -150,30 +152,30 @@ const Header = () => {
         <Link href="/" className={linkClass}>
           Trang Chủ
         </Link>
+        <button
+          onClick={handleToggleEcolong}
+          className={`${imageButtonClass} uppercase`}
+          aria-label="Show Ecolong project details"
+          tabIndex={0}
+          onKeyDown={(e) => e.key === "Enter" && handleToggleEcolong()}
+        >
+          Ecolong
+        </button>
         <Link href="/about" className={linkClass}>
           Giới Thiệu
         </Link>
         <Link href="/contact" className={linkClass}>
           Liên Hệ
         </Link>
-        <button
-          onClick={toggleEcolong}
-          className={`${imageButtonClass} uppercase`}
-          aria-label="Show Ecolong project details"
-        >
-          ECOLONG
-        </button>
-        <button
-          onClick={toggleImages}
-          className={imageButtonClass}
-          aria-label="Show ISO certificates"
-        >
-          Chứng Chỉ ISO
-        </button>
+        <Link href="/careers" className={linkClass}>
+          Tuyển Dụng
+        </Link>
         <button
           onClick={() => setMode(mode === "light" ? "dark" : "light")}
           className={themeButtonClass}
-          aria-label="theme-switcher"
+          aria-label="Chuyển đổi giao diện sáng/tối"
+          tabIndex={0}
+          onKeyDown={(e) => e.key === "Enter" && setMode(mode === "light" ? "dark" : "light")}
         >
           {mode === "light" ? (
             <MoonIcon className="fill-dark" />
@@ -188,80 +190,51 @@ const Header = () => {
         <a
           href={siteMetadata.linkedin}
           className="w-10 h-10 flex items-center justify-center rounded-full transition-all duration-200"
-          aria-label="Reach out to me via LinkedIn"
+          aria-label="Liên hệ qua LinkedIn"
           target="_blank"
+          tabIndex={0}
+          onKeyDown={(e) => e.key === "Enter" && window.open(siteMetadata.linkedin, "_blank")}
         >
           <LinkedinIcon className="w-6 h-6 fill-current text-dark dark:text-light hover:scale-110 transition-transform duration-200" />
         </a>
         <a
           href={siteMetadata.twitter}
           className="w-10 h-10 flex items-center justify-center rounded-full transition-all duration-200"
-          aria-label="Reach out to me via Twitter"
+          aria-label="Liên hệ qua Twitter"
           target="_blank"
+          tabIndex={0}
+          onKeyDown={(e) => e.key === "Enter" && window.open(siteMetadata.twitter, "_blank")}
         >
           <TwitterIcon className="w-6 h-6 fill-current text-dark dark:text-light hover:scale-110 transition-transform duration-200" />
         </a>
         <a
           href={siteMetadata.github}
           className="w-10 h-10 flex items-center justify-center rounded-full transition-all duration-200"
-          aria-label="Check my profile on Github"
+          aria-label="Xem hồ sơ Github"
           target="_blank"
+          tabIndex={0}
+          onKeyDown={(e) => e.key === "Enter" && window.open(siteMetadata.github, "_blank")}
         >
           <GithubIcon className="w-6 h-6 fill-current text-dark dark:text-light hover:scale-110 transition-transform duration-200" />
         </a>
       </div>
 
-      {/* Modal hiển thị ảnh ISO */}
-      {showImages && (
-        <div
-          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 overflow-y-auto"
-          onClick={toggleImages}
-        >
-          <div
-            className="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg max-w-6xl w-full relative max-h-screen overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={toggleImages}
-              className="absolute top-0 right-0 text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-gray-100 text-3xl w-10 h-10 flex items-center justify-center rounded-full transition-transform duration-300 hover:animate-spin-infinite font-bold"
-              aria-label="Close modal"
-            >
-              ✕
-            </button>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-              <Image
-                src="/blogs/image1.jpg"
-                alt="ISO Certificate 1"
-                width={800}
-                height={600}
-                className="w-full h-auto object-cover rounded-lg"
-              />
-              <Image
-                src="/blogs/image2.jpg"
-                alt="ISO Certificate 2"
-                width={800}
-                height={600}
-                className="w-full h-auto object-cover rounded-lg"
-              />
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Modal hiển thị nội dung Ecolong */}
       {showEcolong && (
         <div
           className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 overflow-y-auto"
-          onClick={toggleEcolong}
+          onClick={handleToggleEcolong}
         >
           <div
             className="bg-green-50 p-8 rounded-lg shadow-lg max-w-4xl w-full relative max-h-screen overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <button
-              onClick={toggleEcolong}
+              onClick={handleToggleEcolong}
               className="absolute top-0 right-0 text-gray-600 hover:text-gray-800 text-3xl w-10 h-10 flex items-center justify-center rounded-full transition-transform duration-300 hover:animate-spin-infinite font-bold"
-              aria-label="Close modal"
+              aria-label="Đóng modal"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === "Enter" && handleToggleEcolong()}
             >
               ✕
             </button>
