@@ -1,0 +1,200 @@
+"use client";
+import Link from "next/link";
+import Logo from "./Logo";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  MoonIcon,
+  SunIcon,
+  TwitterIcon,
+} from "../Icons";
+import siteMetadata from "@/src/utils/siteMetaData";
+import { useThemeSwitch } from "../Hooks/useThemeSwitch";
+import { useState, useEffect } from "react";
+import { cx } from "@/src/utils";
+import Image from "next/image";
+import Script from "next/script";
+
+const Header = () => {
+  const [mode, setMode] = useThemeSwitch();
+  const [click, setClick] = useState(false);
+  const [showEcolong, setShowEcolong] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+
+  const handleToggle = () => setClick(!click);
+  const handleToggleEcolong = () => setShowEcolong(!showEcolong);
+
+  // Scroll effect
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Mouse tracking effect
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      setMousePosition({
+        x: (e.clientX / window.innerWidth) * 100,
+        y: (e.clientY / window.innerHeight) * 100,
+      });
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
+
+  const navClass = cx(
+    "w-max py-3 px-8 border border-white/20 rounded-full font-medium capitalize items-center fixed top-6 right-1/2 translate-x-1/2 z-50 transition-all ease duration-500 backdrop-blur-md",
+    scrolled
+      ? "bg-slate-900/95 border-cyan-400/50 shadow-2xl shadow-cyan-500/20"
+      : "bg-white/10 border-white/20"
+  );
+
+  const linkClass = cx(
+    "mx-3 my-1 text-base font-light transition-all duration-300 hover:scale-105 relative group",
+    mode === "light" && !scrolled ? "text-gray-700" : "text-white hover:text-cyan-300"
+  );
+
+  const themeButtonClass = cx(
+    "w-10 h-10 ease ml-3 flex items-center justify-center rounded-full p-2 transition-all duration-300 hover:scale-110 border",
+    scrolled || mode === "dark"
+      ? "bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border-cyan-400/50 text-cyan-300 hover:from-cyan-500/30 hover:to-blue-500/30"
+      : "bg-gray-100/20 border-gray-300/50 text-gray-700 hover:bg-gray-100/30"
+  );
+
+  const imageButtonClass = cx(
+    "py-2 px-4 rounded-full font-light transition-all duration-300 mx-2 text-sm border hover:scale-105",
+    scrolled || mode === "dark"
+      ? "bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border-cyan-400/50 text-cyan-300 hover:from-cyan-500/30 hover:to-blue-500/30"
+      : "bg-gray-100/20 border-gray-300/50 text-gray-700 hover:bg-gray-100/30"
+  );
+
+  return (
+    <>
+      {/* Animated Background */}
+      <div
+        className="fixed inset-0 pointer-events-none z-0 opacity-30"
+        style={{
+          background: `radial-gradient(circle at ${mousePosition.x}% ${mousePosition.y}%, 
+            rgba(6, 182, 212, 0.1) 0%, 
+            rgba(59, 130, 246, 0.05) 25%, 
+            transparent 50%)`
+        }}
+      />
+
+      <header className="w-full p-4 px-10 mb-8 md:mb-12 flex items-center justify-between">
+        {/* Google Analytics */}
+        <Script
+          async
+          src="https://www.googletagmanager.com/gtag/js?id=G-E54JLWXSZ5"
+        />
+        <Script id="google-analytics">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-E54JLWXSZ5');
+          `}
+        </Script>
+
+        {/* Logo - Positioned top left */}
+        <div className="fixed top-4 left-6 z-50">
+          <Logo />
+        </div>
+
+        {/* Desktop Navigation */}
+        <nav className={navClass}>
+          <div className="flex items-center">
+            <Link href="/about" className={linkClass}>
+              Giới Thiệu
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-300 group-hover:w-full"></span>
+            </Link>
+            <Link href="/categories/all" className={linkClass}>
+              Dịch Vụ
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-300 group-hover:w-full"></span>
+            </Link>
+            <Link href="/contact" className={linkClass}>
+              Liên Hệ
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-500 transition-all duration-300 group-hover:w-full"></span>
+            </Link>
+
+            {/* Theme Switcher */}
+            <button
+              onClick={() => setMode(mode === "light" ? "dark" : "light")}
+              className={themeButtonClass}
+              aria-label="theme-switcher"
+            >
+              {mode === "light" ? <MoonIcon className="fill-dark" /> : <SunIcon className="fill-dark" />}
+            </button>
+          </div>
+        </nav>
+
+        {/* Mobile Menu */}
+        <button
+          className="inline-block sm:hidden z-50"
+          onClick={handleToggle}
+          aria-label="Hamburger Menu"
+        >
+          <div className="w-6 cursor-pointer transition-all ease duration-300">
+            <div className="relative">
+              <span
+                className="absolute top-0 inline-block w-full h-0.5 bg-dark dark:bg-light rounded transition-all ease duration-200"
+                style={{
+                  transform: click ? "rotate(-45deg) translateY(0)" : "rotate(0deg) translateY(6px)",
+                }}
+              >
+                &nbsp;
+              </span>
+              <span
+                className="absolute top-0 inline-block w-full h-0.5 bg-dark dark:bg-light rounded transition-all ease duration-200"
+                style={{
+                  opacity: click ? 0 : 1,
+                }}
+              >
+                &nbsp;
+              </span>
+              <span
+                className="absolute top-0 inline-block w-full h-0.5 bg-dark dark:bg-light rounded transition-all ease duration-200"
+                style={{
+                  transform: click ? "rotate(45deg) translateY(0)" : "rotate(0deg) translateY(-6px)",
+                }}
+              >
+                &nbsp;
+              </span>
+            </div>
+          </div>
+        </button>
+
+        {/* Mobile Navigation */}
+        {click && (
+          <nav className="w-max py-3 px-6 sm:px-8 border border-solid border-dark rounded-full font-medium capitalize  items-center flex  sm:hidden
+                        fixed top-6 right-1/2 translate-x-1/2 bg-light/80 backdrop-blur-sm z-50">
+            <Link href="/about" onClick={handleToggle} className="mx-2 py-2 inline-block">
+              Giới Thiệu
+            </Link>
+            <Link href="/categories/all" onClick={handleToggle} className="mx-2 py-2 inline-block">
+              Dịch Vụ
+            </Link>
+            <Link href="/contact" onClick={handleToggle} className="mx-2 py-2 inline-block">
+              Liên Hệ
+            </Link>
+
+            <button
+              onClick={() => setMode(mode === "light" ? "dark" : "light")}
+              className={cx("w-6 h-6 ease ml-2 flex items-center justify-center rounded-full p-1", mode === "light" ? "bg-dark text-light" :
+                "bg-light text-dark")}
+              aria-label="theme-switcher"
+            >
+              {mode === "light" ? <MoonIcon className={"fill-dark"} /> : <SunIcon className={"fill-dark"} />}
+            </button>
+          </nav>
+        )}
+      </header>
+    </>
+  );
+};
+
+export default Header;

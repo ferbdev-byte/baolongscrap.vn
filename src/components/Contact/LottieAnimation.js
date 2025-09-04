@@ -6,7 +6,7 @@ const LottieAnimation = () => {
   return (
     <div className="lottie-container">
       <DotLottiePlayer
-        className="lottie-player" // Áp dụng class cho kích thước
+        className="lottie-player"
         src="/animation_llqd7ey4.lottie"
         autoplay
         loop

@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import emailjs from "@emailjs/browser";
-import PhoneInfo from "./PhoneInfo";
+import PhoneInfo from "../Shared/PhoneInfo";
 
 export default function ContactForm() {
   const {
@@ -54,7 +54,7 @@ export default function ContactForm() {
     <div className="relative px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="mt-12 text-base xs:text-lg sm:text-xl font-medium leading-relaxed font-in flex flex-col items-center text-gray-900 dark:text-gray-100"
+        className="mt-12 text-base xs:text-lg sm:text-xl font-medium leading-relaxed font-in flex flex-col items-center text-gray-900 dark:text-gray-100"     
       >
         <div className="flex flex-col sm:flex-row sm:space-x-4 mb-10 w-full justify-center gap-y-4 sm:gap-y-0">
           <div className="w-full sm:w-auto">
