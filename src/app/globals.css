@@ -515,7 +515,7 @@
 }
 
 .highlight-text {
-  background: linear-gradient(45deg, #3b82f6, #06b6d4, #10b981);
+  background: linear-gradient(45deg, #3b82f6, #06b6d4, #0891b2);
   background-size: 200% 200%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -909,4 +909,37 @@ html {
 
 .animate-pulse-glow {
   animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Brand colors for Bảo Long Scrap */
+.bao-long-text {
+  color: #0891b2; /* cyan-600 - tone lạnh */
+}
+
+.dark .bao-long-text {
+  color: #06b6d4; /* cyan-500 - tone lạnh */
+}
+
+.scrap-text {
+  color: #84cc16; /* lime-500 - vàng xanh tone lạnh */
+}
+
+.dark .scrap-text {
+  color: #a3e635; /* lime-400 - vàng xanh sáng tone lạnh */
+}
+
+.brand-name .bao-long {
+  color: #0891b2; /* cyan-600 - tone lạnh */
+}
+
+.dark .brand-name .bao-long {
+  color: #06b6d4; /* cyan-500 - tone lạnh */
+}
+
+.brand-name .scrap {
+  color: #84cc16; /* lime-500 - vàng xanh tone lạnh */
+}
+
+.dark .brand-name .scrap {
+  color: #a3e635; /* lime-400 - vàng xanh sáng tone lạnh */
 }

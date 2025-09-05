@@ -88,17 +88,17 @@ export default function Home() {
             {/* Left Content */}
             <div className="text-center lg:text-left">
               <div className="mb-6 animate-slide-up">
-                <span className="px-4 py-2 bg-gradient-to-r from-blue-100 to-cyan-100 dark:from-blue-900/30 dark:to-cyan-900/30 text-blue-600 dark:text-blue-400 rounded-full text-sm font-semibold border border-blue-200 dark:border-blue-800 neon-glow">
+                <span className="px-4 py-2 bg-gradient-to-r from-blue-100 to-cyan-100 dark:from-blue-900/30 dark:to-cyan-900/30 text-blue-600 dark:text-blue-400 rounded-full text-sm font-semibold border border-blue-300 dark:border-cyan-400 neon-glow">
                   🏆 Uy tín #1 tại Kiên Giang
                 </span>
               </div>
               
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight animate-slide-up delay-200">
-                <span className="highlight-text">
+                <span className="text-cyan-600 dark:text-cyan-500">
                   BẢO LONG
                 </span>
                 <br />
-                <span className="text-slate-800 dark:text-slate-200">
+                <span className="text-lime-500 dark:text-lime-400">
                   SCRAP
                 </span>
               </h1>
@@ -124,7 +124,7 @@ export default function Home() {
               {/* Quick Stats */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 animate-slide-up delay-800">
                 {stats.map((stat, index) => (
-                  <div key={index} className={`text-center p-4 glass-effect-light dark:glass-effect-dark border border-blue-200/50 dark:border-blue-800/50 rounded-xl hover:scale-110 transition-all duration-300 animate-fade-scale delay-${(index + 1) * 100}`}>
+                  <div key={index} className={`text-center p-4 glass-effect-light dark:glass-effect-dark border border-blue-300/70 dark:border-cyan-400/50 rounded-xl hover:scale-110 transition-all duration-300 animate-fade-scale delay-${(index + 1) * 100}`}>
                     <div className="text-2xl mb-1">{stat.icon}</div>
                     <div className="text-2xl font-bold text-blue-600 dark:text-blue-400 animate-number-count" style={{animationDelay: `${index * 0.2}s`}}>{stat.number}</div>
                     <div className="text-xs text-slate-600 dark:text-slate-400">{stat.label}</div>
@@ -135,7 +135,7 @@ export default function Home() {
 
             {/* Right Content - Visual */}
             <div className="relative animate-slide-right delay-300">
-              <div className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-blue-200/50 dark:border-blue-800/50">
+              <div className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-blue-300/70 dark:border-cyan-400/50">
                 <div className="text-center mb-6">
                   <h3 className="text-2xl font-bold text-slate-800 dark:text-slate-200 mb-4 highlight-text">
                     🚚 Dịch vụ thu gom 24/7
@@ -146,15 +146,15 @@ export default function Home() {
                 </div>
                 
                 <div className="space-y-4">
-                  <div className="flex items-center gap-4 p-4 bg-green-50 dark:bg-green-900/30 rounded-xl border border-green-200 dark:border-green-800 hover:scale-105 transition-all duration-300 animate-slide-left delay-500">
+                  <div className="flex items-center gap-4 p-4 bg-green-50 dark:bg-green-900/30 rounded-xl border border-green-300 dark:border-emerald-400 hover:scale-105 transition-all duration-300 animate-slide-left delay-500">
                     <span className="text-2xl">✅</span>
                     <span className="font-semibold text-green-700 dark:text-green-300">Giá cao nhất thị trường</span>
                   </div>
-                  <div className="flex items-center gap-4 p-4 bg-blue-50 dark:bg-blue-900/30 rounded-xl border border-blue-200 dark:border-blue-800 hover:scale-105 transition-all duration-300 animate-slide-left delay-600">
+                  <div className="flex items-center gap-4 p-4 bg-blue-50 dark:bg-blue-900/30 rounded-xl border border-blue-300 dark:border-cyan-400 hover:scale-105 transition-all duration-300 animate-slide-left delay-600">
                     <span className="text-2xl">🚛</span>
                     <span className="font-semibold text-blue-700 dark:text-blue-300">Thu gom tận nơi miễn phí</span>
                   </div>
-                  <div className="flex items-center gap-4 p-4 bg-purple-50 dark:bg-purple-900/30 rounded-xl border border-purple-200 dark:border-purple-800 hover:scale-105 transition-all duration-300 animate-slide-left delay-700">
+                  <div className="flex items-center gap-4 p-4 bg-purple-50 dark:bg-purple-900/30 rounded-xl border border-purple-300 dark:border-violet-400 hover:scale-105 transition-all duration-300 animate-slide-left delay-700">
                     <span className="text-2xl">💰</span>
                     <span className="font-semibold text-purple-700 dark:text-purple-300">Thanh toán ngay khi nhận hàng</span>
                   </div>
@@ -301,14 +301,14 @@ export default function Home() {
               </div>
 
               <div className="relative animate-slide-right delay-300">
-                <div className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-blue-200/50 dark:border-blue-800/50">
+                <div className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-blue-300/70 dark:border-cyan-400/50">
                   <h3 className="text-2xl font-bold text-slate-800 dark:text-white mb-6 text-center">
                     📈 Thành tích nổi bật
                   </h3>
                   
                   <div className="grid grid-cols-2 gap-6">
                     {stats.map((stat, index) => (
-                      <div key={index} className={`text-center p-6 bg-white/80 dark:bg-slate-800/80 rounded-xl border border-blue-200 dark:border-blue-700 animate-fade-scale delay-${(index + 1) * 200} hover:scale-110 transition-all duration-300 backdrop-blur-sm`}>
+                      <div key={index} className={`text-center p-6 bg-white/80 dark:bg-slate-800/80 rounded-xl border border-blue-300 dark:border-cyan-400 animate-fade-scale delay-${(index + 1) * 200} hover:scale-110 transition-all duration-300 backdrop-blur-sm`}>
                         <div className="text-3xl mb-2" style={{animationDelay: `${index * 0.2}s`}}>{stat.icon}</div>
                         <div className="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-1 animate-number-count" style={{animationDelay: `${index * 0.2}s`}}>{stat.number}</div>
                         <div className="text-sm text-slate-700 dark:text-slate-200 font-medium">{stat.label}</div>
@@ -316,7 +316,7 @@ export default function Home() {
                     ))}
                   </div>
 
-                  <div className="mt-8 p-6 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/50 dark:to-emerald-900/50 rounded-xl border border-green-200 dark:border-green-700">
+                  <div className="mt-8 p-6 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/50 dark:to-emerald-900/50 rounded-xl border border-green-300 dark:border-emerald-400">
                     <div className="text-center">
                       <div className="text-2xl mb-2">🏅</div>
                       <div className="font-bold text-green-800 dark:text-green-200">Chứng nhận ISO 14001</div>

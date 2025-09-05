@@ -27,10 +27,10 @@ const Logo = () => {
 
       {/* Brand Text - Hidden on very small screens */}
       <div className="hidden sm:flex flex-col">
-        <span className="font-bold text-sm md:text-lg text-slate-800 dark:text-white leading-tight tracking-wide">
+        <span className="font-bold text-sm md:text-lg bao-long-text leading-tight tracking-wide">
           Bảo Long
         </span>
-        <span className="text-xs text-cyan-600 dark:text-cyan-300 font-medium tracking-wider uppercase">
+        <span className="text-xs scrap-text font-medium tracking-wider uppercase">
           Scrap
         </span>
       </div>

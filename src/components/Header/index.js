@@ -224,6 +224,7 @@ const Header = () => {
           <button
             onClick={() => setMode(mode === "light" ? "dark" : "light")}
             className={cx(
+              "hidden",
               "w-8 h-8 xl:w-10 xl:h-10 ease ml-2 xl:ml-3 flex items-center justify-center rounded-full p-2 transition-all duration-300 hover:scale-110 border",
               debouncedScrolled || mode === "dark"
                 ? "bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border-cyan-400/50 text-cyan-300 hover:from-cyan-500/30 hover:to-blue-500/30"

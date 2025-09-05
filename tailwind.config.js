@@ -323,7 +323,9 @@ module.exports = {
     }
   ],
   // Optimize build size
-  purge: {
+  future: { removeDeprecatedGapUtilities: true },
+  experimental: { optimizeUniversalDefaults: true },
+  safelist: {
     enabled: process.env.NODE_ENV === 'production',
     content: [
       './src/**/*.{js,ts,jsx,tsx}',

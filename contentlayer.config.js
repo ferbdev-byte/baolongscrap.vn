@@ -81,6 +81,7 @@ const codeOptions = {
 }
 
 export default makeSource({
+  disableImportAliasWarning: true,
   /* options */
   contentDirPath: "content",
   documentTypes: [Blog],
