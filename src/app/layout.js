@@ -5,42 +5,65 @@ import Header from "@/src/components/Header";
 import Footer from "../components/Footer";
 import siteMetadata from "../utils/siteMetaData";
 import Script from "next/script";
+import { Suspense } from "react";
+import LoadingSpinner from "@/src/components/LoadingSpinner";
 
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-in",
+  preload: true,
+  fallback: ['system-ui', 'arial']
 });
 
 const manrope = Manrope({
   subsets: ["latin"],
-  display: "swap",
+  display: "swap", 
   variable: "--font-mr",
+  preload: true,
+  fallback: ['system-ui', 'arial']
 });
 
 export const metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: {
     template: `%s | ${siteMetadata.title}`,
-    default: siteMetadata.title, // a default is required when creating a template
+    default: siteMetadata.title,
   },
   description: siteMetadata.description,
+  keywords: ['tieu huy tai lieu', 'bao long scrap', 'huy tai lieu', 'thu mua phe lieu', 'tai che'],
+  authors: [{ name: 'Bao Long Scrap' }],
+  creator: 'Bao Long Scrap',
+  publisher: 'Bao Long Scrap',
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
   openGraph: {
     title: siteMetadata.title,
     description: siteMetadata.description,
     url: siteMetadata.siteUrl,
     siteName: siteMetadata.title,
-    images: [siteMetadata.socialBanner],
-    locale: "en_US",
+    images: [
+      {
+        url: siteMetadata.socialBanner,
+        width: 1200,
+        height: 630,
+        alt: siteMetadata.title,
+      }
+    ],
+    locale: "vi_VN",
     type: "website",
   },
   robots: {
     index: true,
     follow: true,
+    nocache: false,
     googleBot: {
       index: true,
       follow: true,
-      noimageindex: true,
+      noimageindex: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -49,18 +72,37 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     title: siteMetadata.title,
+    description: siteMetadata.description,
+    creator: "@baolongscrap",
     images: [siteMetadata.socialBanner],
+  },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+  },
+  alternates: {
+    canonical: siteMetadata.siteUrl,
   },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="vi" className="scroll-smooth">
+      <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+      </head>
       <body
         className={cx(
           inter.variable,
           manrope.variable,
-          "font-mr bg-light dark:bg-dark"
+          "font-mr bg-light dark:bg-dark",
+          "antialiased text-rendering-optimizelegibility",
+          "min-h-screen flex flex-col"
         )}
       >
         <Script id="theme-switcher" strategy="beforeInteractive">
@@ -70,9 +112,20 @@ export default function RootLayout({ children }) {
     document.documentElement.classList.remove('dark')
   }`}
         </Script>
-        <Header />
-        {children}
-        <Footer />
+        
+        <Suspense fallback={<LoadingSpinner />}>
+          <Header />
+        </Suspense>
+        
+        <main className="flex-1 relative">
+          <Suspense fallback={<LoadingSpinner />}>
+            {children}
+          </Suspense>
+        </main>
+        
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
       </body>
     </html>
   );

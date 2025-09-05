@@ -203,30 +203,29 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Partners Section - Minimalist Design */}
+        {/* Partners Section - Clear and Bright */}
         <div className={`py-16 transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="text-center mb-12">
-            <h3 className="text-2xl font-light text-slate-300 tracking-wide">Trusted Partners</h3>
+            <h3 className="text-2xl font-light text-white tracking-wide">Đối Tác Tin Cậy</h3>
             <div className="mt-4 w-16 h-px bg-cyan-400 mx-auto"></div>
           </div>
           <div className="relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent rounded-2xl"></div>
-            <div className="relative backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+            <div className="bg-white/95 dark:bg-slate-800/95 rounded-2xl p-8 backdrop-blur-sm border border-white/20 shadow-xl">
               <Slider {...sliderSettings}>
                 {Partners.map((partner, index) => (
                   <div key={index} className="px-4">
                     <div className="group relative">
-                      <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-xl opacity-0 group-hover:opacity-100 transition-all duration-500 blur-xl"></div>
-                      <div className="relative bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 hover:border-cyan-400/50 transition-all duration-500 hover:scale-105">
-                        <Image
-                          src={partner}
-                          width={180}
-                          height={120}
-                          alt={`Partner ${index + 1}`}
-                          className="object-contain mx-auto transition-all duration-500"
-                          loading="lazy"
-                          style={{ maxHeight: "80px", maxWidth: "140px" }}
-                        />
+                      <div className="relative bg-white rounded-xl p-6 border border-gray-200 hover:border-cyan-400 transition-all duration-500 hover:scale-105 hover:shadow-lg">
+                        <div className="flex items-center justify-center h-20">
+                          <Image
+                            src={partner}
+                            width={200}
+                            height={120}
+                            alt={`Partner ${index + 1}`}
+                            className="object-contain max-h-16 max-w-full filter transition-all duration-500 group-hover:brightness-110"
+                            loading="lazy"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -236,10 +235,56 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Healthcare Centers - Card Grid */}
-        <div className={`py-16 transition-all duration-1000 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        {/* ISO Certifications Section */}
+        <div className={`py-16 transition-all duration-1000 delay-600 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="text-center mb-12">
-            <h3 className="text-2xl font-light text-slate-300 tracking-wide">Service Coverage</h3>
+            <h3 className="text-2xl font-light text-white tracking-wide">Chứng Nhận Chất Lượng</h3>
+            <div className="mt-4 w-16 h-px bg-cyan-400 mx-auto"></div>
+          </div>
+          <div className="flex justify-center items-center gap-8 md:gap-12">
+            <div className="group relative">
+              <div className="bg-white rounded-xl p-6 border border-gray-200 hover:border-cyan-400 transition-all duration-500 hover:scale-105 hover:shadow-lg">
+                <div className="flex items-center justify-center h-24">
+                  <Image
+                    src={iso27001}
+                    width={120}
+                    height={80}
+                    alt="ISO 27001 Certificate"
+                    className="object-contain max-h-20 max-w-full filter transition-all duration-500 group-hover:brightness-110"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="text-center mt-3">
+                  <p className="text-slate-700 font-medium text-sm">ISO 27001</p>
+                  <p className="text-slate-500 text-xs">Quản lý bảo mật thông tin</p>
+                </div>
+              </div>
+            </div>
+            <div className="group relative">
+              <div className="bg-white rounded-xl p-6 border border-gray-200 hover:border-cyan-400 transition-all duration-500 hover:scale-105 hover:shadow-lg">
+                <div className="flex items-center justify-center h-24">
+                  <Image
+                    src={iso140001}
+                    width={120}
+                    height={80}
+                    alt="ISO 14001 Certificate"
+                    className="object-contain max-h-20 max-w-full filter transition-all duration-500 group-hover:brightness-110"
+                    loading="lazy"
+                  />
+                </div>
+                <div className="text-center mt-3">
+                  <p className="text-slate-700 font-medium text-sm">ISO 14001</p>
+                  <p className="text-slate-500 text-xs">Quản lý môi trường</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Healthcare Centers - Card Grid */}
+        <div className={`py-16 transition-all duration-1000 delay-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <div className="text-center mb-12">
+            <h3 className="text-2xl font-light text-white tracking-wide">Khu Vực Phục Vụ</h3>
             <div className="mt-4 w-16 h-px bg-cyan-400 mx-auto"></div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -249,15 +294,14 @@ const Footer = () => {
                 className={`group relative transition-all duration-700 delay-${index * 100}`}
                 style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/30 to-blue-500/30 rounded-2xl opacity-0 group-hover:opacity-100 transition-all duration-500 blur-xl"></div>
-                <div className="relative h-full bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 hover:border-cyan-400/50 transition-all duration-500 hover:scale-105 cursor-pointer">
+                <div className="relative h-full bg-white/90 dark:bg-slate-800/90 rounded-2xl p-6 border border-gray-200 dark:border-slate-700 hover:border-cyan-400 transition-all duration-500 hover:scale-105 cursor-pointer shadow-lg backdrop-blur-sm">
                   <div className="flex flex-col items-center text-center space-y-4">
-                    <div className="w-12 h-12 bg-gradient-to-br from-cyan-400/20 to-blue-500/20 rounded-full flex items-center justify-center border border-cyan-400/30">
-                      <svg className="w-6 h-6 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div className="w-12 h-12 bg-gradient-to-br from-cyan-400/20 to-blue-500/20 rounded-full flex items-center justify-center border border-cyan-400/50">
+                      <svg className="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                       </svg>
                     </div>
-                    <h4 className="text-base font-light text-white leading-relaxed group-hover:text-cyan-300 transition-colors duration-500">
+                    <h4 className="text-base font-medium text-slate-800 dark:text-white leading-relaxed group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors duration-500">
                       {item}
                     </h4>
                   </div>
