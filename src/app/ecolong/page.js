@@ -15,7 +15,7 @@ export default function EcoLongPage() {
         </div>
 
         <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
-          <div className="glass-effect-light dark:glass-effect-dark p-12 rounded-3xl border border-cyan-200/50 dark:border-cyan-800/50">
+          <div className="glass-effect-light dark:glass-effect-dark p-12 rounded-3xl border border-cyan-300 dark:border-cyan-500">
             {/* Logo/Title */}
             <div className="mb-8">
               <h1 className="text-6xl md:text-8xl font-bold mb-4">
@@ -73,7 +73,7 @@ export default function EcoLongPage() {
 
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
-              <div className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-cyan-200/50 dark:border-cyan-800/50">
+              <div className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-cyan-300 dark:border-cyan-500">
                 <p className="text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
                   <strong className="text-cyan-600 dark:text-cyan-400">EcoLong</strong> là sáng kiến cộng đồng của 
                   <strong className="text-blue-600 dark:text-blue-400"> Công ty TNHH Bảo Long Scrap</strong>, 
@@ -88,7 +88,7 @@ export default function EcoLongPage() {
             </div>
 
             <div className="relative">
-              <div className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-cyan-200/50 dark:border-cyan-800/50">
+              <div className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-cyan-300 dark:border-cyan-500">
                 <div className="grid grid-cols-2 gap-6 text-center">
                   <div className="space-y-2">
                     <div className="text-3xl font-bold text-cyan-600 dark:text-cyan-400">500+</div>
@@ -149,7 +149,7 @@ export default function EcoLongPage() {
                 color: "sky"
               }
             ].map((goal, index) => (
-              <div key={index} className={`glass-effect-light dark:glass-effect-dark p-6 rounded-2xl border border-${goal.color}-200/50 dark:border-${goal.color}-800/50 hover:scale-105 transition-all duration-300 group`}>
+              <div key={index} className={`glass-effect-light dark:glass-effect-dark p-6 rounded-2xl border border-cyan-300 dark:border-cyan-500 hover:scale-105 transition-all duration-300 group`}>
                 <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
                   {goal.icon}
                 </div>
@@ -213,7 +213,7 @@ export default function EcoLongPage() {
                 color: "sky"
               }
             ].map((activity, index) => (
-              <div key={index} className={`glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-${activity.color}-200/50 dark:border-${activity.color}-800/50 hover:scale-[1.02] transition-all duration-300`}>
+              <div key={index} className={`glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-cyan-300 dark:border-cyan-500 hover:scale-[1.02] transition-all duration-300`}>
                 <div className="flex flex-col md:flex-row items-start gap-6">
                   <div className={`text-5xl bg-${activity.color}-100 dark:bg-${activity.color}-900/30 p-4 rounded-2xl`}>
                     {activity.icon}
@@ -241,7 +241,7 @@ export default function EcoLongPage() {
       {/* Call to Action Message */}
       <section className="py-20 px-6 bg-gradient-to-r from-cyan-600 to-blue-600 text-white">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="glass-effect-light p-12 rounded-3xl border border-white/20">
+          <div className="glass-effect-light p-12 rounded-3xl border border-white/60">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               🏆 Thông điệp hành động
             </h2>
@@ -283,7 +283,7 @@ export default function EcoLongPage() {
                 desc: "Tải về brochure chi tiết về dự án EcoLong"
               }
             ].map((media, index) => (
-              <div key={index} className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-cyan-200/50 dark:border-cyan-800/50 hover:scale-105 transition-all duration-300 group cursor-pointer">
+              <div key={index} className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-cyan-300 dark:border-cyan-500 hover:scale-105 transition-all duration-300 group cursor-pointer">
                 <div className="text-center">
                   <div className="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">
                     {media.icon}
@@ -316,7 +316,7 @@ export default function EcoLongPage() {
             </h2>
           </div>
 
-          <div className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-cyan-200/50 dark:border-cyan-800/50">
+          <div className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-cyan-300 dark:border-cyan-500">
             <div className="grid md:grid-cols-2 gap-8">
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
@@ -369,7 +369,7 @@ export default function EcoLongPage() {
                   </a>
                 </div>
 
-                <div className="bg-cyan-50 dark:bg-cyan-900/30 p-6 rounded-xl border border-cyan-200 dark:border-cyan-800">
+                <div className="bg-cyan-50 dark:bg-cyan-900/30 p-6 rounded-xl border border-cyan-400 dark:border-cyan-600">
                   <h4 className="font-bold text-cyan-800 dark:text-cyan-300 mb-2">
                     Đăng ký điểm thu gom
                   </h4>

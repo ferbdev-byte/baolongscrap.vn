@@ -32,7 +32,7 @@ const ViewCounter = ({ slug, noCount = false, showCount = true }) => {
 
       setViews(data?.count ?? 0);
     } catch (error) {
-      console.error("ViewCounter error:", error.message);
+      // // console.error("ViewCounter error:", error.message);
       setViews(0);
     }
   }, [slug, noCount]);

@@ -3,9 +3,11 @@ import React, { useState, useEffect } from "react";
 
 const PhoneInfo = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [showContactInfo, setShowContactInfo] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     setIsVisible(true);
   }, []);
 
@@ -14,7 +16,7 @@ const PhoneInfo = () => {
   };
 
   return (
-    <div className="fixed bottom-4 left-4 z-50">
+    <div className="fixed bottom-4 left-4 z-50 hidden md:block">
       {/* Contact Info Popup - Positioned next to button */}
       {showContactInfo && (
         <div className="absolute bottom-full left-0 mb-4 w-80 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 p-6 transform transition-all duration-300 scale-100">

@@ -9,7 +9,7 @@ import {
   TwitterIcon,
 } from "../Icons";
 import siteMetadata from "@/src/utils/siteMetaData";
-import { useThemeSwitch } from "../Hooks/useThemeSwitch";
+import useThemeSwitch from "../Hooks/useThemeSwitch";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { cx } from "@/src/utils";
 import Image from "next/image";
@@ -54,7 +54,7 @@ const Header = () => {
 
   // Mouse tracking effect with performance optimization
   useEffect(() => {
-    if (!isMobile) {
+    if (false && !isMobile) {
       window.addEventListener('mousemove', handleMouseMove, { passive: true });
       return () => window.removeEventListener('mousemove', handleMouseMove);
     }
@@ -115,7 +115,8 @@ const Header = () => {
   return (
     <>
       {/* Animated Background - Only on desktop for performance */}
-      {!isMobile && (
+      {/* FIXED: Disabled mouse tracking animation that was overlaying cursor icon */}
+      {false && !isMobile && (
         <div
           className="fixed inset-0 pointer-events-none z-0 opacity-30 will-change-transform"
           style={{

@@ -324,7 +324,7 @@ module.exports = {
   ],
   // Optimize build size
   future: { removeDeprecatedGapUtilities: true },
-  experimental: { optimizeUniversalDefaults: true },
+  // experimental: { optimizeUniversalDefaults: true }, // Commented out to remove warnings
   safelist: {
     enabled: process.env.NODE_ENV === 'production',
     content: [

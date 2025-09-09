@@ -1,52 +1,31 @@
-"use client";
-
 import { useEffect, useState } from "react";
 
-export function useThemeSwitch() {
-  const preferDarkQuery = "(prefers-color-schema:dark)";
-  const storageKey = "theme";
-
-  const toggleTheme = (theme) => {
-    if (theme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-    window.localStorage.setItem(storageKey, theme);
-  };
-
-  const getUserPreference = () => {
-    const userPref = window.localStorage.getItem(storageKey);
-    if (userPref) {
-      return userPref;
-    }
-    return window.matchMedia(preferDarkQuery).matches ? "dark" : "light";
-  };
-
+const useThemeSwitch = () => {
   const [mode, setMode] = useState("dark");
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia(preferDarkQuery);
-    const handleChange = () => {
-      const newMode = getUserPreference();
-      setMode(newMode);
-      toggleTheme(newMode);
-    };
-
-    handleChange();
-
-    mediaQuery.addEventListener("change", handleChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleChange);
-    };
+    // Always enforce dark theme
+    if (typeof document !== "undefined") {
+      document.documentElement.classList.remove("light");
+      document.documentElement.classList.add("dark");
+      
+      // Also set localStorage to dark to prevent any switching
+      localStorage.setItem("theme", "dark");
+    }
   }, []);
 
-  useEffect(() => {
-    toggleTheme(mode)
-  }, [mode])
-  
+  // Override setMode to always keep dark theme
+  const enforcedSetMode = (newMode) => {
+    // Ignore any attempts to change theme - always stay dark
+    if (typeof document !== "undefined") {
+      document.documentElement.classList.remove("light");
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    }
+    setMode("dark"); // Always return dark
+  };
 
+  return [mode, enforcedSetMode];
+};
 
-  return [mode, setMode]
-}
+export default useThemeSwitch;

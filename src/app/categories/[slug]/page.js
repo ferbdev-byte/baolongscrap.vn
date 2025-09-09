@@ -62,19 +62,26 @@ const CategoryPage = ({ params }) => {
 
   return (
     <article className="mt-12 flex flex-col text-dark dark:text-light">
+      {/* Enhanced header with modern design */}
       <div className="px-5 sm:px-10 md:px-24 sxl:px-32 flex flex-col">
-        <h1 className="mt-6 font-semibold text-2xl md:text-4xl lg:text-5xl">
-          #{params.slug}
-        </h1>
-        <span className="mt-2 inline-block">
-          Discover more categories and expand your knowledge!
-        </span>
+        <div className="relative">
+          <h1 className="mt-6 font-bold text-3xl md:text-5xl lg:text-6xl bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
+            #{params.slug === "all" ? "Tất cả bài viết" : params.slug.replace(/-/g, " ")}
+          </h1>
+          <div className="absolute -top-2 -left-2 w-16 h-16 bg-gradient-to-br from-cyan-400/20 to-blue-500/20 rounded-full blur-xl"></div>
+        </div>
+        <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-2xl">
+          Khám phá những bài viết chất lượng về {params.slug === "all" ? "tất cả chủ đề" : params.slug.replace(/-/g, " ")} được tuyển chọn kỹ lưỡng
+        </p>
       </div>
+
+      {/* Modern categories section */}
       <Categories categories={allCategories} currentSlug={params.slug} />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 grid-rows-2 gap-16 mt-5 sm:mt-10 md:mt-24 sxl:mt-32 px-5 sm:px-10 md:px-24 sxl:px-32">
+      {/* Blog grid with improved spacing */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-8 sm:mt-12 md:mt-16 px-5 sm:px-10 md:px-24 sxl:px-32">   
         {blogs.map((blog, index) => (
-          <article key={index} className="col-span-1 row-span-1 relative">
+          <article key={index} className="relative">
             <BlogLayoutThree blog={blog} />
           </article>
         ))}

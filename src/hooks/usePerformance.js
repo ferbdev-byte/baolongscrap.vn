@@ -47,7 +47,7 @@ export const usePerformance = () => {
     try {
       observer.observe({ entryTypes: ['paint', 'largest-contentful-paint', 'first-input', 'layout-shift', 'navigation'] });
     } catch (e) {
-      console.warn('Performance Observer not fully supported');
+      // // console.warn('Performance Observer not fully supported');
     }
 
     return () => observer.disconnect();

@@ -106,11 +106,10 @@ export default function RootLayout({ children }) {
         )}
       >
         <Script id="theme-switcher" strategy="beforeInteractive">
-          {`if (localStorage.getItem('theme') === 'light') {
-    document.documentElement.classList.remove('dark')
-  } else {
-    document.documentElement.classList.add('dark')
-  }`}
+          {`// Force dark theme always
+  document.documentElement.classList.remove("light");
+  document.documentElement.classList.add("dark");
+  localStorage.setItem("theme", "dark");`}
         </Script>
         
         <Suspense fallback={<LoadingSpinner />}>
