@@ -165,7 +165,7 @@ export default function Home() {
                     <span className="text-2xl">📞</span>
                     <span className="text-lg font-bold text-slate-800 dark:text-slate-200">Hotline 24/7</span>
                   </div>
-                  <a href="tel:087.6789.252" className="text-3xl font-bold text-orange-600 dark:text-orange-400 hover:underline">
+                  <a href="tel:087.6789.252" className="text-3xl font-bold text-orange-600 dark:text-orange-300 hover:text-orange-700 dark:hover:text-orange-200 hover:underline transition-colors duration-300 hover:scale-105 transform">
                     087.6789.252
                   </a>
                 </div>
@@ -196,7 +196,7 @@ export default function Home() {
 
             <div className="grid md:grid-cols-3 gap-8">
               {services.map((service, index) => (
-                <div key={service.id} className={`glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border ${service.id === 1 ? 'border-white' : `border-${service.color}-200/50 dark:border-${service.color}-800/50`} hover:scale-105 transition-all duration-500 group animate-fade-scale delay-${(index + 1) * 200}`}>
+                <div key={service.id} className={`glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-white hover:scale-105 transition-all duration-500 group animate-fade-scale delay-${(index + 1) * 200}`}>
                   <div className="text-center mb-6">
                     <div className="text-6xl mb-4 group-hover:scale-125 transition-transform duration-500">
                       {service.icon}
@@ -366,7 +366,7 @@ export default function Home() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-20 px-6 bg-gradient-to-r from-blue-600 to-cyan-600 text-white relative overflow-hidden">
+        <section className="py-20 px-6 bg-slate-800 text-white  relative overflow-hidden">
           {/* Background Animation */}
           <div className="absolute inset-0">
             <div className="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full blur-2xl animate-float"></div>
@@ -375,7 +375,7 @@ export default function Home() {
           </div>
           
           <div className="max-w-4xl mx-auto text-center relative z-10">
-            <div className="highlight-box p-12 rounded-3xl border border-white/20 neon-glow animate-fade-scale">
+            <div className="bg-slate-100/80 dark:bg-slate-800/60 p-12 rounded-3xl  animate-fade-scale backdrop-blur-sm">
               <h2 className="text-3xl md:text-4xl font-bold mb-6 animate-slide-up">
                 <span className="animate-sparkle inline-block">🚀</span> Sẵn sàng hợp tác với chúng tôi?
               </h2>
@@ -384,12 +384,12 @@ export default function Home() {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up delay-400">
-                <a href="tel:087.6789.252" className="px-8 py-4 bg-white text-blue-600 font-bold rounded-xl hover:scale-110 transition-all duration-300 shadow-lg flex items-center justify-center gap-2 animate-pulse-glow">
+                <a href="tel:087.6789.252" className="px-8 py-4 bg-gradient-to-r from-slate-800 to-slate-700 border-2 border-white text-white font-bold rounded-xl  flex items-center justify-center gap-2 ">
                   <span className="text-xl animate-bounce">📞</span>
                   <span className="highlight-text">087.6789.252</span>
                 </a>
-                <Link href="/contact" className="px-8 py-4 border-2 border-white text-white font-bold rounded-xl hover:bg-white hover:text-blue-600 transition-all duration-300 flex items-center justify-center gap-2 hover:scale-110">
-                  <span className="text-xl animate-bounce" style={{animationDelay: '0.2s'}}>📧</span>
+                <Link href="/contact" className="px-8 py-4 border-2 border-white text-white font-bold rounded-xl flex items-center justify-center gap-2 contact-button">
+                  <span className="text-xl animate-bounce" style={{animationDelay: '0.2s'}}>✉️</span>
                   <span>Liên hệ online</span>
                 </Link>
               </div>
@@ -452,7 +452,7 @@ export default function Home() {
             </div>
 
             <div className="text-center mt-12 animate-slide-up delay-600">
-              <Link href="/blog" className="px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white font-bold rounded-xl hover:scale-110 transition-all duration-300 shadow-lg animate-pulse-glow">
+              <Link href="/blog" className="px-8 py-4 bg-slate-800 text-white  font-bold rounded-xl hover:bg-slate-700 hover:border-cyan-300 hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-cyan-400/30 high-contrast-button">
                 📚 Xem tất cả bài viết
               </Link>
             </div>
