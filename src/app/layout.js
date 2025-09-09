@@ -104,13 +104,8 @@ export default function RootLayout({ children }) {
           "antialiased text-rendering-optimizelegibility",
           "min-h-screen flex flex-col"
         )}
+        suppressHydrationWarning={true}
       >
-        <Script id="theme-switcher" strategy="beforeInteractive">
-          {`// Force dark theme always
-  document.documentElement.classList.remove("light");
-  document.documentElement.classList.add("dark");
-  localStorage.setItem("theme", "dark");`}
-        </Script>
         
         <Suspense fallback={<LoadingSpinner />}>
           <Header />

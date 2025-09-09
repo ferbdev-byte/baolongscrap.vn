@@ -1,9 +1,14 @@
 import { useEffect, useState } from "react";
 
 const useThemeSwitch = () => {
-  const [mode, setMode] = useState("dark");
+  // Initialize with undefined to match server render
+  const [mode, setMode] = useState(undefined);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    // Mark that we're on client
+    setIsClient(true);
+    
     // Always enforce dark theme
     if (typeof document !== "undefined") {
       document.documentElement.classList.remove("light");
@@ -11,6 +16,9 @@ const useThemeSwitch = () => {
       
       // Also set localStorage to dark to prevent any switching
       localStorage.setItem("theme", "dark");
+      
+      // Set mode after DOM operations
+      setMode("dark");
     }
   }, []);
 
@@ -25,7 +33,8 @@ const useThemeSwitch = () => {
     setMode("dark"); // Always return dark
   };
 
-  return [mode, enforcedSetMode];
+  // Return dark by default but undefined until client-side hydration
+  return [isClient ? mode : "dark", enforcedSetMode];
 };
 
 export default useThemeSwitch;

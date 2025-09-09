@@ -23,12 +23,18 @@ const Header = () => {
   const [showEcolong, setShowEcolong] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [mounted, setMounted] = useState(false);
   
   // Responsive hooks
   const { isMobile, isTablet, breakpoint } = useResponsive();
   
   // Debounced scroll value for performance
   const debouncedScrolled = useDebounce(scrolled, 100);
+
+  // Mount effect to avoid hydration mismatch
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleToggle = useCallback(() => setClick(!click), [click]);
   const handleToggleEcolong = useCallback(() => setShowEcolong(!showEcolong), [showEcolong]);
@@ -128,7 +134,7 @@ const Header = () => {
         />
       )}
 
-      <header className={headerStyles}>
+      <header className={headerStyles} suppressHydrationWarning={true}>
         {/* Google Analytics */}
         <Script
           async

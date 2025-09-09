@@ -65,8 +65,14 @@ const Footer = () => {
   const [showInfoModal, setShowInfoModal] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isVisible, setIsVisible] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
   const toggleInfoModal = () => setShowInfoModal(!showInfoModal);
+
+  // Mount effect to avoid hydration mismatch
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Mouse tracking for parallax effect
   useEffect(() => {
@@ -143,6 +149,7 @@ const Footer = () => {
         background: `linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 58, 138, 0.85) 35%, rgba(15, 23, 42, 0.95) 100%),
                      radial-gradient(circle at ${mousePosition.x}% ${mousePosition.y}%, rgba(56, 189, 248, 0.1) 0%, transparent 50%)`
       }}
+      suppressHydrationWarning={true}
     >
       {/* Floating Animation Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
