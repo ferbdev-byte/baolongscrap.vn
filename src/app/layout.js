@@ -111,7 +111,7 @@ export default function RootLayout({ children }) {
           <Header />
         </Suspense>
         
-        <main className="flex-1 relative">
+        <main className="flex-1 relative pt-16 sm:pt-20 md:pt-24 lg:pt-28">
           <Suspense fallback={<LoadingSpinner />}>
             {children}
           </Suspense>

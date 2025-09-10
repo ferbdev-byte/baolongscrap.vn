@@ -1,0 +1,144 @@
+"use client";
+import React, { useState, useEffect } from "react";
+
+const PhoneInfo = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [showContactInfo, setShowContactInfo] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    setIsVisible(true);
+  }, []);
+
+  const toggleContactInfo = () => {
+    setShowContactInfo(!showContactInfo);
+  };
+
+  return (
+    <div className="fixed bottom-4 left-4 z-[60] hidden">
+      {/* Contact Info Popup - Positioned next to button */}
+      {showContactInfo && (
+        <div className="absolute bottom-full left-0 sm:left-0 mb-4 w-72 sm:w-80 max-w-[calc(100vw-2rem)] bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 p-4 sm:p-6 transform transition-all duration-300 scale-100 z-[60]">
+          {/* Close Button */}
+          <button
+            onClick={toggleContactInfo}
+            className="absolute top-3 right-3 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300"
+          >
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+
+          {/* Header */}
+          <div className="text-center mb-4">
+            <div className="mx-auto w-12 h-12 bg-gradient-to-r from-blue-500 via-purple-600 to-pink-500 rounded-full flex items-center justify-center mb-3">
+              <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+              </svg>
+            </div>
+            <h3 className="text-lg font-bold text-black">Liên Hệ</h3>
+          </div>
+
+          {/* Contact Information - Using exact info from attachment */}
+          <div className="space-y-3">
+            {/* Phone */}
+            <div className="flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-xl">
+              <svg className="w-5 h-5 text-blue-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+              </svg>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs text-black font-medium">PHONE</p>
+                <a href="tel:+84876789252" className="text-sm font-bold text-black hover:text-blue-500">
+                  (+84) 876.789.252
+                </a>
+              </div>
+            </div>
+
+            {/* Email */}
+            <div className="flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-xl">
+              <svg className="w-5 h-5 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+              </svg>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs text-black font-medium">EMAIL</p>
+                <a href="mailto:info@baolongscrap.vn" className="text-sm font-bold text-black hover:text-green-500 truncate block">
+                  info@baolongscrap.vn
+                </a>
+              </div>
+            </div>
+
+            {/* Address */}
+            <div className="flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-xl">
+              <svg className="w-5 h-5 text-red-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+              </svg>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs text-black font-medium">ADDRESS</p>
+                <p className="text-sm font-bold text-black">
+                  A17-36A đường số 02, khu Nam An Hòa, phường Rạch Giá, tỉnh An Giang.
+                </p>
+              </div>
+            </div>
+
+            {/* Working Hours */}
+            <div className="flex items-center space-x-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-xl">
+              <svg className="w-5 h-5 text-purple-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
+              </svg>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs text-black font-medium">Giờ làm việc</p>
+                <p className="text-sm font-bold text-black">
+                  8:00 - 17:00 (T2-T7)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Action Buttons - Updated with correct contact info */}
+          <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 mt-4">
+            <a
+              href="tel:+84876789252"
+              className="flex-1 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-bold py-2 px-4 rounded-lg text-center text-sm hover:from-blue-600 hover:to-purple-700 transition-all duration-300"
+            >
+              Gọi ngay
+            </a>
+            <a
+              href="mailto:info@baolongscrap.vn"
+              className="flex-1 bg-gradient-to-r from-green-500 to-teal-600 text-white font-bold py-2 px-4 rounded-lg text-center text-sm hover:from-green-600 hover:to-teal-700 transition-all duration-300"
+            >
+              Email
+            </a>
+          </div>
+
+          {/* Arrow pointing to button */}
+          <div className="absolute -bottom-2 left-6 w-4 h-4 bg-white dark:bg-gray-800 border-r border-b border-gray-200 dark:border-gray-700 transform rotate-45"></div>
+        </div>
+      )}
+
+      {/* Phone Button */}
+      <div className="relative group">
+        <button
+          onClick={toggleContactInfo}
+          className={`relative flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-r from-blue-500 via-purple-600 to-pink-500 text-white rounded-full shadow-2xl transform transition-all duration-300 hover:scale-110 group-hover:shadow-pink-500/50 ${
+            isVisible ? 'animate-bounce' : ''
+          } ${showContactInfo ? 'scale-110' : ''}`}
+          style={{ zIndex: 60 }}
+        >
+          <svg
+            className="w-5 h-5 sm:w-7 sm:h-7 group-hover:animate-pulse"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+          </svg>
+
+          <div className="absolute -top-1 -right-1 w-2 h-2 bg-yellow-400 rounded-full animate-ping"></div>
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default PhoneInfo;

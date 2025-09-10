@@ -210,29 +210,38 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Partners Section - Clear and Bright */}
+        {/* Partners Section - Enhanced Visibility for All Logos */}
         <div className={`py-16 transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="text-center mb-12">
             <h3 className="text-2xl font-light text-white tracking-wide">Đối Tác Tin Cậy</h3>
             <div className="mt-4 w-16 h-px bg-cyan-400 mx-auto"></div>
           </div>
           <div className="relative">
-            <div className="bg-white/95 dark:bg-slate-800/95 rounded-2xl p-8 backdrop-blur-sm border border-white/20 shadow-xl">
+            <div className="bg-gradient-to-br from-slate-800/90 to-slate-900/90 rounded-2xl p-8 backdrop-blur-sm border border-slate-700/50 shadow-xl">
               <Slider {...sliderSettings}>
                 {Partners.map((partner, index) => (
                   <div key={index} className="px-4">
                     <div className="group relative">
-                      <div className="relative bg-white rounded-xl p-6 border border-gray-200 hover:border-cyan-400 transition-all duration-500 hover:scale-105 hover:shadow-lg">
-                        <div className="flex items-center justify-center h-20">
+                      <div className="relative bg-white hover:bg-gray-50 rounded-xl p-8 border-2 border-slate-300 hover:border-cyan-400 hover:shadow-xl transition-all duration-300 hover:scale-105 min-h-[120px] flex items-center justify-center">
+                        {/* Light background specifically for logos */}
+                        <div className="absolute inset-2 bg-gradient-to-br from-gray-50 to-white rounded-lg opacity-95 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        
+                        <div className="relative z-10 flex items-center justify-center h-20 w-full bg-white/80 rounded-lg">
                           <Image
                             src={partner}
                             width={200}
                             height={120}
                             alt={`Partner ${index + 1}`}
-                            className="object-contain max-h-16 max-w-full filter transition-all duration-500 group-hover:brightness-110"
+                            className="object-contain max-h-16 max-w-full transition-all duration-300 group-hover:scale-110"
                             loading="lazy"
+                            style={{
+                              filter: 'contrast(1.4) brightness(1.2) saturate(1.3) drop-shadow(0 2px 4px rgba(0,0,0,0.1))'
+                            }}
                           />
                         </div>
+                        
+                        {/* Enhanced glow for visibility */}
+                        <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-20 bg-gradient-to-r from-cyan-400 to-blue-500 transition-opacity duration-300"></div>
                       </div>
                     </div>
                   </div>
@@ -242,47 +251,65 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* ISO Certifications Section */}
+        {/* ISO Certifications Section - Enhanced Visibility for Dark Logos */}
         <div className={`py-16 transition-all duration-1000 delay-600 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="text-center mb-12">
             <h3 className="text-2xl font-light text-white tracking-wide">Chứng Nhận Chất Lượng</h3>
             <div className="mt-4 w-16 h-px bg-cyan-400 mx-auto"></div>
           </div>
-          <div className="flex justify-center items-center gap-8 md:gap-12">
-            <div className="group relative">
-              <div className="bg-white rounded-xl p-6 border border-gray-200 hover:border-cyan-400 transition-all duration-500 hover:scale-105 hover:shadow-lg">
-                <div className="flex items-center justify-center h-24">
+          <div className="flex justify-center items-stretch gap-8 md:gap-12">
+            <div className="group relative flex-1 max-w-xs">
+              <div className="bg-white hover:bg-gray-50 rounded-xl p-6 border-2 border-slate-300 hover:border-cyan-400 transition-all duration-300 hover:scale-105 hover:shadow-xl h-full flex flex-col">
+                {/* Light background specifically for dark logos */}
+                <div className="absolute inset-3 bg-gradient-to-br from-gray-50 to-white rounded-lg opacity-95 group-hover:opacity-100 transition-opacity duration-300"></div>
+                
+                <div className="relative z-10 flex items-center justify-center flex-grow bg-white/80 rounded-lg mb-4 min-h-[100px]">
                   <Image
                     src={iso27001}
                     width={120}
                     height={80}
                     alt="ISO 27001 Certificate"
-                    className="object-contain max-h-20 max-w-full filter transition-all duration-500 group-hover:brightness-110"
+                    className="object-contain max-h-20 max-w-full transition-all duration-300 group-hover:scale-110"
                     loading="lazy"
+                    style={{
+                      filter: 'contrast(1.4) brightness(1.2) saturate(1.3) drop-shadow(0 2px 4px rgba(0,0,0,0.1))'
+                    }}
                   />
                 </div>
-                <div className="text-center mt-3">
-                  <p className="text-slate-700 font-medium text-sm">ISO 27001</p>
-                  <p className="text-slate-500 text-xs">Quản lý bảo mật thông tin</p>
+                <div className="relative z-10 text-center">
+                  <p className="text-slate-800 font-bold text-sm">ISO 27001</p>
+                  <p className="text-slate-600 text-xs font-medium">Quản lý bảo mật thông tin</p>
                 </div>
+                
+                {/* Enhanced glow for visibility */}
+                <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-20 bg-gradient-to-r from-cyan-400 to-blue-500 transition-opacity duration-300"></div>
               </div>
             </div>
-            <div className="group relative">
-              <div className="bg-white rounded-xl p-6 border border-gray-200 hover:border-cyan-400 transition-all duration-500 hover:scale-105 hover:shadow-lg">
-                <div className="flex items-center justify-center h-24">
+            <div className="group relative flex-1 max-w-xs">
+              <div className="bg-white hover:bg-gray-50 rounded-xl p-6 border-2 border-slate-300 hover:border-cyan-400 transition-all duration-300 hover:scale-105 hover:shadow-xl h-full flex flex-col">
+                {/* Light background specifically for dark logos */}
+                <div className="absolute inset-3 bg-gradient-to-br from-gray-50 to-white rounded-lg opacity-95 group-hover:opacity-100 transition-opacity duration-300"></div>
+                
+                <div className="relative z-10 flex items-center justify-center flex-grow bg-white/80 rounded-lg mb-4 min-h-[100px]">
                   <Image
                     src={iso140001}
                     width={120}
                     height={80}
                     alt="ISO 14001 Certificate"
-                    className="object-contain max-h-20 max-w-full filter transition-all duration-500 group-hover:brightness-110"
+                    className="object-contain max-h-20 max-w-full transition-all duration-300 group-hover:scale-110"
                     loading="lazy"
+                    style={{
+                      filter: 'contrast(1.4) brightness(1.2) saturate(1.3) drop-shadow(0 2px 4px rgba(0,0,0,0.1))'
+                    }}
                   />
                 </div>
-                <div className="text-center mt-3">
-                  <p className="text-slate-700 font-medium text-sm">ISO 14001</p>
-                  <p className="text-slate-500 text-xs">Quản lý môi trường</p>
+                <div className="relative z-10 text-center">
+                  <p className="text-slate-800 font-bold text-sm">ISO 14001</p>
+                  <p className="text-slate-600 text-xs font-medium">Quản lý môi trường</p>
                 </div>
+                
+                {/* Enhanced glow for visibility */}
+                <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-20 bg-gradient-to-r from-cyan-400 to-blue-500 transition-opacity duration-300"></div>
               </div>
             </div>
           </div>

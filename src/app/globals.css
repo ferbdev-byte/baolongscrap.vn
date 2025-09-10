@@ -206,3 +206,25 @@ img {
   border-color: #06b6d4 !important;
   box-shadow: 0 4px 12px rgba(34, 211, 238, 0.3) !important;
 }
+
+/* Hero Layout - Perfect 50/50 split with equal heights */
+.hero-equal-height {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 1024px) {
+  .hero-equal-height {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    min-height: 70vh;
+  }
+  
+  .hero-equal-height > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100%;
+  }
+}

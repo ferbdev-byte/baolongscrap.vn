@@ -111,11 +111,10 @@ const Header = () => {
 
   // Dynamic header styles based on device and scroll
   const headerStyles = useMemo(() => {
-    const baseClasses = "w-full flex items-center justify-between relative z-50 transition-all duration-300";
+    const baseClasses = "w-full flex items-center justify-between fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200/20 dark:border-gray-700/20";
     const responsivePadding = isMobile ? "p-3 px-4" : isTablet ? "p-4 px-6" : "p-4 px-6 lg:px-10";
-    const responsiveMargin = isMobile ? "mb-4" : "mb-8 md:mb-12";
     
-    return cx(baseClasses, responsivePadding, responsiveMargin);
+    return cx(baseClasses, responsivePadding);
   }, [isMobile, isTablet]);
 
   return (

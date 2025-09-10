@@ -5,6 +5,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 export default function Home() {
+  // Function để random hóa mảng blogs
+  const getRandomBlogs = (blogs, count) => {
+    const shuffled = [...blogs].sort(() => 0.5 - Math.random());
+    return shuffled.slice(0, count);
+  };
+
   const services = [
     {
       id: 1,
@@ -84,9 +90,9 @@ export default function Home() {
             <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-emerald-400/20 rounded-full blur-3xl animate-float animation-delay-500"></div>
           </div>
 
-          <div className="relative z-10 max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
-            <div className="text-center lg:text-left">
+          <div className="relative z-10 max-w-7xl mx-auto px-6 hero-equal-height gap-8 lg:gap-12">
+            {/* Left Content - Exactly 50% */}
+            <div className="text-center lg:text-left py-8 lg:py-12">
               <div className="mb-6 animate-slide-up">
                 <span className="px-4 py-2 bg-gradient-to-r from-blue-100 to-cyan-100 dark:from-blue-900/30 dark:to-cyan-900/30 text-blue-600 dark:text-blue-400 rounded-full text-sm font-semibold border border-blue-300 dark:border-cyan-400 neon-glow">
                   🏆 Uy tín #1 tại Kiên Giang
@@ -121,20 +127,20 @@ export default function Home() {
                 </Link>
               </div>
 
-              {/* Quick Stats */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 animate-slide-up delay-800">
+              {/* Quick Stats - 2x2 Grid for better height balance */}
+              <div className="grid grid-cols-2 gap-4 animate-slide-up delay-800 max-w-md mx-auto lg:mx-0">
                 {stats.map((stat, index) => (
-                  <div key={index} className={`text-center p-4 glass-effect-light dark:glass-effect-dark border border-blue-300/70 dark:border-cyan-400/50 rounded-xl hover:scale-110 transition-all duration-300 animate-fade-scale delay-${(index + 1) * 100}`}>
-                    <div className="text-2xl mb-1">{stat.icon}</div>
-                    <div className="text-2xl font-bold text-blue-600 dark:text-blue-400 animate-number-count" style={{animationDelay: `${index * 0.2}s`}}>{stat.number}</div>
-                    <div className="text-xs text-slate-600 dark:text-slate-400">{stat.label}</div>
+                  <div key={index} className={`text-center p-3 glass-effect-light dark:glass-effect-dark border border-blue-300/70 dark:border-cyan-400/50 rounded-xl hover:scale-110 transition-all duration-300 animate-fade-scale delay-${(index + 1) * 100}`}>
+                    <div className="text-xl mb-1">{stat.icon}</div>
+                    <div className="text-lg font-bold text-blue-600 dark:text-blue-400 animate-number-count" style={{animationDelay: `${index * 0.2}s`}}>{stat.number}</div>
+                    <div className="text-xs text-slate-600 dark:text-slate-400 leading-tight">{stat.label}</div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Right Content - Visual */}
-            <div className="relative animate-slide-right delay-300">
+            {/* Right Content - Visual - Exactly 50% */}
+            <div className="relative animate-slide-right delay-300 py-8 lg:py-12">
               <div className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-blue-300/70 dark:border-cyan-400/50">
                 <div className="text-center mb-6">
                   <h3 className="text-2xl font-bold text-slate-800 dark:text-slate-200 mb-4 highlight-text">
@@ -145,27 +151,27 @@ export default function Home() {
                   </p>
                 </div>
                 
-                <div className="space-y-4">
-                  <div className="flex items-center gap-4 p-4 bg-green-50 dark:bg-green-900/30 rounded-xl border border-green-300 dark:border-emerald-400 hover:scale-105 transition-all duration-300 animate-slide-left delay-500">
-                    <span className="text-2xl">✅</span>
-                    <span className="font-semibold text-green-700 dark:text-green-300">Giá cao nhất thị trường</span>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-4 p-3 bg-green-50 dark:bg-green-900/30 rounded-xl border border-green-300 dark:border-emerald-400 hover:scale-105 transition-all duration-300 animate-slide-left delay-500">
+                    <span className="text-lg">✅</span>
+                    <span className="font-semibold text-green-700 dark:text-green-300 text-sm">Giá cao nhất thị trường</span>
                   </div>
-                  <div className="flex items-center gap-4 p-4 bg-blue-50 dark:bg-blue-900/30 rounded-xl border border-blue-300 dark:border-cyan-400 hover:scale-105 transition-all duration-300 animate-slide-left delay-600">
-                    <span className="text-2xl">🚛</span>
-                    <span className="font-semibold text-blue-700 dark:text-blue-300">Thu gom tận nơi miễn phí</span>
+                  <div className="flex items-center gap-4 p-3 bg-blue-50 dark:bg-blue-900/30 rounded-xl border border-blue-300 dark:border-cyan-400 hover:scale-105 transition-all duration-300 animate-slide-left delay-600">
+                    <span className="text-lg">🚛</span>
+                    <span className="font-semibold text-blue-700 dark:text-blue-300 text-sm">Thu gom tận nơi miễn phí</span>
                   </div>
-                  <div className="flex items-center gap-4 p-4 bg-purple-50 dark:bg-purple-900/30 rounded-xl border border-purple-300 dark:border-violet-400 hover:scale-105 transition-all duration-300 animate-slide-left delay-700">
-                    <span className="text-2xl">💰</span>
-                    <span className="font-semibold text-purple-700 dark:text-purple-300">Thanh toán ngay khi nhận hàng</span>
+                  <div className="flex items-center gap-4 p-3 bg-purple-50 dark:bg-purple-900/30 rounded-xl border border-purple-300 dark:border-violet-400 hover:scale-105 transition-all duration-300 animate-slide-left delay-700">
+                    <span className="text-lg">💰</span>
+                    <span className="font-semibold text-purple-700 dark:text-purple-300 text-sm">Thanh toán ngay khi nhận hàng</span>
                   </div>
                 </div>
 
-                <div className="mt-6 p-4 bg-gradient-to-r from-orange-50 to-red-50 dark:from-orange-900/30 dark:to-red-900/30 rounded-xl border border-orange-200 dark:border-orange-800">
-                  <div className="flex items-center gap-3 mb-2">
-                    <span className="text-2xl">📞</span>
-                    <span className="text-lg font-bold text-slate-800 dark:text-slate-200">Hotline 24/7</span>
+                <div className="mt-4 p-3 bg-gradient-to-r from-orange-50 to-red-50 dark:from-orange-900/30 dark:to-red-900/30 rounded-xl border border-orange-200 dark:border-orange-800">
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="text-lg">📞</span>
+                    <span className="text-sm font-bold text-slate-800 dark:text-slate-200">Hotline 24/7</span>
                   </div>
-                  <a href="tel:087.6789.252" className="text-3xl font-bold text-orange-600 dark:text-orange-300 hover:text-orange-700 dark:hover:text-orange-200 hover:underline transition-colors duration-300 hover:scale-105 transform">
+                  <a href="tel:087.6789.252" className="text-2xl font-bold text-orange-600 dark:text-orange-300 hover:text-orange-700 dark:hover:text-orange-200 hover:underline transition-colors duration-300 hover:scale-105 transform">
                     087.6789.252
                   </a>
                 </div>
@@ -174,7 +180,7 @@ export default function Home() {
           </div>
 
           {/* Scroll Indicator */}
-          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block">
             <div className="w-6 h-10 border-2 border-blue-500 rounded-full flex justify-center">
               <div className="w-1 h-3 bg-blue-500 rounded-full mt-2 animate-pulse"></div>
             </div>
@@ -329,6 +335,53 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Trusted Partners Logo Section */}
+        <section className="py-16 px-6 bg-gradient-to-r from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-12 animate-slide-up">
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-800 dark:text-white mb-4">
+                🤝 Khách hàng tin tưởng
+              </h2>
+              <p className="text-lg text-slate-600 dark:text-slate-300 font-medium">
+                Được tin tưởng bởi các doanh nghiệp hàng đầu tại Kiên Giang
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+              {[
+                { name: "BỆNH VIỆN ĐA KHOA KIÊN GIANG", logo: "🏥" },
+                { name: "MEGA MARKET", logo: "🛒" },
+                { name: "BIA SÀI GÒN", logo: "🍺" },
+                { name: "Y DƯỢC CỔ TRUYỀN KIÊN GIANG", logo: "💊" }
+              ].map((partner, index) => (
+                <div 
+                  key={index} 
+                  className={`
+                    group bg-white dark:bg-slate-700 p-6 rounded-2xl 
+                    border border-white/10 dark:border-slate-600/50
+                    hover:bg-slate-50 dark:hover:bg-slate-600
+                    hover:scale-105 hover:shadow-xl
+                    transition-all duration-300 ease-out
+                    animate-fade-scale delay-${(index + 1) * 200}
+                    flex flex-col items-center justify-center
+                    min-h-[120px] cursor-pointer
+                    backdrop-blur-sm
+                  `}
+                >
+                  <div className="text-4xl mb-3 group-hover:scale-105 transition-transform duration-300">
+                    {partner.logo}
+                  </div>
+                  <div className="text-center">
+                    <h3 className="font-bold text-slate-800 dark:text-white text-sm leading-tight">
+                      {partner.name}
+                    </h3>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Testimonials Section */}
         <section className="py-20 px-6 bg-gradient-to-r from-slate-100/50 to-blue-100/50 dark:from-slate-900/20 dark:to-blue-900/20">
           <div className="max-w-7xl mx-auto">
@@ -430,8 +483,8 @@ export default function Home() {
             </div>
 
             <div className="grid md:grid-cols-3 gap-8">
-              {allBlogs.slice(0, 3).map((blog, index) => (
-                <Link key={index} href={`/${blog.url}`} className={`bg-white/90 dark:bg-slate-800/90 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition-all duration-500 group animate-fade-scale delay-${(index + 1) * 200} shadow-lg backdrop-blur-sm`}>
+              {getRandomBlogs(allBlogs, 3).map((blog, index) => (
+                <Link key={index} href={blog.url} target="_blank" rel="noopener noreferrer" className={`bg-white/90 dark:bg-slate-800/90 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition-all duration-500 group animate-fade-scale delay-${(index + 1) * 200} shadow-lg backdrop-blur-sm`}>
                   <div className="mb-4">
                     <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-sm rounded-full font-medium">
                       {blog.tags?.[0] || 'Tin tức'}
@@ -452,7 +505,7 @@ export default function Home() {
             </div>
 
             <div className="text-center mt-12 animate-slide-up delay-600">
-              <Link href="/blog" className="px-8 py-4 bg-slate-800 text-white  font-bold rounded-xl hover:bg-slate-700 hover:border-cyan-300 hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-cyan-400/30 high-contrast-button">
+              <Link href="/blog" target="_blank" rel="noopener noreferrer" className="px-8 py-4 bg-slate-800 text-white  font-bold rounded-xl hover:bg-slate-700 hover:border-cyan-300 hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-cyan-400/30 high-contrast-button">
                 📚 Xem tất cả bài viết
               </Link>
             </div>
