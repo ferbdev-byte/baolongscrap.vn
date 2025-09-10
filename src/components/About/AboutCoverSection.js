@@ -66,28 +66,32 @@ const AboutCoverSection = () => {
                 </p>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
-                  <div className="glass-effect p-4 rounded-xl group hover:scale-105 transition-all duration-300">
-                    <div className="flex items-center space-x-3">
-                      <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
-                      <span className="text-cyan-300 font-semibold">Hạn chế ô nhiễm</span>
+                  <div className="relative glass-effect p-4 rounded-xl group hover:scale-105 transition-all duration-500 border-2 border-cyan-500/30 hover:border-cyan-500 hover:shadow-lg hover:shadow-cyan-500/25">
+                    <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-cyan-600/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div className="relative flex items-center space-x-3">
+                      <div className="w-3 h-3 bg-cyan-400 rounded-full animate-bounce"></div>
+                      <span className="text-cyan-300 font-semibold group-hover:text-cyan-200 transition-colors duration-300">Hạn chế ô nhiễm</span>
                     </div>
                   </div>
-                  <div className="glass-effect p-4 rounded-xl group hover:scale-105 transition-all duration-300" style={{ animationDelay: '0.1s' }}>
-                    <div className="flex items-center space-x-3">
-                      <div className="w-2 h-2 bg-blue-400 rounded-full animate-pulse"></div>
-                      <span className="text-blue-300 font-semibold">Tiết kiệm tài nguyên</span>
+                  <div className="relative glass-effect p-4 rounded-xl group hover:scale-105 transition-all duration-500 border-2 border-blue-500/30 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/25" style={{ animationDelay: '0.1s' }}>
+                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-blue-600/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div className="relative flex items-center space-x-3">
+                      <div className="w-3 h-3 bg-blue-400 rounded-full animate-bounce"></div>
+                      <span className="text-blue-300 font-semibold group-hover:text-blue-200 transition-colors duration-300">Tiết kiệm tài nguyên</span>
                     </div>
                   </div>
-                  <div className="glass-effect p-4 rounded-xl group hover:scale-105 transition-all duration-300" style={{ animationDelay: '0.2s' }}>
-                    <div className="flex items-center space-x-3">
-                      <div className="w-2 h-2 bg-purple-400 rounded-full animate-pulse"></div>
-                      <span className="text-purple-300 font-semibold">Bảo vệ môi trường</span>
+                  <div className="relative glass-effect p-4 rounded-xl group hover:scale-105 transition-all duration-500 border-2 border-purple-500/30 hover:border-purple-500 hover:shadow-lg hover:shadow-purple-500/25" style={{ animationDelay: '0.2s' }}>
+                    <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-purple-600/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div className="relative flex items-center space-x-3">
+                      <div className="w-3 h-3 bg-purple-400 rounded-full animate-bounce"></div>
+                      <span className="text-purple-300 font-semibold group-hover:text-purple-200 transition-colors duration-300">Bảo vệ môi trường</span>
                     </div>
                   </div>
-                  <div className="glass-effect p-4 rounded-xl group hover:scale-105 transition-all duration-300" style={{ animationDelay: '0.3s' }}>
-                    <div className="flex items-center space-x-3">
-                      <div className="w-2 h-2 bg-pink-400 rounded-full animate-pulse"></div>
-                      <span className="text-pink-300 font-semibold">Tương lai bền vững</span>
+                  <div className="relative glass-effect p-4 rounded-xl group hover:scale-105 transition-all duration-500 border-2 border-pink-500/30 hover:border-pink-500 hover:shadow-lg hover:shadow-pink-500/25" style={{ animationDelay: '0.3s' }}>
+                    <div className="absolute inset-0 bg-gradient-to-r from-pink-500/10 to-pink-600/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div className="relative flex items-center space-x-3">
+                      <div className="w-3 h-3 bg-pink-400 rounded-full animate-bounce"></div>
+                      <span className="text-pink-300 font-semibold group-hover:text-pink-200 transition-colors duration-300">Tương lai bền vững</span>
                     </div>
                   </div>
                 </div>
@@ -95,7 +99,7 @@ const AboutCoverSection = () => {
 
               {/* Call to Action */}
               <div className="flex flex-col sm:flex-row gap-4 animate-fade-in-up" style={{ animationDelay: '0.4s' }}>
-                <button className="btn-primary group flex-1">
+                <button className="glass-effect-dark px-6 py-3 rounded-xl text-slate-300 hover:text-white transition-colors duration-300 group border border-cyan-500/30 hover:border-cyan-500 flex-1">
                   <span className="flex items-center justify-center space-x-2">
                     <span>Tìm Hiểu Thêm</span>
                     <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">

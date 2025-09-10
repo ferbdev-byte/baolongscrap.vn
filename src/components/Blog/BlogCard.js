@@ -1,19 +1,7 @@
 'use client'
 import Link from 'next/link';
-// import { trackBlogClick } from '@/src/utils/analytics';
 
 const BlogCard = ({ blog, index }) => {
-  const handleBlogClick = () => {
-    // Track with old analytics system only - temporarily disabled
-    // trackBlogClick(blog.title, blog.url);
-    
-    // Local analytics temporarily disabled
-    // trackEvent('blog_click', {
-    //   blogTitle: blog.title,
-    //   blogUrl: blog.url,
-    //   position: index + 1
-    // });
-  };
 
   return (
     <Link 
@@ -21,7 +9,6 @@ const BlogCard = ({ blog, index }) => {
       target="_blank" 
       rel="noopener noreferrer" 
       className={`bg-white/90 dark:bg-slate-800/90 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition-all duration-500 group animate-fade-scale delay-${(index + 1) * 200} shadow-lg backdrop-blur-sm`}
-      onClick={handleBlogClick}
     >
       <div className="mb-4">
         <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-sm rounded-full font-medium">

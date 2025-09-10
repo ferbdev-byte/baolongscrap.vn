@@ -6,12 +6,12 @@ const GoogleAnalytics = ({ GA_MEASUREMENT_ID }) => {
     <>
       {/* Google Analytics gtag.js */}
       <Script
-        strategy="lazyOnload"
+        strategy="afterInteractive"
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
       />
       <Script
+        strategy="afterInteractive"
         id="google-analytics"
-        strategy="lazyOnload"
         dangerouslySetInnerHTML={{
           __html: `
             window.dataLayer = window.dataLayer || [];
@@ -21,14 +21,6 @@ const GoogleAnalytics = ({ GA_MEASUREMENT_ID }) => {
               page_title: document.title,
               page_location: window.location.href,
             });
-            
-            // Debug log
-            console.log('📊 Google Analytics loaded with ID: ${GA_MEASUREMENT_ID}');
-            
-            // Notify parent window that GA is loaded (for verification)
-            if (window.parent && window.parent !== window) {
-              window.parent.postMessage('ga-loaded', '*');
-            }
           `,
         }}
       />

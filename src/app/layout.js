@@ -7,11 +7,6 @@ import siteMetadata from "../utils/siteMetaData";
 import Script from "next/script";
 import { Suspense } from "react";
 import LoadingSpinner from "@/src/components/LoadingSpinner";
-import GoogleAnalytics from "@/src/components/Analytics/GoogleAnalytics";
-import GoogleTagManager from "@/src/components/Analytics/GoogleTagManager";
-import AnalyticsTracker from "@/src/components/AnalyticsTracker";
-import AnalyticsButton from "@/src/components/AnalyticsButton";
-import RealTimeCounter from "@/src/components/RealTimeCounter";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -106,9 +101,11 @@ export default function RootLayout({ children }) {
         <meta name="google-analytics" content={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
         
         {/* Google Analytics - moved to head for better detection */}
+        {/* Temporarily commented out due to import issues
         {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
           <GoogleAnalytics GA_MEASUREMENT_ID={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
         )}
+        */}
       </head>
       <body
         className={cx(
@@ -136,14 +133,11 @@ export default function RootLayout({ children }) {
         </Suspense>
 
         {/* Google Tag Manager */}
+        {/* Temporarily commented out due to import issues
         {process.env.NEXT_PUBLIC_GTM_ID && (
           <GoogleTagManager GTM_ID={process.env.NEXT_PUBLIC_GTM_ID} />
         )}
-
-        {/* Custom analytics components disabled due to SSR issues */}
-        {/* <AnalyticsTracker /> */}
-        {/* <RealTimeCounter /> */}
-        {/* <AnalyticsButton /> */}
+        */}
       </body>
     </html>
   );

@@ -3,11 +3,7 @@ import Script from 'next/script';
 import businessData from '../data/businessData.json';
 import Image from 'next/image';
 import Link from 'next/link';
-import { trackBlogClick } from '../utils/analytics';
 import BlogCard from '../components/Blog/BlogCard';
-// Temporarily disabled analytics components
-// import AnalyticsTest from '../components/AnalyticsTest';
-// import GoogleAnalyticsStatus from '../components/GoogleAnalyticsStatus';
 
 export default function Home() {
   // Function để random hóa mảng blogs
@@ -121,7 +117,7 @@ export default function Home() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-8 animate-slide-up delay-600">
-                <Link href="/contact" className="btn-primary group relative overflow-hidden animate-pulse-glow">
+                <Link href="/contact" className="px-8 py-4 border-2 border-blue-500 text-blue-600 dark:text-blue-400 font-bold rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-all duration-300 text-center hover:scale-105 group relative overflow-hidden animate-pulse-glow">
                   <span className="relative z-10 flex items-center justify-center gap-2">
                     <span className="text-xl animate-bounce">📞</span>
                     <span>Liên Hệ Ngay</span>
@@ -501,14 +497,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-      
-      {/* Analytics Components - temporarily disabled */}
-      {/* {process.env.NODE_ENV === 'development' && (
-        <>
-          <AnalyticsTest />
-          <GoogleAnalyticsStatus />
-        </>
-      )} */}
     </>
   );
 }
