@@ -1,10 +1,18 @@
 'use client'
 import Link from 'next/link';
-import { trackBlogClick } from '@/src/utils/analytics';
+// import { trackBlogClick } from '@/src/utils/analytics';
 
 const BlogCard = ({ blog, index }) => {
   const handleBlogClick = () => {
-    trackBlogClick(blog.title, blog.url);
+    // Track with old analytics system only - temporarily disabled
+    // trackBlogClick(blog.title, blog.url);
+    
+    // Local analytics temporarily disabled
+    // trackEvent('blog_click', {
+    //   blogTitle: blog.title,
+    //   blogUrl: blog.url,
+    //   position: index + 1
+    // });
   };
 
   return (

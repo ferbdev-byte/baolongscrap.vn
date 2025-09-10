@@ -4,13 +4,14 @@ import Script from 'next/script'
 const GoogleAnalytics = ({ GA_MEASUREMENT_ID }) => {
   return (
     <>
+      {/* Google Analytics gtag.js */}
       <Script
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
       />
       <Script
         id="google-analytics"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         dangerouslySetInnerHTML={{
           __html: `
             window.dataLayer = window.dataLayer || [];
@@ -23,6 +24,11 @@ const GoogleAnalytics = ({ GA_MEASUREMENT_ID }) => {
             
             // Debug log
             console.log('📊 Google Analytics loaded with ID: ${GA_MEASUREMENT_ID}');
+            
+            // Notify parent window that GA is loaded (for verification)
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage('ga-loaded', '*');
+            }
           `,
         }}
       />

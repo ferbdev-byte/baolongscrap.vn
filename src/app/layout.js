@@ -9,6 +9,9 @@ import { Suspense } from "react";
 import LoadingSpinner from "@/src/components/LoadingSpinner";
 import GoogleAnalytics from "@/src/components/Analytics/GoogleAnalytics";
 import GoogleTagManager from "@/src/components/Analytics/GoogleTagManager";
+import AnalyticsTracker from "@/src/components/AnalyticsTracker";
+import AnalyticsButton from "@/src/components/AnalyticsButton";
+import RealTimeCounter from "@/src/components/RealTimeCounter";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -97,6 +100,15 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        
+        {/* Meta tag for Google Analytics verification */}
+        <meta name="google-analytics" content={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+        
+        {/* Google Analytics - moved to head for better detection */}
+        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
+          <GoogleAnalytics GA_MEASUREMENT_ID={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+        )}
       </head>
       <body
         className={cx(
@@ -128,10 +140,10 @@ export default function RootLayout({ children }) {
           <GoogleTagManager GTM_ID={process.env.NEXT_PUBLIC_GTM_ID} />
         )}
 
-        {/* Google Analytics */}
-        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
-          <GoogleAnalytics GA_MEASUREMENT_ID={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
-        )}
+        {/* Custom analytics components disabled due to SSR issues */}
+        {/* <AnalyticsTracker /> */}
+        {/* <RealTimeCounter /> */}
+        {/* <AnalyticsButton /> */}
       </body>
     </html>
   );

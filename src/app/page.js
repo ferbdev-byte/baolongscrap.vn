@@ -5,7 +5,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { trackBlogClick } from '../utils/analytics';
 import BlogCard from '../components/Blog/BlogCard';
-import AnalyticsTest from '../components/AnalyticsTest';
+// Temporarily disabled analytics components
+// import AnalyticsTest from '../components/AnalyticsTest';
+// import GoogleAnalyticsStatus from '../components/GoogleAnalyticsStatus';
 
 export default function Home() {
   // Function để random hóa mảng blogs
@@ -500,8 +502,13 @@ export default function Home() {
         </section>
       </main>
       
-      {/* Analytics Test Button - chỉ hiện trong development */}
-      {process.env.NODE_ENV === 'development' && <AnalyticsTest />}
+      {/* Analytics Components - temporarily disabled */}
+      {/* {process.env.NODE_ENV === 'development' && (
+        <>
+          <AnalyticsTest />
+          <GoogleAnalyticsStatus />
+        </>
+      )} */}
     </>
   );
 }

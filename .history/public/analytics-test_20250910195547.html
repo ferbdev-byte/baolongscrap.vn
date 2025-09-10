@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Analytics Test Page</title>
+    
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-369M1Q01X2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-369M1Q01X2');
+      
+      console.log('🎯 Google Analytics Test Page Loaded');
+    </script>
+</head>
+<body>
+    <div style="padding: 20px; font-family: Arial, sans-serif;">
+        <h1>🧪 Google Analytics Test Page</h1>
+        <p>Đây là trang test đơn giản để kiểm tra Google Analytics.</p>
+        
+        <button onclick="testEvent()" style="padding: 10px 20px; background: #4285f4; color: white; border: none; border-radius: 5px; cursor: pointer;">
+            Gửi Test Event
+        </button>
+        
+        <div id="status" style="margin-top: 20px; padding: 10px; background: #f0f0f0; border-radius: 5px;">
+            <strong>Status:</strong> <span id="statusText">Đang kiểm tra...</span>
+        </div>
+        
+        <div style="margin-top: 20px;">
+            <h3>🔍 Debug Info:</h3>
+            <p><strong>GA ID:</strong> G-369M1Q01X2</p>
+            <p><strong>Page URL:</strong> <span id="currentUrl"></span></p>
+            <p><strong>DataLayer:</strong> <span id="dataLayerStatus"></span></p>
+            <p><strong>gtag function:</strong> <span id="gtagStatus"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // Update current URL
+        document.getElementById('currentUrl').textContent = window.location.href;
+        
+        // Check status
+        function checkStatus() {
+            const dataLayerExists = window.dataLayer ? '✅ Có' : '❌ Không';
+            const gtagExists = window.gtag ? '✅ Có' : '❌ Không';
+            
+            document.getElementById('dataLayerStatus').textContent = dataLayerExists;
+            document.getElementById('gtagStatus').textContent = gtagExists;
+            
+            if (window.dataLayer && window.gtag) {
+                document.getElementById('statusText').textContent = '✅ Google Analytics hoạt động tốt';
+                document.getElementById('status').style.background = '#d4edda';
+            } else {
+                document.getElementById('statusText').textContent = '❌ Google Analytics có vấn đề';
+                document.getElementById('status').style.background = '#f8d7da';
+            }
+        }
+        
+        // Test event function
+        function testEvent() {
+            if (window.gtag) {
+                gtag('event', 'test_button_click', {
+                    event_category: 'test',
+                    event_label: 'manual_test_page',
+                    value: 1
+                });
+                alert('✅ Test event đã được gửi!');
+            } else {
+                alert('❌ gtag function không có sẵn');
+            }
+        }
+        
+        // Check after 2 seconds
+        setTimeout(checkStatus, 2000);
+        checkStatus();
+    </script>
+</body>
+</html>
