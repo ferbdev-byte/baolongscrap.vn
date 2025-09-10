@@ -7,6 +7,8 @@ import siteMetadata from "../utils/siteMetaData";
 import Script from "next/script";
 import { Suspense } from "react";
 import LoadingSpinner from "@/src/components/LoadingSpinner";
+import GoogleAnalytics from "@/src/components/Analytics/GoogleAnalytics";
+import GoogleTagManager from "@/src/components/Analytics/GoogleTagManager";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -120,6 +122,16 @@ export default function RootLayout({ children }) {
         <Suspense fallback={null}>
           <Footer />
         </Suspense>
+
+        {/* Google Tag Manager */}
+        {process.env.NEXT_PUBLIC_GTM_ID && (
+          <GoogleTagManager GTM_ID={process.env.NEXT_PUBLIC_GTM_ID} />
+        )}
+
+        {/* Google Analytics */}
+        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
+          <GoogleAnalytics GA_MEASUREMENT_ID={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+        )}
       </body>
     </html>
   );

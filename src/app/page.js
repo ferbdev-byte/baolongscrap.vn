@@ -3,6 +3,9 @@ import Script from 'next/script';
 import businessData from '../data/businessData.json';
 import Image from 'next/image';
 import Link from 'next/link';
+import { trackBlogClick } from '../utils/analytics';
+import BlogCard from '../components/Blog/BlogCard';
+import AnalyticsTest from '../components/AnalyticsTest';
 
 export default function Home() {
   // Function để random hóa mảng blogs
@@ -484,23 +487,7 @@ export default function Home() {
 
             <div className="grid md:grid-cols-3 gap-8">
               {getRandomBlogs(allBlogs, 3).map((blog, index) => (
-                <Link key={index} href={blog.url} target="_blank" rel="noopener noreferrer" className={`bg-white/90 dark:bg-slate-800/90 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition-all duration-500 group animate-fade-scale delay-${(index + 1) * 200} shadow-lg backdrop-blur-sm`}>
-                  <div className="mb-4">
-                    <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-sm rounded-full font-medium">
-                      {blog.tags?.[0] || 'Tin tức'}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                    {blog.title}
-                  </h3>
-                  <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4 font-medium">
-                    {blog.description || blog.title}
-                  </p>
-                  <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
-                    <span>📅</span>
-                    <span className="font-medium">{new Date(blog.publishedAt).toLocaleDateString('vi-VN')}</span>
-                  </div>
-                </Link>
+                <BlogCard key={index} blog={blog} index={index} />
               ))}
             </div>
 
@@ -512,6 +499,9 @@ export default function Home() {
           </div>
         </section>
       </main>
+      
+      {/* Analytics Test Button - chỉ hiện trong development */}
+      {process.env.NODE_ENV === 'development' && <AnalyticsTest />}
     </>
   );
 }
