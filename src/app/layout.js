@@ -13,6 +13,8 @@ import ResourcePreloader from "@/src/components/SEO/ResourcePreloader";
 import PerformanceMonitor from "@/src/components/Performance/PerformanceMonitor";
 import ServiceWorkerRegistration from "@/src/components/ServiceWorkerRegistration";
 import BackToTop from "@/src/components/UI/BackToTop";
+import { criticalCSS } from "../styles/critical";
+import DeferredResources from "../components/Performance/DeferredResources";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -111,6 +113,9 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         
+        {/* Critical CSS for faster above-the-fold rendering */}
+        <style dangerouslySetInnerHTML={{ __html: criticalCSS }} />
+        
         {/* Meta tag for Google Analytics verification */}
         <meta name="google-analytics" content={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
         
@@ -169,6 +174,9 @@ export default function RootLayout({ children }) {
 
         {/* Service Worker Registration - KHÔNG ảnh hưởng UI */}
         <ServiceWorkerRegistration />
+
+        {/* Deferred Resources Loading - KHÔNG ảnh hưởng UI */}
+        <DeferredResources />
 
         {/* Back to Top Button - KHÔNG ảnh hưởng layout */}
         <BackToTop />

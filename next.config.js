@@ -26,6 +26,9 @@ const nextConfig = {
       '@lottiefiles/dotlottie-react',
       'react-hook-form'
     ],
+    // Additional mobile performance optimizations
+    scrollRestoration: true,
+    largePageDataBytes: 128 * 1000, // 128KB
   },
   // Image Optimization for Performance
   images: {
@@ -153,6 +156,42 @@ const nextConfig = {
     }
     
     return config
+  },
+  
+  // Performance-optimized headers
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          // Security headers
+          { key: 'X-DNS-Prefetch-Control', value: 'on' },
+          { key: 'X-XSS-Protection', value: '1; mode=block' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'origin-when-cross-origin' },
+        ],
+      },
+      {
+        source: '/sw-optimized.js',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+          { key: 'Service-Worker-Allowed', value: '/' },
+        ],
+      },
+      {
+        source: '/_next/static/(.*)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+      {
+        source: '/images/(.*)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000' },
+        ],
+      },
+    ];
   },
 }
 
