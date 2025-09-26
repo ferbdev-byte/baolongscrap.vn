@@ -21,7 +21,9 @@ const inter = Inter({
   display: "swap",
   variable: "--font-in",
   preload: true,
-  fallback: ['system-ui', 'arial']
+  fallback: ['system-ui', 'arial'],
+  adjustFontFallback: false, // Reduce CLS
+  weight: ['400', '500', '600', '700'], // Only load needed weights
 });
 
 const manrope = Manrope({
@@ -29,7 +31,9 @@ const manrope = Manrope({
   display: "swap", 
   variable: "--font-mr",
   preload: true,
-  fallback: ['system-ui', 'arial']
+  fallback: ['system-ui', 'arial'],
+  adjustFontFallback: false, // Reduce CLS
+  weight: ['400', '500', '600', '700'], // Only load needed weights
 });
 
 export const metadata = {
@@ -112,6 +116,11 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        
+        {/* Aggressive preloading for critical resources */}
+        <link rel="preload" href="/logo.png" as="image" type="image/png" />
+        <link rel="preload" href="/7.jpg" as="image" type="image/jpeg" />
+        <link rel="modulepreload" href="/_next/static/chunks/webpack.js" />
         
         {/* Critical CSS for faster above-the-fold rendering */}
         <style dangerouslySetInnerHTML={{ __html: criticalCSS }} />

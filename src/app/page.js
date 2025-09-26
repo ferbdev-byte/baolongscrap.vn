@@ -5,8 +5,25 @@ import businessData from '../data/businessData.json';
 import OptimizedImage from '../components/Shared/OptimizedImage';
 import Link from 'next/link';
 import BlogCard from '../components/Blog/BlogCard';
-import { Suspense } from 'react';
+import { Suspense, lazy } from 'react';
 import LoadingSpinner from '../components/LoadingSpinner';
+import dynamic from 'next/dynamic';
+
+// Lazy load non-critical sections
+const TestimonialsSection = dynamic(() => import('../components/sections/TestimonialsSection'), {
+  loading: () => <div className="h-64 bg-gray-100 animate-pulse rounded-lg" />,
+  ssr: false
+});
+
+const PartnersSection = dynamic(() => import('../components/sections/PartnersSection'), {
+  loading: () => <div className="h-32 bg-gray-100 animate-pulse rounded-lg" />,
+  ssr: false
+});
+
+const StatsSection = dynamic(() => import('../components/sections/StatsSection'), {
+  loading: () => <div className="h-48 bg-gray-100 animate-pulse rounded-lg" />,
+  ssr: false
+});
 
 export default function Home() {
   // Function để random hóa mảng blogs
