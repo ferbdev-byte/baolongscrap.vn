@@ -8,20 +8,21 @@ import BlogCard from '../components/Blog/BlogCard';
 import { Suspense, lazy } from 'react';
 import LoadingSpinner from '../components/LoadingSpinner';
 import dynamic from 'next/dynamic';
+import { UltraLazySection } from '../components/UltraLazyLoading';
 
-// Lazy load non-critical sections
+// Ultra-lazy load non-critical sections with aggressive optimization
 const TestimonialsSection = dynamic(() => import('../components/sections/TestimonialsSection'), {
-  loading: () => <div className="h-64 bg-gray-100 animate-pulse rounded-lg" />,
+  loading: () => <div className="h-64 bg-gray-100 dark:bg-gray-800 animate-pulse rounded-lg" />,
   ssr: false
 });
 
 const PartnersSection = dynamic(() => import('../components/sections/PartnersSection'), {
-  loading: () => <div className="h-32 bg-gray-100 animate-pulse rounded-lg" />,
+  loading: () => <div className="h-32 bg-gray-100 dark:bg-gray-800 animate-pulse rounded-lg" />,
   ssr: false
 });
 
 const StatsSection = dynamic(() => import('../components/sections/StatsSection'), {
-  loading: () => <div className="h-48 bg-gray-100 animate-pulse rounded-lg" />,
+  loading: () => <div className="h-48 bg-gray-100 dark:bg-gray-800 animate-pulse rounded-lg" />,
   ssr: false
 });
 
@@ -410,7 +411,10 @@ export default function Home() {
         </section>
 
         {/* Testimonials Section */}
-        <section className="py-20 px-6 bg-gradient-to-r from-slate-100/50 to-blue-100/50 dark:from-slate-900/20 dark:to-blue-900/20">
+        <UltraLazySection 
+          className="py-20 px-6 bg-gradient-to-r from-slate-100/50 to-blue-100/50 dark:from-slate-900/20 dark:to-blue-900/20"
+          rootMargin="100px"
+        >
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-slide-up">
               <h2 className="text-4xl md:text-5xl font-bold text-slate-800 dark:text-white mb-6">
@@ -443,7 +447,7 @@ export default function Home() {
               ))}
             </div>
           </div>
-        </section>
+        </UltraLazySection>
 
         {/* CTA Section */}
         <section className="py-20 px-6 bg-slate-800 text-white  relative overflow-hidden">
@@ -498,7 +502,10 @@ export default function Home() {
         </section>
 
         {/* Featured Posts - Keep some blog content */}
-        <section className="py-20 px-6">
+        <UltraLazySection 
+          className="py-20 px-6"
+          rootMargin="150px"
+        >
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-slide-up">
               <h2 className="text-4xl md:text-5xl font-bold text-slate-800 dark:text-white mb-6">
@@ -521,7 +528,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-        </section>
+        </UltraLazySection>
       </main>
     </>
   );

@@ -26,12 +26,13 @@ const nextConfig = {
       '@lottiefiles/dotlottie-react',
       'react-hook-form'
     ],
-    // More aggressive optimizations
+    // Ultra-aggressive optimizations for 90%+
     scrollRestoration: true,
-    largePageDataBytes: 64 * 1000, // Reduce to 64KB
+    largePageDataBytes: 32 * 1000, // Reduce to 32KB (even more aggressive)
     typedRoutes: true,
     turbo: {
       resolveExtensions: ['.tsx', '.ts', '.jsx', '.js'],
+      memoryLimit: 4096,
     },
   },
   // Image Optimization for Performance

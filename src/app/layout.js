@@ -15,6 +15,7 @@ import ServiceWorkerRegistration from "@/src/components/ServiceWorkerRegistratio
 import BackToTop from "@/src/components/UI/BackToTop";
 import { criticalCSS } from "../styles/critical";
 import DeferredResources from "../components/Performance/DeferredResources";
+import { criticalStyles } from "../utils/criticalCSS";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -124,6 +125,9 @@ export default function RootLayout({ children }) {
         
         {/* Critical CSS for faster above-the-fold rendering */}
         <style dangerouslySetInnerHTML={{ __html: criticalCSS }} />
+        
+        {/* Ultra-performance critical styles injection */}
+        <style dangerouslySetInnerHTML={{ __html: criticalStyles }} />
         
         {/* Meta tag for Google Analytics verification */}
         <meta name="google-analytics" content={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />

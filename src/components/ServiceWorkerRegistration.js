@@ -10,8 +10,9 @@ export default function ServiceWorkerRegistration() {
     ) {
       window.addEventListener('load', async () => {
         try {
-          const registration = await navigator.serviceWorker.register('/sw-optimized.js', {
+          const registration = await navigator.serviceWorker.register('/sw-ultra.js', {
             scope: '/',
+            updateViaCache: 'none', // Always check for updates
           });
 
           console.log('SW registered: ', registration);
