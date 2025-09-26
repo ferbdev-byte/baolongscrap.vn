@@ -4,11 +4,18 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:windows": "next dev --turbo",
+    "dev:clean": "rmdir /s /q .contentlayer .next 2>nul & next dev",
     "build": "next build",
     "generate-robots": "next-sitemap --config next-sitemap.config.js",
     "postbuild": "next-sitemap",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "analyze": "ANALYZE=true next build",
+    "perf:test": "lighthouse https://localhost:3000 --chrome-flags=\"--headless\" --output=json --output-path=./lighthouse-report.json",
+    "perf:analyze": "node scripts/analyze-images.js",
+    "perf:compress": "node scripts/compress-images.js",
+    "perf:audit": "npm run build && npm run start & sleep 5 && npm run perf:test"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -41,9 +48,12 @@
     "remark-gfm": "^3.0.1",
     "shiki": "^0.14.3",
     "slick-carousel": "^1.8.1",
-    "tailwindcss": "3.3.3"
+    "tailwindcss": "3.3.3",
+    "web-vitals": "^5.1.0"
   },
   "devDependencies": {
+    "@next/bundle-analyzer": "^13.5.11",
+    "cssnano": "^6.0.1",
     "encoding": "^0.1.13",
     "sharp": "^0.32.6"
   }

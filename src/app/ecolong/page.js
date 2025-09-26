@@ -246,7 +246,7 @@ export default function EcoLongPage() {
               🏆 Thông điệp hành động
             </h2>
             <p className="text-xl md:text-2xl leading-relaxed">
-              <span className="font-bold">"Tái sinh phế liệu – Xanh hoá tương lai"</span> không chỉ là khẩu hiệu, 
+              <span className="font-bold">&quot;Tái sinh phế liệu – Xanh hoá tương lai&quot;</span> không chỉ là khẩu hiệu, 
               mà là cam kết hành động của chúng tôi đối với môi trường và thế hệ mai sau.
             </p>
           </div>

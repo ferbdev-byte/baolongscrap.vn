@@ -1,12 +1,18 @@
 import "./globals.css";
+import "../styles/mobile-optimization.css";
 import { cx } from "@/src/utils";
 import { Inter, Manrope } from "next/font/google";
 import Header from "@/src/components/Header";
 import Footer from "../components/Footer";
 import siteMetadata from "../utils/siteMetaData";
-import Script from "next/script";
 import { Suspense } from "react";
 import LoadingSpinner from "@/src/components/LoadingSpinner";
+import LazyScriptLoader from "@/src/components/Shared/LazyScriptLoader";
+import { OrganizationStructuredData, WebsiteStructuredData } from "@/src/components/SEO/StructuredData";
+import ResourcePreloader from "@/src/components/SEO/ResourcePreloader";
+import PerformanceMonitor from "@/src/components/Performance/PerformanceMonitor";
+import ServiceWorkerRegistration from "@/src/components/ServiceWorkerRegistration";
+import BackToTop from "@/src/components/UI/BackToTop";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -89,9 +95,17 @@ export default function RootLayout({ children }) {
     <html lang="vi" className="scroll-smooth">
       <head>
         <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+        
+        {/* Mobile optimization meta tags */}
+        <meta name="format-detection" content="telephone=yes" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        <meta name="apple-mobile-web-app-title" content="Bảo Long Scrap" />
+        
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
@@ -99,6 +113,19 @@ export default function RootLayout({ children }) {
         
         {/* Meta tag for Google Analytics verification */}
         <meta name="google-analytics" content={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+        
+        {/* Enhanced Structured Data for SEO - KHÔNG ảnh hưởng thiết kế */}
+        <OrganizationStructuredData />
+        <WebsiteStructuredData />
+        
+        {/* Resource Preloader for Performance - KHÔNG ảnh hưởng thiết kế */}
+        <ResourcePreloader 
+          heroImage="/hero-baolongscrap.jpg"
+          priorityImages={[
+            { src: "/logo-baolongscrap.png", type: "image/png" },
+            { src: "/favicon.ico", type: "image/x-icon" }
+          ]}
+        />
         
         {/* Google Analytics - moved to head for better detection */}
         {/* Temporarily commented out due to import issues
@@ -122,7 +149,12 @@ export default function RootLayout({ children }) {
           <Header />
         </Suspense>
         
-        <main className="flex-1 relative pt-16 sm:pt-20 md:pt-24 lg:pt-28">
+        <main 
+          id="main-content"
+          className="flex-1 relative pt-16 sm:pt-20 md:pt-24 lg:pt-28"
+          role="main"
+          aria-label="Nội dung chính"
+        >
           <Suspense fallback={<LoadingSpinner />}>
             {children}
           </Suspense>
@@ -132,12 +164,17 @@ export default function RootLayout({ children }) {
           <Footer />
         </Suspense>
 
-        {/* Google Tag Manager */}
-        {/* Temporarily commented out due to import issues
-        {process.env.NEXT_PUBLIC_GTM_ID && (
-          <GoogleTagManager GTM_ID={process.env.NEXT_PUBLIC_GTM_ID} />
-        )}
-        */}
+        {/* Performance Monitoring - KHÔNG ảnh hưởng UI */}
+        <PerformanceMonitor />
+
+        {/* Service Worker Registration - KHÔNG ảnh hưởng UI */}
+        <ServiceWorkerRegistration />
+
+        {/* Back to Top Button - KHÔNG ảnh hưởng layout */}
+        <BackToTop />
+
+        {/* Lazy load all scripts for better performance */}
+        <LazyScriptLoader />
       </body>
     </html>
   );

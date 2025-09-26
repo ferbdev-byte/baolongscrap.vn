@@ -1,0 +1,92 @@
+/* Mobile Optimization CSS - không ảnh hưởng desktop design */
+
+/* Touch target optimization - đảm bảo các button/link ít nhất 44px */
+@media (max-width: 768px) {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Improve button sizes on mobile */
+  button, .btn, a[role="button"] {
+    min-height: 48px;
+    padding: 12px 16px;
+    font-size: 16px; /* Prevent zoom on iOS */
+  }
+  
+  /* Input field optimization */
+  input, select, textarea {
+    font-size: 16px; /* Prevent zoom on iOS */
+    padding: 12px;
+    min-height: 44px;
+  }
+  
+  /* Card tap areas */
+  .card-link {
+    padding: 16px;
+    min-height: 64px;
+  }
+  
+  /* Navigation optimization */
+  .nav-item {
+    padding: 16px 20px;
+    min-height: 52px;
+    font-size: 16px;
+  }
+  
+  /* Hero CTA buttons */
+  .hero-cta {
+    padding: 16px 24px;
+    font-size: 18px;
+    min-height: 56px;
+  }
+  
+  /* Social media icons */
+  .social-icon {
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+  }
+}
+
+/* Better text readability on mobile */
+@media (max-width: 640px) {
+  /* Increase line height for better readability */
+  p, .text-content {
+    line-height: 1.7;
+  }
+  
+  /* Better spacing */
+  .mobile-spacing {
+    margin-bottom: 1.5rem;
+  }
+  
+  /* Responsive text sizes */
+  .responsive-text-lg {
+    font-size: 1.125rem; /* 18px */
+  }
+  
+  .responsive-text-xl {
+    font-size: 1.25rem; /* 20px */
+  }
+}
+
+/* Landscape mobile optimization */
+@media (max-width: 896px) and (orientation: landscape) {
+  .hero-section {
+    min-height: 100vh;
+    padding: 2rem 0;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .sharp-image {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}

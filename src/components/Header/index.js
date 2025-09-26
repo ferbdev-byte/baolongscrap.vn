@@ -12,10 +12,12 @@ import siteMetadata from "@/src/utils/siteMetaData";
 import useThemeSwitch from "../Hooks/useThemeSwitch";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import { cx } from "@/src/utils";
-import Image from "next/image";
+import OptimizedImage from "../Shared/OptimizedImage";
 import Script from "next/script";
 import { useResponsive } from "@/src/hooks/useResponsive";
 import { useThrottle, useDebounce } from "@/src/hooks/usePerformance";
+import BlogSearch from "../BlogSearch";
+import { KEYBOARD_KEYS, isActivationKey, generateAriaLabel } from "@/src/utils/accessibility";
 
 const Header = () => {
   const [mode, setMode] = useThemeSwitch();
@@ -119,6 +121,15 @@ const Header = () => {
 
   return (
     <>
+      {/* Skip Link for Accessibility */}
+      <a 
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-cyan-600 focus:text-white focus:rounded-lg focus:shadow-lg"
+        onFocus={() => document.getElementById('main-content')?.setAttribute('tabindex', '-1')}
+      >
+        Chuyển đến nội dung chính
+      </a>
+
       {/* Animated Background - Only on desktop for performance */}
       {/* FIXED: Disabled mouse tracking animation that was overlaying cursor icon */}
       {false && !isMobile && (
@@ -226,6 +237,9 @@ const Header = () => {
             ))}
           </div>
 
+          {/* Blog Search - Tích hợp tự nhiên */}
+          <BlogSearch />
+
           {/* Theme Switcher - Responsive sizing */}
           <button
             onClick={() => setMode(mode === "light" ? "dark" : "light")}
@@ -241,86 +255,141 @@ const Header = () => {
             {mode === "dark" ? <SunIcon /> : <MoonIcon />}
           </button>
 
-          {/* Mobile Menu Button - Enhanced */}
+          {/* Mobile Menu Button - Enhanced with Accessibility */}
           <button
             className={cx(
-              "lg:hidden ml-2 xl:ml-3 w-8 h-8 xl:w-10 xl:h-10 flex items-center justify-center rounded-full backdrop-blur-md border transition-all duration-300",
+              "lg:hidden ml-2 xl:ml-3 w-8 h-8 xl:w-10 xl:h-10 flex items-center justify-center rounded-full backdrop-blur-md border transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2",
               debouncedScrolled || mode === "dark"
                 ? "bg-slate-900/60 border-cyan-400/30"
                 : "bg-white/10 border-white/20"
             )}
             onClick={handleToggle}
-            aria-label="Toggle mobile menu"
+            onKeyDown={(e) => {
+              if (isActivationKey(e.key)) {
+                e.preventDefault();
+                handleToggle();
+              }
+            }}
+            aria-label={click ? "Đóng menu điều hướng" : "Mở menu điều hướng"}
+            aria-expanded={click}
+            aria-controls="mobile-navigation"
+            aria-haspopup="true"
           >
             <div className="w-5 h-5 flex flex-col justify-center items-center">
-              <span className={`bg-current block transition-all duration-300 ease-out h-0.5 w-5 rounded-sm ${click ? 'rotate-45 translate-y-1' : '-translate-y-0.5'}`}></span>
-              <span className={`bg-current block transition-all duration-300 ease-out h-0.5 w-5 rounded-sm my-0.5 ${click ? 'opacity-0' : 'opacity-100'}`}></span>
-              <span className={`bg-current block transition-all duration-300 ease-out h-0.5 w-5 rounded-sm ${click ? '-rotate-45 -translate-y-1' : 'translate-y-0.5'}`}></span>
+              <span 
+                className={`bg-current block transition-all duration-300 ease-out h-0.5 w-5 rounded-sm ${click ? 'rotate-45 translate-y-1' : '-translate-y-0.5'}`}
+                aria-hidden="true"
+              ></span>
+              <span 
+                className={`bg-current block transition-all duration-300 ease-out h-0.5 w-5 rounded-sm my-0.5 ${click ? 'opacity-0' : 'opacity-100'}`}
+                aria-hidden="true"
+              ></span>
+              <span 
+                className={`bg-current block transition-all duration-300 ease-out h-0.5 w-5 rounded-sm ${click ? '-rotate-45 -translate-y-1' : 'translate-y-0.5'}`}
+                aria-hidden="true"
+              ></span>
             </div>
           </button>
         </div>
 
-        {/* Mobile Navigation - Enhanced & Performance Optimized */}
+        {/* Mobile Navigation - Enhanced with Accessibility */}
         {click && (
           <div className={cx(
             "lg:hidden absolute top-full left-0 right-0 z-50",
             "animate-fadeInDown will-change-transform",
             isMobile ? "mt-2 mx-2" : "mt-4 mx-4"
           )}>
-            <div className="bg-slate-900/95 backdrop-blur-md border border-cyan-400/30 rounded-2xl shadow-2xl py-4">
-              <nav className="flex flex-col space-y-3 px-4 sm:px-6">
-                {navigationItems.map((item) => (
-                  <Link 
-                    key={item.href}
-                    href={item.href} 
-                    className="text-white hover:text-cyan-300 transition-colors py-2 font-medium" 
-                    onClick={handleToggle}
-                  >
-                    {item.label}
-                  </Link>
+            <nav 
+              id="mobile-navigation"
+              className="bg-slate-900/95 backdrop-blur-md border border-cyan-400/30 rounded-2xl shadow-2xl py-4"
+              role="navigation"
+              aria-label="Menu điều hướng chính trên thiết bị di động"
+            >
+              <ul className="flex flex-col space-y-1 px-4 sm:px-6" role="list">
+                {navigationItems.map((item, index) => (
+                  <li key={item.href} role="listitem">
+                    <Link 
+                      href={item.href} 
+                      className="text-white hover:text-cyan-300 hover:bg-white/5 focus:bg-white/10 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-inset transition-all duration-200 py-3 px-2 rounded-lg font-medium block"
+                      onClick={handleToggle}
+                      tabIndex={0}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
                 ))}
                 
-                <button 
-                  onClick={handleToggleEcolong}
-                  className="text-white hover:text-cyan-300 transition-colors py-2 text-left flex items-center justify-between font-medium"
-                >
-                  <span>ECOLONG</span>
-                  <svg className={`w-5 h-5 transition-transform duration-300 ${showEcolong ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                  </svg>
-                </button>
+                <li role="listitem">
+                  <button 
+                    onClick={handleToggleEcolong}
+                    onKeyDown={(e) => {
+                      if (isActivationKey(e.key)) {
+                        e.preventDefault();
+                        handleToggleEcolong();
+                      }
+                    }}
+                    className="w-full text-white hover:text-cyan-300 hover:bg-white/5 focus:bg-white/10 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-inset transition-all duration-200 py-3 px-2 rounded-lg text-left flex items-center justify-between font-medium"
+                    aria-expanded={showEcolong}
+                    aria-controls="ecolong-submenu"
+                    aria-label="Menu ECOLONG"
+                  >
+                    <span>ECOLONG</span>
+                    <svg 
+                      className={`w-5 h-5 transition-transform duration-300 ${showEcolong ? 'rotate-180' : ''}`} 
+                      fill="none" 
+                      stroke="currentColor" 
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                </li>
                 
                 {showEcolong && (
-                  <div className="pl-4 space-y-2 animate-fadeInUp">
-                    <Link 
-                      href="/ecolong" 
-                      className="block text-cyan-300 hover:text-white transition-colors py-1" 
-                      onClick={handleToggle}
+                  <li role="listitem">
+                    <ul 
+                      id="ecolong-submenu"
+                      className="pl-4 space-y-1 animate-fadeInUp"
+                      role="list"
+                      aria-label="Menu con ECOLONG"
                     >
-                      Dự Án EcoLong
-                    </Link>
-                  </div>
+                      <li role="listitem">
+                        <Link 
+                          href="/ecolong" 
+                          className="text-gray-300 hover:text-cyan-300 hover:bg-white/5 focus:bg-white/10 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-inset transition-all duration-200 py-2 px-2 rounded-lg block"
+                          onClick={handleToggle}
+                          tabIndex={0}
+                        >
+                          Dự Án EcoLong
+                        </Link>
+                      </li>
+                    </ul>
+                  </li>
                 )}
                 
                 {/* Mobile Social Links - Optimized Grid */}
-                <div className="flex items-center justify-center space-x-6 pt-4 border-t border-white/10">
-                  {socialLinks.map((social, index) => (
-                    <a 
-                      key={index}
-                      href={social.href} 
-                      className="transition-colors hover:scale-110 transform duration-200" 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      aria-label={`Social link ${index + 1}`}
-                    >
-                      <div className="w-6 h-6 text-white/80 hover:text-cyan-300">
-                        {social.icon}
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              </nav>
-            </div>
+                <li role="listitem">
+                  <div className="flex items-center justify-center space-x-6 pt-4 mt-4 border-t border-white/10">
+                    {socialLinks.map((social, index) => (
+                      <a 
+                        key={index}
+                        href={social.href} 
+                        className="transition-colors hover:scale-110 transform duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-slate-900 rounded-lg p-1" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        aria-label={generateAriaLabel.link(`mạng xã hội ${index + 1}`, 'liên kết')}
+                        tabIndex={0}
+                      >
+                        <div className="w-6 h-6 text-white/80 hover:text-cyan-300">
+                          {social.icon}
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                </li>
+              </ul>
+            </nav>
           </div>
         )}
       </header>

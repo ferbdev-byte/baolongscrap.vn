@@ -1,9 +1,12 @@
 import { allBlogs } from "contentlayer/generated";
 import Script from 'next/script';
+import Head from 'next/head';
 import businessData from '../data/businessData.json';
-import Image from 'next/image';
+import OptimizedImage from '../components/Shared/OptimizedImage';
 import Link from 'next/link';
 import BlogCard from '../components/Blog/BlogCard';
+import { Suspense } from 'react';
+import LoadingSpinner from '../components/LoadingSpinner';
 
 export default function Home() {
   // Function để random hóa mảng blogs
@@ -75,6 +78,12 @@ export default function Home() {
 
   return (
     <>
+      {/* Homepage-specific resource preloading */}
+      <Head>
+        <link rel="preload" href="/7.jpg" as="image" type="image/jpeg" />
+        <link rel="preload" href="/bang-bao-gia-tieu-huy-giay-tai-lieu-bao-long-scrap.jpg" as="image" type="image/jpeg" />
+      </Head>
+      
       <Script
         id="json-ld"
         type="application/ld+json"
@@ -225,7 +234,7 @@ export default function Home() {
                     ))}
                   </div>
 
-                  <button className="w-full px-6 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 transform group">
+                  <button className="w-full px-6 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 transform group touch-target hero-cta">
                     <span className="flex items-center justify-center gap-2">
                       Tìm hiểu thêm
                       <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">

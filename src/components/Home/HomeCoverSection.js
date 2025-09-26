@@ -1,6 +1,6 @@
 "use client";
 import { sortBlogs } from '@/src/utils'
-import Image from 'next/image';
+import OptimizedImage from '../Shared/OptimizedImage';
 import Link from 'next/link';
 import React, { useState, useEffect } from 'react'
 import Tag from '../Elements/Tag';
@@ -38,11 +38,10 @@ const HomeCoverSection = ({blogs}) => {
           className="absolute w-96 h-96 rounded-full opacity-10 blur-3xl animate-float"
           style={{
             background: 'radial-gradient(circle, rgba(6,182,212,0.4) 0%, transparent 70%)',
-// //             left: mousePosition.x - 192,
-// //             top: mousePosition.y - 192,
-// //             transition: 'left 0.3s ease, top 0.3s ease',
-// //           }}
-// //         />
+            left: '20%',
+            top: '10%',
+          }}
+        />
         <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-cyan-400/20 to-blue-500/20 rounded-full blur-3xl animate-float animation-delay-2000" />
         <div className="absolute bottom-1/4 right-1/4 w-48 h-48 bg-gradient-to-r from-blue-500/20 to-cyan-400/20 rounded-full blur-3xl animate-float animation-delay-4000" />
       </div>
@@ -57,10 +56,8 @@ const HomeCoverSection = ({blogs}) => {
         {/* Glass border effect */}
         <div className='absolute top-0 left-0 bottom-0 right-0 h-full border border-white/10 rounded-3xl z-0' />
 
-        <Image 
+        <OptimizedImage 
           src={blog.image.filePath.replace("../public", "")}
-          placeholder='blur'
-          blurDataURL={blog.image.blurhashDataUrl}
           alt={blog.title}
           fill
           className='w-full h-full object-center object-cover rounded-3xl -z-10 transition-transform duration-700 hover:scale-105'

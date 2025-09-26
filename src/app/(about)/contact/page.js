@@ -1,3 +1,5 @@
+import ContactForm from "@/src/components/ContactForm";
+
 export const metadata = {
   title: "Liên Hệ - Bảo Long Scrap",
   description: "Liên hệ với Bảo Long Scrap để được tư vấn dịch vụ tiêu hủy tài liệu chuyên nghiệp.",
@@ -21,66 +23,9 @@ export default function Contact() {
             </p>
           </div>
 
-          {/* Contact Form */}
+          {/* Contact Form - Thay thế bằng component có chức năng */}
           <div className="bg-white/10 backdrop-blur-sm rounded-3xl border border-white/20 p-8 mb-16">
-            <h3 className="text-2xl font-bold text-white mb-6 text-center">
-              Gửi yêu cầu tư vấn
-            </h3>
-            
-            <div className="space-y-6">
-              <div>
-                <label className="block text-white font-medium mb-2">
-                  Họ và tên *
-                </label>
-                <input
-                  type="text"
-                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
-                  placeholder="Nhập họ và tên"
-                />
-              </div>
-
-              <div>
-                <label className="block text-white font-medium mb-2">
-                  Email *
-                </label>
-                <input
-                  type="email"
-                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
-                  placeholder="example@email.com"
-                />
-              </div>
-
-              <div>
-                <label className="block text-white font-medium mb-2">
-                  Số điện thoại
-                </label>
-                <input
-                  type="tel"
-                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500"
-                  placeholder="0123 456 789"
-                />
-              </div>
-
-              <div>
-                <label className="block text-white font-medium mb-2">
-                  Tin nhắn *
-                </label>
-                <textarea
-                  rows={5}
-                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 resize-none"
-                  placeholder="Nội dung tin nhắn..."
-                />
-              </div>
-
-              <div className="text-center">
-                <button
-                  type="button"
-                  className="px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold rounded-xl hover:from-cyan-600 hover:to-blue-700 transition-all duration-300"
-                >
-                  Gửi tin nhắn
-                </button>
-              </div>
-            </div>
+            <ContactForm />
           </div>
 
           {/* Contact Info */}

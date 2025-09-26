@@ -2,6 +2,9 @@ import BlogDetails from "@/src/components/Blog/BlogDetails";
 import RenderMdx from "@/src/components/Blog/RenderMdx";
 import Tag from "@/src/components/Elements/Tag";
 import siteMetadata from "@/src/utils/siteMetaData";
+import { BlogStructuredData } from "@/src/components/SEO/StructuredData";
+import DynamicSEO from "@/src/components/SEO/DynamicSEO";
+import ScrollProgressIndicator from "@/src/components/UI/ScrollProgressIndicator";
 import { allBlogs } from "contentlayer/generated";
 import { slug } from "github-slugger";
 import Image from "next/image";
@@ -90,11 +93,29 @@ export default function BlogPage({ params }) {
 
   return (
     <>
-    <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      {/* Scroll Progress Indicator cho blog posts */}
+      <ScrollProgressIndicator />
+      
+      {/* Enhanced SEO with Open Graph */}
+      <DynamicSEO
+        title={blog.title}
+        description={blog.description}
+        canonicalUrl={siteMetadata.siteUrl + blog.url}
+        ogImage={typeof blog.image.filePath === "string" 
+          ? siteMetadata.siteUrl + blog.image.filePath.replace("../public", "")
+          : blog.image.filePath
+        }
+        ogType="article"
+        publishedTime={new Date(blog.publishedAt).toISOString()}
+        modifiedTime={new Date(blog.updatedAt || blog.publishedAt).toISOString()}
+        tags={blog.tags}
+        author={blog?.author || siteMetadata.author}
       />
-       <article>
+      
+      {/* Enhanced Structured Data for better SEO */}
+      <BlogStructuredData blog={blog} />
+      
+      <article>
       <div className="mb-8 text-center relative w-full h-[70vh] bg-dark">
         <div className="w-full z-10 flex flex-col items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
           <Tag

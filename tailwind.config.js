@@ -4,8 +4,25 @@ module.exports = {
     './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+    './content/**/*.{md,mdx}',
   ],
   darkMode: 'class',
+  // Safelist for classes that might be generated dynamically
+  safelist: [
+    'animate-fade-in',
+    'animate-fade-in-up',
+    'animate-fade-in-down',
+    'animate-slide-in-left',
+    'animate-slide-in-right',
+    'animate-scale-in',
+    'animate-float',
+    'animate-glow',
+    'animate-pulse-glow',
+    /^delay-[0-9]+$/,
+    /^animate-fade-scale$/,
+    /^bg-(blue|green|emerald|purple|red|yellow)-(50|100|500|600|700|900)$/,
+    /^text-(blue|green|emerald|purple|red|yellow)-(300|400|500|600|700|800)$/,
+  ],
   theme: {
     // Custom breakpoints for better responsive design
     screens: {
