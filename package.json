@@ -1,6 +1,7 @@
 {
-  "name": "developer-blog-starter-code",
-  "version": "0.1.0",
+  "name": "baolongscrap-website",
+  "version": "1.0.0",
+  "description": "Professional waste management website for Bảo Long Scrap - Kiên Giang, Vietnam",
   "private": true,
   "scripts": {
     "dev": "next dev",

@@ -157,7 +157,7 @@ export default function Home() {
 
               {/* Quick Stats - 2x2 Grid for better height balance */}
               <div className="grid grid-cols-2 gap-4 animate-slide-up delay-800 max-w-md mx-auto lg:mx-0">
-                {stats.map((stat, index) => (
+                {stats && stats.map((stat, index) => (
                   <div key={index} className={`text-center p-3 glass-effect-light dark:glass-effect-dark border border-blue-300/70 dark:border-cyan-400/50 rounded-xl hover:scale-110 transition-all duration-300 animate-fade-scale delay-${(index + 1) * 100}`}>
                     <div className="text-xl mb-1">{stat.icon}</div>
                     <div className="text-lg font-bold text-blue-600 dark:text-blue-400 animate-number-count" style={{animationDelay: `${index * 0.2}s`}}>{stat.number}</div>
@@ -229,7 +229,7 @@ export default function Home() {
             </div>
 
             <div className="grid md:grid-cols-3 gap-8">
-              {services.map((service, index) => (
+              {services && services.map((service, index) => (
                 <div key={service.id} className={`glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-white hover:scale-105 transition-all duration-500 group animate-fade-scale delay-${(index + 1) * 200}`}>
                   <div className="text-center mb-6">
                     <div className="text-6xl mb-4 group-hover:scale-125 transition-transform duration-500">
@@ -423,16 +423,16 @@ export default function Home() {
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {testimonials.map((testimonial, index) => (
+              {testimonials && testimonials.length > 0 && testimonials.map((testimonial, index) => (
                 <div key={index} className={`bg-white/90 dark:bg-slate-800/90 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition-all duration-500 animate-fade-scale delay-${(index + 1) * 200} shadow-lg backdrop-blur-sm h-full flex flex-col`}>
                   <div className="mb-4 flex-grow">
                     <div className="flex items-center justify-center gap-1 mb-4">
-                      {[...Array(testimonial.rating)].map((_, i) => (
+                      {testimonial?.rating && [...Array(testimonial.rating)].map((_, i) => (
                         <span key={i} className="text-yellow-500 text-xl">⭐</span>
                       ))}
                     </div>
                     <p className="text-slate-700 dark:text-slate-200 italic leading-relaxed font-medium text-center">
-                      "{testimonial.content}"
+                      &quot;{testimonial.content}&quot;
                     </p>
                   </div>
                   <div className="border-t border-slate-200 dark:border-slate-600 pt-4 text-center">

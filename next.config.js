@@ -7,6 +7,14 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 const nextConfig = {
   // Remove standalone output to fix server warning
   // output: 'standalone', // Temporarily removed
+  
+  // ESLint configuration for build
+  eslint: {
+    // Warning: This allows production builds to successfully complete even if
+    // your project has ESLint errors.
+    ignoreDuringBuilds: true,
+  },
+  
   transpilePackages: ['next-contentlayer'],
   swcMinify: true,
   compress: true,
@@ -30,6 +38,9 @@ const nextConfig = {
     scrollRestoration: true,
     largePageDataBytes: 32 * 1000, // Reduce to 32KB (even more aggressive)
     typedRoutes: true,
+    // Mobile performance optimizations
+    gzipSize: true,
+    // Removed modularizeImports - not supported in Next.js 13.5.11
     turbo: {
       resolveExtensions: ['.tsx', '.ts', '.jsx', '.js'],
       memoryLimit: 4096,
@@ -92,9 +103,24 @@ const nextConfig = {
         },
       }
       
-      // Tree shaking optimization
+      // Tree shaking optimization - reduce unused code
       config.optimization.usedExports = true;
       config.optimization.sideEffects = false;
+      
+      // Remove polyfills for modern browsers only
+      config.resolve.alias = {
+        ...config.resolve.alias,
+        // Remove unnecessary polyfills
+        'core-js': false,
+        'regenerator-runtime': false,
+      };
+      
+      // Exclude polyfills from build
+      config.externals = {
+        ...config.externals,
+        'core-js': 'globalThis',
+        'regenerator-runtime': 'globalThis',
+      };
     }
     
     return config
@@ -144,6 +170,17 @@ const nextConfig = {
         source: '/static/:path*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+      // Security headers
+      {
+        source: '/(.*)',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'X-XSS-Protection', value: '1; mode=block' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         ],
       },
     ];

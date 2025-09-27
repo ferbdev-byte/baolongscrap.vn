@@ -45,11 +45,11 @@ const AboutCoverSection = () => {
             <div className="space-y-6">
               {/* Quote Mark */}
               <div className="relative">
-                <div className="absolute -top-4 -left-4 text-6xl text-cyan-500/20 font-bold">"</div>
+                <div className="absolute -top-4 -left-4 text-6xl text-cyan-500/20 font-bold">&quot;</div>
                 <h2 className="relative font-bold text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl leading-tight text-gradient animate-fade-in-up">
                   Act locally, impact globally
                 </h2>
-                <div className="absolute -bottom-4 -right-4 text-6xl text-blue-500/20 font-bold rotate-180">"</div>
+                <div className="absolute -bottom-4 -right-4 text-6xl text-blue-500/20 font-bold rotate-180">&quot;</div>
               </div>
               
               {/* Accent Line */}

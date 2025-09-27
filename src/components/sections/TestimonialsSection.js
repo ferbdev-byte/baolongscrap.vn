@@ -27,7 +27,7 @@ const TestimonialsSection = memo(({ testimonials }) => {
                 </div>
               </div>
               <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
-                "{testimonial.content}"
+                &quot;{testimonial.content}&quot;
               </p>
               <div className="flex mt-3">
                 {[...Array(testimonial.rating || 5)].map((_, i) => (

@@ -16,6 +16,7 @@ import BackToTop from "@/src/components/UI/BackToTop";
 import { criticalCSS } from "../styles/critical";
 import DeferredResources from "../components/Performance/DeferredResources";
 import { criticalStyles } from "../utils/criticalCSS";
+import ErrorBoundary from "@/src/components/ErrorBoundary";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -113,18 +114,38 @@ export default function RootLayout({ children }) {
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="Bảo Long Scrap" />
         
+        {/* Preconnect for critical external origins */}
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://www.google-analytics.com" />
-        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://www.google-analytics.com" />
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://api.emailjs.com" />
+        
+        {/* DNS prefetch for additional performance */}
+        <link rel="dns-prefetch" href="https://www.facebook.com" />
+        <link rel="dns-prefetch" href="https://connect.facebook.net" />
+        <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
         
         {/* Aggressive preloading for critical resources */}
-        <link rel="preload" href="/logo.png" as="image" type="image/png" />
-        <link rel="preload" href="/7.jpg" as="image" type="image/jpeg" />
-        <link rel="modulepreload" href="/_next/static/chunks/webpack.js" />
+        <link rel="preload" href="/logo.png" as="image" type="image/png" fetchpriority="high" />
+        <link rel="preload" href="/_next/static/chunks/webpack.js" as="script" />
+        <link rel="modulepreload" href="/_next/static/chunks/main-app.js" />
+        
+        {/* Font optimization */}
+        <link rel="preload" href="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="https://fonts.gstatic.com/s/manrope/v15/xn7gYHE41ni1AdIRggexSuXd.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        
+        {/* Resource hints for better mobile performance */}
+        <link rel="prefetch" href="/contact" />
+        <link rel="prefetch" href="/about" />
+        <link rel="prefetch" href="/blog" />
         
         {/* Critical CSS for faster above-the-fold rendering */}
         <style dangerouslySetInnerHTML={{ __html: criticalCSS }} />
+        
+        {/* Mobile-specific critical CSS */}
+        <link rel="preload" href="/styles/critical-mobile.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+        <noscript><link rel="stylesheet" href="/styles/critical-mobile.css" /></noscript>
         
         {/* Ultra-performance critical styles injection */}
         <style dangerouslySetInnerHTML={{ __html: criticalStyles }} />
@@ -162,40 +183,41 @@ export default function RootLayout({ children }) {
         )}
         suppressHydrationWarning={true}
       >
-        
-        <Suspense fallback={<LoadingSpinner />}>
-          <Header />
-        </Suspense>
-        
-        <main 
-          id="main-content"
-          className="flex-1 relative pt-16 sm:pt-20 md:pt-24 lg:pt-28"
-          role="main"
-          aria-label="Nội dung chính"
-        >
+        <ErrorBoundary>
           <Suspense fallback={<LoadingSpinner />}>
-            {children}
+            <Header />
           </Suspense>
-        </main>
-        
-        <Suspense fallback={null}>
-          <Footer />
-        </Suspense>
+          
+          <main 
+            id="main-content"
+            className="flex-1 relative pt-16 sm:pt-20 md:pt-24 lg:pt-28"
+            role="main"
+            aria-label="Nội dung chính"
+          >
+            <Suspense fallback={<LoadingSpinner />}>
+              {children}
+            </Suspense>
+          </main>
+          
+          <Suspense fallback={null}>
+            <Footer />
+          </Suspense>
 
-        {/* Performance Monitoring - KHÔNG ảnh hưởng UI */}
-        <PerformanceMonitor />
+          {/* Performance Monitoring - KHÔNG ảnh hưởng UI */}
+          <PerformanceMonitor />
 
-        {/* Service Worker Registration - KHÔNG ảnh hưởng UI */}
-        <ServiceWorkerRegistration />
+          {/* Service Worker Registration - KHÔNG ảnh hưởng UI */}
+          <ServiceWorkerRegistration />
 
-        {/* Deferred Resources Loading - KHÔNG ảnh hưởng UI */}
-        <DeferredResources />
+          {/* Deferred Resources Loading - KHÔNG ảnh hưởng UI */}
+          <DeferredResources />
 
-        {/* Back to Top Button - KHÔNG ảnh hưởng layout */}
-        <BackToTop />
+          {/* Back to Top Button - KHÔNG ảnh hưởng layout */}
+          <BackToTop />
 
-        {/* Lazy load all scripts for better performance */}
-        <LazyScriptLoader />
+          {/* Lazy load all scripts for better performance */}
+          <LazyScriptLoader />
+        </ErrorBoundary>
       </body>
     </html>
   );
