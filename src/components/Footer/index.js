@@ -573,14 +573,6 @@ const Footer = () => {
           <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
             <div className="flex items-center space-x-4">
               <p className="text-slate-400 font-light tracking-wide">© {currentYear} Bảo Long Scrap. All rights reserved.</p>
-              {/* Hidden admin link - only visible on hover */}
-              <Link 
-                href="/admin"
-                className="opacity-0 hover:opacity-100 transition-opacity duration-300 text-xs text-slate-600 hover:text-slate-400"
-                title="Admin Access"
-              >
-                •
-              </Link>
             </div>
             <div className="flex items-center space-x-2 text-slate-500 text-base">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

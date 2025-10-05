@@ -1,9 +1,0 @@
-
-> developer-blog-starter-code@0.1.0 dev
-> next dev
-
-Warning: Contentlayer might not work as expected on Windows
-Contentlayer config change detected. Updating type definitions and data...
-successCallback F:/baolongscrap.vn/.contentlayer
-Contentlayer success callback warning: Only URLs with a scheme in: file, data, and node are supported by the default ESM loader. On Windows, absolute paths must be valid file:// URLs. Received protocol 'f:'
-Generated 36 documents in .contentlayer

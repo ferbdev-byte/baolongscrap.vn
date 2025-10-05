@@ -40,3 +40,24 @@ next-env.d.ts
 /public/sitemap.xml
 /public/sitemap-0.xml
 
+# VSCode history extension
+.history/
+
+# Backup and temporary files
+*.backup
+*.bak
+*.tmp
+*.log
+
+# Test and audit files
+*-audit.js
+*-audit.sh
+*-performance.js
+security-report.json
+lighthouse*.html
+
+# Private/Sensitive documentation
+markdown/private/
+**/ADMIN_PANEL_DOCS.md
+**/*-PRIVATE.md
+

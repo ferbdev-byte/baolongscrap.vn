@@ -1,67 +1,102 @@
-# 🏭 Bảo Long Scrap - Professional Waste Management Website
+# Bao Long Scrap Website
 
-[![Next.js](https://img.shields.io/badge/Next.js-13.5.11-black?style=flat&logo=next.js)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-18.2.0-blue?style=flat&logo=react)](https://reactjs.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.3.3-38B2AC?style=flat&logo=tailwind-css)](https://tailwindcss.com/)
-[![Performance](https://img.shields.io/badge/Mobile%20Performance-85%2B%25-brightgreen?style=flat)](https://web.dev/measure/)
+Professional waste management website for Kien Giang, Vietnam.
 
-> **High-Performance Website** for waste management and document destruction services in Kiên Giang, Vietnam. Optimized for mobile with **149KB bundle** and **<1s load time**.
+## Quick Start
 
-## 🚀 Features
-
-- **🏭 Business Services**: Waste collection, metal recycling, document destruction
-- **📱 Mobile-First**: Responsive design optimized for mobile performance 
-- **⚡ High Performance**: 85%+ mobile performance score, <500ms LCP
-- **📝 Content Management**: 36+ blog posts with Contentlayer
-- **🔍 SEO Optimized**: Structured data, sitemap, meta optimization
-- **🎨 Modern UI**: Tailwind CSS with dark/light mode support
-
-## 🛠️ Tech Stack
-
-- **Frontend**: Next.js 13.5.11, React 18, Tailwind CSS 3.3.3
-- **Content**: Contentlayer for MDX blog posts
-- **Performance**: SWC minification, image optimization, bundle splitting
-- **SEO**: Next-sitemap, structured data, meta tags
-- **Icons**: Lucide React, React Icons
-- **Forms**: React Hook Form, EmailJS integration
-
-## ⚡ Performance
-
-| Metric | Score | Details |
-|--------|-------|---------|
-| **Bundle Size** | 149KB | Optimized with code splitting |
-| **Mobile Performance** | 85-95% | Lighthouse score |
-| **LCP** | <500ms | Largest Contentful Paint |
-| **FCP** | <800ms | First Contentful Paint |
-| **CSS** | 1.99KB | Minified and purged |
-| **Static Pages** | 88 pages | Pre-rendered at build |
-
-## 🚀 Quick Start
-
-### Installation
-`ash
+```bash
 git clone https://github.com/cuongvongocfe/baolongscrap.vn.git
 cd baolongscrap.vn
 npm install
 npm run dev
-`
+```
 
-### Build for Production
-`ash
-npm run build
-npm start
-`
+## Features
 
-## 📱 Mobile Optimization
+- 36+ blog posts (MDX format)
+- 88 static pages pre-rendered
+- Mobile-first design (85%+ performance)
+- Contact form with EmailJS
+- SEO optimized with sitemap
+- Google Analytics integration
 
-- ✅ Preconnect hints for critical origins
-- ✅ Critical CSS inlining
-- ✅ JavaScript polyfill optimization (-16KB)
-- ✅ Image lazy loading with WebP/AVIF
-- ✅ Font loading optimization
+## Tech Stack
 
-## 🏢 About Bảo Long Scrap
+- Next.js 13.5.11 (App Router)
+- React 18.2.0
+- Tailwind CSS 3.3.3
+- Contentlayer 0.3.4
+- Supabase (configured)
 
-Professional waste management and document destruction services in Kiên Giang, Vietnam.
+## Performance
 
-**Contact**: 087.6789.252 | **Location**: Kiên Giang, Vietnam
+- Bundle Size: 149KB
+- Mobile Score: 85-95%
+- LCP: <500ms
+- FCP: <800ms
+
+## Environment Setup
+
+```bash
+cp .env.example .env.local
+```
+
+Add these to .env.local:
+- NEXT_PUBLIC_SUPABASE_URL
+- NEXT_PUBLIC_SUPABASE_ANON_KEY
+- NEXT_PUBLIC_EMAILJS_SERVICE_ID
+- NEXT_PUBLIC_EMAILJS_TEMPLATE_ID
+- NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
+- NEXT_PUBLIC_GA_MEASUREMENT_ID
+
+## Scripts
+
+```bash
+npm run dev              # Development
+npm run build            # Build
+npm start                # Production
+npm run lint             # Lint
+```
+
+## Deployment
+
+### Vercel (Recommended)
+
+```bash
+npm i -g vercel
+vercel --prod
+```
+
+## Documentation
+
+- [PROJECT-ANALYSIS.md](./PROJECT-ANALYSIS.md) - Full analysis
+- [QUICK-START.md](./QUICK-START.md) - Quick guide
+- [CLEANUP-SUMMARY.md](./CLEANUP-SUMMARY.md) - Cleanup log
+
+## About
+
+**Bao Long Scrap - Kien Giang, Vietnam**
+
+- Phone: 087.6789.252
+- Website: https://baolongscrap.vn
+- Email: info@baolongscrap.vn
+
+Services:
+- Waste collection (metal, plastic, paper)
+- Document destruction
+- Construction demolition
+- Agricultural by-products
+
+## Developer
+
+Cuong Vo Ngoc
+- GitHub: @cuongvongocfe
+- Repo: https://github.com/cuongvongocfe/baolongscrap.vn
+
+## License
+
+MIT License - see LICENSE file
+
+---
+
+Built with Next.js, React, and Tailwind CSS
