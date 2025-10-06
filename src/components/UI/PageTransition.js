@@ -13,7 +13,9 @@ export default function PageTransition({ children }) {
   }, []);
 
   return (
-    <div className={`transition-all duration-500 ${isLoading ? 'opacity-0 translate-y-2' : 'opacity-100 translate-y-0'}`}>
+    <div
+      className={`transition-all duration-500 ${isLoading ? 'opacity-0 translate-y-2' : 'opacity-100 translate-y-0'}`}
+    >
       {children}
     </div>
   );

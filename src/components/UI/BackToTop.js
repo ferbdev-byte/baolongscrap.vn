@@ -23,7 +23,7 @@ export default function BackToTop() {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: 'smooth',
     });
   };
 
@@ -37,17 +37,17 @@ export default function BackToTop() {
       className="fixed bottom-6 right-6 z-50 w-12 h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center group"
       aria-label="Về đầu trang"
     >
-      <svg 
-        className="w-6 h-6 transform group-hover:scale-110 transition-transform duration-200" 
-        fill="none" 
-        stroke="currentColor" 
+      <svg
+        className="w-6 h-6 transform group-hover:scale-110 transition-transform duration-200"
+        fill="none"
+        stroke="currentColor"
         viewBox="0 0 24 24"
       >
-        <path 
-          strokeLinecap="round" 
-          strokeLinejoin="round" 
-          strokeWidth={2} 
-          d="M5 10l7-7m0 0l7 7m-7-7v18" 
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={2}
+          d="M5 10l7-7m0 0l7 7m-7-7v18"
         />
       </svg>
     </button>

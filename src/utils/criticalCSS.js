@@ -40,7 +40,7 @@ export const loadNonCriticalCSS = () => {
     link.rel = 'preload';
     link.href = '/_next/static/css/app.css';
     link.as = 'style';
-    link.onload = function() {
+    link.onload = function () {
       this.onload = null;
       this.rel = 'stylesheet';
     };

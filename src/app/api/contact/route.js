@@ -8,7 +8,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 // Email template đẹp
 function getEmailTemplate(data) {
   const { name, email, phone, service, message } = data;
-  
+
   return `
     <!DOCTYPE html>
     <html>
@@ -140,26 +140,22 @@ export async function POST(request) {
     // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      return NextResponse.json(
-        { error: 'Email không hợp lệ' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Email không hợp lệ' }, { status: 400 });
     }
 
     // Get request metadata
-    const ip = request.headers.get('x-forwarded-for') || 
-               request.headers.get('x-real-ip') || 
-               'unknown';
+    const ip =
+      request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown';
     const userAgent = request.headers.get('user-agent') || 'unknown';
 
     console.log('📥 Contact form submission:', { name, email, service });
 
     // 1️⃣ SEND EMAIL via Resend
     console.log('📧 Sending email via Resend...');
-    
+
     let emailResult;
     let emailError;
-    
+
     try {
       const emailData = await resend.emails.send({
         from: process.env.EMAIL_FROM || 'onboarding@resend.dev',
@@ -168,10 +164,10 @@ export async function POST(request) {
         html: getEmailTemplate({ name, email, phone, service, message }),
         reply_to: email, // Cho phép reply trực tiếp
       });
-      
+
       emailResult = emailData.data;
       emailError = emailData.error;
-      
+
       if (emailError) {
         console.error('❌ Email error:', emailError);
       } else {
@@ -184,7 +180,7 @@ export async function POST(request) {
 
     // 2️⃣ SAVE TO DATABASE via Supabase
     console.log('💾 Saving to Supabase database...');
-    
+
     const { data: dbResult, error: dbError } = await supabaseAdmin
       .from('contacts')
       .insert([
@@ -197,25 +193,32 @@ export async function POST(request) {
           status: 'new',
           ip_address: ip,
           user_agent: userAgent,
-        }
+        },
       ])
       .select();
 
     if (dbError) {
       console.error('❌ Database error:', dbError);
-      
+
       // Nếu email đã gửi thành công nhưng database fail
       if (!emailError) {
-        return NextResponse.json({
-          success: true,
-          message: 'Email đã được gửi, nhưng có lỗi khi lưu vào database. Chúng tôi đã ghi nhận thông tin của bạn qua email.',
-          warning: 'database_error'
-        }, { status: 200 });
+        return NextResponse.json(
+          {
+            success: true,
+            message:
+              'Email đã được gửi, nhưng có lỗi khi lưu vào database. Chúng tôi đã ghi nhận thông tin của bạn qua email.',
+            warning: 'database_error',
+          },
+          { status: 200 }
+        );
       }
-      
+
       // Cả email và database đều fail
       return NextResponse.json(
-        { error: 'Có lỗi xảy ra khi xử lý yêu cầu. Vui lòng thử lại hoặc liên hệ trực tiếp: 087.6789.252' },
+        {
+          error:
+            'Có lỗi xảy ra khi xử lý yêu cầu. Vui lòng thử lại hoặc liên hệ trực tiếp: 087.6789.252',
+        },
         { status: 500 }
       );
     }
@@ -223,19 +226,21 @@ export async function POST(request) {
     console.log('✅ Saved to database! ID:', dbResult[0].id);
 
     // 3️⃣ SUCCESS RESPONSE
-    return NextResponse.json({
-      success: true,
-      message: 'Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong 24 giờ.',
-      data: {
-        id: dbResult[0].id,
-        emailId: emailResult?.id,
-        timestamp: new Date().toISOString(),
-      }
-    }, { status: 200 });
-
+    return NextResponse.json(
+      {
+        success: true,
+        message: 'Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong 24 giờ.',
+        data: {
+          id: dbResult[0].id,
+          emailId: emailResult?.id,
+          timestamp: new Date().toISOString(),
+        },
+      },
+      { status: 200 }
+    );
   } catch (error) {
     console.error('❌ Unexpected error:', error);
-    
+
     return NextResponse.json(
       { error: 'Có lỗi xảy ra. Vui lòng thử lại sau hoặc liên hệ: 087.6789.252' },
       { status: 500 }

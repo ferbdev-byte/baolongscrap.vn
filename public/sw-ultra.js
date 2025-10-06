@@ -9,7 +9,7 @@ const CRITICAL_ASSETS = [
   '/manifest.json',
   '/_next/static/css/app.css',
   '/logo.png',
-  '/favicon.ico'
+  '/favicon.ico',
 ];
 
 // Static assets patterns
@@ -17,46 +17,47 @@ const STATIC_PATTERNS = [
   /\/_next\/static\/.*/,
   /\.(?:png|jpg|jpeg|svg|gif|webp|avif)$/,
   /\.(?:css|js)$/,
-  /\.(?:woff|woff2|ttf|otf)$/
+  /\.(?:woff|woff2|ttf|otf)$/,
 ];
 
 // Network-first patterns (always fresh content)
-const NETWORK_FIRST = [
-  /\/api\/.*/,
-  /\/blogs\/.*/,
-  /\/contact/
-];
+const NETWORK_FIRST = [/\/api\/.*/, /\/blogs\/.*/, /\/contact/];
 
-self.addEventListener('install', (event) => {
+self.addEventListener('install', event => {
   event.waitUntil(
     Promise.all([
-      caches.open(STATIC_CACHE).then((cache) => {
+      caches.open(STATIC_CACHE).then(cache => {
         return cache.addAll(CRITICAL_ASSETS);
       }),
-      self.skipWaiting()
+      self.skipWaiting(),
     ])
   );
 });
 
-self.addEventListener('activate', (event) => {
+self.addEventListener('activate', event => {
   event.waitUntil(
     Promise.all([
       // Clean up old caches
-      caches.keys().then((cacheNames) => {
+      caches.keys().then(cacheNames => {
         return Promise.all(
           cacheNames
-            .filter((cacheName) => 
-              !['baolongscrap-ultra-v3', 'baolongscrap-static-v3', 'baolongscrap-runtime-v3'].includes(cacheName)
+            .filter(
+              cacheName =>
+                ![
+                  'baolongscrap-ultra-v3',
+                  'baolongscrap-static-v3',
+                  'baolongscrap-runtime-v3',
+                ].includes(cacheName)
             )
-            .map((cacheName) => caches.delete(cacheName))
+            .map(cacheName => caches.delete(cacheName))
         );
       }),
-      self.clients.claim()
+      self.clients.claim(),
     ])
   );
 });
 
-self.addEventListener('fetch', (event) => {
+self.addEventListener('fetch', event => {
   const { request } = event;
   const url = new URL(request.url);
 
@@ -64,8 +65,10 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   // Skip cross-origin requests (except fonts and images)
-  if (url.origin !== location.origin && 
-      !request.url.match(/\.(woff|woff2|ttf|otf|png|jpg|jpeg|svg|gif|webp|avif)$/)) {
+  if (
+    url.origin !== location.origin &&
+    !request.url.match(/\.(woff|woff2|ttf|otf|png|jpg|jpeg|svg|gif|webp|avif)$/)
+  ) {
     return;
   }
 
@@ -73,10 +76,10 @@ self.addEventListener('fetch', (event) => {
   if (NETWORK_FIRST.some(pattern => pattern.test(url.pathname))) {
     event.respondWith(
       fetch(request)
-        .then((response) => {
+        .then(response => {
           if (response.status === 200) {
             const responseClone = response.clone();
-            caches.open(RUNTIME_CACHE).then((cache) => {
+            caches.open(RUNTIME_CACHE).then(cache => {
               cache.put(request, responseClone);
             });
           }
@@ -92,15 +95,15 @@ self.addEventListener('fetch', (event) => {
   // Cache-first strategy for static assets
   if (STATIC_PATTERNS.some(pattern => pattern.test(request.url))) {
     event.respondWith(
-      caches.match(request).then((cachedResponse) => {
+      caches.match(request).then(cachedResponse => {
         if (cachedResponse) {
           return cachedResponse;
         }
-        
-        return fetch(request).then((response) => {
+
+        return fetch(request).then(response => {
           if (response.status === 200) {
             const responseClone = response.clone();
-            caches.open(STATIC_CACHE).then((cache) => {
+            caches.open(STATIC_CACHE).then(cache => {
               cache.put(request, responseClone);
             });
           }
@@ -113,11 +116,11 @@ self.addEventListener('fetch', (event) => {
 
   // Stale-while-revalidate for HTML pages
   event.respondWith(
-    caches.match(request).then((cachedResponse) => {
-      const fetchPromise = fetch(request).then((networkResponse) => {
+    caches.match(request).then(cachedResponse => {
+      const fetchPromise = fetch(request).then(networkResponse => {
         if (networkResponse.status === 200) {
           const responseClone = networkResponse.clone();
-          caches.open(RUNTIME_CACHE).then((cache) => {
+          caches.open(RUNTIME_CACHE).then(cache => {
             cache.put(request, responseClone);
           });
         }
@@ -130,7 +133,7 @@ self.addEventListener('fetch', (event) => {
 });
 
 // Background sync for performance metrics
-self.addEventListener('sync', (event) => {
+self.addEventListener('sync', event => {
   if (event.tag === 'performance-metrics') {
     event.waitUntil(sendPerformanceMetrics());
   }
@@ -141,12 +144,12 @@ function sendPerformanceMetrics() {
   return fetch('/api/analytics/performance', {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/json'
+      'Content-Type': 'application/json',
     },
     body: JSON.stringify({
       timestamp: Date.now(),
-      cacheStats: getCacheStats()
-    })
+      cacheStats: getCacheStats(),
+    }),
   }).catch(() => {
     // Fail silently if analytics endpoint is not available
   });
@@ -156,6 +159,6 @@ function getCacheStats() {
   // Return cache performance stats
   return {
     caches: [CACHE_NAME, STATIC_CACHE, RUNTIME_CACHE],
-    timestamp: Date.now()
+    timestamp: Date.now(),
   };
 }

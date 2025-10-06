@@ -9,9 +9,9 @@ export default function ContactFormSimple() {
     phone: '',
     company: '',
     service: '',
-    message: ''
+    message: '',
   });
-  
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
 
@@ -22,20 +22,20 @@ export default function ContactFormSimple() {
     'Tiêu hủy thuốc hết hạn',
     'Tiêu hủy vật tư y tế',
     'Thu mua tài sản thanh lý',
-    'Dịch vụ khác'
+    'Dịch vụ khác',
   ];
 
-  const handleInputChange = (e) => {
+  const handleInputChange = e => {
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async e => {
     e.preventDefault();
-    
+
     if (isSubmitting) return;
 
     // Basic validation
@@ -50,12 +50,12 @@ export default function ContactFormSimple() {
     try {
       // Simulate form submission
       await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      setSubmitStatus({ 
-        type: 'success', 
-        message: 'Cảm ơn bạn! Chúng tôi sẽ liên hệ trong vòng 24h.' 
+
+      setSubmitStatus({
+        type: 'success',
+        message: 'Cảm ơn bạn! Chúng tôi sẽ liên hệ trong vòng 24h.',
       });
-      
+
       // Reset form
       setFormData({
         name: '',
@@ -63,12 +63,12 @@ export default function ContactFormSimple() {
         phone: '',
         company: '',
         service: '',
-        message: ''
+        message: '',
       });
     } catch (error) {
-      setSubmitStatus({ 
-        type: 'error', 
-        message: 'Có lỗi xảy ra. Vui lòng thử lại sau.' 
+      setSubmitStatus({
+        type: 'error',
+        message: 'Có lỗi xảy ra. Vui lòng thử lại sau.',
       });
     } finally {
       setIsSubmitting(false);
@@ -80,9 +80,7 @@ export default function ContactFormSimple() {
       <div className="bg-white/10 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 p-8 lg:p-12">
         {/* Header */}
         <div className="text-center mb-8">
-          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">
-            Gửi yêu cầu tư vấn
-          </h2>
+          <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4">Gửi yêu cầu tư vấn</h2>
           <p className="text-slate-300 text-lg">
             Điền thông tin bên dưới và chúng tôi sẽ liên hệ với bạn sớm nhất
           </p>
@@ -90,11 +88,13 @@ export default function ContactFormSimple() {
 
         {/* Status Message */}
         {submitStatus && (
-          <div className={`mb-6 p-4 rounded-xl ${
-            submitStatus.type === 'success' 
-              ? 'bg-green-500/20 border border-green-400/50 text-green-300' 
-              : 'bg-red-500/20 border border-red-400/50 text-red-300'
-          }`}>
+          <div
+            className={`mb-6 p-4 rounded-xl ${
+              submitStatus.type === 'success'
+                ? 'bg-green-500/20 border border-green-400/50 text-green-300'
+                : 'bg-red-500/20 border border-red-400/50 text-red-300'
+            }`}
+          >
             {submitStatus.message}
           </div>
         )}
@@ -117,7 +117,7 @@ export default function ContactFormSimple() {
                 required
               />
             </div>
-            
+
             <div>
               <label className="block text-white font-medium mb-2">
                 Email <span className="text-red-400">*</span>
@@ -137,9 +137,7 @@ export default function ContactFormSimple() {
           {/* Row 2: Phone & Company */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div>
-              <label className="block text-white font-medium mb-2">
-                Số điện thoại
-              </label>
+              <label className="block text-white font-medium mb-2">Số điện thoại</label>
               <input
                 type="tel"
                 name="phone"
@@ -149,11 +147,9 @@ export default function ContactFormSimple() {
                 placeholder="0123 456 789"
               />
             </div>
-            
+
             <div>
-              <label className="block text-white font-medium mb-2">
-                Công ty/Tổ chức
-              </label>
+              <label className="block text-white font-medium mb-2">Công ty/Tổ chức</label>
               <input
                 type="text"
                 name="company"
@@ -167,16 +163,16 @@ export default function ContactFormSimple() {
 
           {/* Service Selection */}
           <div>
-            <label className="block text-white font-medium mb-2">
-              Dịch vụ quan tâm
-            </label>
+            <label className="block text-white font-medium mb-2">Dịch vụ quan tâm</label>
             <select
               name="service"
               value={formData.service}
               onChange={handleInputChange}
               className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all"
             >
-              <option value="" className="bg-slate-800">Chọn dịch vụ</option>
+              <option value="" className="bg-slate-800">
+                Chọn dịch vụ
+              </option>
               {services.map((service, index) => (
                 <option key={index} value={service} className="bg-slate-800">
                   {service}
@@ -212,16 +208,42 @@ export default function ContactFormSimple() {
             >
               {isSubmitting ? (
                 <>
-                  <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  <svg
+                    className="animate-spin -ml-1 mr-3 h-5 w-5 text-white"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    ></circle>
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    ></path>
                   </svg>
                   Đang gửi...
                 </>
               ) : (
                 <>
-                  <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  <svg
+                    className="w-5 h-5 mr-2"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+                    />
                   </svg>
                   Gửi yêu cầu
                 </>

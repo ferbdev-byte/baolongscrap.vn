@@ -1,11 +1,7 @@
 'use client';
 
-export default function SmoothLoader({ children, className = "" }) {
-  return (
-    <div className={`animate-fadeIn ${className}`}>
-      {children}
-    </div>
-  );
+export default function SmoothLoader({ children, className = '' }) {
+  return <div className={`animate-fadeIn ${className}`}>{children}</div>;
 }
 
 // Thêm CSS animations vào global styles

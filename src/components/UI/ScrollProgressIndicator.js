@@ -22,7 +22,7 @@ export default function ScrollProgressIndicator() {
 
   return (
     <div className="fixed top-0 left-0 w-full z-50">
-      <div 
+      <div
         className="h-1 bg-gradient-to-r from-blue-500 to-cyan-500 transition-all duration-150 ease-out"
         style={{ width: `${scrollProgress}%` }}
       />

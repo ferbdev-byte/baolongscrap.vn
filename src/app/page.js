@@ -1,4 +1,4 @@
-import { allBlogs } from "contentlayer/generated";
+import { allBlogs } from 'contentlayer/generated';
 import Script from 'next/script';
 import Head from 'next/head';
 import businessData from '../data/businessData.json';
@@ -13,17 +13,17 @@ import { UltraLazySection } from '../components/UltraLazyLoading';
 // Ultra-lazy load non-critical sections with aggressive optimization
 const TestimonialsSection = dynamic(() => import('../components/sections/TestimonialsSection'), {
   loading: () => <div className="h-64 bg-gray-100 dark:bg-gray-800 animate-pulse rounded-lg" />,
-  ssr: false
+  ssr: false,
 });
 
 const PartnersSection = dynamic(() => import('../components/sections/PartnersSection'), {
   loading: () => <div className="h-32 bg-gray-100 dark:bg-gray-800 animate-pulse rounded-lg" />,
-  ssr: false
+  ssr: false,
 });
 
 const StatsSection = dynamic(() => import('../components/sections/StatsSection'), {
   loading: () => <div className="h-48 bg-gray-100 dark:bg-gray-800 animate-pulse rounded-lg" />,
-  ssr: false
+  ssr: false,
 });
 
 export default function Home() {
@@ -36,62 +36,67 @@ export default function Home() {
   const services = [
     {
       id: 1,
-      title: "Thu Mua Phế Liệu",
-      description: "Thu mua các loại phế liệu: sắt, thép, đồng, nhôm, inox với giá cao nhất thị trường",
-      icon: "♻️",
-      features: ["Giá cao nhất", "Thu gom tận nơi", "Thanh toán nhanh"],
-      color: "blue"
+      title: 'Thu Mua Phế Liệu',
+      description:
+        'Thu mua các loại phế liệu: sắt, thép, đồng, nhôm, inox với giá cao nhất thị trường',
+      icon: '♻️',
+      features: ['Giá cao nhất', 'Thu gom tận nơi', 'Thanh toán nhanh'],
+      color: 'blue',
     },
     {
       id: 2,
-      title: "Tiêu Hủy Tài Liệu",
-      description: "Dịch vụ tiêu hủy tài liệu, hồ sơ bảo mật theo chuẩn ISO với quy trình an toàn",
-      icon: "🔒",
-      features: ["Chuẩn ISO", "Bảo mật tuyệt đối", "Có biên bản"],
-      color: "green"
+      title: 'Tiêu Hủy Tài Liệu',
+      description: 'Dịch vụ tiêu hủy tài liệu, hồ sơ bảo mật theo chuẩn ISO với quy trình an toàn',
+      icon: '🔒',
+      features: ['Chuẩn ISO', 'Bảo mật tuyệt đối', 'Có biên bản'],
+      color: 'green',
     },
     {
       id: 3,
-      title: "Tái Chế Môi Trường",
-      description: "Xử lý chất thải công nghiệp, tái chế vật liệu thân thiện môi trường",
-      icon: "🌱",
-      features: ["Thân thiện MT", "Quy trình chuẩn", "Chứng nhận đầy đủ"],
-      color: "emerald"
-    }
+      title: 'Tái Chế Môi Trường',
+      description: 'Xử lý chất thải công nghiệp, tái chế vật liệu thân thiện môi trường',
+      icon: '🌱',
+      features: ['Thân thiện MT', 'Quy trình chuẩn', 'Chứng nhận đầy đủ'],
+      color: 'emerald',
+    },
   ];
 
   const stats = [
-    { number: "500+", label: "Tấn Phế Liệu/Năm", icon: "⚖️" },
-    { number: "15+", label: "Năm Kinh Nghiệm", icon: "🏆" },
-    { number: "1000+", label: "Khách Hàng Tin Tưởng", icon: "👥" },
-    { number: "100%", label: "An Toàn Môi Trường", icon: "🌍" }
+    { number: '500+', label: 'Tấn Phế Liệu/Năm', icon: '⚖️' },
+    { number: '15+', label: 'Năm Kinh Nghiệm', icon: '🏆' },
+    { number: '1000+', label: 'Khách Hàng Tin Tưởng', icon: '👥' },
+    { number: '100%', label: 'An Toàn Môi Trường', icon: '🌍' },
   ];
 
   const testimonials = [
     {
-      name: "Bệnh viện Đa khoa Kiên Giang",
-      position: "Giám đốc bệnh viện",
-      content: "Bảo Long Scrap luôn đưa ra mức giá cạnh tranh và dịch vụ chuyên nghiệp. Chúng tôi đã hợp tác được 3 năm và rất hài lòng.",
-      rating: 5
+      name: 'Bệnh viện Đa khoa Kiên Giang',
+      position: 'Giám đốc bệnh viện',
+      content:
+        'Bảo Long Scrap luôn đưa ra mức giá cạnh tranh và dịch vụ chuyên nghiệp. Chúng tôi đã hợp tác được 3 năm và rất hài lòng.',
+      rating: 5,
     },
     {
-      name: "MEGA MARKET",
-      position: "Quản lý vận hành",
-      content: "Dịch vụ tiêu hủy tài liệu của công ty rất uy tín, đảm bảo bảo mật và có đầy đủ biên bản chứng nhận.",
-      rating: 5
+      name: 'MEGA MARKET',
+      position: 'Quản lý vận hành',
+      content:
+        'Dịch vụ tiêu hủy tài liệu của công ty rất uy tín, đảm bảo bảo mật và có đầy đủ biên bản chứng nhận.',
+      rating: 5,
     },
     {
-      name: "BIA SÀI GÒN",
-      position: "Trưởng phòng logistics",
-      content: "Thu gom phế liệu nhanh chóng, giá cả hợp lý. Đội ngũ nhân viên chuyên nghiệp và nhiệt tình.",
-      rating: 5
+      name: 'BIA SÀI GÒN',
+      position: 'Trưởng phòng logistics',
+      content:
+        'Thu gom phế liệu nhanh chóng, giá cả hợp lý. Đội ngũ nhân viên chuyên nghiệp và nhiệt tình.',
+      rating: 5,
     },
     {
-      name: "Y DƯỢC CỔ TRUYỀN KIÊN GIANG",
-      position: "Phó giám đốc",
-      content: "Dịch vụ xử lý chất thải y tế và tiêu hủy thuốc hết hạn rất chuyên nghiệp, đúng quy chuẩn.",
-      rating: 5
-    }
+      name: 'Y DƯỢC CỔ TRUYỀN KIÊN GIANG',
+      position: 'Phó giám đốc',
+      content:
+        'Dịch vụ xử lý chất thải y tế và tiêu hủy thuốc hết hạn rất chuyên nghiệp, đúng quy chuẩn.',
+      rating: 5,
+    },
   ];
 
   return (
@@ -99,15 +104,20 @@ export default function Home() {
       {/* Homepage-specific resource preloading */}
       <Head>
         <link rel="preload" href="/7.jpg" as="image" type="image/jpeg" />
-        <link rel="preload" href="/bang-bao-gia-tieu-huy-giay-tai-lieu-bao-long-scrap.jpg" as="image" type="image/jpeg" />
+        <link
+          rel="preload"
+          href="/bang-bao-gia-tieu-huy-giay-tai-lieu-bao-long-scrap.jpg"
+          as="image"
+          type="image/jpeg"
+        />
       </Head>
-      
+
       <Script
         id="json-ld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(businessData) }}
       />
-      
+
       <main className="min-h-screen">
         {/* Hero Section */}
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
@@ -126,44 +136,60 @@ export default function Home() {
                   🏆 Uy tín #1 tại Kiên Giang
                 </span>
               </div>
-              
+
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight animate-slide-up delay-200">
-                <span className="text-cyan-600 dark:text-cyan-500">
-                  BẢO LONG
-                </span>
+                <span className="text-cyan-600 dark:text-cyan-500">BẢO LONG</span>
                 <br />
-                <span className="text-lime-500 dark:text-lime-400">
-                  SCRAP
-                </span>
+                <span className="text-lime-500 dark:text-lime-400">SCRAP</span>
               </h1>
-              
+
               <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 mb-8 leading-relaxed animate-slide-up delay-400">
-                Đơn vị thu mua phế liệu và tiêu hủy tài liệu hàng đầu tại 
-                <span className="font-bold text-blue-600 dark:text-blue-400 highlight-text"> Kiên Giang</span>. 
-                Cam kết giá cao nhất, dịch vụ chuyên nghiệp.
+                Đơn vị thu mua phế liệu và tiêu hủy tài liệu hàng đầu tại
+                <span className="font-bold text-blue-600 dark:text-blue-400 highlight-text">
+                  {' '}
+                  Kiên Giang
+                </span>
+                . Cam kết giá cao nhất, dịch vụ chuyên nghiệp.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 mb-8 animate-slide-up delay-600">
-                <Link href="/contact" className="px-8 py-4 border-2 border-blue-500 text-blue-600 dark:text-blue-400 font-bold rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-all duration-300 text-center hover:scale-105 group relative overflow-hidden animate-pulse-glow">
+                <Link
+                  href="/contact"
+                  className="px-8 py-4 border-2 border-blue-500 text-blue-600 dark:text-blue-400 font-bold rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-all duration-300 text-center hover:scale-105 group relative overflow-hidden animate-pulse-glow"
+                >
                   <span className="relative z-10 flex items-center justify-center gap-2">
                     <span className="text-xl animate-bounce">📞</span>
                     <span>Liên Hệ Ngay</span>
                   </span>
                 </Link>
-                <Link href="/about" className="px-8 py-4 border-2 border-blue-500 text-blue-600 dark:text-blue-400 font-bold rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-all duration-300 text-center hover:scale-105">
+                <Link
+                  href="/about"
+                  className="px-8 py-4 border-2 border-blue-500 text-blue-600 dark:text-blue-400 font-bold rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-all duration-300 text-center hover:scale-105"
+                >
                   📋 Tìm Hiểu Thêm
                 </Link>
               </div>
 
               {/* Quick Stats - 2x2 Grid for better height balance */}
               <div className="grid grid-cols-2 gap-4 animate-slide-up delay-800 max-w-md mx-auto lg:mx-0">
-                {stats && stats.map((stat, index) => (
-                  <div key={index} className={`text-center p-3 glass-effect-light dark:glass-effect-dark border border-blue-300/70 dark:border-cyan-400/50 rounded-xl hover:scale-110 transition-all duration-300 animate-fade-scale delay-${(index + 1) * 100}`}>
-                    <div className="text-xl mb-1">{stat.icon}</div>
-                    <div className="text-lg font-bold text-blue-600 dark:text-blue-400 animate-number-count" style={{animationDelay: `${index * 0.2}s`}}>{stat.number}</div>
-                    <div className="text-xs text-slate-600 dark:text-slate-400 leading-tight">{stat.label}</div>
-                  </div>
-                ))}
+                {stats &&
+                  stats.map((stat, index) => (
+                    <div
+                      key={index}
+                      className={`text-center p-3 glass-effect-light dark:glass-effect-dark border border-blue-300/70 dark:border-cyan-400/50 rounded-xl hover:scale-110 transition-all duration-300 animate-fade-scale delay-${(index + 1) * 100}`}
+                    >
+                      <div className="text-xl mb-1">{stat.icon}</div>
+                      <div
+                        className="text-lg font-bold text-blue-600 dark:text-blue-400 animate-number-count"
+                        style={{ animationDelay: `${index * 0.2}s` }}
+                      >
+                        {stat.number}
+                      </div>
+                      <div className="text-xs text-slate-600 dark:text-slate-400 leading-tight">
+                        {stat.label}
+                      </div>
+                    </div>
+                  ))}
               </div>
             </div>
 
@@ -178,28 +204,39 @@ export default function Home() {
                     Liên hệ ngay để được báo giá và thu gom tận nơi
                   </p>
                 </div>
-                
+
                 <div className="space-y-3">
                   <div className="flex items-center gap-4 p-3 bg-green-50 dark:bg-green-900/30 rounded-xl border border-green-300 dark:border-emerald-400 hover:scale-105 transition-all duration-300 animate-slide-left delay-500">
                     <span className="text-lg">✅</span>
-                    <span className="font-semibold text-green-700 dark:text-green-300 text-sm">Giá cao nhất thị trường</span>
+                    <span className="font-semibold text-green-700 dark:text-green-300 text-sm">
+                      Giá cao nhất thị trường
+                    </span>
                   </div>
                   <div className="flex items-center gap-4 p-3 bg-blue-50 dark:bg-blue-900/30 rounded-xl border border-blue-300 dark:border-cyan-400 hover:scale-105 transition-all duration-300 animate-slide-left delay-600">
                     <span className="text-lg">🚛</span>
-                    <span className="font-semibold text-blue-700 dark:text-blue-300 text-sm">Thu gom tận nơi miễn phí</span>
+                    <span className="font-semibold text-blue-700 dark:text-blue-300 text-sm">
+                      Thu gom tận nơi miễn phí
+                    </span>
                   </div>
                   <div className="flex items-center gap-4 p-3 bg-purple-50 dark:bg-purple-900/30 rounded-xl border border-purple-300 dark:border-violet-400 hover:scale-105 transition-all duration-300 animate-slide-left delay-700">
                     <span className="text-lg">💰</span>
-                    <span className="font-semibold text-purple-700 dark:text-purple-300 text-sm">Thanh toán ngay khi nhận hàng</span>
+                    <span className="font-semibold text-purple-700 dark:text-purple-300 text-sm">
+                      Thanh toán ngay khi nhận hàng
+                    </span>
                   </div>
                 </div>
 
                 <div className="mt-4 p-3 bg-gradient-to-r from-orange-50 to-red-50 dark:from-orange-900/30 dark:to-red-900/30 rounded-xl border border-orange-200 dark:border-orange-800">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-lg">📞</span>
-                    <span className="text-sm font-bold text-slate-800 dark:text-slate-200">Hotline 24/7</span>
+                    <span className="text-sm font-bold text-slate-800 dark:text-slate-200">
+                      Hotline 24/7
+                    </span>
                   </div>
-                  <a href="tel:087.6789.252" className="text-2xl font-bold text-orange-600 dark:text-orange-300 hover:text-orange-700 dark:hover:text-orange-200 hover:underline transition-colors duration-300 hover:scale-105 transform">
+                  <a
+                    href="tel:087.6789.252"
+                    className="text-2xl font-bold text-orange-600 dark:text-orange-300 hover:text-orange-700 dark:hover:text-orange-200 hover:underline transition-colors duration-300 hover:scale-105 transform"
+                  >
                     087.6789.252
                   </a>
                 </div>
@@ -223,45 +260,64 @@ export default function Home() {
                 🔧 Dịch vụ của chúng tôi
               </h2>
               <p className="text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto font-medium">
-                Bảo Long Scrap cung cấp đa dạng dịch vụ từ thu mua phế liệu đến tiêu hủy tài liệu bảo mật, 
-                đảm bảo chất lượng và uy tín hàng đầu.
+                Bảo Long Scrap cung cấp đa dạng dịch vụ từ thu mua phế liệu đến tiêu hủy tài liệu
+                bảo mật, đảm bảo chất lượng và uy tín hàng đầu.
               </p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-8">
-              {services && services.map((service, index) => (
-                <div key={service.id} className={`glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-white hover:scale-105 transition-all duration-500 group animate-fade-scale delay-${(index + 1) * 200}`}>
-                  <div className="text-center mb-6">
-                    <div className="text-6xl mb-4 group-hover:scale-125 transition-transform duration-500">
-                      {service.icon}
-                    </div>
-                    <h3 className={`text-2xl font-bold text-${service.color}-700 dark:text-${service.color}-300 mb-4`}>
-                      {service.title}
-                    </h3>
-                    <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                      {service.description}
-                    </p>
-                  </div>
-
-                  <div className="space-y-3 mb-6">
-                    {service.features.map((feature, featureIndex) => (
-                      <div key={featureIndex} className={`flex items-center gap-3 animate-slide-left delay-${(featureIndex + 1) * 100}`}>
-                        <span className={`text-${service.color}-500 text-xl`}>✓</span>
-                        <span className="text-slate-700 dark:text-slate-300">{feature}</span>
+              {services &&
+                services.map((service, index) => (
+                  <div
+                    key={service.id}
+                    className={`glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-white hover:scale-105 transition-all duration-500 group animate-fade-scale delay-${(index + 1) * 200}`}
+                  >
+                    <div className="text-center mb-6">
+                      <div className="text-6xl mb-4 group-hover:scale-125 transition-transform duration-500">
+                        {service.icon}
                       </div>
-                    ))}
-                  </div>
+                      <h3
+                        className={`text-2xl font-bold text-${service.color}-700 dark:text-${service.color}-300 mb-4`}
+                      >
+                        {service.title}
+                      </h3>
+                      <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
+                        {service.description}
+                      </p>
+                    </div>
 
-                  <button className="w-full px-6 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 transform group touch-target hero-cta">
-                    <span className="flex items-center justify-center gap-2">
-                      Tìm hiểu thêm
-                      <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </span>
-                  </button>
-                </div>
-              ))}
+                    <div className="space-y-3 mb-6">
+                      {service.features.map((feature, featureIndex) => (
+                        <div
+                          key={featureIndex}
+                          className={`flex items-center gap-3 animate-slide-left delay-${(featureIndex + 1) * 100}`}
+                        >
+                          <span className={`text-${service.color}-500 text-xl`}>✓</span>
+                          <span className="text-slate-700 dark:text-slate-300">{feature}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <button className="w-full px-6 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-semibold rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-all duration-300 transform group touch-target hero-cta">
+                      <span className="flex items-center justify-center gap-2">
+                        Tìm hiểu thêm
+                        <svg
+                          className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M9 5l7 7-7 7"
+                          />
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+                ))}
             </div>
           </div>
         </section>
@@ -286,7 +342,8 @@ export default function Home() {
                       15+ năm kinh nghiệm
                     </h3>
                     <p className="text-slate-600 dark:text-slate-400">
-                      Đơn vị tiên phong trong lĩnh vực thu mua phế liệu tại Kiên Giang với kinh nghiệm lâu năm.
+                      Đơn vị tiên phong trong lĩnh vực thu mua phế liệu tại Kiên Giang với kinh
+                      nghiệm lâu năm.
                     </p>
                   </div>
                 </div>
@@ -339,13 +396,28 @@ export default function Home() {
                   <h3 className="text-2xl font-bold text-slate-800 dark:text-white mb-6 text-center">
                     📈 Thành tích nổi bật
                   </h3>
-                  
+
                   <div className="grid grid-cols-2 gap-6">
                     {stats.map((stat, index) => (
-                      <div key={index} className={`text-center p-6 bg-white/80 dark:bg-slate-800/80 rounded-xl border border-blue-300 dark:border-cyan-400 animate-fade-scale delay-${(index + 1) * 200} hover:scale-110 transition-all duration-300 backdrop-blur-sm`}>
-                        <div className="text-3xl mb-2" style={{animationDelay: `${index * 0.2}s`}}>{stat.icon}</div>
-                        <div className="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-1 animate-number-count" style={{animationDelay: `${index * 0.2}s`}}>{stat.number}</div>
-                        <div className="text-sm text-slate-700 dark:text-slate-200 font-medium">{stat.label}</div>
+                      <div
+                        key={index}
+                        className={`text-center p-6 bg-white/80 dark:bg-slate-800/80 rounded-xl border border-blue-300 dark:border-cyan-400 animate-fade-scale delay-${(index + 1) * 200} hover:scale-110 transition-all duration-300 backdrop-blur-sm`}
+                      >
+                        <div
+                          className="text-3xl mb-2"
+                          style={{ animationDelay: `${index * 0.2}s` }}
+                        >
+                          {stat.icon}
+                        </div>
+                        <div
+                          className="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-1 animate-number-count"
+                          style={{ animationDelay: `${index * 0.2}s` }}
+                        >
+                          {stat.number}
+                        </div>
+                        <div className="text-sm text-slate-700 dark:text-slate-200 font-medium">
+                          {stat.label}
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -353,8 +425,12 @@ export default function Home() {
                   <div className="mt-8 p-6 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/50 dark:to-emerald-900/50 rounded-xl border border-green-300 dark:border-emerald-400">
                     <div className="text-center">
                       <div className="text-2xl mb-2">🏅</div>
-                      <div className="font-bold text-green-800 dark:text-green-200">Chứng nhận ISO 14001</div>
-                      <div className="text-sm text-green-700 dark:text-green-300 font-medium">Hệ thống quản lý môi trường</div>
+                      <div className="font-bold text-green-800 dark:text-green-200">
+                        Chứng nhận ISO 14001
+                      </div>
+                      <div className="text-sm text-green-700 dark:text-green-300 font-medium">
+                        Hệ thống quản lý môi trường
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -377,13 +453,13 @@ export default function Home() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
-                { name: "BỆNH VIỆN ĐA KHOA KIÊN GIANG", logo: "🏥" },
-                { name: "MEGA MARKET", logo: "🛒" },
-                { name: "BIA SÀI GÒN", logo: "🍺" },
-                { name: "Y DƯỢC CỔ TRUYỀN KIÊN GIANG", logo: "💊" }
+                { name: 'BỆNH VIỆN ĐA KHOA KIÊN GIANG', logo: '🏥' },
+                { name: 'MEGA MARKET', logo: '🛒' },
+                { name: 'BIA SÀI GÒN', logo: '🍺' },
+                { name: 'Y DƯỢC CỔ TRUYỀN KIÊN GIANG', logo: '💊' },
               ].map((partner, index) => (
-                <div 
-                  key={index} 
+                <div
+                  key={index}
                   className={`
                     group bg-white dark:bg-slate-700 p-6 rounded-2xl 
                     border border-white/10 dark:border-slate-600/50
@@ -411,7 +487,7 @@ export default function Home() {
         </section>
 
         {/* Testimonials Section */}
-        <UltraLazySection 
+        <UltraLazySection
           className="py-20 px-6 bg-gradient-to-r from-slate-100/50 to-blue-100/50 dark:from-slate-900/20 dark:to-blue-900/20"
           rootMargin="100px"
         >
@@ -423,28 +499,36 @@ export default function Home() {
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {testimonials && testimonials.length > 0 && testimonials.map((testimonial, index) => (
-                <div key={index} className={`bg-white/90 dark:bg-slate-800/90 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition-all duration-500 animate-fade-scale delay-${(index + 1) * 200} shadow-lg backdrop-blur-sm h-full flex flex-col`}>
-                  <div className="mb-4 flex-grow">
-                    <div className="flex items-center justify-center gap-1 mb-4">
-                      {testimonial?.rating && [...Array(testimonial.rating)].map((_, i) => (
-                        <span key={i} className="text-yellow-500 text-xl">⭐</span>
-                      ))}
+              {testimonials &&
+                testimonials.length > 0 &&
+                testimonials.map((testimonial, index) => (
+                  <div
+                    key={index}
+                    className={`bg-white/90 dark:bg-slate-800/90 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 hover:scale-105 transition-all duration-500 animate-fade-scale delay-${(index + 1) * 200} shadow-lg backdrop-blur-sm h-full flex flex-col`}
+                  >
+                    <div className="mb-4 flex-grow">
+                      <div className="flex items-center justify-center gap-1 mb-4">
+                        {testimonial?.rating &&
+                          [...Array(testimonial.rating)].map((_, i) => (
+                            <span key={i} className="text-yellow-500 text-xl">
+                              ⭐
+                            </span>
+                          ))}
+                      </div>
+                      <p className="text-slate-700 dark:text-slate-200 italic leading-relaxed font-medium text-center">
+                        &quot;{testimonial.content}&quot;
+                      </p>
                     </div>
-                    <p className="text-slate-700 dark:text-slate-200 italic leading-relaxed font-medium text-center">
-                      &quot;{testimonial.content}&quot;
-                    </p>
+                    <div className="border-t border-slate-200 dark:border-slate-600 pt-4 text-center">
+                      <div className="font-bold text-slate-800 dark:text-white text-lg">
+                        {testimonial.name}
+                      </div>
+                      <div className="text-sm text-slate-600 dark:text-slate-300 font-medium mt-1">
+                        {testimonial.position}
+                      </div>
+                    </div>
                   </div>
-                  <div className="border-t border-slate-200 dark:border-slate-600 pt-4 text-center">
-                    <div className="font-bold text-slate-800 dark:text-white text-lg">
-                      {testimonial.name}
-                    </div>
-                    <div className="text-sm text-slate-600 dark:text-slate-300 font-medium mt-1">
-                      {testimonial.position}
-                    </div>
-                  </div>
-                </div>
-              ))}
+                ))}
             </div>
           </div>
         </UltraLazySection>
@@ -457,23 +541,32 @@ export default function Home() {
             <div className="absolute bottom-10 right-10 w-48 h-48 bg-white/10 rounded-full blur-2xl animate-float animation-delay-300"></div>
             <div className="absolute top-1/2 left-1/3 w-24 h-24 bg-white/10 rounded-full blur-2xl animate-float animation-delay-500"></div>
           </div>
-          
+
           <div className="max-w-4xl mx-auto text-center relative z-10">
             <div className="bg-slate-100/80 dark:bg-slate-800/60 p-12 rounded-3xl  animate-fade-scale backdrop-blur-sm">
               <h2 className="text-3xl md:text-4xl font-bold mb-6 animate-slide-up">
-                <span className="animate-sparkle inline-block">🚀</span> Sẵn sàng hợp tác với chúng tôi?
+                <span className="animate-sparkle inline-block">🚀</span> Sẵn sàng hợp tác với chúng
+                tôi?
               </h2>
               <p className="text-xl md:text-2xl leading-relaxed mb-8 animate-slide-up delay-200">
                 Liên hệ ngay để được tư vấn miễn phí và báo giá tốt nhất cho phế liệu của bạn!
               </p>
-              
+
               <div className="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up delay-400">
-                <a href="tel:087.6789.252" className="px-8 py-4 bg-gradient-to-r from-slate-800 to-slate-700 border-2 border-white text-white font-bold rounded-xl  flex items-center justify-center gap-2 ">
+                <a
+                  href="tel:087.6789.252"
+                  className="px-8 py-4 bg-gradient-to-r from-slate-800 to-slate-700 border-2 border-white text-white font-bold rounded-xl  flex items-center justify-center gap-2 "
+                >
                   <span className="text-xl animate-bounce">📞</span>
                   <span className="highlight-text">087.6789.252</span>
                 </a>
-                <Link href="/contact" className="px-8 py-4 border-2 border-white text-white font-bold rounded-xl flex items-center justify-center gap-2 contact-button">
-                  <span className="text-xl animate-bounce" style={{animationDelay: '0.2s'}}>✉️</span>
+                <Link
+                  href="/contact"
+                  className="px-8 py-4 border-2 border-white text-white font-bold rounded-xl flex items-center justify-center gap-2 contact-button"
+                >
+                  <span className="text-xl animate-bounce" style={{ animationDelay: '0.2s' }}>
+                    ✉️
+                  </span>
                   <span>Liên hệ online</span>
                 </Link>
               </div>
@@ -502,10 +595,7 @@ export default function Home() {
         </section>
 
         {/* Featured Posts - Keep some blog content */}
-        <UltraLazySection 
-          className="py-20 px-6"
-          rootMargin="150px"
-        >
+        <UltraLazySection className="py-20 px-6" rootMargin="150px">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16 animate-slide-up">
               <h2 className="text-4xl md:text-5xl font-bold text-slate-800 dark:text-white mb-6">
@@ -523,7 +613,12 @@ export default function Home() {
             </div>
 
             <div className="text-center mt-12 animate-slide-up delay-600">
-              <Link href="/blog" target="_blank" rel="noopener noreferrer" className="px-8 py-4 bg-slate-800 text-white  font-bold rounded-xl hover:bg-slate-700 hover:border-cyan-300 hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-cyan-400/30 high-contrast-button">
+              <Link
+                href="/blog"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-8 py-4 bg-slate-800 text-white  font-bold rounded-xl hover:bg-slate-700 hover:border-cyan-300 hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-cyan-400/30 high-contrast-button"
+              >
                 📚 Xem tất cả bài viết
               </Link>
             </div>

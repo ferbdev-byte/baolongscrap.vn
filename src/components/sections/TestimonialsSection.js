@@ -21,9 +21,7 @@ const TestimonialsSection = memo(({ testimonials }) => {
                   <h3 className="font-semibold text-gray-900 dark:text-white text-sm">
                     {testimonial.name}
                   </h3>
-                  <p className="text-xs text-gray-600 dark:text-gray-400">
-                    {testimonial.position}
-                  </p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400">{testimonial.position}</p>
                 </div>
               </div>
               <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
@@ -31,7 +29,9 @@ const TestimonialsSection = memo(({ testimonials }) => {
               </p>
               <div className="flex mt-3">
                 {[...Array(testimonial.rating || 5)].map((_, i) => (
-                  <span key={i} className="text-yellow-400 text-sm">⭐</span>
+                  <span key={i} className="text-yellow-400 text-sm">
+                    ⭐
+                  </span>
                 ))}
               </div>
             </div>

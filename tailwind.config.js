@@ -26,45 +26,45 @@ module.exports = {
   theme: {
     // Custom breakpoints for better responsive design
     screens: {
-      'xs': '375px',
-      'sm': '640px',
-      'md': '768px',
-      'lg': '1024px',
-      'xl': '1280px',
+      xs: '375px',
+      sm: '640px',
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
       '2xl': '1536px',
       '3xl': '1920px',
       // Custom breakpoints
-      'mobile': { 'max': '639px' },
-      'tablet': { 'min': '640px', 'max': '1023px' },
-      'desktop': { 'min': '1024px' },
-      'print': { 'raw': 'print' },
+      mobile: { max: '639px' },
+      tablet: { min: '640px', max: '1023px' },
+      desktop: { min: '1024px' },
+      print: { raw: 'print' },
     },
     extend: {
       colors: {
-        dark: "#1b1b1b",
-        light: "#fff",
-        accent: "#7B00D3", 
-        accentDark: "#9333ea",
-        gray: "#747474",
+        dark: '#1b1b1b',
+        light: '#fff',
+        accent: '#7B00D3',
+        accentDark: '#9333ea',
+        gray: '#747474',
       },
-      fontFamily:{
-        mr: ["var(--font-mr)"],
-        in: ["var(--font-in)"]
+      fontFamily: {
+        mr: ['var(--font-mr)'],
+        in: ['var(--font-in)'],
       },
       // Responsive spacing
       spacing: {
-        '18': '4.5rem',
-        '88': '22rem',
-        '128': '32rem',
-        '144': '36rem',
+        18: '4.5rem',
+        88: '22rem',
+        128: '32rem',
+        144: '36rem',
       },
       // Responsive font sizes with clamp
       fontSize: {
-        'xs': ['0.75rem', { lineHeight: '1rem' }],
-        'sm': ['0.875rem', { lineHeight: '1.25rem' }],
-        'base': ['1rem', { lineHeight: '1.5rem' }],
-        'lg': ['1.125rem', { lineHeight: '1.75rem' }],
-        'xl': ['1.25rem', { lineHeight: '1.75rem' }],
+        xs: ['0.75rem', { lineHeight: '1rem' }],
+        sm: ['0.875rem', { lineHeight: '1.25rem' }],
+        base: ['1rem', { lineHeight: '1.5rem' }],
+        lg: ['1.125rem', { lineHeight: '1.75rem' }],
+        xl: ['1.25rem', { lineHeight: '1.75rem' }],
         '2xl': ['1.5rem', { lineHeight: '2rem' }],
         '3xl': ['1.875rem', { lineHeight: '2.25rem' }],
         '4xl': ['2.25rem', { lineHeight: '2.5rem' }],
@@ -86,13 +86,13 @@ module.exports = {
         'fluid-6xl': 'clamp(3.75rem, 9vw, 4.5rem)',
       },
       animation: {
-        roll: "roll 24s linear infinite",
+        roll: 'roll 24s linear infinite',
         'fade-in': 'fadeIn 0.5s ease-in-out',
         'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
         'fade-in-down': 'fadeInDown 0.6s ease-out forwards',
-        'glow': 'glow 2s ease-in-out infinite',
+        glow: 'glow 2s ease-in-out infinite',
         'pulse-border': 'pulse-border 2s ease-in-out infinite',
-        'float': 'float 3s ease-in-out infinite',
+        float: 'float 3s ease-in-out infinite',
         'slide-in-left': 'slideInLeft 0.8s ease-out forwards',
         'slide-in-right': 'slideInRight 0.8s ease-out forwards',
         'scale-in': 'scaleIn 0.6s ease-out forwards',
@@ -101,8 +101,8 @@ module.exports = {
       },
       keyframes: {
         roll: {
-          "0%": { transform: "translateX(100%)" },
-          "100%": { transform: "translateX(-100%)" },
+          '0%': { transform: 'translateX(100%)' },
+          '100%': { transform: 'translateX(-100%)' },
         },
         fadeInUp: {
           from: {
@@ -203,7 +203,7 @@ module.exports = {
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-        'glass': 'linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0))',
+        glass: 'linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0))',
         'glass-dark': 'linear-gradient(135deg, rgba(15, 23, 42, 0.3), rgba(15, 23, 42, 0))',
       },
       // Container queries for component-level responsive
@@ -231,7 +231,7 @@ module.exports = {
   plugins: [
     require('@tailwindcss/forms'),
     require('@tailwindcss/typography'),
-    function({ addUtilities, addComponents, theme }) {
+    function ({ addUtilities, addComponents, theme }) {
       // Performance-optimized utilities
       const newUtilities = {
         '.text-shadow': {
@@ -282,9 +282,9 @@ module.exports = {
           'will-change': 'auto',
         },
         '.gpu-acceleration': {
-          'transform': 'translateZ(0)',
+          transform: 'translateZ(0)',
           'backface-visibility': 'hidden',
-          'perspective': '1000px',
+          perspective: '1000px',
         },
         // Responsive helpers
         '.mobile-only': {
@@ -302,8 +302,8 @@ module.exports = {
             display: 'none !important',
           },
         },
-      }
-      
+      };
+
       // Responsive components
       const newComponents = {
         '.responsive-grid': {
@@ -333,21 +333,18 @@ module.exports = {
             padding: theme('spacing.3'),
           },
         },
-      }
-      
-      addUtilities(newUtilities)
-      addComponents(newComponents)
-    }
+      };
+
+      addUtilities(newUtilities);
+      addComponents(newComponents);
+    },
   ],
   // Optimize build size
   future: { removeDeprecatedGapUtilities: true },
   // experimental: { optimizeUniversalDefaults: true }, // Commented out to remove warnings
   safelist: {
     enabled: process.env.NODE_ENV === 'production',
-    content: [
-      './src/**/*.{js,ts,jsx,tsx}',
-      './pages/**/*.{js,ts,jsx,tsx}',
-    ],
+    content: ['./src/**/*.{js,ts,jsx,tsx}', './pages/**/*.{js,ts,jsx,tsx}'],
     options: {
       safelist: [
         'dark',
@@ -366,4 +363,4 @@ module.exports = {
       ],
     },
   },
-}
+};

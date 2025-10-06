@@ -1,5 +1,5 @@
-import Link from "next/link"
-import Image from "next/image"
+import Link from 'next/link';
+import Image from 'next/image';
 
 const Logo = () => {
   return (
@@ -30,9 +30,7 @@ const Logo = () => {
         <span className="font-bold text-sm md:text-lg bao-long-text leading-tight tracking-wide">
           Bảo Long
         </span>
-        <span className="text-xs scrap-text font-medium tracking-wider uppercase">
-          Scrap
-        </span>
+        <span className="text-xs scrap-text font-medium tracking-wider uppercase">Scrap</span>
       </div>
 
       {/* Mobile - Show only icon on very small screens */}
@@ -43,7 +41,7 @@ const Logo = () => {
       {/* Subtle glow effect on hover */}
       <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 via-transparent to-blue-500/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-sm -z-10"></div>
     </Link>
-  )
-}
+  );
+};
 
-export default Logo
+export default Logo;

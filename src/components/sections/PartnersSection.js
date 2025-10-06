@@ -3,10 +3,10 @@ import { memo } from 'react';
 
 const PartnersSection = memo(() => {
   const partners = [
-    { name: "BỆNH VIỆN ĐA KHOA KIÊN GIANG", logo: "🏥" },
-    { name: "MEGA MARKET", logo: "🛒" },
-    { name: "BIA SÀI GÒN", logo: "🍺" },
-    { name: "Y DƯỢC CỔ TRUYỀN KIÊN GIANG", logo: "💊" }
+    { name: 'BỆNH VIỆN ĐA KHOA KIÊN GIANG', logo: '🏥' },
+    { name: 'MEGA MARKET', logo: '🛒' },
+    { name: 'BIA SÀI GÒN', logo: '🍺' },
+    { name: 'Y DƯỢC CỔ TRUYỀN KIÊN GIANG', logo: '💊' },
   ];
 
   return (
@@ -19,9 +19,7 @@ const PartnersSection = memo(() => {
           {partners.map((partner, index) => (
             <div key={index} className="text-center p-4">
               <div className="text-3xl mb-2">{partner.logo}</div>
-              <p className="text-xs text-gray-600 dark:text-gray-400 font-medium">
-                {partner.name}
-              </p>
+              <p className="text-xs text-gray-600 dark:text-gray-400 font-medium">{partner.name}</p>
             </div>
           ))}
         </div>

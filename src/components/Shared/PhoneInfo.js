@@ -1,5 +1,5 @@
-"use client";
-import React, { useState, useEffect } from "react";
+'use client';
+import React, { useState, useEffect } from 'react';
 
 const PhoneInfo = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -48,7 +48,12 @@ const PhoneInfo = () => {
               className="absolute top-3 right-3 w-6 h-6 flex items-center justify-center rounded-full bg-slate-700/50 hover:bg-slate-600/50 text-slate-300 hover:text-white transition-all duration-300"
             >
               <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
               </svg>
             </button>
 
@@ -68,7 +73,10 @@ const PhoneInfo = () => {
           {/* Contact Information - Compact dark cards */}
           <div className="p-4 space-y-3">
             {/* Phone */}
-            <a href="tel:+84876789252" className="group flex items-center space-x-3 p-3 bg-slate-800/50 hover:bg-slate-700/70 rounded-xl border border-slate-700/30 hover:border-blue-500/50 transition-all duration-300 cursor-pointer">
+            <a
+              href="tel:+84876789252"
+              className="group flex items-center space-x-3 p-3 bg-slate-800/50 hover:bg-slate-700/70 rounded-xl border border-slate-700/30 hover:border-blue-500/50 transition-all duration-300 cursor-pointer"
+            >
               <div className="flex-shrink-0 w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center group-hover:bg-blue-500/30 transition-colors duration-300">
                 <svg className="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
@@ -83,7 +91,10 @@ const PhoneInfo = () => {
             </a>
 
             {/* Email */}
-            <a href="mailto:info@baolongscrap.vn" className="group flex items-center space-x-3 p-3 bg-slate-800/50 hover:bg-slate-700/70 rounded-xl border border-slate-700/30 hover:border-green-500/50 transition-all duration-300 cursor-pointer">
+            <a
+              href="mailto:info@baolongscrap.vn"
+              className="group flex items-center space-x-3 p-3 bg-slate-800/50 hover:bg-slate-700/70 rounded-xl border border-slate-700/30 hover:border-green-500/50 transition-all duration-300 cursor-pointer"
+            >
               <div className="flex-shrink-0 w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center group-hover:bg-green-500/30 transition-colors duration-300">
                 <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
@@ -102,11 +113,17 @@ const PhoneInfo = () => {
             <div className="group flex items-center space-x-3 p-3 bg-slate-800/50 hover:bg-slate-700/70 rounded-xl border border-slate-700/30 hover:border-orange-500/50 transition-all duration-300">
               <div className="flex-shrink-0 w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center group-hover:bg-orange-500/30 transition-colors duration-300">
                 <svg className="w-5 h-5 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
+                  <path
+                    fillRule="evenodd"
+                    d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                    clipRule="evenodd"
+                  />
                 </svg>
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs text-orange-400 font-medium uppercase tracking-wide">Địa chỉ</p>
+                <p className="text-xs text-orange-400 font-medium uppercase tracking-wide">
+                  Địa chỉ
+                </p>
                 <p className="text-xs font-medium text-slate-300 leading-tight">
                   A17-36A đường số 02, khu Nam An Hòa, phường Rạch Giá, tỉnh An Giang.
                 </p>
@@ -117,11 +134,17 @@ const PhoneInfo = () => {
             <div className="group flex items-center space-x-3 p-3 bg-slate-800/50 hover:bg-slate-700/70 rounded-xl border border-slate-700/30 hover:border-purple-500/50 transition-all duration-300">
               <div className="flex-shrink-0 w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center group-hover:bg-purple-500/30 transition-colors duration-300">
                 <svg className="w-5 h-5 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
+                  <path
+                    fillRule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z"
+                    clipRule="evenodd"
+                  />
                 </svg>
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs text-purple-400 font-medium uppercase tracking-wide">Giờ làm việc</p>
+                <p className="text-xs text-purple-400 font-medium uppercase tracking-wide">
+                  Giờ làm việc
+                </p>
                 <p className="text-sm font-semibold text-white">8:00 - 17:00 (T2-T7)</p>
               </div>
             </div>
@@ -162,7 +185,7 @@ const PhoneInfo = () => {
       )}
 
       {/* Phone Button - Clean design matching website theme */}
-      <div 
+      <div
         className="relative group"
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
@@ -181,7 +204,7 @@ const PhoneInfo = () => {
             ${showContactInfo ? 'scale-110' : ''}
             focus:outline-none focus:ring-4 focus:ring-blue-500/30
           `}
-        >          
+        >
           {/* Icon - Simple và clean */}
           <svg
             className={`w-7 h-7 transition-all duration-300 ${isHovered ? 'scale-110' : ''}`}

@@ -1,4 +1,4 @@
-"use client";
+'use client';
 import React from 'react';
 import Image from 'next/image';
 
@@ -33,7 +33,7 @@ export default function EcoLongPage() {
             <h2 className="text-2xl md:text-4xl font-bold text-slate-700 dark:text-slate-200 mb-6">
               DỰ ÁN MÔI TRƯỜNG
             </h2>
-            
+
             {/* Tagline */}
             <p className="text-xl md:text-2xl text-cyan-600 dark:text-cyan-400 font-semibold mb-8">
               Tái sinh phế liệu – Xanh hoá tương lai
@@ -64,7 +64,7 @@ export default function EcoLongPage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-slate-800 dark:text-slate-200 mb-6">
-              🧩 Giới thiệu dự án 
+              🧩 Giới thiệu dự án
               <span className="bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
                 EcoLong
               </span>
@@ -75,14 +75,18 @@ export default function EcoLongPage() {
             <div className="space-y-6">
               <div className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-cyan-300 dark:border-cyan-500">
                 <p className="text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
-                  <strong className="text-cyan-600 dark:text-cyan-400">EcoLong</strong> là sáng kiến cộng đồng của 
-                  <strong className="text-blue-600 dark:text-blue-400"> Công ty TNHH Bảo Long Scrap</strong>, 
-                  hướng đến mục tiêu nâng cao nhận thức và hành động trong việc phân loại – tái chế – tái sinh phế liệu 
-                  một cách an toàn và bền vững.
+                  <strong className="text-cyan-600 dark:text-cyan-400">EcoLong</strong> là sáng kiến
+                  cộng đồng của
+                  <strong className="text-blue-600 dark:text-blue-400">
+                    {' '}
+                    Công ty TNHH Bảo Long Scrap
+                  </strong>
+                  , hướng đến mục tiêu nâng cao nhận thức và hành động trong việc phân loại – tái
+                  chế – tái sinh phế liệu một cách an toàn và bền vững.
                 </p>
                 <p className="text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
-                  Dự án không chỉ góp phần giảm thiểu ô nhiễm môi trường mà còn tạo ra giá trị vật chất, tinh thần, 
-                  và lan toả ý thức sống xanh trong cộng đồng.
+                  Dự án không chỉ góp phần giảm thiểu ô nhiễm môi trường mà còn tạo ra giá trị vật
+                  chất, tinh thần, và lan toả ý thức sống xanh trong cộng đồng.
                 </p>
               </div>
             </div>
@@ -92,19 +96,27 @@ export default function EcoLongPage() {
                 <div className="grid grid-cols-2 gap-6 text-center">
                   <div className="space-y-2">
                     <div className="text-3xl font-bold text-cyan-600 dark:text-cyan-400">500+</div>
-                    <div className="text-sm text-slate-600 dark:text-slate-400">Tấn phế liệu tái chế</div>
+                    <div className="text-sm text-slate-600 dark:text-slate-400">
+                      Tấn phế liệu tái chế
+                    </div>
                   </div>
                   <div className="space-y-2">
                     <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">50+</div>
                     <div className="text-sm text-slate-600 dark:text-slate-400">Điểm thu gom</div>
                   </div>
                   <div className="space-y-2">
-                    <div className="text-3xl font-bold text-indigo-600 dark:text-indigo-400">1000+</div>
-                    <div className="text-sm text-slate-600 dark:text-slate-400">Hộ gia đình tham gia</div>
+                    <div className="text-3xl font-bold text-indigo-600 dark:text-indigo-400">
+                      1000+
+                    </div>
+                    <div className="text-sm text-slate-600 dark:text-slate-400">
+                      Hộ gia đình tham gia
+                    </div>
                   </div>
                   <div className="space-y-2">
                     <div className="text-3xl font-bold text-sky-600 dark:text-sky-400">15+</div>
-                    <div className="text-sm text-slate-600 dark:text-slate-400">Trường học đồng hành</div>
+                    <div className="text-sm text-slate-600 dark:text-slate-400">
+                      Trường học đồng hành
+                    </div>
                   </div>
                 </div>
               </div>
@@ -125,35 +137,40 @@ export default function EcoLongPage() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
-                icon: "🌱",
-                title: "Tái sinh tối đa",
-                desc: "Tái sinh tối đa lượng phế liệu thu gom tại tỉnh Kiên Giang",
-                color: "cyan"
+                icon: '🌱',
+                title: 'Tái sinh tối đa',
+                desc: 'Tái sinh tối đa lượng phế liệu thu gom tại tỉnh Kiên Giang',
+                color: 'cyan',
               },
               {
-                icon: "🔁",
-                title: "Chuỗi khép kín",
-                desc: "Xây dựng chuỗi thu gom – phân loại – tái chế khép kín, hiệu quả",
-                color: "blue"
+                icon: '🔁',
+                title: 'Chuỗi khép kín',
+                desc: 'Xây dựng chuỗi thu gom – phân loại – tái chế khép kín, hiệu quả',
+                color: 'blue',
               },
               {
-                icon: "🧑‍🤝‍🧑",
-                title: "Kết nối cộng đồng",
-                desc: "Kết nối hộ dân, trường học, doanh nghiệp trong hệ sinh thái xanh",
-                color: "indigo"
+                icon: '🧑‍🤝‍🧑',
+                title: 'Kết nối cộng đồng',
+                desc: 'Kết nối hộ dân, trường học, doanh nghiệp trong hệ sinh thái xanh',
+                color: 'indigo',
               },
               {
-                icon: "📈",
-                title: "Phát triển bền vững",
-                desc: "Góp phần vào chiến lược phát triển bền vững của địa phương",
-                color: "sky"
-              }
+                icon: '📈',
+                title: 'Phát triển bền vững',
+                desc: 'Góp phần vào chiến lược phát triển bền vững của địa phương',
+                color: 'sky',
+              },
             ].map((goal, index) => (
-              <div key={index} className={`glass-effect-light dark:glass-effect-dark p-6 rounded-2xl border border-cyan-300 dark:border-cyan-500 hover:scale-105 transition-all duration-300 group`}>
+              <div
+                key={index}
+                className={`glass-effect-light dark:glass-effect-dark p-6 rounded-2xl border border-cyan-300 dark:border-cyan-500 hover:scale-105 transition-all duration-300 group`}
+              >
                 <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
                   {goal.icon}
                 </div>
-                <h3 className={`text-lg font-bold text-${goal.color}-700 dark:text-${goal.color}-300 mb-3`}>
+                <h3
+                  className={`text-lg font-bold text-${goal.color}-700 dark:text-${goal.color}-300 mb-3`}
+                >
                   {goal.title}
                 </h3>
                 <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
@@ -177,54 +194,64 @@ export default function EcoLongPage() {
           <div className="space-y-8">
             {[
               {
-                icon: "♻️",
-                title: "Điểm thu gom xanh",
+                icon: '♻️',
+                title: 'Điểm thu gom xanh',
                 content: [
-                  "Lắp đặt các điểm thu gom thân thiện tại trường học, chợ, khu dân cư",
-                  "Nhận phân loại theo nhóm: giấy – kim loại – nhựa – thủy tinh"
+                  'Lắp đặt các điểm thu gom thân thiện tại trường học, chợ, khu dân cư',
+                  'Nhận phân loại theo nhóm: giấy – kim loại – nhựa – thủy tinh',
                 ],
-                color: "cyan"
+                color: 'cyan',
               },
               {
-                icon: "📣",
-                title: "Truyền thông & Giáo dục",
+                icon: '📣',
+                title: 'Truyền thông & Giáo dục',
                 content: [
-                  "Tổ chức các buổi hội thảo, workshop, gameshow tái chế",
-                  "Phối hợp truyền thông trên fanpage, TikTok, và truyền hình địa phương"
+                  'Tổ chức các buổi hội thảo, workshop, gameshow tái chế',
+                  'Phối hợp truyền thông trên fanpage, TikTok, và truyền hình địa phương',
                 ],
-                color: "blue"
+                color: 'blue',
               },
               {
-                icon: "🔒",
-                title: "Tiêu huỷ tài liệu an toàn",
+                icon: '🔒',
+                title: 'Tiêu huỷ tài liệu an toàn',
                 content: [
-                  "Dành cho cơ quan, tổ chức: hồ sơ cũ, tài liệu mật",
-                  "Tiêu huỷ theo chuẩn ISO/IEC 27001:2022"
+                  'Dành cho cơ quan, tổ chức: hồ sơ cũ, tài liệu mật',
+                  'Tiêu huỷ theo chuẩn ISO/IEC 27001:2022',
                 ],
-                color: "indigo"
+                color: 'indigo',
               },
               {
-                icon: "🔄",
-                title: "Tái chế & Tái sử dụng",
+                icon: '🔄',
+                title: 'Tái chế & Tái sử dụng',
                 content: [
-                  "Chuyển giao phế liệu đến các đơn vị tái chế được kiểm định",
-                  "Khuyến khích tái sử dụng đồ vật cũ vào hoạt động cộng đồng, giáo dục"
+                  'Chuyển giao phế liệu đến các đơn vị tái chế được kiểm định',
+                  'Khuyến khích tái sử dụng đồ vật cũ vào hoạt động cộng đồng, giáo dục',
                 ],
-                color: "sky"
-              }
+                color: 'sky',
+              },
             ].map((activity, index) => (
-              <div key={index} className={`glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-cyan-300 dark:border-cyan-500 hover:scale-[1.02] transition-all duration-300`}>
+              <div
+                key={index}
+                className={`glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-cyan-300 dark:border-cyan-500 hover:scale-[1.02] transition-all duration-300`}
+              >
                 <div className="flex flex-col md:flex-row items-start gap-6">
-                  <div className={`text-5xl bg-${activity.color}-100 dark:bg-${activity.color}-900/30 p-4 rounded-2xl`}>
+                  <div
+                    className={`text-5xl bg-${activity.color}-100 dark:bg-${activity.color}-900/30 p-4 rounded-2xl`}
+                  >
                     {activity.icon}
                   </div>
                   <div className="flex-1">
-                    <h3 className={`text-2xl font-bold text-${activity.color}-700 dark:text-${activity.color}-300 mb-4`}>
+                    <h3
+                      className={`text-2xl font-bold text-${activity.color}-700 dark:text-${activity.color}-300 mb-4`}
+                    >
                       {activity.title}
                     </h3>
                     <ul className="space-y-2">
                       {activity.content.map((item, i) => (
-                        <li key={i} className="text-slate-700 dark:text-slate-300 flex items-start gap-2">
+                        <li
+                          key={i}
+                          className="text-slate-700 dark:text-slate-300 flex items-start gap-2"
+                        >
                           <span className={`text-${activity.color}-500 mt-1`}>•</span>
                           <span>{item}</span>
                         </li>
@@ -242,12 +269,11 @@ export default function EcoLongPage() {
       <section className="py-20 px-6 bg-gradient-to-r from-cyan-600 to-blue-600 text-white">
         <div className="max-w-4xl mx-auto text-center">
           <div className="glass-effect-light p-12 rounded-3xl border border-white/60">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              🏆 Thông điệp hành động
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">🏆 Thông điệp hành động</h2>
             <p className="text-xl md:text-2xl leading-relaxed">
-              <span className="font-bold">&quot;Tái sinh phế liệu – Xanh hoá tương lai&quot;</span> không chỉ là khẩu hiệu, 
-              mà là cam kết hành động của chúng tôi đối với môi trường và thế hệ mai sau.
+              <span className="font-bold">&quot;Tái sinh phế liệu – Xanh hoá tương lai&quot;</span>{' '}
+              không chỉ là khẩu hiệu, mà là cam kết hành động của chúng tôi đối với môi trường và
+              thế hệ mai sau.
             </p>
           </div>
         </div>
@@ -265,25 +291,28 @@ export default function EcoLongPage() {
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                type: "image",
-                title: "Hình ảnh hoạt động thực tế",
-                icon: "📷",
-                desc: "Bộ sưu tập ảnh các hoạt động thu gom và tái chế"
+                type: 'image',
+                title: 'Hình ảnh hoạt động thực tế',
+                icon: '📷',
+                desc: 'Bộ sưu tập ảnh các hoạt động thu gom và tái chế',
               },
               {
-                type: "video",
-                title: "Video clip truyền thông",
-                icon: "🎥",
-                desc: "Các video giới thiệu và hướng dẫn phân loại phế liệu"
+                type: 'video',
+                title: 'Video clip truyền thông',
+                icon: '🎥',
+                desc: 'Các video giới thiệu và hướng dẫn phân loại phế liệu',
               },
               {
-                type: "document",
-                title: "Tài liệu brochure dự án",
-                icon: "📋",
-                desc: "Tải về brochure chi tiết về dự án EcoLong"
-              }
+                type: 'document',
+                title: 'Tài liệu brochure dự án',
+                icon: '📋',
+                desc: 'Tải về brochure chi tiết về dự án EcoLong',
+              },
             ].map((media, index) => (
-              <div key={index} className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-cyan-300 dark:border-cyan-500 hover:scale-105 transition-all duration-300 group cursor-pointer">
+              <div
+                key={index}
+                className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-cyan-300 dark:border-cyan-500 hover:scale-105 transition-all duration-300 group cursor-pointer"
+              >
                 <div className="text-center">
                   <div className="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">
                     {media.icon}
@@ -291,9 +320,7 @@ export default function EcoLongPage() {
                   <h3 className="text-xl font-bold text-slate-800 dark:text-slate-200 mb-3">
                     {media.title}
                   </h3>
-                  <p className="text-slate-600 dark:text-slate-400 text-sm mb-6">
-                    {media.desc}
-                  </p>
+                  <p className="text-slate-600 dark:text-slate-400 text-sm mb-6">{media.desc}</p>
                   <button className="px-6 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-semibold rounded-xl hover:scale-105 transition-all duration-300">
                     Xem chi tiết
                   </button>
@@ -309,7 +336,7 @@ export default function EcoLongPage() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-slate-800 dark:text-slate-200 mb-6">
-              📞 Liên hệ đồng hành cùng 
+              📞 Liên hệ đồng hành cùng
               <span className="bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
                 EcoLong
               </span>
@@ -326,28 +353,38 @@ export default function EcoLongPage() {
                       Công ty TNHH Bảo Long Scrap
                     </h3>
                     <p className="text-slate-600 dark:text-slate-400">
-                      A17-36A đường số 02, khu Nam An Hòa, phường An Hòa, TP. Rạch Giá, tỉnh Kiên Giang
+                      A17-36A đường số 02, khu Nam An Hòa, phường An Hòa, TP. Rạch Giá, tỉnh Kiên
+                      Giang
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-4">
                   <div className="text-2xl">📧</div>
-                  <a href="mailto:info@baolongscrap.vn" className="text-cyan-600 dark:text-cyan-400 hover:underline">
+                  <a
+                    href="mailto:info@baolongscrap.vn"
+                    className="text-cyan-600 dark:text-cyan-400 hover:underline"
+                  >
                     info@baolongscrap.vn
                   </a>
                 </div>
 
                 <div className="flex items-center gap-4">
                   <div className="text-2xl">☎️</div>
-                  <a href="tel:087.6789.252" className="text-cyan-600 dark:text-cyan-400 hover:underline">
+                  <a
+                    href="tel:087.6789.252"
+                    className="text-cyan-600 dark:text-cyan-400 hover:underline"
+                  >
                     087.6789.252
                   </a>
                 </div>
 
                 <div className="flex items-center gap-4">
                   <div className="text-2xl">🌐</div>
-                  <a href="https://www.baolongscrap.vn" className="text-cyan-600 dark:text-cyan-400 hover:underline">
+                  <a
+                    href="https://www.baolongscrap.vn"
+                    className="text-cyan-600 dark:text-cyan-400 hover:underline"
+                  >
                     www.baolongscrap.vn
                   </a>
                 </div>
@@ -357,13 +394,19 @@ export default function EcoLongPage() {
                 <h3 className="text-xl font-bold text-slate-800 dark:text-slate-200 mb-4">
                   Kết nối với chúng tôi
                 </h3>
-                
+
                 <div className="flex flex-col sm:flex-row gap-4">
-                  <a href="#" className="flex items-center gap-3 px-6 py-3 bg-blue-600 text-white rounded-xl hover:scale-105 transition-all duration-300 font-semibold">
+                  <a
+                    href="#"
+                    className="flex items-center gap-3 px-6 py-3 bg-blue-600 text-white rounded-xl hover:scale-105 transition-all duration-300 font-semibold"
+                  >
                     <span>👥</span>
                     <span>Fanpage</span>
                   </a>
-                  <a href="#" className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-pink-500 to-red-500 text-white rounded-xl hover:scale-105 transition-all duration-300 font-semibold">
+                  <a
+                    href="#"
+                    className="flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-pink-500 to-red-500 text-white rounded-xl hover:scale-105 transition-all duration-300 font-semibold"
+                  >
                     <span>🎵</span>
                     <span>TikTok</span>
                   </a>

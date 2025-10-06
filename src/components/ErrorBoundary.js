@@ -20,10 +20,10 @@ class ErrorBoundary extends Component {
   componentDidCatch(error, errorInfo) {
     // Log error details
     console.error('ErrorBoundary caught an error:', error, errorInfo);
-    
+
     this.setState({
       error: error,
-      errorInfo: errorInfo
+      errorInfo: errorInfo,
     });
   }
 
@@ -47,7 +47,7 @@ class ErrorBoundary extends Component {
               >
                 🔄 Refresh Page
               </button>
-              
+
               {/* Development error details */}
               {process.env.NODE_ENV === 'development' && (
                 <details className="mt-6 text-left">
@@ -60,7 +60,9 @@ class ErrorBoundary extends Component {
                     </p>
                     {this.state.errorInfo && (
                       <details className="mt-2">
-                        <summary className="text-red-700 dark:text-red-300 cursor-pointer">Stack Trace</summary>
+                        <summary className="text-red-700 dark:text-red-300 cursor-pointer">
+                          Stack Trace
+                        </summary>
                         <pre className="text-xs text-red-600 dark:text-red-400 mt-2 whitespace-pre-wrap">
                           {this.state.errorInfo.componentStack}
                         </pre>

@@ -7,30 +7,25 @@ import LoadingSpinner from '../components/LoadingSpinner';
 // Lazy load các section không quan trọng
 const TestimonialsSection = dynamic(() => import('../components/sections/TestimonialsSection'), {
   loading: () => <LoadingSpinner />,
-  ssr: true
+  ssr: true,
 });
 
 const PartnersSection = dynamic(() => import('../components/sections/PartnersSection'), {
   loading: () => <LoadingSpinner />,
-  ssr: false // Không cần SSR cho partners
+  ssr: false, // Không cần SSR cho partners
 });
 
 const BlogSection = dynamic(() => import('../components/sections/BlogSection'), {
   loading: () => <LoadingSpinner />,
-  ssr: false // Load after main content
+  ssr: false, // Load after main content
 });
 
 const ServicesSection = dynamic(() => import('../components/sections/ServicesSection'), {
   loading: () => <LoadingSpinner />,
-  ssr: true // Important content, keep SSR
+  ssr: true, // Important content, keep SSR
 });
 
-const LazyPageComponents = ({
-  testimonials,
-  services,
-  stats,
-  randomBlogs
-}) => {
+const LazyPageComponents = ({ testimonials, services, stats, randomBlogs }) => {
   // Memoize heavy computations
   const memoizedServices = useMemo(() => services, [services]);
   const memoizedTestimonials = useMemo(() => testimonials, [testimonials]);

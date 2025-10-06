@@ -1,5 +1,5 @@
-import React from "react";
-import { cx } from "../utils";
+import React from 'react';
+import { cx } from '../utils';
 
 export const SunIcon = ({ className, ...rest }) => (
   <svg
@@ -8,7 +8,7 @@ export const SunIcon = ({ className, ...rest }) => (
     height="24"
     viewBox="0 0 24 24"
     {...rest}
-    className={cx("w-full h-auto", className)}
+    className={cx('w-full h-auto', className)}
   >
     <rect x="0" y="0" width="24" height="24" fill="rgba(255, 255, 255, 0)" />
     <g
@@ -61,21 +61,10 @@ export const SunIcon = ({ className, ...rest }) => (
     </g>
     <g fill="currentColor">
       <path d="M15.22 6.03L17.75 4.09L14.56 4L13.5 1L12.44 4L9.25 4.09L11.78 6.03L10.87 9.09L13.5 7.28L16.13 9.09L15.22 6.03Z">
-        <animate
-          fill="freeze"
-          attributeName="fill-opacity"
-          dur="0.4s"
-          values="1;0"
-        />
+        <animate fill="freeze" attributeName="fill-opacity" dur="0.4s" values="1;0" />
       </path>
       <path d="M19.61 12.25L21.25 11L19.19 10.95L18.5 9L17.81 10.95L15.75 11L17.39 12.25L16.8 14.23L18.5 13.06L20.2 14.23L19.61 12.25Z">
-        <animate
-          fill="freeze"
-          attributeName="fill-opacity"
-          begin="0.2s"
-          dur="0.4s"
-          values="1;0"
-        />
+        <animate fill="freeze" attributeName="fill-opacity" begin="0.2s" dur="0.4s" values="1;0" />
       </path>
     </g>
     <g
@@ -91,50 +80,14 @@ export const SunIcon = ({ className, ...rest }) => (
     <mask id="lineMdMoonFilledToSunnyFilledLoopTransition0">
       <circle cx="12" cy="12" r="12" fill="#fff" />
       <circle cx="18" cy="6" r="12" fill="#fff">
-        <animate
-          fill="freeze"
-          attributeName="cx"
-          begin="0.6s"
-          dur="0.4s"
-          values="18;22"
-        />
-        <animate
-          fill="freeze"
-          attributeName="cy"
-          begin="0.6s"
-          dur="0.4s"
-          values="6;2"
-        />
-        <animate
-          fill="freeze"
-          attributeName="r"
-          begin="0.6s"
-          dur="0.4s"
-          values="12;3"
-        />
+        <animate fill="freeze" attributeName="cx" begin="0.6s" dur="0.4s" values="18;22" />
+        <animate fill="freeze" attributeName="cy" begin="0.6s" dur="0.4s" values="6;2" />
+        <animate fill="freeze" attributeName="r" begin="0.6s" dur="0.4s" values="12;3" />
       </circle>
       <circle cx="18" cy="6" r="10">
-        <animate
-          fill="freeze"
-          attributeName="cx"
-          begin="0.6s"
-          dur="0.4s"
-          values="18;22"
-        />
-        <animate
-          fill="freeze"
-          attributeName="cy"
-          begin="0.6s"
-          dur="0.4s"
-          values="6;2"
-        />
-        <animate
-          fill="freeze"
-          attributeName="r"
-          begin="0.6s"
-          dur="0.4s"
-          values="10;1"
-        />
+        <animate fill="freeze" attributeName="cx" begin="0.6s" dur="0.4s" values="18;22" />
+        <animate fill="freeze" attributeName="cy" begin="0.6s" dur="0.4s" values="6;2" />
+        <animate fill="freeze" attributeName="r" begin="0.6s" dur="0.4s" values="10;1" />
       </circle>
     </mask>
     <circle
@@ -146,13 +99,7 @@ export const SunIcon = ({ className, ...rest }) => (
       opacity="0"
     >
       <set attributeName="opacity" begin="0.6s" to="1" />
-      <animate
-        fill="freeze"
-        attributeName="r"
-        begin="0.6s"
-        dur="0.4s"
-        values="10;6"
-      />
+      <animate fill="freeze" attributeName="r" begin="0.6s" dur="0.4s" values="10;6" />
     </circle>
   </svg>
 );
@@ -164,7 +111,7 @@ export const MoonIcon = ({ className, ...rest }) => (
     height="24"
     viewBox="0 0 24 24"
     {...rest}
-    className={cx("w-full h-auto", className)}
+    className={cx('w-full h-auto', className)}
   >
     <g
       fill="none"
@@ -175,12 +122,7 @@ export const MoonIcon = ({ className, ...rest }) => (
     >
       <g strokeDasharray="2">
         <path d="M12 21v1M21 12h1M12 3v-1M3 12h-1">
-          <animate
-            fill="freeze"
-            attributeName="stroke-dashoffset"
-            dur="0.2s"
-            values="4;2"
-          />
+          <animate fill="freeze" attributeName="stroke-dashoffset" dur="0.2s" values="4;2" />
         </path>
         <path d="M18.5 18.5l0.5 0.5M18.5 5.5l0.5 -0.5M5.5 5.5l-0.5 -0.5M5.5 18.5l-0.5 0.5">
           <animate
@@ -270,50 +212,14 @@ export const MoonIcon = ({ className, ...rest }) => (
     <mask id="lineMdSunnyFilledLoopToMoonFilledLoopTransition1">
       <circle cx="12" cy="12" r="12" fill="#fff" />
       <circle cx="22" cy="2" r="3" fill="#fff">
-        <animate
-          fill="freeze"
-          attributeName="cx"
-          begin="0.1s"
-          dur="0.4s"
-          values="22;18"
-        />
-        <animate
-          fill="freeze"
-          attributeName="cy"
-          begin="0.1s"
-          dur="0.4s"
-          values="2;6"
-        />
-        <animate
-          fill="freeze"
-          attributeName="r"
-          begin="0.1s"
-          dur="0.4s"
-          values="3;12"
-        />
+        <animate fill="freeze" attributeName="cx" begin="0.1s" dur="0.4s" values="22;18" />
+        <animate fill="freeze" attributeName="cy" begin="0.1s" dur="0.4s" values="2;6" />
+        <animate fill="freeze" attributeName="r" begin="0.1s" dur="0.4s" values="3;12" />
       </circle>
       <circle cx="22" cy="2" r="1">
-        <animate
-          fill="freeze"
-          attributeName="cx"
-          begin="0.1s"
-          dur="0.4s"
-          values="22;18"
-        />
-        <animate
-          fill="freeze"
-          attributeName="cy"
-          begin="0.1s"
-          dur="0.4s"
-          values="2;6"
-        />
-        <animate
-          fill="freeze"
-          attributeName="r"
-          begin="0.1s"
-          dur="0.4s"
-          values="1;10"
-        />
+        <animate fill="freeze" attributeName="cx" begin="0.1s" dur="0.4s" values="22;18" />
+        <animate fill="freeze" attributeName="cy" begin="0.1s" dur="0.4s" values="2;6" />
+        <animate fill="freeze" attributeName="r" begin="0.1s" dur="0.4s" values="1;10" />
       </circle>
     </mask>
     <circle
@@ -324,13 +230,7 @@ export const MoonIcon = ({ className, ...rest }) => (
       mask="url(#lineMdSunnyFilledLoopToMoonFilledLoopTransition1)"
     >
       <set attributeName="opacity" begin="0.5s" to="0" />
-      <animate
-        fill="freeze"
-        attributeName="r"
-        begin="0.1s"
-        dur="0.4s"
-        values="6;10"
-      />
+      <animate fill="freeze" attributeName="r" begin="0.1s" dur="0.4s" values="6;10" />
     </circle>
   </svg>
 );
@@ -338,67 +238,67 @@ export const MoonIcon = ({ className, ...rest }) => (
 export const LinkedinIcon = ({ className, ...rest }) => {
   return (
     <svg
-    xmlns="http://www.w3.org/2000/svg"
+      xmlns="http://www.w3.org/2000/svg"
       width={42}
       height={43}
       viewBox="0 0 42 43"
-      className={cx("w-full h-auto", className)}
+      className={cx('w-full h-auto', className)}
       {...rest}
-  >
-    <path
-      fill="#3F51B5"
-      d="M42 37a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v26z"
-    />
-    <path
-      fill="#FFF"
-      d="M34.368 25H31v13h-5V25h-3v-4h3v-2.41c.002-3.508 1.459-5.59 5.592-5.59H35v4h-2.287C31.104 17 31 17.6 31 18.723V21h4l-.632 4z"
-    />
-  </svg>
+    >
+      <path
+        fill="#3F51B5"
+        d="M42 37a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v26z"
+      />
+      <path
+        fill="#FFF"
+        d="M34.368 25H31v13h-5V25h-3v-4h3v-2.41c.002-3.508 1.459-5.59 5.592-5.59H35v4h-2.287C31.104 17 31 17.6 31 18.723V21h4l-.632 4z"
+      />
+    </svg>
   );
 };
 
 export const TwitterIcon = ({ className, ...rest }) => {
   return (
     <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width={42}
-    height={43}
-    viewBox="0 0 42 43"
-    className={cx("w-full h-auto", className)}
-    {...rest}
-  >
-    <path
-      fill="#2962ff"
-      d="M15 36V6.827l-1.211-.811C8.64 8.083 5 13.112 5 19v10c0 7.732 6.268 14 14 14h10c4.722 0 8.883-2.348 11.417-5.931V36H15z"
-    />
-    <path
-      fill="#eee"
-      d="M29 5H19c-1.845 0-3.601.366-5.214 1.014C10.453 9.25 8 14.528 8 19c0 6.771.936 10.735 3.712 14.607.216.301.357.653.376 1.022.043.835-.129 2.365-1.634 3.742-.162.148-.059.419.16.428.942.041 2.843-.014 4.797-.877a1.976 1.976 0 0 1 1.729.083C20.453 39.764 24.333 40 28 40c4.676 0 9.339-1.04 12.417-2.916A13.922 13.922 0 0 0 43 29V19c0-7.732-6.268-14-14-14z"
-    />
-    <path
-      fill="#2962ff"
-      d="M36.75 27C34.683 27 33 25.317 33 23.25s1.683-3.75 3.75-3.75 3.75 1.683 3.75 3.75S38.817 27 36.75 27zm0-6c-1.24 0-2.25 1.01-2.25 2.25s1.01 2.25 2.25 2.25S39 24.49 39 23.25 37.99 21 36.75 21zM31.5 27h-1a.5.5 0 0 1-.5-.5V18h1.5v9zM27 19.75v.519a3.715 3.715 0 0 0-2.25-.769c-2.067 0-3.75 1.683-3.75 3.75S22.683 27 24.75 27c.847 0 1.621-.293 2.25-.769v.269a.5.5 0 0 0 .5.5h1v-7.25H27zm-2.25 5.75c-1.24 0-2.25-1.01-2.25-2.25S23.51 21 24.75 21 27 22.01 27 23.25s-1.01 2.25-2.25 2.25z"
-    />
-    <path
-      fill="#2962ff"
-      d="M21.25 18h-8v1.5h5.321L13 26h.026a1.221 1.221 0 0 0-.276.75V27h7.5a.5.5 0 0 0 .5-.5v-1h-5.321L21 19h-.026c.163-.211.276-.463.276-.75V18z"
-    />
-  </svg>
+      xmlns="http://www.w3.org/2000/svg"
+      width={42}
+      height={43}
+      viewBox="0 0 42 43"
+      className={cx('w-full h-auto', className)}
+      {...rest}
+    >
+      <path
+        fill="#2962ff"
+        d="M15 36V6.827l-1.211-.811C8.64 8.083 5 13.112 5 19v10c0 7.732 6.268 14 14 14h10c4.722 0 8.883-2.348 11.417-5.931V36H15z"
+      />
+      <path
+        fill="#eee"
+        d="M29 5H19c-1.845 0-3.601.366-5.214 1.014C10.453 9.25 8 14.528 8 19c0 6.771.936 10.735 3.712 14.607.216.301.357.653.376 1.022.043.835-.129 2.365-1.634 3.742-.162.148-.059.419.16.428.942.041 2.843-.014 4.797-.877a1.976 1.976 0 0 1 1.729.083C20.453 39.764 24.333 40 28 40c4.676 0 9.339-1.04 12.417-2.916A13.922 13.922 0 0 0 43 29V19c0-7.732-6.268-14-14-14z"
+      />
+      <path
+        fill="#2962ff"
+        d="M36.75 27C34.683 27 33 25.317 33 23.25s1.683-3.75 3.75-3.75 3.75 1.683 3.75 3.75S38.817 27 36.75 27zm0-6c-1.24 0-2.25 1.01-2.25 2.25s1.01 2.25 2.25 2.25S39 24.49 39 23.25 37.99 21 36.75 21zM31.5 27h-1a.5.5 0 0 1-.5-.5V18h1.5v9zM27 19.75v.519a3.715 3.715 0 0 0-2.25-.769c-2.067 0-3.75 1.683-3.75 3.75S22.683 27 24.75 27c.847 0 1.621-.293 2.25-.769v.269a.5.5 0 0 0 .5.5h1v-7.25H27zm-2.25 5.75c-1.24 0-2.25-1.01-2.25-2.25S23.51 21 24.75 21 27 22.01 27 23.25s-1.01 2.25-2.25 2.25z"
+      />
+      <path
+        fill="#2962ff"
+        d="M21.25 18h-8v1.5h5.321L13 26h.026a1.221 1.221 0 0 0-.276.75V27h7.5a.5.5 0 0 0 .5-.5v-1h-5.321L21 19h-.026c.163-.211.276-.463.276-.75V18z"
+      />
+    </svg>
   );
 };
 
 export const GithubIcon = ({ className, ...rest }) => {
   return (
     <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width={42}
-    height={43}
-    viewBox="0 0 42 43"
-    className={cx("w-full h-auto", className)}
-    {...rest}
-  >
-    <path d="M41 4H9C6.243 4 4 6.243 4 9v32c0 2.757 2.243 5 5 5h32c2.757 0 5-2.243 5-5V9c0-2.757-2.243-5-5-5zm-3.994 18.323a7.482 7.482 0 0 1-.69.035 7.492 7.492 0 0 1-6.269-3.388v11.537a8.527 8.527 0 1 1-8.527-8.527c.178 0 .352.016.527.027v4.202c-.175-.021-.347-.053-.527-.053a4.351 4.351 0 1 0 0 8.704c2.404 0 4.527-1.894 4.527-4.298l.042-19.594h4.016a7.488 7.488 0 0 0 6.901 6.685v4.67z" />
-  </svg>
+      xmlns="http://www.w3.org/2000/svg"
+      width={42}
+      height={43}
+      viewBox="0 0 42 43"
+      className={cx('w-full h-auto', className)}
+      {...rest}
+    >
+      <path d="M41 4H9C6.243 4 4 6.243 4 9v32c0 2.757 2.243 5 5 5h32c2.757 0 5-2.243 5-5V9c0-2.757-2.243-5-5-5zm-3.994 18.323a7.482 7.482 0 0 1-.69.035 7.492 7.492 0 0 1-6.269-3.388v11.537a8.527 8.527 0 1 1-8.527-8.527c.178 0 .352.016.527.027v4.202c-.175-.021-.347-.053-.527-.053a4.351 4.351 0 1 0 0 8.704c2.404 0 4.527-1.894 4.527-4.298l.042-19.594h4.016a7.488 7.488 0 0 0 6.901 6.685v4.67z" />
+    </svg>
   );
 };
 

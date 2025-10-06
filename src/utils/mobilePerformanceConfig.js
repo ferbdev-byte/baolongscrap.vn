@@ -55,22 +55,23 @@ export const mobileImageConfig = {
       width: 800,
       height: 600,
       priority: true,
-      placeholder: 'blur'
-    }
+      placeholder: 'blur',
+    },
   ],
-  
+
   // Lazy load configurations
   lazyLoadConfig: {
     rootMargin: '50px',
     threshold: 0.1,
-    loading: 'lazy'
+    loading: 'lazy',
   },
-  
+
   // Responsive image sizes
   mobileSizes: '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw',
-  
+
   // Blur placeholder for better perceived performance
-  blurDataURL: 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWEREiMxUf/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R//2Q=='
+  blurDataURL:
+    'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWEREiMxUf/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R//2Q==',
 };
 
 // Performance monitoring utilities
@@ -80,14 +81,14 @@ export const mobilePerformanceMonitor = {
     if (typeof window !== 'undefined') {
       import('web-vitals').then(({ getCLS, getFID, getFCP, getLCP, getTTFB }) => {
         getCLS(console.log);
-        getFID(console.log);  
+        getFID(console.log);
         getFCP(console.log);
         getLCP(console.log);
         getTTFB(console.log);
       });
     }
   },
-  
+
   // Resource timing
   measureResourceTiming: () => {
     if (typeof window !== 'undefined' && 'performance' in window) {
@@ -96,39 +97,36 @@ export const mobilePerformanceMonitor = {
       console.log('Slow resources:', slowResources);
     }
   },
-  
+
   // LCP element detection
   detectLCPElement: () => {
     if (typeof window !== 'undefined') {
-      new PerformanceObserver((entryList) => {
+      new PerformanceObserver(entryList => {
         const entries = entryList.getEntries();
         const lastEntry = entries[entries.length - 1];
         console.log('LCP element:', lastEntry.element);
         console.log('LCP time:', lastEntry.startTime);
       }).observe({ entryTypes: ['largest-contentful-paint'] });
     }
-  }
+  },
 };
 
 // Font loading optimization
 export const optimizedFontLoading = {
   preloadFonts: [
     'https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2',
-    'https://fonts.gstatic.com/s/manrope/v15/xn7gYHE41ni1AdIRggexSuXd.woff2'
+    'https://fonts.gstatic.com/s/manrope/v15/xn7gYHE41ni1AdIRggexSuXd.woff2',
   ],
-  
+
   fontDisplay: 'swap',
-  fallbackFonts: ['system-ui', '-apple-system', 'sans-serif']
+  fallbackFonts: ['system-ui', '-apple-system', 'sans-serif'],
 };
 
 // Bundle optimization settings
 export const bundleOptimization = {
   // Remove unused polyfills
-  excludePolyfills: [
-    'core-js',
-    'regenerator-runtime'
-  ],
-  
+  excludePolyfills: ['core-js', 'regenerator-runtime'],
+
   // Code splitting strategy
   splitChunks: {
     cacheGroups: {
@@ -138,23 +136,23 @@ export const bundleOptimization = {
         priority: 10,
         chunks: 'all',
         enforce: true,
-        maxSize: 200000 // 200KB max
+        maxSize: 200000, // 200KB max
       },
       critical: {
         name: 'critical',
         priority: 20,
         chunks: 'initial',
         minSize: 0,
-        test: /\.(css|scss)$/
-      }
-    }
+        test: /\.(css|scss)$/,
+      },
+    },
   },
-  
+
   // Tree shaking configuration
   treeShaking: {
     usedExports: true,
-    sideEffects: false
-  }
+    sideEffects: false,
+  },
 };
 
 export default {
@@ -162,5 +160,5 @@ export default {
   mobileImageConfig,
   mobilePerformanceMonitor,
   optimizedFontLoading,
-  bundleOptimization
+  bundleOptimization,
 };

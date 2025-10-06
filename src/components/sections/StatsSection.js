@@ -3,10 +3,10 @@ import { memo } from 'react';
 
 const StatsSection = memo(({ stats }) => {
   const defaultStats = [
-    { number: "500+", label: "Tấn Phế Liệu/Năm", icon: "⚖️" },
-    { number: "15+", label: "Năm Kinh Nghiệm", icon: "🏆" },
-    { number: "1000+", label: "Khách Hàng Tin Tưởng", icon: "👥" },
-    { number: "100%", label: "An Toàn Môi Trường", icon: "🌍" }
+    { number: '500+', label: 'Tấn Phế Liệu/Năm', icon: '⚖️' },
+    { number: '15+', label: 'Năm Kinh Nghiệm', icon: '🏆' },
+    { number: '1000+', label: 'Khách Hàng Tin Tưởng', icon: '👥' },
+    { number: '100%', label: 'An Toàn Môi Trường', icon: '🌍' },
   ];
 
   const displayStats = stats || defaultStats;

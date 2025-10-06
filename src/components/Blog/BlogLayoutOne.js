@@ -1,20 +1,20 @@
-import React from "react";
-import Tag from "../Elements/Tag";
-import Link from "next/link";
-import Image from "next/image";
-import { slug } from "github-slugger";
+import React from 'react';
+import Tag from '../Elements/Tag';
+import Link from 'next/link';
+import Image from 'next/image';
+import { slug } from 'github-slugger';
 
 const BlogLayoutOne = ({ blog }) => {
   return (
     <div className="group relative inline-block overflow-hidden rounded-xl h-full w-full cursor-pointer transform transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-cyan-500/20">
       {/* Gradient overlay */}
       <div className="absolute top-0 left-0 bottom-0 right-0 h-full bg-gradient-to-b from-transparent from-0% to-dark/90 rounded-xl z-10" />
-      
+
       {/* Glowing border effect */}
       <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-cyan-400/50 to-blue-500/50 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm -z-10" />
-      
+
       <Image
-        src={blog.image.filePath.replace("../public", "")}
+        src={blog.image.filePath.replace('../public', '')}
         placeholder="blur"
         blurDataURL={blog.image.blurhashDataUrl}
         alt={blog.title}
@@ -25,8 +25,8 @@ const BlogLayoutOne = ({ blog }) => {
       />
 
       <div className="w-full absolute bottom-0 p-4 xs:p-6 sm:p-10 z-20 transform transition-all duration-500 group-hover:translate-y-0">
-        <Tag 
-          link={`/categories/${slug(blog.tags[0])}`} 
+        <Tag
+          link={`/categories/${slug(blog.tags[0])}`}
           name={blog.tags[0]}
           className="px-6 text-xs sm:text-sm py-1 sm:py-2 !border border-cyan-400/50 bg-cyan-400/10 backdrop-blur-sm hover:bg-cyan-400/20 transition-all duration-300"
         />

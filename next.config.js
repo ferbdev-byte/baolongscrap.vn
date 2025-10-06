@@ -1,38 +1,41 @@
 /** @type {import('next').NextConfig} */
-const { withContentlayer } = require('next-contentlayer')
+const { withContentlayer } = require('next-contentlayer');
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true',
-})
+});
 
 const nextConfig = {
   // Remove standalone output to fix server warning
   // output: 'standalone', // Temporarily removed
-  
+
   // ESLint configuration for build
   eslint: {
-    // Warning: This allows production builds to successfully complete even if
-    // your project has ESLint errors.
-    ignoreDuringBuilds: true,
+    // Build will fail if there are ESLint errors (production-ready)
+    ignoreDuringBuilds: false,
+    dirs: ['src', 'scripts'],
   },
-  
+
   transpilePackages: ['next-contentlayer'],
   swcMinify: true,
   compress: true,
   poweredByHeader: false,
   generateEtags: true,
   compiler: {
-    removeConsole: process.env.NODE_ENV === 'production' ? {
-      exclude: ['error', 'warn']
-    } : false,
+    removeConsole:
+      process.env.NODE_ENV === 'production'
+        ? {
+            exclude: ['error', 'warn'],
+          }
+        : false,
   },
   experimental: {
     forceSwcTransforms: true,
     optimizeCss: true,
     optimizePackageImports: [
       'react-icons',
-      'lucide-react', 
+      'lucide-react',
       '@lottiefiles/dotlottie-react',
-      'react-hook-form'
+      'react-hook-form',
     ],
     // Ultra-aggressive optimizations for 90%+
     scrollRestoration: true,
@@ -64,8 +67,8 @@ const nextConfig = {
   webpack: (config, { dev, isServer }) => {
     config.infrastructureLogging = {
       level: 'error',
-    }
-    
+    };
+
     // Performance optimizations
     if (!isServer) {
       config.optimization = {
@@ -101,13 +104,13 @@ const nextConfig = {
             },
           },
         },
-      }
-      
+      };
+
       // Tree shaking optimization - reduce unused code
       // Temporarily disabled usedExports to fix Windows build error
       // config.optimization.usedExports = true;
       config.optimization.sideEffects = false;
-      
+
       // Remove polyfills for modern browsers only
       config.resolve.alias = {
         ...config.resolve.alias,
@@ -115,7 +118,7 @@ const nextConfig = {
         'core-js': false,
         'regenerator-runtime': false,
       };
-      
+
       // Exclude polyfills from build
       config.externals = {
         ...config.externals,
@@ -123,10 +126,10 @@ const nextConfig = {
         'regenerator-runtime': 'globalThis',
       };
     }
-    
-    return config
+
+    return config;
   },
-  
+
   // Performance-optimized headers with enhanced security
   async headers() {
     return [
@@ -139,14 +142,17 @@ const nextConfig = {
           { key: 'X-Frame-Options', value: 'DENY' },
           { key: 'X-Content-Type-Options', value: 'nosniff' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
-          
-          // HSTS - Force HTTPS (enable in production only)
-          { 
-            key: 'Strict-Transport-Security', 
-            value: 'max-age=31536000; includeSubDomains; preload' 
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()',
           },
-          
+
+          // HSTS - Force HTTPS (enable in production only)
+          {
+            key: 'Strict-Transport-Security',
+            value: 'max-age=31536000; includeSubDomains; preload',
+          },
+
           // Content Security Policy (CSP)
           {
             key: 'Content-Security-Policy',
@@ -162,8 +168,8 @@ const nextConfig = {
               "base-uri 'self'",
               "form-action 'self'",
               "frame-ancestors 'none'",
-              "upgrade-insecure-requests"
-            ].join('; ')
+              'upgrade-insecure-requests',
+            ].join('; '),
           },
         ],
       },
@@ -176,31 +182,23 @@ const nextConfig = {
       },
       {
         source: '/_next/static/(.*)',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-        ],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
         source: '/_next/image(.*)',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-        ],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
       {
         source: '/images/(.*)',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000' },
-        ],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000' }],
       },
       // More aggressive caching for static assets
       {
         source: '/static/:path*',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-        ],
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
       },
     ];
   },
-}
+};
 
-module.exports = withBundleAnalyzer(withContentlayer(nextConfig))
+module.exports = withBundleAnalyzer(withContentlayer(nextConfig));

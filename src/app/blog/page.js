@@ -1,6 +1,6 @@
-import { allBlogs } from "contentlayer/generated";
-import FeaturedPosts from "../../components/Home/FeaturedPosts";
-import RecentPosts from "../../components/Home/RecentPosts";
+import { allBlogs } from 'contentlayer/generated';
+import FeaturedPosts from '../../components/Home/FeaturedPosts';
+import RecentPosts from '../../components/Home/RecentPosts';
 
 export default function BlogPage() {
   return (
@@ -24,10 +24,10 @@ export default function BlogPage() {
               Tin tức & Kiến thức chuyên ngành
             </h2>
             <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300 mb-8 max-w-3xl mx-auto">
-              Cập nhật những thông tin mới nhất về thị trường phế liệu, môi trường và các kiến thức hữu ích 
-              trong lĩnh vực tái chế và bảo vệ môi trường.
+              Cập nhật những thông tin mới nhất về thị trường phế liệu, môi trường và các kiến thức
+              hữu ích trong lĩnh vực tái chế và bảo vệ môi trường.
             </p>
-            
+
             <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-slate-600 dark:text-slate-400">
               <span className="flex items-center gap-2">
                 <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
@@ -48,7 +48,7 @@ export default function BlogPage() {
 
       {/* Featured Posts */}
       <FeaturedPosts blogs={allBlogs} />
-      
+
       {/* Recent Posts */}
       <RecentPosts blogs={allBlogs} />
     </main>

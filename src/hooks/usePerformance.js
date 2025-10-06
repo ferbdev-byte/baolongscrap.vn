@@ -1,4 +1,4 @@
-"use client";
+'use client';
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 
 /**
@@ -17,7 +17,7 @@ export const usePerformance = () => {
     if (typeof window === 'undefined' || !('performance' in window)) return;
 
     // Web Vitals measurement
-    const observer = new PerformanceObserver((list) => {
+    const observer = new PerformanceObserver(list => {
       for (const entry of list.getEntries()) {
         switch (entry.entryType) {
           case 'paint':
@@ -45,7 +45,15 @@ export const usePerformance = () => {
 
     // Observe performance entries
     try {
-      observer.observe({ entryTypes: ['paint', 'largest-contentful-paint', 'first-input', 'layout-shift', 'navigation'] });
+      observer.observe({
+        entryTypes: [
+          'paint',
+          'largest-contentful-paint',
+          'first-input',
+          'layout-shift',
+          'navigation',
+        ],
+      });
     } catch (e) {
       // // console.warn('Performance Observer not fully supported');
     }
@@ -113,14 +121,17 @@ export const useDebounce = (value, delay) => {
  */
 export const useThrottle = (callback, delay) => {
   const lastCall = useRef(0);
-  
-  return useCallback((...args) => {
-    const now = Date.now();
-    if (now - lastCall.current >= delay) {
-      lastCall.current = now;
-      callback(...args);
-    }
-  }, [callback, delay]);
+
+  return useCallback(
+    (...args) => {
+      const now = Date.now();
+      if (now - lastCall.current >= delay) {
+        lastCall.current = now;
+        callback(...args);
+      }
+    },
+    [callback, delay]
+  );
 };
 
 /**
@@ -133,7 +144,7 @@ export const useOptimizedImage = (src, options = {}) => {
     sizes = '100vw',
     priority = false,
     placeholder = 'blur',
-    blurDataURL = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkqGx0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R/TQBXyxX1nkDkgkgFwPgYfxbtXFVBLd40M9Vr5pybqbPDayPzrFR+kYs/C1mQtJAiuJHDqoDLsdvoJBJvEQAehIJFKfQ4Y8gbLcX2TY6iRJWIRSBsugRrS6r6T8ADLr79AZi/2tTgAQUjdCMjOW1BDqXFDKhRdRSNGCVMNqVJrJR7BrHnNbQoV1/ZG/hDCbNQmhx2dF3kCJtJDJhA7eoSSZ1o/9k='
+    blurDataURL = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAhEAACAQMDBQAAAAAAAAAAAAABAgMABAUGIWGRkqGx0f/EABUBAQEAAAAAAAAAAAAAAAAAAAMF/8QAGhEAAgIDAAAAAAAAAAAAAAAAAAECEgMRkf/aAAwDAQACEQMRAD8AltJagyeH0AthI5xdrLcNM91BF5pX2HaH9bcfaSXWGaRmknyJckliyjqTzSlT54b6bk+h0R/TQBXyxX1nkDkgkgFwPgYfxbtXFVBLd40M9Vr5pybqbPDayPzrFR+kYs/C1mQtJAiuJHDqoDLsdvoJBJvEQAehIJFKfQ4Y8gbLcX2TY6iRJWIRSBsugRrS6r6T8ADLr79AZi/2tTgAQUjdCMjOW1BDqXFDKhRdRSNGCVMNqVJrJR7BrHnNbQoV1/ZG/hDCbNQmhx2dF3kCJtJDJhA7eoSSZ1o/9k=',
   } = options;
 
   const [isLoading, setIsLoading] = useState(true);
@@ -170,7 +181,7 @@ export const useOptimizedImage = (src, options = {}) => {
       loading: priority ? 'eager' : 'lazy',
       onLoad: () => setIsLoading(false),
       onError: () => setHasError(true),
-    }
+    },
   };
 };
 
@@ -179,14 +190,14 @@ export const useOptimizedImage = (src, options = {}) => {
  */
 export const useVirtualization = (items, itemHeight, containerHeight) => {
   const [scrollTop, setScrollTop] = useState(0);
-  
+
   const visibleItems = useMemo(() => {
     const startIndex = Math.floor(scrollTop / itemHeight);
     const endIndex = Math.min(
       startIndex + Math.ceil(containerHeight / itemHeight) + 1,
       items.length - 1
     );
-    
+
     return {
       startIndex,
       endIndex,
@@ -196,7 +207,7 @@ export const useVirtualization = (items, itemHeight, containerHeight) => {
     };
   }, [items, itemHeight, containerHeight, scrollTop]);
 
-  const handleScroll = useThrottle((e) => {
+  const handleScroll = useThrottle(e => {
     setScrollTop(e.target.scrollTop);
   }, 16); // ~60fps
 
@@ -240,7 +251,8 @@ export const useConnectionQuality = () => {
     };
   }, []);
 
-  const isSlowConnection = connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g';
+  const isSlowConnection =
+    connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g';
   const shouldOptimize = isSlowConnection || connection.saveData;
 
   return {
@@ -266,20 +278,23 @@ export const usePreload = () => {
     link.href = href;
     link.as = as;
     if (type) link.type = type;
-    
+
     document.head.appendChild(link);
   }, []);
 
-  const preloadImage = useCallback((src) => {
+  const preloadImage = useCallback(src => {
     if (typeof window === 'undefined') return;
-    
+
     const img = new Image();
     img.src = src;
   }, []);
 
-  const preloadFont = useCallback((href) => {
-    preloadResource(href, 'font', 'font/woff2');
-  }, [preloadResource]);
+  const preloadFont = useCallback(
+    href => {
+      preloadResource(href, 'font', 'font/woff2');
+    },
+    [preloadResource]
+  );
 
   return {
     preloadResource,
@@ -287,4 +302,3 @@ export const usePreload = () => {
     preloadFont,
   };
 };
-

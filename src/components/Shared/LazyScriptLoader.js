@@ -9,13 +9,15 @@ import Script from 'next/script';
 const LazyScriptLoader = () => {
   useEffect(() => {
     // Load performance monitoring chỉ khi cần
-    const shouldLoadPerfMonitor = process.env.NODE_ENV === 'development' || 
-                                   localStorage.getItem('perf-monitor') === 'true';
-    
+    const shouldLoadPerfMonitor =
+      process.env.NODE_ENV === 'development' || localStorage.getItem('perf-monitor') === 'true';
+
     if (shouldLoadPerfMonitor) {
-      import('../../utils/performance.js').then(({ initializePerformanceMonitoring }) => {
-        initializePerformanceMonitoring();
-      }).catch(console.error);
+      import('../../utils/performance.js')
+        .then(({ initializePerformanceMonitoring }) => {
+          initializePerformanceMonitoring();
+        })
+        .catch(console.error);
     }
   }, []);
 
@@ -55,10 +57,10 @@ const LazyScriptLoader = () => {
             `}
           </Script>
           <noscript>
-            <iframe 
+            <iframe
               src={`https://www.googletagmanager.com/ns.html?id=${process.env.NEXT_PUBLIC_GTM_ID}`}
-              height="0" 
-              width="0" 
+              height="0"
+              width="0"
               style={{ display: 'none', visibility: 'hidden' }}
             />
           </noscript>

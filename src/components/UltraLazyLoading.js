@@ -1,19 +1,19 @@
 'use client';
 import { useEffect, useRef, useState, useCallback } from 'react';
 
-export const UltraLazySection = ({ 
-  children, 
-  fallback = null, 
+export const UltraLazySection = ({
+  children,
+  fallback = null,
   rootMargin = '50px',
   threshold = 0.1,
   className = '',
-  skeleton = true
+  skeleton = true,
 }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const elementRef = useRef(null);
 
-  const handleIntersection = useCallback((entries) => {
+  const handleIntersection = useCallback(entries => {
     const [entry] = entries;
     if (entry.isIntersecting) {
       setIsVisible(true);
@@ -28,7 +28,7 @@ export const UltraLazySection = ({
 
     const observer = new IntersectionObserver(handleIntersection, {
       rootMargin,
-      threshold
+      threshold,
     });
 
     observer.observe(element);
@@ -62,21 +62,14 @@ export const UltraLazySection = ({
 };
 
 // Progressive Image Loading with blur-to-sharp effect
-export const ProgressiveImage = ({ 
-  src, 
-  alt, 
-  width, 
-  height, 
-  className = '',
-  priority = false 
-}) => {
+export const ProgressiveImage = ({ src, alt, width, height, className = '', priority = false }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [isInView, setIsInView] = useState(priority);
   const imgRef = useRef(null);
 
   useEffect(() => {
     if (priority) return;
-    
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -94,15 +87,11 @@ export const ProgressiveImage = ({
     return () => observer.disconnect();
   }, [priority]);
 
-  const lowQualitySrc = `${src}?w=${Math.floor(width/10)}&q=10`;
+  const lowQualitySrc = `${src}?w=${Math.floor(width / 10)}&q=10`;
   const highQualitySrc = `${src}?w=${width}&q=75`;
 
   return (
-    <div 
-      ref={imgRef}
-      className={`relative overflow-hidden ${className}`}
-      style={{ width, height }}
-    >
+    <div ref={imgRef} className={`relative overflow-hidden ${className}`} style={{ width, height }}>
       {/* Low quality placeholder */}
       <img
         src={lowQualitySrc}
@@ -112,7 +101,7 @@ export const ProgressiveImage = ({
         } blur-sm scale-110`}
         aria-hidden="true"
       />
-      
+
       {/* High quality image */}
       {isInView && (
         <img
@@ -122,10 +111,10 @@ export const ProgressiveImage = ({
             isLoaded ? 'opacity-100' : 'opacity-0'
           }`}
           onLoad={() => setIsLoaded(true)}
-          loading={priority ? "eager" : "lazy"}
+          loading={priority ? 'eager' : 'lazy'}
         />
       )}
-      
+
       {/* Loading indicator */}
       {!isLoaded && (
         <div className="absolute inset-0 flex items-center justify-center bg-gray-100 dark:bg-gray-800">

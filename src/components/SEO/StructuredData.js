@@ -5,30 +5,32 @@
 
 const BlogStructuredData = ({ blog }) => {
   const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": blog.title,
-    "description": blog.description,
-    "image": blog.image?.filePath ? `https://baolongscrap.vn${blog.image.filePath.replace('../public', '')}` : null,
-    "datePublished": blog.publishedAt,
-    "dateModified": blog.updatedAt || blog.publishedAt,
-    "author": {
-      "@type": "Organization",
-      "name": "Bao Long Scrap",
-      "url": "https://baolongscrap.vn"
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: blog.title,
+    description: blog.description,
+    image: blog.image?.filePath
+      ? `https://baolongscrap.vn${blog.image.filePath.replace('../public', '')}`
+      : null,
+    datePublished: blog.publishedAt,
+    dateModified: blog.updatedAt || blog.publishedAt,
+    author: {
+      '@type': 'Organization',
+      name: 'Bao Long Scrap',
+      url: 'https://baolongscrap.vn',
     },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Bao Long Scrap",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://baolongscrap.vn/logo.png"
-      }
+    publisher: {
+      '@type': 'Organization',
+      name: 'Bao Long Scrap',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://baolongscrap.vn/logo.png',
+      },
     },
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": `https://baolongscrap.vn/blogs/${blog._raw.flattenedPath}`
-    }
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `https://baolongscrap.vn/blogs/${blog._raw.flattenedPath}`,
+    },
   };
 
   // Thêm keywords nếu có tags
@@ -40,7 +42,7 @@ const BlogStructuredData = ({ blog }) => {
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(structuredData)
+        __html: JSON.stringify(structuredData),
       }}
     />
   );
@@ -48,61 +50,59 @@ const BlogStructuredData = ({ blog }) => {
 
 const OrganizationStructuredData = () => {
   const organizationData = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Bao Long Scrap",
-    "alternateName": ["Công ty TNHH Bao Long Scrap", "Bảo Long Scrap"],
-    "url": "https://baolongscrap.vn",
-    "logo": "https://baolongscrap.vn/logo.png",
-    "description": "Dịch vụ tiêu hủy tài liệu, thu mua phế liệu chuyên nghiệp tại Kiên Giang",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Rạch Giá",
-      "addressRegion": "Kiên Giang",
-      "addressCountry": "VN"
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Bao Long Scrap',
+    alternateName: ['Công ty TNHH Bao Long Scrap', 'Bảo Long Scrap'],
+    url: 'https://baolongscrap.vn',
+    logo: 'https://baolongscrap.vn/logo.png',
+    description: 'Dịch vụ tiêu hủy tài liệu, thu mua phế liệu chuyên nghiệp tại Kiên Giang',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Rạch Giá',
+      addressRegion: 'Kiên Giang',
+      addressCountry: 'VN',
     },
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "customer service",
-      "areaServed": "VN",
-      "availableLanguage": "Vietnamese"
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      areaServed: 'VN',
+      availableLanguage: 'Vietnamese',
     },
-    "sameAs": [
-      "https://www.facebook.com/baolongscrap"
-    ],
-    "serviceArea": {
-      "@type": "Place",
-      "name": "Kiên Giang, Việt Nam"
+    sameAs: ['https://www.facebook.com/baolongscrap'],
+    serviceArea: {
+      '@type': 'Place',
+      name: 'Kiên Giang, Việt Nam',
     },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Dịch vụ Bao Long Scrap",
-      "itemListElement": [
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Dịch vụ Bao Long Scrap',
+      itemListElement: [
         {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Tiêu hủy tài liệu",
-            "description": "Dịch vụ tiêu hủy tài liệu bảo mật theo chuẩn ISO"
-          }
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Tiêu hủy tài liệu',
+            description: 'Dịch vụ tiêu hủy tài liệu bảo mật theo chuẩn ISO',
+          },
         },
         {
-          "@type": "Offer", 
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Thu mua phế liệu",
-            "description": "Thu mua phế liệu sắt, thép, đồng, nhôm, inox"
-          }
-        }
-      ]
-    }
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: 'Thu mua phế liệu',
+            description: 'Thu mua phế liệu sắt, thép, đồng, nhôm, inox',
+          },
+        },
+      ],
+    },
   };
 
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(organizationData)
+        __html: JSON.stringify(organizationData),
       }}
     />
   );
@@ -110,31 +110,31 @@ const OrganizationStructuredData = () => {
 
 const WebsiteStructuredData = () => {
   const websiteData = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Bao Long Scrap",
-    "alternateName": "Công ty TNHH Bao Long Scrap",
-    "url": "https://baolongscrap.vn",
-    "description": "Dịch vụ tiêu hủy tài liệu và thu mua phế liệu chuyên nghiệp tại Kiên Giang",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Bao Long Scrap"
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Bao Long Scrap',
+    alternateName: 'Công ty TNHH Bao Long Scrap',
+    url: 'https://baolongscrap.vn',
+    description: 'Dịch vụ tiêu hủy tài liệu và thu mua phế liệu chuyên nghiệp tại Kiên Giang',
+    publisher: {
+      '@type': 'Organization',
+      name: 'Bao Long Scrap',
     },
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://baolongscrap.vn/search?q={search_term_string}"
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: 'https://baolongscrap.vn/search?q={search_term_string}',
       },
-      "query-input": "required name=search_term_string"
-    }
+      'query-input': 'required name=search_term_string',
+    },
   };
 
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(websiteData)
+        __html: JSON.stringify(websiteData),
       }}
     />
   );

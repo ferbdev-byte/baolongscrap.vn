@@ -1,4 +1,4 @@
-"use client";
+'use client';
 import { useState, useEffect } from 'react';
 
 // Breakpoints matching Tailwind config
@@ -28,16 +28,16 @@ export const useResponsive = () => {
     if (typeof window === 'undefined') return;
 
     let timeoutId = null;
-    
+
     const handleResize = () => {
       // Debounce resize events for better performance
       clearTimeout(timeoutId);
       timeoutId = setTimeout(() => {
         const width = window.innerWidth;
         const height = window.innerHeight;
-        
+
         setWindowSize({ width, height });
-        
+
         // Determine current breakpoint
         if (width >= breakpoints['3xl']) setCurrentBreakpoint('3xl');
         else if (width >= breakpoints['2xl']) setCurrentBreakpoint('2xl');
@@ -54,7 +54,7 @@ export const useResponsive = () => {
 
     // Add event listener with passive option for better performance
     window.addEventListener('resize', handleResize, { passive: true });
-    
+
     return () => {
       clearTimeout(timeoutId);
       window.removeEventListener('resize', handleResize);
@@ -64,14 +64,18 @@ export const useResponsive = () => {
   // Utility functions
   const isMobile = currentBreakpoint === 'xs' || currentBreakpoint === 'sm';
   const isTablet = currentBreakpoint === 'md';
-  const isDesktop = currentBreakpoint === 'lg' || currentBreakpoint === 'xl' || currentBreakpoint === '2xl' || currentBreakpoint === '3xl';
-  
-  const isAtLeast = (breakpoint) => {
+  const isDesktop =
+    currentBreakpoint === 'lg' ||
+    currentBreakpoint === 'xl' ||
+    currentBreakpoint === '2xl' ||
+    currentBreakpoint === '3xl';
+
+  const isAtLeast = breakpoint => {
     const currentWidth = windowSize.width;
     return currentWidth >= breakpoints[breakpoint];
   };
 
-  const isAtMost = (breakpoint) => {
+  const isAtMost = breakpoint => {
     const currentWidth = windowSize.width;
     return currentWidth <= breakpoints[breakpoint];
   };
@@ -82,16 +86,18 @@ export const useResponsive = () => {
   };
 
   // Get responsive value based on current breakpoint
-  const getResponsiveValue = (values) => {
-    const sortedBreakpoints = Object.keys(breakpoints).sort((a, b) => breakpoints[a] - breakpoints[b]);
-    
+  const getResponsiveValue = values => {
+    const sortedBreakpoints = Object.keys(breakpoints).sort(
+      (a, b) => breakpoints[a] - breakpoints[b]
+    );
+
     for (let i = sortedBreakpoints.length - 1; i >= 0; i--) {
       const bp = sortedBreakpoints[i];
       if (values[bp] !== undefined && isAtLeast(bp)) {
         return values[bp];
       }
     }
-    
+
     // Return default value or first available value
     return values.default || values[sortedBreakpoints[0]];
   };
@@ -113,7 +119,9 @@ export const useResponsive = () => {
 /**
  * Hook for responsive columns in grid layouts
  */
-export const useResponsiveColumns = (defaultColumns = { xs: 1, sm: 2, md: 3, lg: 4, xl: 5, '2xl': 6 }) => {
+export const useResponsiveColumns = (
+  defaultColumns = { xs: 1, sm: 2, md: 3, lg: 4, xl: 5, '2xl': 6 }
+) => {
   const { getResponsiveValue } = useResponsive();
   return getResponsiveValue(defaultColumns);
 };
@@ -129,7 +137,9 @@ export const useResponsiveSpacing = (spacingConfig = { xs: 'p-4', sm: 'p-6', lg:
 /**
  * Hook for responsive font sizes
  */
-export const useResponsiveFontSize = (fontConfig = { xs: 'text-sm', sm: 'text-base', lg: 'text-lg' }) => {
+export const useResponsiveFontSize = (
+  fontConfig = { xs: 'text-sm', sm: 'text-base', lg: 'text-lg' }
+) => {
   const { getResponsiveValue } = useResponsive();
   return getResponsiveValue(fontConfig);
 };
@@ -149,7 +159,7 @@ export const useMobileDetection = () => {
     const userAgent = navigator.userAgent.toLowerCase();
     const mobileKeywords = ['mobile', 'android', 'iphone', 'ipad', 'tablet', 'phone'];
     const isMobileUA = mobileKeywords.some(keyword => userAgent.includes(keyword));
-    
+
     setIsMobileDevice(hasTouch && (isMobile || isMobileUA));
   }, [isMobile]);
 
@@ -172,7 +182,7 @@ export const useResponsiveIntersection = (
     if (!ref.current) return;
 
     const threshold = getResponsiveValue(thresholds);
-    
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         setIsIntersecting(entry.isIntersecting);

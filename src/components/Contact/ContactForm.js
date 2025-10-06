@@ -12,14 +12,14 @@ export default function ContactForm() {
     'Tiêu hủy thuốc hết hạn',
     'Tiêu hủy vật tư y tế',
     'Thu mua tài sản thanh lý',
-    'Dịch vụ khác'
+    'Dịch vụ khác',
   ];
 
   const {
     register,
     handleSubmit,
     formState: { errors },
-    reset
+    reset,
   } = useForm({
     defaultValues: {
       name: '',
@@ -27,8 +27,8 @@ export default function ContactForm() {
       phone: '',
       company: '',
       service: '',
-      message: ''
-    }
+      message: '',
+    },
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -41,7 +41,7 @@ export default function ContactForm() {
     }
   }, []);
 
-  const onSubmit = async (data) => {
+  const onSubmit = async data => {
     if (isSubmitting) return;
 
     setIsSubmitting(true);
@@ -64,7 +64,7 @@ export default function ContactForm() {
       service: data.service || 'Không chọn',
       message: data.message,
       to_name: 'Bảo Long Scrap',
-      subject: 'Yêu cầu tư vấn từ website'
+      subject: 'Yêu cầu tư vấn từ website',
     };
 
     try {
@@ -86,22 +86,40 @@ export default function ContactForm() {
         <div className="relative mx-auto w-24 h-24 mb-6">
           <div className="absolute inset-0 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full animate-pulse"></div>
           <div className="relative w-full h-full bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center">
-            <svg className="w-12 h-12 text-white animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+            <svg
+              className="w-12 h-12 text-white animate-bounce"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={3}
+                d="M5 13l4 4L19 7"
+              />
             </svg>
           </div>
         </div>
         <div className="space-y-4">
           <h3 className="text-2xl font-bold text-green-400">Cảm Ơn Bạn Đã Liên Hệ!</h3>
           <p className="text-slate-300 text-lg leading-relaxed">
-            Chúng tôi đã nhận được thông tin và sẽ phản hồi trong vòng <span className="text-cyan-400 font-semibold">24 giờ</span>.
+            Chúng tôi đã nhận được thông tin và sẽ phản hồi trong vòng{' '}
+            <span className="text-cyan-400 font-semibold">24 giờ</span>.
           </p>
         </div>
         <button
           onClick={handleReset}
           className="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-slate-700 to-slate-800 text-white rounded-xl hover:from-slate-600 hover:to-slate-700 transition-all duration-300 border border-slate-600"
         >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg
+            className="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
           </svg>
           <span>Gửi yêu cầu khác</span>
@@ -115,7 +133,9 @@ export default function ContactForm() {
       <div className="bg-white/10 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/20 p-6 sm:p-8 lg:p-12">
         <div className="text-center mb-8">
           <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">Gửi yêu cầu tư vấn</h2>
-          <p className="text-slate-300 text-sm sm:text-base">Để lại thông tin, chúng tôi sẽ liên hệ tư vấn miễn phí trong 24h</p>
+          <p className="text-slate-300 text-sm sm:text-base">
+            Để lại thông tin, chúng tôi sẽ liên hệ tư vấn miễn phí trong 24h
+          </p>
         </div>
 
         {submitStatus === 'error' && (
@@ -134,16 +154,14 @@ export default function ContactForm() {
               <input
                 id="name"
                 type="text"
-                {...register('name', { 
-                  required: 'Vui lòng nhập họ và tên', 
-                  minLength: { value: 2, message: 'Tên phải có ít nhất 2 ký tự' } 
+                {...register('name', {
+                  required: 'Vui lòng nhập họ và tên',
+                  minLength: { value: 2, message: 'Tên phải có ít nhất 2 ký tự' },
                 })}
                 className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent"
                 placeholder="Nhập họ và tên của bạn"
               />
-              {errors.name && (
-                <p className="text-red-400 text-sm">{errors.name.message}</p>
-              )}
+              {errors.name && <p className="text-red-400 text-sm">{errors.name.message}</p>}
             </div>
 
             <div className="space-y-2">
@@ -153,19 +171,17 @@ export default function ContactForm() {
               <input
                 id="email"
                 type="email"
-                {...register('email', { 
-                  required: 'Vui lòng nhập email', 
-                  pattern: { 
-                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i, 
-                    message: 'Email không hợp lệ' 
-                  } 
+                {...register('email', {
+                  required: 'Vui lòng nhập email',
+                  pattern: {
+                    value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                    message: 'Email không hợp lệ',
+                  },
                 })}
                 className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent"
                 placeholder="example@email.com"
               />
-              {errors.email && (
-                <p className="text-red-400 text-sm">{errors.email.message}</p>
-              )}
+              {errors.email && <p className="text-red-400 text-sm">{errors.email.message}</p>}
             </div>
 
             <div className="space-y-2">
@@ -175,19 +191,17 @@ export default function ContactForm() {
               <input
                 id="phone"
                 type="tel"
-                {...register('phone', { 
+                {...register('phone', {
                   required: 'Vui lòng nhập số điện thoại',
-                  pattern: { 
-                    value: /^\+?[0-9\s()-]{10,15}$/, 
-                    message: 'Số điện thoại không hợp lệ' 
-                  }
+                  pattern: {
+                    value: /^\+?[0-9\s()-]{10,15}$/,
+                    message: 'Số điện thoại không hợp lệ',
+                  },
                 })}
                 className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent"
                 placeholder="0123 456 789"
               />
-              {errors.phone && (
-                <p className="text-red-400 text-sm">{errors.phone.message}</p>
-              )}
+              {errors.phone && <p className="text-red-400 text-sm">{errors.phone.message}</p>}
             </div>
 
             <div className="space-y-2">
@@ -213,16 +227,16 @@ export default function ContactForm() {
               {...register('service', { required: 'Vui lòng chọn dịch vụ' })}
               className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent"
             >
-              <option value="" className="bg-slate-800 text-white">Chọn dịch vụ</option>
+              <option value="" className="bg-slate-800 text-white">
+                Chọn dịch vụ
+              </option>
               {services.map((service, index) => (
                 <option key={index} value={service} className="bg-slate-800 text-white">
                   {service}
                 </option>
               ))}
             </select>
-            {errors.service && (
-              <p className="text-red-400 text-sm">{errors.service.message}</p>
-            )}
+            {errors.service && <p className="text-red-400 text-sm">{errors.service.message}</p>}
           </div>
 
           <div className="space-y-2">
@@ -231,17 +245,15 @@ export default function ContactForm() {
             </label>
             <textarea
               id="message"
-              {...register('message', { 
-                required: 'Vui lòng nhập tin nhắn', 
-                minLength: { value: 10, message: 'Tin nhắn phải có ít nhất 10 ký tự' } 
+              {...register('message', {
+                required: 'Vui lòng nhập tin nhắn',
+                minLength: { value: 10, message: 'Tin nhắn phải có ít nhất 10 ký tự' },
               })}
               rows={5}
               className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent resize-none"
               placeholder="Mô tả chi tiết nhu cầu của bạn..."
             />
-            {errors.message && (
-              <p className="text-red-400 text-sm">{errors.message.message}</p>
-            )}
+            {errors.message && <p className="text-red-400 text-sm">{errors.message.message}</p>}
           </div>
 
           <div className="text-center pt-4">
@@ -251,9 +263,10 @@ export default function ContactForm() {
               className={`
                 inline-flex items-center justify-center px-8 py-4 rounded-2xl font-bold text-white text-lg
                 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl min-w-[200px]
-                ${isSubmitting 
-                  ? 'bg-slate-600 cursor-not-allowed' 
-                  : 'bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-700 hover:from-cyan-400 hover:via-blue-500 hover:to-purple-600 shadow-xl'
+                ${
+                  isSubmitting
+                    ? 'bg-slate-600 cursor-not-allowed'
+                    : 'bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-700 hover:from-cyan-400 hover:via-blue-500 hover:to-purple-600 shadow-xl'
                 }
               `}
             >
@@ -271,7 +284,11 @@ export default function ContactForm() {
           <div className="text-center text-sm text-slate-400 space-y-2">
             <p className="flex items-center justify-center space-x-2">
               <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                <path
+                  fillRule="evenodd"
+                  d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clipRule="evenodd"
+                />
               </svg>
               <span>Thông tin của bạn được bảo mật tuyệt đối</span>
             </p>

@@ -1,7 +1,7 @@
-import { format } from "date-fns";
-import Image from "next/image";
-import Link from "next/link";
-import React from "react";
+import { format } from 'date-fns';
+import Image from 'next/image';
+import Link from 'next/link';
+import React from 'react';
 
 const BlogLayoutTwo = ({ blog }) => {
   return (
@@ -12,9 +12,9 @@ const BlogLayoutTwo = ({ blog }) => {
       >
         {/* Glowing effect for image */}
         <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-cyan-400/30 to-blue-500/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-md -z-10" />
-        
+
         <Image
-          src={blog.image.filePath.replace("../public", "")}
+          src={blog.image.filePath.replace('../public', '')}
           placeholder="blur"
           blurDataURL={blog.image.blurhashDataUrl}
           alt={blog.title}
@@ -29,7 +29,7 @@ const BlogLayoutTwo = ({ blog }) => {
         <span className="inline-block w-full uppercase text-cyan-600 dark:text-cyan-400 font-semibold text-xs sm:text-sm group-hover:text-cyan-500 dark:group-hover:text-cyan-300 transition-colors duration-300">
           {blog.tags[0]}
         </span>
-        
+
         <Link href={blog.url} className="inline-block my-1 w-full">
           <h2 className="font-semibold capitalize text-base sm:text-lg group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
             <span className="bg-gradient-to-r from-cyan-400/30 to-blue-500/30 bg-[length:0px_3px] group-hover:bg-[length:100%_3px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500">
@@ -39,7 +39,7 @@ const BlogLayoutTwo = ({ blog }) => {
         </Link>
 
         <span className="inline-block w-full capitalize text-gray-600 dark:text-gray-400 font-medium text-xs sm:text-base group-hover:text-gray-800 dark:group-hover:text-gray-200 transition-colors duration-300">
-          {format(new Date(blog.publishedAt), "MMMM dd, yyyy")}
+          {format(new Date(blog.publishedAt), 'MMMM dd, yyyy')}
         </span>
       </div>
     </div>

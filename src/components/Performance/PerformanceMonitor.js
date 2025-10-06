@@ -11,7 +11,7 @@ const PerformanceMonitor = () => {
     }
 
     // Core Web Vitals tracking
-    const trackWebVital = (metric) => {
+    const trackWebVital = metric => {
       // Send to analytics (Google Analytics 4)
       if (window.gtag) {
         window.gtag('event', metric.name, {
@@ -29,16 +29,18 @@ const PerformanceMonitor = () => {
     };
 
     // Import web-vitals dynamically
-    import('web-vitals').then(({ onCLS, onFID, onFCP, onLCP, onTTFB }) => {
-      onCLS(trackWebVital);
-      onFID(trackWebVital);
-      onFCP(trackWebVital);
-      onLCP(trackWebVital);
-      onTTFB(trackWebVital);
-    }).catch(() => {
-      // web-vitals not available, fallback to basic performance monitoring
-      console.log('📊 Basic performance monitoring active');
-    });
+    import('web-vitals')
+      .then(({ onCLS, onFID, onFCP, onLCP, onTTFB }) => {
+        onCLS(trackWebVital);
+        onFID(trackWebVital);
+        onFCP(trackWebVital);
+        onLCP(trackWebVital);
+        onTTFB(trackWebVital);
+      })
+      .catch(() => {
+        // web-vitals not available, fallback to basic performance monitoring
+        console.log('📊 Basic performance monitoring active');
+      });
 
     // Track page load performance
     const trackPagePerformance = () => {
@@ -55,8 +57,8 @@ const PerformanceMonitor = () => {
             custom_map: {
               load_time: Math.round(loadTime),
               dom_ready: Math.round(domReady),
-              first_paint: Math.round(firstPaint)
-            }
+              first_paint: Math.round(firstPaint),
+            },
           });
         }
 
@@ -64,7 +66,7 @@ const PerformanceMonitor = () => {
         console.log('🚀 Page Performance:', {
           loadTime: `${Math.round(loadTime)}ms`,
           domReady: `${Math.round(domReady)}ms`,
-          firstPaint: `${Math.round(firstPaint)}ms`
+          firstPaint: `${Math.round(firstPaint)}ms`,
         });
       }
     };
@@ -77,14 +79,14 @@ const PerformanceMonitor = () => {
     }
 
     // Track navigation performance (for SPA navigations)
-    const trackNavigation = (entries) => {
-      entries.forEach((entry) => {
+    const trackNavigation = entries => {
+      entries.forEach(entry => {
         if (entry.entryType === 'navigation') {
           const navEntry = entry;
           console.log('🧭 Navigation Performance:', {
             domContentLoaded: `${Math.round(navEntry.domContentLoadedEventEnd)}ms`,
             loadComplete: `${Math.round(navEntry.loadEventEnd)}ms`,
-            firstContentfulPaint: `${Math.round(navEntry.domContentLoadedEventStart)}ms`
+            firstContentfulPaint: `${Math.round(navEntry.domContentLoadedEventStart)}ms`,
           });
         }
       });
@@ -95,7 +97,7 @@ const PerformanceMonitor = () => {
       try {
         const observer = new PerformanceObserver(trackNavigation);
         observer.observe({ entryTypes: ['navigation'] });
-        
+
         // Cleanup observer
         return () => observer.disconnect();
       } catch (error) {
@@ -107,16 +109,19 @@ const PerformanceMonitor = () => {
     const trackResourcePerformance = () => {
       if ('performance' in window) {
         const resources = performance.getEntriesByType('resource');
-        
+
         // Find slow resources (>1s)
         const slowResources = resources.filter(resource => resource.duration > 1000);
-        
+
         if (slowResources.length > 0) {
-          console.warn('🐌 Slow Resources:', slowResources.map(r => ({
-            name: r.name.split('/').pop(),
-            duration: `${Math.round(r.duration)}ms`,
-            size: r.transferSize ? `${Math.round(r.transferSize/1024)}KB` : 'N/A'
-          })));
+          console.warn(
+            '🐌 Slow Resources:',
+            slowResources.map(r => ({
+              name: r.name.split('/').pop(),
+              duration: `${Math.round(r.duration)}ms`,
+              size: r.transferSize ? `${Math.round(r.transferSize / 1024)}KB` : 'N/A',
+            }))
+          );
 
           // Send slow resources to analytics
           if (window.gtag) {
@@ -124,7 +129,7 @@ const PerformanceMonitor = () => {
               window.gtag('event', 'slow_resource', {
                 event_category: 'Performance',
                 event_label: resource.name,
-                value: Math.round(resource.duration)
+                value: Math.round(resource.duration),
               });
             });
           }
@@ -134,7 +139,6 @@ const PerformanceMonitor = () => {
 
     // Track resource performance after 2 seconds
     setTimeout(trackResourcePerformance, 2000);
-
   }, []);
 
   return null; // This component doesn't render anything

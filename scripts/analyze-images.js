@@ -11,11 +11,11 @@ const images = [];
 
 function analyzeImages(dir) {
   const files = fs.readdirSync(dir);
-  
+
   files.forEach(file => {
     const filePath = path.join(dir, file);
     const stat = fs.statSync(filePath);
-    
+
     if (stat.isFile()) {
       const ext = path.extname(file).toLowerCase();
       if (imageExtensions.includes(ext)) {
@@ -24,7 +24,7 @@ function analyzeImages(dir) {
           name: file,
           path: filePath,
           sizeKB: sizeKB,
-          sizeMB: (sizeKB / 1024).toFixed(2)
+          sizeMB: (sizeKB / 1024).toFixed(2),
         });
       }
     }
@@ -33,10 +33,10 @@ function analyzeImages(dir) {
 
 try {
   analyzeImages(blogsDir);
-  
+
   // Sort by size (largest first)
   images.sort((a, b) => b.sizeKB - a.sizeKB);
-  
+
   console.log('🔍 TOP 10 LARGEST IMAGES:');
   console.log('=============================================');
   images.slice(0, 10).forEach((img, index) => {
@@ -45,31 +45,32 @@ try {
     console.log(`   Size: ${img.sizeKB}KB (${img.sizeMB}MB)`);
     console.log('');
   });
-  
+
   // Calculate total size
   const totalSizeKB = images.reduce((sum, img) => sum + img.sizeKB, 0);
   const totalSizeMB = (totalSizeKB / 1024).toFixed(2);
-  
+
   console.log(`📊 SUMMARY:`);
   console.log(`Total images: ${images.length}`);
   console.log(`Total size: ${totalSizeKB}KB (${totalSizeMB}MB)`);
   console.log(`Average size: ${Math.round(totalSizeKB / images.length)}KB`);
-  
+
   // Find images > 300KB (need compression)
   const largeImages = images.filter(img => img.sizeKB > 300);
   console.log(`🔴 Images > 300KB: ${largeImages.length}`);
-  
+
   if (largeImages.length > 0) {
     console.log('\n🚨 RECOMMENDED FOR COMPRESSION:');
     largeImages.forEach(img => {
       console.log(`- ${img.name} (${img.sizeKB}KB)`);
     });
-    
+
     // Calculate potential savings (assuming 60% compression)
     const potentialSavings = largeImages.reduce((sum, img) => sum + img.sizeKB * 0.6, 0);
-    console.log(`\n💡 Potential savings: ~${Math.round(potentialSavings)}KB (${(potentialSavings/1024).toFixed(2)}MB)`);
+    console.log(
+      `\n💡 Potential savings: ~${Math.round(potentialSavings)}KB (${(potentialSavings / 1024).toFixed(2)}MB)`
+    );
   }
-  
 } catch (error) {
   console.error('❌ Error analyzing images:', error.message);
 }

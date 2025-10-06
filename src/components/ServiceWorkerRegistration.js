@@ -4,8 +4,8 @@ import { useEffect } from 'react';
 export default function ServiceWorkerRegistration() {
   useEffect(() => {
     if (
-      typeof window !== 'undefined' && 
-      'serviceWorker' in navigator && 
+      typeof window !== 'undefined' &&
+      'serviceWorker' in navigator &&
       process.env.NODE_ENV === 'production'
     ) {
       window.addEventListener('load', async () => {
@@ -29,7 +29,6 @@ export default function ServiceWorkerRegistration() {
               }
             });
           });
-
         } catch (error) {
           console.log('SW registration failed: ', error);
         }

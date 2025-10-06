@@ -54,7 +54,7 @@ Open [http://localhost:3000](http://localhost:3000)
 
 ## � Environment Variables
 
-```bash
+````bash
 # .env.local
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
@@ -70,12 +70,13 @@ npm run dev              # Development
 npm run build            # Build
 npm start                # Production
 npm run lint             # Lint
-```
+````
 
 ## Deployment
 
 ### Vercel (Recommended)
-```
+
+````
 
 ---
 
@@ -84,23 +85,44 @@ npm run lint             # Lint
 ```bash
 # Development
 npm run dev              # Start dev server
+npm run dev:windows      # Start with Turbo (Windows)
 npm run build            # Production build
 npm run start            # Start production server
+
+# Code Quality
 npm run lint             # Run ESLint
+npm run lint:fix         # Auto-fix ESLint issues
+npm run format           # Format code with Prettier
+npm run format:check     # Check code formatting
 
 # Utilities
 npm run analyze          # Bundle size analysis
 npm run generate-robots  # Generate robots.txt
-```
+````
+
+---
+
+## 🔒 Security Features
+
+- ✅ **Security Headers**: HSTS, CSP, X-Frame-Options
+- ✅ **Rate Limiting**: API protection (3-10 req/min)
+- ✅ **Input Validation**: Zod schemas
+- ✅ **XSS Protection**: Input sanitization
+- ✅ **Git Hooks**: Pre-commit linting
+- ✅ **Conventional Commits**: Enforced commit format
+
+📖 See [SECURITY.md](./SECURITY.md) for details
 
 ---
 
 ## 🚀 Deployment
 
 **Auto-deploy on push to `master`:**
+
 - GitHub Actions → Build → Deploy to Vercel
 
 **Manual deploy:**
+
 ```bash
 npm install -g vercel
 vercel --prod

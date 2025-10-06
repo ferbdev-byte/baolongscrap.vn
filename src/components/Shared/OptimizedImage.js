@@ -6,16 +6,16 @@ import { useState } from 'react';
  * Optimized Image component with lazy loading, blur placeholder, and error handling
  * Giữ nguyên thiết kế, chỉ tối ưu performance
  */
-const OptimizedImage = ({ 
-  src, 
-  alt, 
-  width, 
-  height, 
-  className = '', 
+const OptimizedImage = ({
+  src,
+  alt,
+  width,
+  height,
+  className = '',
   priority = false,
   fill = false,
   sizes,
-  ...props 
+  ...props
 }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -24,19 +24,19 @@ const OptimizedImage = ({
   const createBlurDataURL = (w, h) => {
     const canvas = typeof window !== 'undefined' ? document.createElement('canvas') : null;
     if (!canvas) return '';
-    
+
     canvas.width = w || 10;
     canvas.height = h || 10;
     const ctx = canvas.getContext('2d');
-    
+
     // Gradient xám nhạt để tạo blur effect
     const gradient = ctx.createLinearGradient(0, 0, w || 10, h || 10);
     gradient.addColorStop(0, '#f3f4f6');
     gradient.addColorStop(1, '#e5e7eb');
-    
+
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, w || 10, h || 10);
-    
+
     return canvas.toDataURL();
   };
 
@@ -52,7 +52,7 @@ const OptimizedImage = ({
   // Nếu có lỗi, hiển thị placeholder
   if (error) {
     return (
-      <div 
+      <div
         className={`bg-gray-200 dark:bg-gray-700 flex items-center justify-center ${className}`}
         style={{ width: width || 'auto', height: height || 'auto' }}
       >
@@ -85,14 +85,7 @@ const OptimizedImage = ({
   }
 
   if (width && height) {
-    return (
-      <Image
-        {...imageProps}
-        width={width}
-        height={height}
-        sizes={sizes}
-      />
-    );
+    return <Image {...imageProps} width={width} height={height} sizes={sizes} />;
   }
 
   // Fallback cho trường hợp không có width/height

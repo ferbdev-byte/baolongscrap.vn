@@ -1,5 +1,5 @@
-'use client'
-import Script from 'next/script'
+'use client';
+import Script from 'next/script';
 
 const GoogleAnalytics = ({ GA_MEASUREMENT_ID }) => {
   return (
@@ -25,7 +25,7 @@ const GoogleAnalytics = ({ GA_MEASUREMENT_ID }) => {
         }}
       />
     </>
-  )
-}
+  );
+};
 
-export default GoogleAnalytics
+export default GoogleAnalytics;

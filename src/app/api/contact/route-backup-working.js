@@ -16,17 +16,14 @@ export async function POST(request) {
     // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-      return NextResponse.json(
-        { error: 'Email không hợp lệ' },
-        { status: 400 }
-      );
+      return NextResponse.json({ error: 'Email không hợp lệ' }, { status: 400 });
     }
 
     // Here you would typically:
     // 1. Save to database
     // 2. Send email notification
     // 3. Integrate with CRM
-    
+
     // For now, we'll just log the data and return success
     console.log('Contact Form Submission:', {
       name,
@@ -34,7 +31,7 @@ export async function POST(request) {
       phone,
       service,
       message,
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     });
 
     // Simulate processing time
@@ -48,13 +45,12 @@ export async function POST(request) {
     // etc.
 
     return NextResponse.json(
-      { 
-        success: true, 
-        message: 'Cảm ơn bạn! Chúng tôi sẽ liên hệ lại trong thời gian sớm nhất.' 
+      {
+        success: true,
+        message: 'Cảm ơn bạn! Chúng tôi sẽ liên hệ lại trong thời gian sớm nhất.',
       },
       { status: 200 }
     );
-
   } catch (error) {
     console.error('Contact form error:', error);
     return NextResponse.json(

@@ -1,11 +1,6 @@
 import React from 'react';
 
-const SkeletonLoader = ({ 
-  lines = 3, 
-  avatar = false, 
-  className = '',
-  height = 'h-4'
-}) => {
+const SkeletonLoader = ({ lines = 3, avatar = false, className = '', height = 'h-4' }) => {
   return (
     <div className={`animate-pulse ${className}`}>
       {avatar && (
@@ -17,14 +12,14 @@ const SkeletonLoader = ({
           </div>
         </div>
       )}
-      
+
       <div className="space-y-3">
         {Array.from({ length: lines }).map((_, index) => (
-          <div 
+          <div
             key={index}
             className={`bg-gray-300 rounded ${height}`}
-            style={{ 
-              width: index === lines - 1 ? '75%' : '100%' 
+            style={{
+              width: index === lines - 1 ? '75%' : '100%',
             }}
           ></div>
         ))}

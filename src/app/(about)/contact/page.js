@@ -1,8 +1,8 @@
-import ContactForm from "@/src/components/ContactForm";
+import ContactForm from '@/src/components/ContactForm';
 
 export const metadata = {
-  title: "Liên Hệ - Bảo Long Scrap",
-  description: "Liên hệ với Bảo Long Scrap để được tư vấn dịch vụ tiêu hủy tài liệu chuyên nghiệp.",
+  title: 'Liên Hệ - Bảo Long Scrap',
+  description: 'Liên hệ với Bảo Long Scrap để được tư vấn dịch vụ tiêu hủy tài liệu chuyên nghiệp.',
 };
 
 export default function Contact() {
@@ -12,15 +12,9 @@ export default function Contact() {
         <div className="max-w-4xl mx-auto">
           {/* Header */}
           <div className="text-center mb-16">
-            <h1 className="text-5xl font-bold text-white mb-4">
-              Liên Hệ
-            </h1>
-            <h2 className="text-2xl font-semibold text-cyan-400 mb-6">
-              Bảo Long Scrap
-            </h2>
-            <p className="text-slate-300 text-lg">
-              Chúng tôi sẽ phản hồi trong vòng 24 giờ
-            </p>
+            <h1 className="text-5xl font-bold text-white mb-4">Liên Hệ</h1>
+            <h2 className="text-2xl font-semibold text-cyan-400 mb-6">Bảo Long Scrap</h2>
+            <p className="text-slate-300 text-lg">Chúng tôi sẽ phản hồi trong vòng 24 giờ</p>
           </div>
 
           {/* Contact Form - Thay thế bằng component có chức năng */}
@@ -47,7 +41,9 @@ export default function Contact() {
             <div className="bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 p-6 text-center">
               <div className="text-4xl mb-4">📍</div>
               <h3 className="text-white font-bold mb-2">Địa chỉ</h3>
-              <p className="text-cyan-300 font-semibold mb-1">A17-36A đường số 02, khu Nam An Hòa</p>
+              <p className="text-cyan-300 font-semibold mb-1">
+                A17-36A đường số 02, khu Nam An Hòa
+              </p>
               <p className="text-slate-400 text-sm">phường Rạch Giá, tỉnh An Giang</p>
             </div>
 
