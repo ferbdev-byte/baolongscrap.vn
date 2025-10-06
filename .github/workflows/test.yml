@@ -34,6 +34,24 @@ jobs:
       - name: 🔍 Run ESLint
         run: npm run lint || true
 
+      - name: 🔍 Check Environment Variables
+        run: |
+          echo "Checking environment variables..."
+          if [ -z "$NEXT_PUBLIC_SUPABASE_URL" ]; then
+            echo "❌ NEXT_PUBLIC_SUPABASE_URL is not set"
+            echo "ℹ️  Please add GitHub Secrets. See docs/VERCEL_DEPLOYMENT_FIX.md"
+            exit 1
+          fi
+          if [ -z "$NEXT_PUBLIC_SUPABASE_ANON_KEY" ]; then
+            echo "❌ NEXT_PUBLIC_SUPABASE_ANON_KEY is not set"
+            echo "ℹ️  Please add GitHub Secrets. See docs/VERCEL_DEPLOYMENT_FIX.md"
+            exit 1
+          fi
+          echo "✅ Environment variables are set"
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+
       - name: 🏗️ Test Build
         run: npm run build
         env:
