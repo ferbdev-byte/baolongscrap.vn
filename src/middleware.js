@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { createServerClient } from '@supabase/ssr';
 
 // Simple in-memory rate limiter
 const rateLimit = new Map();
@@ -9,12 +10,88 @@ const MAX_REQUESTS_PER_WINDOW = 10; // max requests per window
 const CONTACT_FORM_MAX_REQUESTS = 3; // stricter for contact form
 
 /**
- * Rate limiting middleware to prevent API abuse
+ * Combined middleware for rate limiting AND admin protection
  * @param {Request} request
  * @returns {NextResponse}
  */
-export function middleware(request) {
+export async function middleware(request) {
   const { pathname } = request.nextUrl;
+
+  // Admin route protection
+  if (pathname.startsWith('/admin')) {
+    let response = NextResponse.next({
+      request: {
+        headers: request.headers,
+      },
+    });
+
+    const supabase = createServerClient(
+      process.env.NEXT_PUBLIC_SUPABASE_URL,
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+      {
+        cookies: {
+          get(name) {
+            return request.cookies.get(name)?.value;
+          },
+          set(name, value, options) {
+            request.cookies.set({
+              name,
+              value,
+              ...options,
+            });
+            response = NextResponse.next({
+              request: {
+                headers: request.headers,
+              },
+            });
+            response.cookies.set({
+              name,
+              value,
+              ...options,
+            });
+          },
+          remove(name, options) {
+            request.cookies.set({
+              name,
+              value: '',
+              ...options,
+            });
+            response = NextResponse.next({
+              request: {
+                headers: request.headers,
+              },
+            });
+            response.cookies.set({
+              name,
+              value: '',
+              ...options,
+            });
+          },
+        },
+      }
+    );
+
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+
+    // If not authenticated and not on login page, redirect to login
+    if (!session && pathname !== '/admin/login') {
+      const redirectUrl = request.nextUrl.clone();
+      redirectUrl.pathname = '/admin/login';
+      redirectUrl.searchParams.set('redirectTo', pathname);
+      return NextResponse.redirect(redirectUrl);
+    }
+
+    // If authenticated and on login page, redirect to dashboard
+    if (session && pathname === '/admin/login') {
+      const redirectUrl = request.nextUrl.clone();
+      redirectUrl.pathname = '/admin';
+      return NextResponse.redirect(redirectUrl);
+    }
+
+    return response;
+  }
 
   // Apply rate limiting only to API routes
   if (pathname.startsWith('/api/')) {
@@ -130,5 +207,5 @@ setInterval(
 );
 
 export const config = {
-  matcher: ['/api/:path*', '/((?!_next/static|_next/image|favicon.ico).*)'],
+  matcher: ['/api/:path*', '/admin/:path*', '/((?!_next/static|_next/image|favicon.ico).*)'],
 };

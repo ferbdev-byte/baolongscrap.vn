@@ -68,7 +68,36 @@ export default function ContactForm() {
     };
 
     try {
+      // Send email via EmailJS
       await emailjs.send(serviceId, templateId, templateParams);
+
+      // Save to database via API
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            name: data.name,
+            email: data.email,
+            phone: data.phone,
+            company: data.company,
+            service: data.service,
+            message: data.message,
+          }),
+        });
+
+        if (response.ok) {
+          console.log('✅ Contact saved to database');
+        } else {
+          console.error('⚠️ Failed to save to database');
+        }
+      } catch (dbError) {
+        console.error('⚠️ Database save error:', dbError);
+        // Don't fail the form submission if database save fails
+      }
+
       setSubmitStatus('success');
       reset();
     } catch {

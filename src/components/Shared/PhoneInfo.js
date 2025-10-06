@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { trackPhoneClick, trackEmailClick, trackButtonClick } from '@/src/lib/analytics.ts';
 
 const PhoneInfo = () => {
@@ -9,8 +9,22 @@ const PhoneInfo = () => {
   const [isHovered, setIsHovered] = useState(false);
   const [pulseCount, setPulseCount] = useState(0);
 
+  // Draggable state
+  const [isDragging, setIsDragging] = useState(false);
+  const [position, setPosition] = useState({
+    x: 16,
+    y: typeof window !== 'undefined' ? window.innerHeight - 80 : 600,
+  }); // bottom-4 left-4
+  const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
+  const buttonRef = useRef(null);
+
   useEffect(() => {
     setMounted(true);
+    // Set initial position (only in browser)
+    if (typeof window !== 'undefined') {
+      setPosition({ x: 16, y: window.innerHeight - 80 });
+    }
+
     // Delay animation for smooth entrance
     setTimeout(() => {
       setIsVisible(true);
@@ -21,7 +35,26 @@ const PhoneInfo = () => {
       setPulseCount(prev => prev + 1);
     }, 10000);
 
-    return () => clearInterval(pulseInterval);
+    // Handle window resize (only in browser)
+    const handleResize = () => {
+      if (typeof window !== 'undefined') {
+        setPosition(prev => ({
+          x: Math.min(prev.x, window.innerWidth - 64),
+          y: Math.min(prev.y, window.innerHeight - 64),
+        }));
+      }
+    };
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('resize', handleResize);
+    }
+
+    return () => {
+      clearInterval(pulseInterval);
+      if (typeof window !== 'undefined') {
+        window.removeEventListener('resize', handleResize);
+      }
+    };
   }, []);
 
   const toggleContactInfo = () => {
@@ -50,8 +83,48 @@ const PhoneInfo = () => {
     setIsHovered(false);
   };
 
+  // Draggable handlers
+  const handleDragStart = e => {
+    e.stopPropagation();
+    setIsDragging(true);
+    setDragOffset({
+      x: e.clientX - position.x,
+      y: e.clientY - position.y,
+    });
+  };
+
+  const handleMouseMove = e => {
+    if (!isDragging || typeof window === 'undefined') return;
+    const newX = Math.max(0, Math.min(e.clientX - dragOffset.x, window.innerWidth - 64));
+    const newY = Math.max(0, Math.min(e.clientY - dragOffset.y, window.innerHeight - 64));
+    setPosition({ x: newX, y: newY });
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+
+  useEffect(() => {
+    if (isDragging) {
+      window.addEventListener('mousemove', handleMouseMove);
+      window.addEventListener('mouseup', handleMouseUp);
+      return () => {
+        window.removeEventListener('mousemove', handleMouseMove);
+        window.removeEventListener('mouseup', handleMouseUp);
+      };
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isDragging, dragOffset]);
+
   return (
-    <div className="fixed bottom-4 left-4 z-50 hidden md:block">
+    <div
+      ref={buttonRef}
+      className="fixed z-50 hidden md:block"
+      style={{
+        left: `${position.x}px`,
+        top: `${position.y}px`,
+      }}
+    >
       {/* Contact Info Popup - Compact dark theme */}
       {showContactInfo && (
         <div className="absolute bottom-full left-0 mb-3 w-72 bg-slate-900/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-700/50 overflow-hidden transform transition-all duration-500 scale-100 animate-slideInUp">
@@ -202,14 +275,25 @@ const PhoneInfo = () => {
       )}
 
       {/* Phone Button - Clean design matching website theme */}
-      <div
-        className="relative group"
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-      >
+      <div className="relative group">
+        {/* Drag Handle - Small icon on top */}
+        <div
+          onMouseDown={handleDragStart}
+          className="absolute -top-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 cursor-move z-10"
+          title="Kéo để di chuyển"
+        >
+          <div className="bg-slate-800/90 backdrop-blur-sm text-white text-xs px-2 py-1 rounded-lg shadow-lg border border-white/10">
+            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
+            </svg>
+          </div>
+        </div>
+
         {/* Main button - Clean và professional */}
         <button
           onClick={toggleContactInfo}
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
           className={`
             relative flex items-center justify-center w-14 h-14 
             bg-gradient-to-r from-blue-500 via-purple-600 to-pink-500 
@@ -219,8 +303,12 @@ const PhoneInfo = () => {
             hover:scale-110
             ${isVisible ? 'animate-bounce' : 'translate-y-10 opacity-0'}
             ${showContactInfo ? 'scale-110' : ''}
+            ${isDragging ? 'cursor-grabbing scale-105' : ''}
             focus:outline-none focus:ring-4 focus:ring-blue-500/30
           `}
+          style={{
+            cursor: isDragging ? 'grabbing' : 'pointer',
+          }}
         >
           {/* Icon - Simple và clean */}
           <svg

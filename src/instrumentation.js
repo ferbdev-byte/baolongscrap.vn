@@ -5,9 +5,10 @@ export async function register() {
     await import('../sentry.server.config');
   }
 
-  if (process.env.NEXT_RUNTIME === 'edge') {
-    await import('../sentry.edge.config');
-  }
+  // Temporarily disabled edge runtime to fix instrumentation error
+  // if (process.env.NEXT_RUNTIME === 'edge') {
+  //   await import('../sentry.edge.config');
+  // }
 }
 
 export const onRequestError = Sentry.captureRequestError;
