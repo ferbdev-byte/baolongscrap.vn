@@ -1,53 +1,67 @@
-# Bao Long Scrap Website
+# 🌱 Bảo Long Scrap - Waste Management Website
 
-Professional waste management website for Kien Giang, Vietnam.
+![Next.js](https://img.shields.io/badge/Next.js-13.5.11-black?style=flat-square)
+![React](https://img.shields.io/badge/React-18.2.0-blue?style=flat-square)
+![Tailwind](https://img.shields.io/badge/Tailwind-3.3.3-38B2AC?style=flat-square)
 
-## Quick Start
+**Professional waste management services in Kiên Giang, Vietnam**
+
+🌐 **Live:** [baolongscrap.vn](https://baolongscrap.vn)
+
+---
+
+## � Quick Start
 
 ```bash
+# Clone & Install
 git clone https://github.com/cuongvongocfe/baolongscrap.vn.git
 cd baolongscrap.vn
 npm install
+
+# Setup environment
+cp .env.example .env.local
+# Add your credentials to .env.local
+
+# Run development
 npm run dev
 ```
 
-## Features
+Open [http://localhost:3000](http://localhost:3000)
 
-- 36+ blog posts (MDX format)
-- 88 static pages pre-rendered
-- Mobile-first design (85%+ performance)
-- Contact form with EmailJS
-- SEO optimized with sitemap
-- Google Analytics integration
+---
 
-## Tech Stack
+## ✨ Features
 
-- Next.js 13.5.11 (App Router)
-- React 18.2.0
-- Tailwind CSS 3.3.3
-- Contentlayer 0.3.4
-- Supabase (configured)
+- ✅ **86 static pages** (Next.js SSG)
+- ✅ **36 blog posts** (MDX + Contentlayer)
+- ✅ **Contact form** (Resend email + Supabase DB)
+- ✅ **SEO optimized** (Sitemap, Meta tags, Structured data)
+- ✅ **Mobile responsive** (PWA support)
+- ✅ **CI/CD** (GitHub Actions → Vercel)
 
-## Performance
+---
 
-- Bundle Size: 149KB
-- Mobile Score: 85-95%
-- LCP: <500ms
-- FCP: <800ms
+## 🛠️ Tech Stack
 
-## Environment Setup
+- **Framework:** Next.js 13.5.11 (App Router)
+- **UI:** React 18.2, Tailwind CSS 3.3
+- **Content:** Contentlayer (MDX)
+- **Database:** Supabase
+- **Email:** Resend
+- **Deploy:** Vercel + GitHub Actions
+
+---
+
+## � Environment Variables
 
 ```bash
-cp .env.example .env.local
-```
-
-Add these to .env.local:
-- NEXT_PUBLIC_SUPABASE_URL
-- NEXT_PUBLIC_SUPABASE_ANON_KEY
-- NEXT_PUBLIC_EMAILJS_SERVICE_ID
-- NEXT_PUBLIC_EMAILJS_TEMPLATE_ID
-- NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
-- NEXT_PUBLIC_GA_MEASUREMENT_ID
+# .env.local
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_service_key
+RESEND_API_KEY=your_resend_key
+EMAIL_FROM=sender@email.com
+EMAIL_TO=recipient@email.com
 
 ## Scripts
 
@@ -61,42 +75,81 @@ npm run lint             # Lint
 ## Deployment
 
 ### Vercel (Recommended)
-
-```bash
-npm i -g vercel
-vercel --prod
 ```
-
-## Documentation
-
-- [PROJECT-ANALYSIS.md](./PROJECT-ANALYSIS.md) - Full analysis
-- [QUICK-START.md](./QUICK-START.md) - Quick guide
-- [CLEANUP-SUMMARY.md](./CLEANUP-SUMMARY.md) - Cleanup log
-
-## About
-
-**Bao Long Scrap - Kien Giang, Vietnam**
-
-- Phone: 087.6789.252
-- Website: https://baolongscrap.vn
-- Email: info@baolongscrap.vn
-
-Services:
-- Waste collection (metal, plastic, paper)
-- Document destruction
-- Construction demolition
-- Agricultural by-products
-
-## Developer
-
-Cuong Vo Ngoc
-- GitHub: @cuongvongocfe
-- Repo: https://github.com/cuongvongocfe/baolongscrap.vn
-
-## License
-
-MIT License - see LICENSE file
 
 ---
 
-Built with Next.js, React, and Tailwind CSS
+## 📜 Available Commands
+
+```bash
+# Development
+npm run dev              # Start dev server
+npm run build            # Production build
+npm run start            # Start production server
+npm run lint             # Run ESLint
+
+# Utilities
+npm run analyze          # Bundle size analysis
+npm run generate-robots  # Generate robots.txt
+```
+
+---
+
+## 🚀 Deployment
+
+**Auto-deploy on push to `master`:**
+- GitHub Actions → Build → Deploy to Vercel
+
+**Manual deploy:**
+```bash
+npm install -g vercel
+vercel --prod
+```
+
+**Production:** [baolongscrap.vn](https://baolongscrap.vn)
+
+---
+
+## 📁 Project Structure
+
+```
+src/
+├── app/
+│   ├── api/contact/    # Contact API endpoint
+│   ├── blogs/          # Blog pages
+│   └── page.js         # Homepage
+├── components/         # React components
+├── lib/                # Supabase client
+└── utils/              # Helpers
+
+content/                # 36 MDX blog posts
+public/                 # Static assets + sitemap
+```
+
+---
+
+## � Contact
+
+**Bảo Long Scrap - Kiên Giang, Vietnam**
+
+- 🌐 Website: [baolongscrap.vn](https://baolongscrap.vn)
+- 📧 Email: baolongscrap@gmail.com
+- 📱 Phone: 087.6789.252
+
+**Services:** Document destruction, Waste recycling, Construction demolition
+
+---
+
+## � License
+
+MIT © 2025 Bảo Long Scrap
+
+---
+
+<div align="center">
+
+**⭐ Star this repo if helpful!**
+
+Built with Next.js, React & Tailwind CSS
+
+</div>
