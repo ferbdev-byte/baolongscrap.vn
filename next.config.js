@@ -104,7 +104,8 @@ const nextConfig = {
       }
       
       // Tree shaking optimization - reduce unused code
-      config.optimization.usedExports = true;
+      // Temporarily disabled usedExports to fix Windows build error
+      // config.optimization.usedExports = true;
       config.optimization.sideEffects = false;
       
       // Remove polyfills for modern browsers only

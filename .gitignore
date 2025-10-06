@@ -61,3 +61,6 @@ markdown/private/
 **/ADMIN_PANEL_DOCS.md
 **/*-PRIVATE.md
 
+
+# Sentry Config File
+.env.sentry-build-plugin

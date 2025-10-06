@@ -58,12 +58,14 @@ class ErrorBoundary extends Component {
                     <p className="text-sm text-red-800 dark:text-red-200 font-mono whitespace-pre-wrap">
                       {this.state.error && this.state.error.toString()}
                     </p>
-                    <details className="mt-2">
-                      <summary className="text-red-700 dark:text-red-300 cursor-pointer">Stack Trace</summary>
-                      <pre className="text-xs text-red-600 dark:text-red-400 mt-2 whitespace-pre-wrap">
-                        {this.state.errorInfo.componentStack}
-                      </pre>
-                    </details>
+                    {this.state.errorInfo && (
+                      <details className="mt-2">
+                        <summary className="text-red-700 dark:text-red-300 cursor-pointer">Stack Trace</summary>
+                        <pre className="text-xs text-red-600 dark:text-red-400 mt-2 whitespace-pre-wrap">
+                          {this.state.errorInfo.componentStack}
+                        </pre>
+                      </details>
+                    )}
                   </div>
                 </details>
               )}
