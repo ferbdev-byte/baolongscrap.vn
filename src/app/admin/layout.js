@@ -16,6 +16,8 @@ import {
   User,
   Shield,
   Bell,
+  MessageCircle,
+  TrendingUp,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -29,6 +31,45 @@ export default function AdminLayout({ children }) {
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [pendingCommentsCount, setPendingCommentsCount] = useState(0);
+
+  // Fetch pending comments count
+  useEffect(() => {
+    const fetchPendingComments = async () => {
+      try {
+        const { count, error } = await supabase
+          .from('blog_comments')
+          .select('*', { count: 'exact', head: true })
+          .eq('is_approved', false);
+
+        if (!error) {
+          setPendingCommentsCount(count || 0);
+        }
+      } catch (error) {
+        console.error('Error fetching pending comments:', error);
+      }
+    };
+
+    // Initial fetch
+    fetchPendingComments();
+
+    // Listen for custom events from comments page (instant update)
+    const handleCommentEvent = () => {
+      fetchPendingComments();
+    };
+
+    window.addEventListener('comment-approved', handleCommentEvent);
+    window.addEventListener('comment-rejected', handleCommentEvent);
+    window.addEventListener('comment-deleted', handleCommentEvent);
+    window.addEventListener('comment-submitted', handleCommentEvent); // New comment event
+
+    return () => {
+      window.removeEventListener('comment-approved', handleCommentEvent);
+      window.removeEventListener('comment-rejected', handleCommentEvent);
+      window.removeEventListener('comment-deleted', handleCommentEvent);
+      window.removeEventListener('comment-submitted', handleCommentEvent);
+    };
+  }, [supabase]);
 
   // Fetch unread messages count
   useEffect(() => {
@@ -100,6 +141,18 @@ export default function AdminLayout({ children }) {
       href: '/admin/blogs',
       icon: FileText,
       badge: null,
+    },
+    {
+      name: 'Blog Analytics',
+      href: '/admin/blogs/analytics',
+      icon: TrendingUp,
+      badge: null,
+    },
+    {
+      name: 'Blog Comments',
+      href: '/admin/blogs/comments',
+      icon: MessageCircle,
+      badge: pendingCommentsCount > 0 ? pendingCommentsCount.toString() : null,
     },
     {
       name: 'Contact Messages',

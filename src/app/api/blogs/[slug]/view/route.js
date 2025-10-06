@@ -1,0 +1,126 @@
+import { NextResponse } from 'next/server';
+import { createClient } from '@supabase/supabase-js';
+import { headers } from 'next/headers';
+
+const supabaseAdmin = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL,
+  process.env.SUPABASE_SERVICE_ROLE_KEY,
+  {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+  }
+);
+
+/**
+ * POST /api/blogs/[slug]/view
+ * Track a blog post view
+ *
+ * Body: { sessionId: string (optional) }
+ */
+export async function POST(request, { params }) {
+  try {
+    const { slug } = params;
+    const body = await request.json().catch(() => ({}));
+    const { sessionId, userId } = body;
+
+    // Get request metadata
+    const headersList = headers();
+    const ip = headersList.get('x-forwarded-for') || headersList.get('x-real-ip') || 'unknown';
+    const userAgent = headersList.get('user-agent') || 'unknown';
+    const referrer = headersList.get('referer') || 'direct';
+
+    // Check if this view should count (prevent duplicate views within 30 minutes)
+    const thirtyMinutesAgo = new Date(Date.now() - 30 * 60 * 1000).toISOString();
+
+    const { data: recentView } = await supabaseAdmin
+      .from('blog_views_log')
+      .select('id')
+      .eq('blog_slug', slug)
+      .or(`user_id.eq.${userId},session_id.eq.${sessionId}`)
+      .gte('viewed_at', thirtyMinutesAgo)
+      .limit(1)
+      .single();
+
+    // If view already exists within 30 minutes, don't count it
+    if (recentView) {
+      return NextResponse.json({
+        success: true,
+        counted: false,
+        message: 'View already counted recently',
+      });
+    }
+
+    // Log the view
+    const { error: logError } = await supabaseAdmin.from('blog_views_log').insert({
+      blog_slug: slug,
+      user_id: userId || null,
+      session_id: sessionId || null,
+      ip_address: ip,
+      user_agent: userAgent,
+      referrer: referrer,
+    });
+
+    if (logError) {
+      console.error('Error logging view:', logError);
+      throw logError;
+    }
+
+    // Get updated analytics
+    const { data: analytics } = await supabaseAdmin
+      .from('blog_analytics')
+      .select('total_views, unique_views')
+      .eq('slug', slug)
+      .single();
+
+    return NextResponse.json({
+      success: true,
+      counted: true,
+      analytics,
+    });
+  } catch (error) {
+    console.error('Error tracking view:', error);
+    return NextResponse.json(
+      {
+        success: false,
+        error: error.message || 'Failed to track view',
+      },
+      { status: 500 }
+    );
+  }
+}
+
+/**
+ * GET /api/blogs/[slug]/view
+ * Get view count for a blog post
+ */
+export async function GET(request, { params }) {
+  try {
+    const { slug } = params;
+
+    const { data, error } = await supabaseAdmin
+      .from('blog_analytics')
+      .select('total_views, unique_views')
+      .eq('slug', slug)
+      .single();
+
+    if (error && error.code !== 'PGRST116') {
+      throw error;
+    }
+
+    return NextResponse.json({
+      success: true,
+      views: data || { total_views: 0, unique_views: 0 },
+    });
+  } catch (error) {
+    console.error('Error fetching views:', error);
+    return NextResponse.json(
+      {
+        success: false,
+        error: error.message || 'Failed to fetch views',
+      },
+      { status: 500 }
+    );
+  }
+}

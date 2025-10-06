@@ -1,0 +1,22 @@
+import { allBlogs } from '.contentlayer/generated';
+import siteMetadata from '@/src/utils/siteMetaData';
+
+export default function sitemap() {
+  const blogUrls = allBlogs
+    .filter(blog => blog.isPublished)
+    .map(blog => ({
+      url: `${siteMetadata.siteUrl}/blogs/${blog._raw.flattenedPath}`,
+      lastModified: new Date(blog.updatedAt || blog.publishedAt),
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    }));
+
+  const routes = ['', '/blog', '/about', '/careers', '/ecolong'].map(route => ({
+    url: `${siteMetadata.siteUrl}${route}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: route === '' ? 1.0 : 0.7,
+  }));
+
+  return [...routes, ...blogUrls];
+}

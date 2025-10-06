@@ -5,6 +5,7 @@ import siteMetadata from '@/src/utils/siteMetaData';
 import { BlogStructuredData } from '@/src/components/SEO/StructuredData';
 import DynamicSEO from '@/src/components/SEO/DynamicSEO';
 import ScrollProgressIndicator from '@/src/components/UI/ScrollProgressIndicator';
+import CommentSection from '@/src/components/Blog/Analytics/CommentSection';
 import { allBlogs } from '.contentlayer/generated';
 import { slug } from 'github-slugger';
 import Image from 'next/image';
@@ -181,6 +182,9 @@ export default function BlogPage({ params }) {
           </div>
           <RenderMdx blog={blog} />
         </div>
+
+        {/* Comment Section */}
+        <CommentSection slug={params.slug} />
       </article>
     </>
   );

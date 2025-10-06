@@ -15,6 +15,8 @@ import {
   User,
   FileText,
   Clock,
+  BarChart3,
+  MessageCircle,
 } from 'lucide-react';
 import Link from 'next/link';
 import { allBlogs } from '.contentlayer/generated';
@@ -54,13 +56,29 @@ export default function BlogsManagementPage() {
           <h1 className="text-3xl font-bold text-white mb-2">Blog Posts</h1>
           <p className="text-slate-400">Quản lý tất cả bài viết blog</p>
         </div>
-        <Link
-          href="/admin/blogs/new"
-          className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-blue-500/50 transition-all duration-300"
-        >
-          <Plus className="w-5 h-5" />
-          Tạo bài viết mới
-        </Link>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/admin/blogs/analytics"
+            className="flex items-center gap-2 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-medium rounded-xl border border-slate-700 hover:border-slate-600 transition-all duration-300"
+          >
+            <BarChart3 className="w-4 h-4" />
+            Analytics
+          </Link>
+          <Link
+            href="/admin/blogs/comments"
+            className="flex items-center gap-2 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-medium rounded-xl border border-slate-700 hover:border-slate-600 transition-all duration-300"
+          >
+            <MessageCircle className="w-4 h-4" />
+            Comments
+          </Link>
+          <Link
+            href="/admin/blogs/new"
+            className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-blue-500/50 transition-all duration-300"
+          >
+            <Plus className="w-5 h-5" />
+            Tạo bài viết mới
+          </Link>
+        </div>
       </div>
 
       {/* Stats Cards */}

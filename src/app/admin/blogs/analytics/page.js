@@ -1,0 +1,302 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { createClient } from '@/src/lib/supabase/client';
+import {
+  Eye,
+  Heart,
+  MessageCircle,
+  TrendingUp,
+  BarChart3,
+  Calendar,
+  ArrowUp,
+  ArrowDown,
+  Loader2,
+} from 'lucide-react';
+import Link from 'next/link';
+import {
+  LineChart,
+  Line,
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+} from 'recharts';
+
+export default function BlogAnalyticsPage() {
+  const supabase = createClient();
+  const [analytics, setAnalytics] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [sortBy, setSortBy] = useState('total_views');
+  const [sortOrder, setSortOrder] = useState('desc');
+
+  useEffect(() => {
+    fetchAnalytics();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const fetchAnalytics = async () => {
+    try {
+      setLoading(true);
+      const { data, error } = await supabase
+        .from('blog_analytics')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+      setAnalytics(data || []);
+    } catch (error) {
+      console.error('Error fetching analytics:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const sortedAnalytics = [...analytics].sort((a, b) => {
+    const order = sortOrder === 'asc' ? 1 : -1;
+    return (a[sortBy] - b[sortBy]) * order;
+  });
+
+  const totalStats = analytics.reduce(
+    (acc, item) => ({
+      views: acc.views + item.total_views,
+      likes: acc.likes + item.total_likes,
+      comments: acc.comments + item.total_comments,
+    }),
+    { views: 0, likes: 0, comments: 0 }
+  );
+
+  const topPosts = sortedAnalytics.slice(0, 5);
+
+  const engagementData = sortedAnalytics.slice(0, 10).map(item => ({
+    name: item.title.substring(0, 20) + '...',
+    views: item.total_views,
+    likes: item.total_likes,
+    comments: item.total_comments,
+  }));
+
+  const COLORS = ['#3b82f6', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981'];
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-white mb-2">Blog Analytics</h1>
+          <p className="text-slate-400">Thống kê chi tiết về blog posts</p>
+        </div>
+        <Link
+          href="/admin/blogs"
+          className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-blue-500/50 transition-all duration-300"
+        >
+          Quản lý Blog
+        </Link>
+      </div>
+
+      {/* Stats Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-slate-400 mb-1">Tổng bài viết</p>
+              <p className="text-3xl font-bold text-white">{analytics.length}</p>
+            </div>
+            <div className="p-3 rounded-xl bg-blue-500/10">
+              <BarChart3 className="w-6 h-6 text-blue-400" />
+            </div>
+          </div>
+        </div>
+
+        <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-slate-400 mb-1">Tổng lượt xem</p>
+              <p className="text-3xl font-bold text-white">{totalStats.views.toLocaleString()}</p>
+            </div>
+            <div className="p-3 rounded-xl bg-green-500/10">
+              <Eye className="w-6 h-6 text-green-400" />
+            </div>
+          </div>
+        </div>
+
+        <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-slate-400 mb-1">Tổng lượt thích</p>
+              <p className="text-3xl font-bold text-white">{totalStats.likes.toLocaleString()}</p>
+            </div>
+            <div className="p-3 rounded-xl bg-pink-500/10">
+              <Heart className="w-6 h-6 text-pink-400" />
+            </div>
+          </div>
+        </div>
+
+        <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-slate-400 mb-1">Tổng bình luận</p>
+              <p className="text-3xl font-bold text-white">
+                {totalStats.comments.toLocaleString()}
+              </p>
+            </div>
+            <div className="p-3 rounded-xl bg-purple-500/10">
+              <MessageCircle className="w-6 h-6 text-purple-400" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Charts */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Bar Chart */}
+        <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+          <h3 className="text-xl font-bold text-white mb-4">Top 10 bài viết</h3>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={engagementData}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#334155" />
+              <XAxis dataKey="name" stroke="#94a3b8" />
+              <YAxis stroke="#94a3b8" />
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: '#1e293b',
+                  border: '1px solid #334155',
+                  borderRadius: '8px',
+                }}
+              />
+              <Bar dataKey="views" fill="#3b82f6" name="Lượt xem" />
+              <Bar dataKey="likes" fill="#ec4899" name="Lượt thích" />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        {/* Pie Chart */}
+        <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+          <h3 className="text-xl font-bold text-white mb-4">Top 5 posts by views</h3>
+          <ResponsiveContainer width="100%" height={300}>
+            <PieChart>
+              <Pie
+                data={topPosts.map((item, index) => ({
+                  name: item.title.substring(0, 20) + '...',
+                  value: item.total_views,
+                }))}
+                cx="50%"
+                cy="50%"
+                labelLine={false}
+                label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+                outerRadius={80}
+                fill="#8884d8"
+                dataKey="value"
+              >
+                {topPosts.map((entry, index) => (
+                  <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: '#1e293b',
+                  border: '1px solid #334155',
+                  borderRadius: '8px',
+                }}
+              />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      {/* Posts Table */}
+      <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+        <div className="flex items-center justify-between mb-6">
+          <h3 className="text-xl font-bold text-white">Tất cả bài viết</h3>
+          <div className="flex items-center gap-2">
+            <select
+              value={sortBy}
+              onChange={e => setSortBy(e.target.value)}
+              className="px-4 py-2 bg-slate-800 text-white rounded-lg border border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              <option value="total_views">Lượt xem</option>
+              <option value="total_likes">Lượt thích</option>
+              <option value="total_comments">Bình luận</option>
+            </select>
+            <button
+              onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
+              className="p-2 bg-slate-800 text-white rounded-lg border border-slate-700 hover:bg-slate-700 transition-colors"
+            >
+              {sortOrder === 'asc' ? (
+                <ArrowUp className="w-5 h-5" />
+              ) : (
+                <ArrowDown className="w-5 h-5" />
+              )}
+            </button>
+          </div>
+        </div>
+
+        {loading ? (
+          <div className="text-center py-12">
+            <Loader2 className="w-8 h-8 text-blue-400 animate-spin mx-auto" />
+            <p className="mt-4 text-slate-400">Đang tải...</p>
+          </div>
+        ) : sortedAnalytics.length === 0 ? (
+          <div className="text-center py-12">
+            <BarChart3 className="w-12 h-12 text-slate-600 mx-auto mb-3" />
+            <p className="text-slate-400">Chưa có dữ liệu analytics</p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead>
+                <tr className="border-b border-slate-700">
+                  <th className="text-left py-3 px-4 text-slate-400 font-medium">Tiêu đề</th>
+                  <th className="text-center py-3 px-4 text-slate-400 font-medium">
+                    <Eye className="w-5 h-5 inline" />
+                  </th>
+                  <th className="text-center py-3 px-4 text-slate-400 font-medium">
+                    <Heart className="w-5 h-5 inline" />
+                  </th>
+                  <th className="text-center py-3 px-4 text-slate-400 font-medium">
+                    <MessageCircle className="w-5 h-5 inline" />
+                  </th>
+                  <th className="text-center py-3 px-4 text-slate-400 font-medium">Cập nhật</th>
+                </tr>
+              </thead>
+              <tbody>
+                {sortedAnalytics.map(item => (
+                  <tr
+                    key={item.id}
+                    className="border-b border-slate-800 hover:bg-white/5 transition-colors"
+                  >
+                    <td className="py-4 px-4">
+                      <Link
+                        href={`/blogs/${item.slug}`}
+                        className="text-white hover:text-blue-400 transition-colors font-medium"
+                      >
+                        {item.title}
+                      </Link>
+                    </td>
+                    <td className="text-center py-4 px-4 text-slate-300">
+                      {item.total_views.toLocaleString()}
+                    </td>
+                    <td className="text-center py-4 px-4 text-slate-300">
+                      {item.total_likes.toLocaleString()}
+                    </td>
+                    <td className="text-center py-4 px-4 text-slate-300">
+                      {item.total_comments.toLocaleString()}
+                    </td>
+                    <td className="text-center py-4 px-4 text-slate-400 text-sm">
+                      {new Date(item.updated_at).toLocaleDateString('vi-VN')}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
