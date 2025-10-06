@@ -1,5 +1,149 @@
 # CHANGELOG - Bảo Long Scrap Website
 
+## [1.3.0] - 2025-10-07
+
+### 📘 TypeScript Integration
+
+#### ✅ Gradual TypeScript Migration
+
+Type-safe codebase với gradual migration strategy.
+
+**Packages**:
+
+- `typescript` - Type checker
+- `@types/react` - React type definitions
+- `@types/node` - Node.js type definitions
+- `@types/jest` - Jest type definitions
+
+**Features**:
+
+- ✅ Full type safety cho Analytics library
+- ✅ Environment variables typed
+- ✅ Blog/Content types defined
+- ✅ IDE autocomplete enhanced
+- ✅ Compile-time error catching
+- ✅ Self-documenting code
+
+**Migrated Files**:
+
+- `src/lib/analytics.js` → `analytics.ts` (fully typed)
+- `src/types/analytics.d.ts` - GA4 type definitions
+- `src/types/env.d.ts` - Environment variable types
+- `src/types/blog.d.ts` - Content type definitions
+
+**Configuration**:
+
+- `tsconfig.json` - TypeScript config
+- `jest.config.js` - Updated for TS support
+- `allowJs: true` - JavaScript coexistence
+
+**Benefits**:
+
+- ✅ Autocomplete for all tracking functions
+- ✅ Type checking for event parameters
+- ✅ Environment variable validation
+- ✅ Better developer experience
+
+**Documentation**: See `TYPESCRIPT_GUIDE.md` for usage guide.
+
+---
+
+## [1.2.0] - 2025-10-07
+
+### 🧪 Testing Infrastructure
+
+#### ✅ Jest + React Testing Library Setup
+
+Complete testing framework for unit and component tests.
+
+**Packages**:
+
+- `jest` - Test runner
+- `@testing-library/react` - Component testing
+- `@testing-library/jest-dom` - DOM matchers
+- `@testing-library/user-event` - User interaction
+- `@playwright/test` - E2E testing
+
+**Features**:
+
+- ✅ Unit test framework configured
+- ✅ React component testing setup
+- ✅ Analytics library tests (8/8 passing)
+- ✅ Mock setup for window, localStorage, gtag
+- ✅ Coverage reporting
+- ✅ E2E testing ready
+
+**Files Created**:
+
+- `jest.config.js` - Jest configuration
+- `jest.setup.js` - Test environment setup
+- `src/lib/__tests__/analytics.test.js` - Analytics tests
+- `TESTING_GUIDE.md` - Complete testing documentation
+
+**Test Scripts**:
+
+```bash
+npm test                  # Run unit tests
+npm run test:watch        # Watch mode
+npm run test:coverage     # Coverage report
+npm run test:e2e          # E2E tests
+npm run test:all          # All tests
+```
+
+**Test Coverage**: 8 tests passing, tracking functions fully tested
+
+**Documentation**: See `TESTING_GUIDE.md` for testing guidelines.
+
+---
+
+## [1.1.0] - 2025-10-07
+
+### 📊 Analytics & Tracking
+
+#### ✅ Google Analytics 4 (GA4) Integration
+
+Complete user behavior tracking and performance monitoring.
+
+**Package**: `@next/third-parties@latest` + `web-vitals@latest`
+
+**Features**:
+
+- ✅ Page view tracking (automatic với App Router)
+- ✅ Custom event tracking (buttons, forms, links)
+- ✅ Web Vitals monitoring (CLS, FID, LCP, FCP, TTFB)
+- ✅ Conversion tracking
+- ✅ Real-time analytics dashboard
+- ✅ GDPR/CCPA compliant cookie consent
+
+**Files Created**:
+
+- `src/lib/analytics.js` - Helper functions
+- `src/components/Analytics/PageViewTracker.js` - Auto page tracking
+- `src/components/Analytics/WebVitalsTracker.js` - Performance tracking
+- `src/components/Analytics/CookieConsent.js` - Privacy compliance
+- `ANALYTICS_GUIDE.md` - Complete documentation
+
+**Tracked Events**:
+
+- Button clicks (CTA, contact, phone, email)
+- Form submissions
+- Phone/email clicks
+- Blog post views
+- Service page views
+- External link clicks
+- Search queries
+- Conversions
+
+**Environment Variables**:
+
+```bash
+NEXT_PUBLIC_GA_MEASUREMENT_ID="G-XXXXXXXXXX"
+```
+
+**Documentation**: See `ANALYTICS_GUIDE.md` for complete setup guide.
+
+---
+
 ## [1.0.0] - 2025-10-07
 
 ### 🎉 Major Features

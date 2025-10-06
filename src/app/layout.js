@@ -2,6 +2,8 @@ import './globals.css';
 import '../styles/mobile-optimization.css';
 import { cx } from '@/src/utils';
 import { Inter, Manrope } from 'next/font/google';
+import { GoogleAnalytics } from '@next/third-parties/google';
+import AnalyticsProvider from '@/src/components/Analytics/AnalyticsProvider';
 import Header from '@/src/components/Header';
 import Footer from '../components/Footer';
 import siteMetadata from '../utils/siteMetaData';
@@ -238,6 +240,14 @@ export default function RootLayout({ children }) {
 
         {/* Lazy load all scripts for better performance */}
         <LazyScriptLoader />
+
+        {/* Google Analytics 4 - Track user behavior and performance */}
+        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
+          <>
+            <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+            <AnalyticsProvider measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
+          </>
+        )}
       </body>
     </html>
   );

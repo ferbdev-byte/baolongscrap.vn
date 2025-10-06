@@ -1,6 +1,6 @@
 'use client';
 
-import { allBlogs } from 'contentlayer/generated';
+import { allBlogs } from '.contentlayer/generated';
 import Script from 'next/script';
 import Head from 'next/head';
 import businessData from '../data/businessData.json';

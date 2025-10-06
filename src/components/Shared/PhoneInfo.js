@@ -1,5 +1,6 @@
 'use client';
 import React, { useState, useEffect } from 'react';
+import { trackPhoneClick, trackEmailClick, trackButtonClick } from '@/src/lib/analytics.ts';
 
 const PhoneInfo = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -24,7 +25,21 @@ const PhoneInfo = () => {
   }, []);
 
   const toggleContactInfo = () => {
-    setShowContactInfo(!showContactInfo);
+    const newState = !showContactInfo;
+    setShowContactInfo(newState);
+
+    // Track contact popup toggle
+    if (newState) {
+      trackButtonClick('contact_popup_open', { location: 'bottom_left' });
+    }
+  };
+
+  const handlePhoneClick = () => {
+    trackPhoneClick('+84876789252', 'contact_popup');
+  };
+
+  const handleEmailClick = () => {
+    trackEmailClick('info@baolongscrap.vn', 'contact_popup');
   };
 
   const handleMouseEnter = () => {
@@ -75,6 +90,7 @@ const PhoneInfo = () => {
             {/* Phone */}
             <a
               href="tel:+84876789252"
+              onClick={handlePhoneClick}
               className="group flex items-center space-x-3 p-3 bg-slate-800/50 hover:bg-slate-700/70 rounded-xl border border-slate-700/30 hover:border-blue-500/50 transition-all duration-300 cursor-pointer"
             >
               <div className="flex-shrink-0 w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center group-hover:bg-blue-500/30 transition-colors duration-300">
@@ -93,6 +109,7 @@ const PhoneInfo = () => {
             {/* Email */}
             <a
               href="mailto:info@baolongscrap.vn"
+              onClick={handleEmailClick}
               className="group flex items-center space-x-3 p-3 bg-slate-800/50 hover:bg-slate-700/70 rounded-xl border border-slate-700/30 hover:border-green-500/50 transition-all duration-300 cursor-pointer"
             >
               <div className="flex-shrink-0 w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center group-hover:bg-green-500/30 transition-colors duration-300">
