@@ -1,3 +1,5 @@
+'use client';
+
 import { allBlogs } from 'contentlayer/generated';
 import Script from 'next/script';
 import Head from 'next/head';
@@ -5,7 +7,7 @@ import businessData from '../data/businessData.json';
 import OptimizedImage from '../components/Shared/OptimizedImage';
 import Link from 'next/link';
 import BlogCard from '../components/Blog/BlogCard';
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useState, useEffect } from 'react';
 import LoadingSpinner from '../components/LoadingSpinner';
 import dynamic from 'next/dynamic';
 import { UltraLazySection } from '../components/UltraLazyLoading';
@@ -27,11 +29,15 @@ const StatsSection = dynamic(() => import('../components/sections/StatsSection')
 });
 
 export default function Home() {
-  // Function để random hóa mảng blogs
-  const getRandomBlogs = (blogs, count) => {
-    const shuffled = [...blogs].sort(() => 0.5 - Math.random());
-    return shuffled.slice(0, count);
-  };
+  // Initialize with first 3 blogs for SSR (stable, prevents hydration mismatch)
+  const initialBlogs = allBlogs.slice(0, 3);
+  const [randomBlogs, setRandomBlogs] = useState(initialBlogs);
+
+  // Shuffle blogs only on client-side (prevents hydration error from Math.random)
+  useEffect(() => {
+    const shuffled = [...allBlogs].sort(() => 0.5 - Math.random());
+    setRandomBlogs(shuffled.slice(0, 3));
+  }, []);
 
   const services = [
     {
@@ -607,8 +613,8 @@ export default function Home() {
             </div>
 
             <div className="grid md:grid-cols-3 gap-8">
-              {getRandomBlogs(allBlogs, 3).map((blog, index) => (
-                <BlogCard key={index} blog={blog} index={index} />
+              {randomBlogs.map((blog, index) => (
+                <BlogCard key={blog._id || index} blog={blog} index={index} />
               ))}
             </div>
 

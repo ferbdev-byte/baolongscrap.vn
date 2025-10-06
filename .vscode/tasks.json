@@ -1,0 +1,106 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "🟢 Start Dev Server (PowerShell)",
+      "type": "shell",
+      "command": "npm run dev",
+      "windows": {
+        "options": {
+          "shell": {
+            "executable": "powershell.exe",
+            "args": ["-NoProfile", "-Command"]
+          }
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": "^(.*)$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Compiling|○ Compiling",
+          "endsPattern": "✓ Ready in|✓ Compiled"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": false,
+        "echo": true,
+        "showReuseMessage": false,
+        "clear": false,
+        "group": "dev-server"
+      },
+      "runOptions": {
+        "instanceLimit": 1,
+        "reevaluateOnRerun": false
+      }
+    },
+    {
+      "label": "🛑 Stop Dev Server",
+      "type": "shell",
+      "command": "echo 'Stopping server...' && taskkill /F /IM node.exe /T",
+      "windows": {
+        "options": {
+          "shell": {
+            "executable": "powershell.exe"
+          }
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "🏗️ Build Production",
+      "type": "shell",
+      "command": "npm run build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "🧪 Test Sentry",
+      "type": "shell",
+      "command": "echo 'Opening Sentry test page...' && start http://localhost:3000/sentry-example-page",
+      "windows": {
+        "command": "Write-Host 'Opening Sentry test page...' -ForegroundColor Green; Start-Process 'http://localhost:3000/sentry-example-page'",
+        "options": {
+          "shell": {
+            "executable": "powershell.exe"
+          }
+        }
+      },
+      "presentation": {
+        "reveal": "silent"
+      }
+    },
+    {
+      "label": "🌐 Open Website",
+      "type": "shell",
+      "command": "start http://localhost:3000",
+      "windows": {
+        "command": "Start-Process 'http://localhost:3000'",
+        "options": {
+          "shell": {
+            "executable": "powershell.exe"
+          }
+        }
+      },
+      "presentation": {
+        "reveal": "silent"
+      }
+    }
+  ]
+}

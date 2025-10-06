@@ -19,7 +19,6 @@ import BackToTop from '@/src/components/UI/BackToTop';
 import { criticalCSS } from '../styles/critical';
 import DeferredResources from '../components/Performance/DeferredResources';
 import { criticalStyles } from '../utils/criticalCSS';
-import ErrorBoundary from '@/src/components/ErrorBoundary';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -133,7 +132,7 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
 
         {/* Aggressive preloading for critical resources */}
-        <link rel="preload" href="/logo.png" as="image" type="image/png" fetchpriority="high" />
+        <link rel="preload" href="/logo.png" as="image" type="image/png" fetchPriority="high" />
         <link rel="preload" href="/_next/static/chunks/webpack.js" as="script" />
         <link rel="modulepreload" href="/_next/static/chunks/main-app.js" />
 
@@ -166,7 +165,7 @@ export default function RootLayout({ children }) {
           rel="preload"
           href="/styles/critical-mobile.css"
           as="style"
-          onload="this.onload=null;this.rel='stylesheet'"
+          onLoad="this.onload=null;this.rel='stylesheet'"
         />
         <noscript>
           <link rel="stylesheet" href="/styles/critical-mobile.css" />
@@ -208,39 +207,37 @@ export default function RootLayout({ children }) {
         )}
         suppressHydrationWarning={true}
       >
-        <ErrorBoundary>
-          <Suspense fallback={<LoadingSpinner />}>
-            <Header />
-          </Suspense>
+        <Suspense fallback={<LoadingSpinner />}>
+          <Header />
+        </Suspense>
 
-          <main
-            id="main-content"
-            className="flex-1 relative pt-16 sm:pt-20 md:pt-24 lg:pt-28"
-            role="main"
-            aria-label="Nội dung chính"
-          >
-            <Suspense fallback={<LoadingSpinner />}>{children}</Suspense>
-          </main>
+        <main
+          id="main-content"
+          className="flex-1 relative pt-16 sm:pt-20 md:pt-24 lg:pt-28"
+          role="main"
+          aria-label="Nội dung chính"
+        >
+          <Suspense fallback={<LoadingSpinner />}>{children}</Suspense>
+        </main>
 
-          <Suspense fallback={null}>
-            <Footer />
-          </Suspense>
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
 
-          {/* Performance Monitoring - KHÔNG ảnh hưởng UI */}
-          <PerformanceMonitor />
+        {/* Performance Monitoring - KHÔNG ảnh hưởng UI */}
+        <PerformanceMonitor />
 
-          {/* Service Worker Registration - KHÔNG ảnh hưởng UI */}
-          <ServiceWorkerRegistration />
+        {/* Service Worker Registration - KHÔNG ảnh hưởng UI */}
+        <ServiceWorkerRegistration />
 
-          {/* Deferred Resources Loading - KHÔNG ảnh hưởng UI */}
-          <DeferredResources />
+        {/* Deferred Resources Loading - KHÔNG ảnh hưởng UI */}
+        <DeferredResources />
 
-          {/* Back to Top Button - KHÔNG ảnh hưởng layout */}
-          <BackToTop />
+        {/* Back to Top Button - KHÔNG ảnh hưởng layout */}
+        <BackToTop />
 
-          {/* Lazy load all scripts for better performance */}
-          <LazyScriptLoader />
-        </ErrorBoundary>
+        {/* Lazy load all scripts for better performance */}
+        <LazyScriptLoader />
       </body>
     </html>
   );
