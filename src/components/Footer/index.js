@@ -6,7 +6,6 @@ import Script from 'next/script';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
 import 'slick-carousel/slick/slick-theme.css';
-import PhoneInfo from '../Shared/PhoneInfo';
 
 // Static assets
 import iso27001 from '../../../public/blogs/iso_27001.png';
@@ -740,8 +739,6 @@ const Footer = () => {
           </div>
         </div>
       </div>
-
-      <PhoneInfo />
 
       <style jsx>{`
         @keyframes float {
