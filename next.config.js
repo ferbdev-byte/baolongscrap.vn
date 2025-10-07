@@ -1,6 +1,4 @@
 /** @type {import('next').NextConfig} */
-// Suppress harmless ECONNRESET errors in development
-require('./server-error-handler');
 
 const { withContentlayer } = require('next-contentlayer');
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
