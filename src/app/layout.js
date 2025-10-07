@@ -3,6 +3,7 @@ import '../styles/mobile-optimization.css';
 import { cx } from '@/src/utils';
 import { Inter, Manrope } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import AnalyticsProvider from '@/src/components/Analytics/AnalyticsProvider';
 import Header from '@/src/components/Header';
 import Footer from '../components/Footer';
@@ -248,6 +249,9 @@ export default function RootLayout({ children }) {
             <AnalyticsProvider measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
           </>
         )}
+
+        {/* Vercel Speed Insights - Real User Monitoring */}
+        <SpeedInsights />
       </body>
     </html>
   );
