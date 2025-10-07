@@ -5,6 +5,7 @@ import { Inter, Manrope } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import AnalyticsProvider from '@/src/components/Analytics/AnalyticsProvider';
+import TawkToChat from '@/src/components/TawkToChat';
 import Header from '@/src/components/Header';
 import Footer from '../components/Footer';
 import siteMetadata from '../utils/siteMetaData';
@@ -252,6 +253,9 @@ export default function RootLayout({ children }) {
 
         {/* Vercel Speed Insights - Real User Monitoring */}
         <SpeedInsights />
+
+        {/* Tawk.to Live Chat Widget */}
+        <TawkToChat />
       </body>
     </html>
   );
