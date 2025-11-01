@@ -140,7 +140,8 @@ export default function RootLayout({ children }) {
         <link rel="preload" href="/_next/static/chunks/webpack.js" as="script" />
         <link rel="modulepreload" href="/_next/static/chunks/main-app.js" />
 
-        {/* Font optimization */}
+        {/* Font optimization with preconnect */}
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="preload"
           href="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2"
@@ -171,9 +172,6 @@ export default function RootLayout({ children }) {
           as="style"
           onLoad="this.onload=null;this.rel='stylesheet'"
         />
-        <noscript>
-          <link rel="stylesheet" href="/styles/critical-mobile.css" />
-        </noscript>
 
         {/* Ultra-performance critical styles injection */}
         <style dangerouslySetInnerHTML={{ __html: criticalStyles }} />

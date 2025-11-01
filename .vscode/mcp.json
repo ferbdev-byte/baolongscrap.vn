@@ -3,6 +3,13 @@
     "Sentry": {
       "url": "https://mcp.sentry.dev/mcp/baolongscrap/javascript-nextjs",
       "type": "http"
+    },
+    "Figma": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-figma"],
+      "env": {
+        "FIGMA_API_KEY": "figd_Ob_DWxq7hAmPznhhCKBseWtNCHGNUdZNtK_DSz7O"
+      }
     }
   }
 }

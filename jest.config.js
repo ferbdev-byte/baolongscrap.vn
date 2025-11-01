@@ -1,4 +1,6 @@
-const nextJest = require('next/jest');
+// Re-export from config directory for backward compatibilityconst nextJest = require('next/jest');
+
+module.exports = require('./config/jest.config.js');
 
 const createJestConfig = nextJest({
   // Provide the path to your Next.js app to load next.config.js and .env files in your test environment

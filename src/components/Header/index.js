@@ -191,7 +191,8 @@ const Header = () => {
             </Link>
           ))}
 
-          <div className="relative group">
+          {/* EcoLong menu - Temporarily hidden */}
+          {/* <div className="relative group">
             <button
               onClick={handleToggleEcolong}
               className={cx(
@@ -228,7 +229,7 @@ const Header = () => {
                 </Link>
               </div>
             )}
-          </div>
+          </div> */}
         </nav>
 
         {/* Right side - Social Icons + Theme Switcher - Responsive */}
@@ -338,7 +339,8 @@ const Header = () => {
                   </li>
                 ))}
 
-                <li role="listitem">
+                {/* EcoLong menu - Temporarily hidden */}
+                {/* <li role="listitem">
                   <button
                     onClick={handleToggleEcolong}
                     onKeyDown={e => {
@@ -390,7 +392,7 @@ const Header = () => {
                       </li>
                     </ul>
                   </li>
-                )}
+                )} */}
 
                 {/* Mobile Social Links - Optimized Grid */}
                 <li role="listitem">

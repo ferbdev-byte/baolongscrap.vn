@@ -11,6 +11,7 @@ import { Suspense, lazy, useState, useEffect } from 'react';
 import LoadingSpinner from '../components/LoadingSpinner';
 import dynamic from 'next/dynamic';
 import { UltraLazySection } from '../components/UltraLazyLoading';
+import ModernHeroSection from '../components/sections/ModernHeroSection';
 
 // Ultra-lazy load non-critical sections with aggressive optimization
 const TestimonialsSection = dynamic(() => import('../components/sections/TestimonialsSection'), {
@@ -125,138 +126,8 @@ export default function Home() {
       />
 
       <main className="min-h-screen">
-        {/* Hero Section */}
-        <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
-          {/* Background Animation */}
-          <div className="absolute inset-0">
-            <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/20 rounded-full blur-3xl animate-float"></div>
-            <div className="absolute bottom-20 right-10 w-96 h-96 bg-cyan-400/20 rounded-full blur-3xl animate-float animation-delay-300"></div>
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-80 h-80 bg-emerald-400/20 rounded-full blur-3xl animate-float animation-delay-500"></div>
-          </div>
-
-          <div className="relative z-10 max-w-7xl mx-auto px-6 hero-equal-height gap-8 lg:gap-12">
-            {/* Left Content - Exactly 50% */}
-            <div className="text-center lg:text-left py-8 lg:py-12">
-              <div className="mb-6 animate-slide-up">
-                <span className="px-4 py-2 bg-gradient-to-r from-blue-100 to-cyan-100 dark:from-blue-900/30 dark:to-cyan-900/30 text-blue-600 dark:text-blue-400 rounded-full text-sm font-semibold border border-blue-300 dark:border-cyan-400 neon-glow">
-                  🏆 Uy tín #1 tại Kiên Giang
-                </span>
-              </div>
-
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight animate-slide-up delay-200">
-                <span className="text-cyan-600 dark:text-cyan-500">BẢO LONG</span>
-                <br />
-                <span className="text-lime-500 dark:text-lime-400">SCRAP</span>
-              </h1>
-
-              <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 mb-8 leading-relaxed animate-slide-up delay-400">
-                Đơn vị thu mua phế liệu và tiêu hủy tài liệu hàng đầu tại
-                <span className="font-bold text-blue-600 dark:text-blue-400 highlight-text">
-                  {' '}
-                  Kiên Giang
-                </span>
-                . Cam kết giá cao nhất, dịch vụ chuyên nghiệp.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 mb-8 animate-slide-up delay-600">
-                <Link
-                  href="/contact"
-                  className="px-8 py-4 border-2 border-blue-500 text-blue-600 dark:text-blue-400 font-bold rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-all duration-300 text-center hover:scale-105 group relative overflow-hidden animate-pulse-glow"
-                >
-                  <span className="relative z-10 flex items-center justify-center gap-2">
-                    <span className="text-xl animate-bounce">📞</span>
-                    <span>Liên Hệ Ngay</span>
-                  </span>
-                </Link>
-                <Link
-                  href="/about"
-                  className="px-8 py-4 border-2 border-blue-500 text-blue-600 dark:text-blue-400 font-bold rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-all duration-300 text-center hover:scale-105"
-                >
-                  📋 Tìm Hiểu Thêm
-                </Link>
-              </div>
-
-              {/* Quick Stats - 2x2 Grid for better height balance */}
-              <div className="grid grid-cols-2 gap-4 animate-slide-up delay-800 max-w-md mx-auto lg:mx-0">
-                {stats &&
-                  stats.map((stat, index) => (
-                    <div
-                      key={index}
-                      className={`text-center p-3 glass-effect-light dark:glass-effect-dark border border-blue-300/70 dark:border-cyan-400/50 rounded-xl hover:scale-110 transition-all duration-300 animate-fade-scale delay-${(index + 1) * 100}`}
-                    >
-                      <div className="text-xl mb-1">{stat.icon}</div>
-                      <div
-                        className="text-lg font-bold text-blue-600 dark:text-blue-400 animate-number-count"
-                        style={{ animationDelay: `${index * 0.2}s` }}
-                      >
-                        {stat.number}
-                      </div>
-                      <div className="text-xs text-slate-600 dark:text-slate-400 leading-tight">
-                        {stat.label}
-                      </div>
-                    </div>
-                  ))}
-              </div>
-            </div>
-
-            {/* Right Content - Visual - Exactly 50% */}
-            <div className="relative animate-slide-right delay-300 py-8 lg:py-12">
-              <div className="glass-effect-light dark:glass-effect-dark p-8 rounded-2xl border border-blue-300/70 dark:border-cyan-400/50">
-                <div className="text-center mb-6">
-                  <h3 className="text-2xl font-bold text-slate-800 dark:text-slate-200 mb-4 highlight-text">
-                    🚚 Dịch vụ thu gom 24/7
-                  </h3>
-                  <p className="text-slate-600 dark:text-slate-400">
-                    Liên hệ ngay để được báo giá và thu gom tận nơi
-                  </p>
-                </div>
-
-                <div className="space-y-3">
-                  <div className="flex items-center gap-4 p-3 bg-green-50 dark:bg-green-900/30 rounded-xl border border-green-300 dark:border-emerald-400 hover:scale-105 transition-all duration-300 animate-slide-left delay-500">
-                    <span className="text-lg">✅</span>
-                    <span className="font-semibold text-green-700 dark:text-green-300 text-sm">
-                      Giá cao nhất thị trường
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-4 p-3 bg-blue-50 dark:bg-blue-900/30 rounded-xl border border-blue-300 dark:border-cyan-400 hover:scale-105 transition-all duration-300 animate-slide-left delay-600">
-                    <span className="text-lg">🚛</span>
-                    <span className="font-semibold text-blue-700 dark:text-blue-300 text-sm">
-                      Thu gom tận nơi miễn phí
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-4 p-3 bg-purple-50 dark:bg-purple-900/30 rounded-xl border border-purple-300 dark:border-violet-400 hover:scale-105 transition-all duration-300 animate-slide-left delay-700">
-                    <span className="text-lg">💰</span>
-                    <span className="font-semibold text-purple-700 dark:text-purple-300 text-sm">
-                      Thanh toán ngay khi nhận hàng
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-4 p-3 bg-gradient-to-r from-orange-50 to-red-50 dark:from-orange-900/30 dark:to-red-900/30 rounded-xl border border-orange-200 dark:border-orange-800">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-lg">📞</span>
-                    <span className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                      Hotline 24/7
-                    </span>
-                  </div>
-                  <a
-                    href="tel:087.6789.252"
-                    className="text-2xl font-bold text-orange-600 dark:text-orange-300 hover:text-orange-700 dark:hover:text-orange-200 hover:underline transition-colors duration-300 hover:scale-105 transform"
-                  >
-                    087.6789.252
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Scroll Indicator */}
-          <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block">
-            <div className="w-6 h-10 border-2 border-blue-500 rounded-full flex justify-center">
-              <div className="w-1 h-3 bg-blue-500 rounded-full mt-2 animate-pulse"></div>
-            </div>
-          </div>
-        </section>
+        {/* Modern Hero Section */}
+        <ModernHeroSection />
 
         {/* Services Section */}
         <section className="py-20 px-6 bg-gradient-to-r from-slate-100/50 to-blue-100/50 dark:from-slate-900/20 dark:to-blue-900/20">
