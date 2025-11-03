@@ -118,19 +118,32 @@ export const useDebounce = (value, delay) => {
 
 /**
  * Hook for throttling function calls
+ * Fixed: Added defensive checks for undefined callback
  */
 export const useThrottle = (callback, delay) => {
   const lastCall = useRef(0);
+  const callbackRef = useRef(callback);
+
+  // Update ref when callback changes
+  useEffect(() => {
+    callbackRef.current = callback;
+  }, [callback]);
 
   return useCallback(
     (...args) => {
+      // Defensive check: ensure callback exists and is a function
+      if (typeof callbackRef.current !== 'function') {
+        console.warn('[useThrottle] Callback is not a function');
+        return;
+      }
+
       const now = Date.now();
       if (now - lastCall.current >= delay) {
         lastCall.current = now;
-        callback(...args);
+        callbackRef.current(...args);
       }
     },
-    [callback, delay]
+    [delay]
   );
 };
 

@@ -10,7 +10,7 @@
     "build": "next build",
     "generate-robots": "next-sitemap --config next-sitemap.config.js",
     "postbuild": "next-sitemap",
-    "start": "next start",
+    "start": "next start -p 3000",
     "lint": "next lint",
     "lint:fix": "next lint --fix",
     "format": "prettier --write \"**/*.{js,jsx,json,md,css}\"",

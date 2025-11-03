@@ -89,15 +89,20 @@ module.exports = {
         roll: 'roll 24s linear infinite',
         'fade-in': 'fadeIn 0.5s ease-in-out',
         'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+        'fade-in-up-delay': 'fadeInUp 0.6s ease-out 0.3s forwards',
         'fade-in-down': 'fadeInDown 0.6s ease-out forwards',
         glow: 'glow 2s ease-in-out infinite',
         'pulse-border': 'pulse-border 2s ease-in-out infinite',
-        float: 'float 3s ease-in-out infinite',
+        float: 'float 8s ease-in-out infinite',
+        'float-delay-1': 'float 8s ease-in-out 1.5s infinite',
+        'float-delay-2': 'float 8s ease-in-out 3s infinite',
+        'float-delay-3': 'float 8s ease-in-out 4.5s infinite',
         'slide-in-left': 'slideInLeft 0.8s ease-out forwards',
         'slide-in-right': 'slideInRight 0.8s ease-out forwards',
         'scale-in': 'scaleIn 0.6s ease-out forwards',
-        'spin-slow': 'spin 3s linear infinite',
+        'spin-slow': 'spin 20s linear infinite',
         'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+        'smooth-type': 'smooth-type 0.15s cubic-bezier(0.4, 0, 0.2, 1) forwards',
       },
       keyframes: {
         roll: {
@@ -112,6 +117,16 @@ module.exports = {
           to: {
             opacity: '1',
             transform: 'translateY(0)',
+          },
+        },
+        'smooth-type': {
+          '0%': {
+            opacity: '0',
+            transform: 'scale(0.8)',
+          },
+          '100%': {
+            opacity: '1',
+            transform: 'scale(1)',
           },
         },
         slideInLeft: {
@@ -189,11 +204,14 @@ module.exports = {
           },
         },
         float: {
-          '0%, 100%': {
+          '0%': {
             transform: 'translateY(0px)',
           },
           '50%': {
-            transform: 'translateY(-10px)',
+            transform: 'translateY(-20px)',
+          },
+          '100%': {
+            transform: 'translateY(0px)',
           },
         },
       },

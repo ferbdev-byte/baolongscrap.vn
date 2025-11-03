@@ -8,8 +8,8 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { cx } from '@/src/utils';
 import OptimizedImage from '../Shared/OptimizedImage';
 import Script from 'next/script';
-import { useResponsive } from '@/src/hooks/useResponsive';
-import { useThrottle, useDebounce } from '@/src/hooks/usePerformance';
+import { useResponsive } from '../../hooks/useResponsive';
+import { useThrottle, useDebounce } from '../../hooks/usePerformance';
 import BlogSearch from '../BlogSearch';
 import { KEYBOARD_KEYS, isActivationKey, generateAriaLabel } from '@/src/utils/accessibility';
 
@@ -37,25 +37,33 @@ const Header = () => {
 
   // Throttled scroll handler for better performance
   const handleScroll = useThrottle(() => {
-    setScrolled(window.scrollY > 50);
+    if (typeof window !== 'undefined') {
+      setScrolled(window.scrollY > 50);
+    }
   }, 16);
 
   // Throttled mouse tracking for performance
   const handleMouseMove = useThrottle(e => {
-    setMousePosition({
-      x: (e.clientX / window.innerWidth) * 100,
-      y: (e.clientY / window.innerHeight) * 100,
-    });
+    if (typeof window !== 'undefined' && e) {
+      setMousePosition({
+        x: (e.clientX / window.innerWidth) * 100,
+        y: (e.clientY / window.innerHeight) * 100,
+      });
+    }
   }, 32);
 
   // Scroll effect with performance optimization
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [handleScroll]);
 
   // Mouse tracking effect with performance optimization
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    
     if (false && !isMobile) {
       window.addEventListener('mousemove', handleMouseMove, { passive: true });
       return () => window.removeEventListener('mousemove', handleMouseMove);
@@ -129,7 +137,11 @@ const Header = () => {
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-cyan-600 focus:text-white focus:rounded-lg focus:shadow-lg"
-        onFocus={() => document.getElementById('main-content')?.setAttribute('tabindex', '-1')}
+        onFocus={() => {
+          if (typeof document !== 'undefined') {
+            document.getElementById('main-content')?.setAttribute('tabindex', '-1');
+          }
+        }}
       >
         Chuyển đến nội dung chính
       </a>
