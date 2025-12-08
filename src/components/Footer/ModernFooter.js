@@ -82,7 +82,7 @@ export default function ModernFooter() {
       ),
       label: 'Địa chỉ',
       value:
-        'A17-36A đường số 02, khu Nam An Hòa, phường Rạch Giá, thành phố Rạch Giá, tỉnh Kiên Giang',
+        'A17-36A đường số 02, khu Nam An Hòa, phường Rạch Giá, tỉnh An Giang',
       multiline: true,
     },
     {
