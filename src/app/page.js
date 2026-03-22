@@ -13,22 +13,6 @@ import dynamic from 'next/dynamic';
 import { UltraLazySection } from '../components/UltraLazyLoading';
 import ModernHeroSection from '../components/sections/ModernHeroSection';
 
-// Ultra-lazy load non-critical sections with aggressive optimization
-const TestimonialsSection = dynamic(() => import('../components/sections/TestimonialsSection'), {
-  loading: () => <div className="h-64 bg-gray-100 dark:bg-gray-800 animate-pulse rounded-lg" />,
-  ssr: false,
-});
-
-const PartnersSection = dynamic(() => import('../components/sections/PartnersSection'), {
-  loading: () => <div className="h-32 bg-gray-100 dark:bg-gray-800 animate-pulse rounded-lg" />,
-  ssr: false,
-});
-
-const StatsSection = dynamic(() => import('../components/sections/StatsSection'), {
-  loading: () => <div className="h-48 bg-gray-100 dark:bg-gray-800 animate-pulse rounded-lg" />,
-  ssr: false,
-});
-
 export default function Home() {
   // Initialize with first 3 blogs for SSR (stable, prevents hydration mismatch)
   const initialBlogs = allBlogs.slice(0, 3);
@@ -108,17 +92,6 @@ export default function Home() {
 
   return (
     <>
-      {/* Homepage-specific resource preloading */}
-      <Head>
-        <link rel="preload" href="/7.jpg" as="image" type="image/jpeg" />
-        <link
-          rel="preload"
-          href="/bang-bao-gia-tieu-huy-giay-tai-lieu-bao-long-scrap.jpg"
-          as="image"
-          type="image/jpeg"
-        />
-      </Head>
-
       <Script
         id="json-ld"
         type="application/ld+json"
@@ -330,10 +303,14 @@ export default function Home() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {[
-                { name: 'BỆNH VIỆN ĐA KHOA KIÊN GIANG', logo: '🏥' },
-                { name: 'MEGA MARKET', logo: '🛒' },
-                { name: 'BIA SÀI GÒN', logo: '🍺' },
-                { name: 'Y DƯỢC CỔ TRUYỀN KIÊN GIANG', logo: '💊' },
+                { name: 'BV ĐA KHOA KIÊN GIANG', logo: '/blogs/dakhoalogo.png' },
+                { name: 'MM MEGA MARKET', logo: '/blogs/logo-mm-mega-mart-compressed.png' },
+                { name: 'BIA SÀI GÒN KG', logo: '/blogs/biasaigonkiengianglogo.png' },
+                { name: 'BV Y HỌC CỔ TRUYỀN', logo: '/blogs/benhvienyhoccotruyen.png' },
+                { name: 'BV SẢN NHI KG', logo: '/blogs/sannhilogo.png' },
+                { name: 'BV HÒA BÌNH RẠCH GIÁ', logo: '/blogs/hoabinhrachgia.png' },
+                { name: 'BV UNG BƯỚU KG', logo: '/blogs/ungbuoulogo.png' },
+                { name: 'Y DƯỢC CỔ TRUYỀN KG', logo: '/blogs/yduoccotruyenkg.png' },
               ].map((partner, index) => (
                 <div
                   key={index}
@@ -343,17 +320,23 @@ export default function Home() {
                     hover:bg-slate-50 dark:hover:bg-slate-600
                     hover:scale-105 hover:shadow-xl
                     transition-all duration-300 ease-out
-                    animate-fade-scale delay-${(index + 1) * 200}
+                    animate-fade-scale delay-${((index % 4) + 1) * 200}
                     flex flex-col items-center justify-center
-                    min-h-[120px] cursor-pointer
+                    min-h-[140px] cursor-pointer
                     backdrop-blur-sm
                   `}
                 >
-                  <div className="text-4xl mb-3 group-hover:scale-105 transition-transform duration-300">
-                    {partner.logo}
+                  <div className="relative w-full h-16 mb-3 group-hover:scale-110 transition-transform duration-300 flex items-center justify-center">
+                    <OptimizedImage
+                      src={partner.logo}
+                      alt={partner.name}
+                      width={120}
+                      height={60}
+                      className="object-contain max-h-full grayscale group-hover:grayscale-0 transition-all duration-500"
+                    />
                   </div>
                   <div className="text-center">
-                    <h3 className="font-bold text-slate-800 dark:text-white text-sm leading-tight">
+                    <h3 className="font-bold text-slate-800 dark:text-white text-[11px] md:text-xs leading-tight uppercase tracking-wider">
                       {partner.name}
                     </h3>
                   </div>

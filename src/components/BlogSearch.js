@@ -1,7 +1,16 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
-import { allBlogs } from '@/.contentlayer/generated';
 import LoadingSpinner from '@/src/components/Loading/LoadingSpinner';
+
+// Defensive import: .contentlayer/generated may not exist on first run
+let allBlogs = [];
+try {
+  const contentlayer = require('@/.contentlayer/generated');
+  allBlogs = contentlayer.allBlogs || [];
+} catch {
+  // Contentlayer not generated yet — search will return empty results
+  allBlogs = [];
+}
 
 export default function BlogSearch() {
   const [isOpen, setIsOpen] = useState(false);

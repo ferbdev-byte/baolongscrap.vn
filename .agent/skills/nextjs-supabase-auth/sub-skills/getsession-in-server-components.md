@@ -1,0 +1,1 @@
+# ❌ getSession in Server Components

@@ -2,6 +2,12 @@ import { allBlogs } from '.contentlayer/generated';
 import FeaturedPosts from '../../components/Home/FeaturedPosts';
 import RecentPosts from '../../components/Home/RecentPosts';
 
+export const metadata = {
+  title: 'Tư Vấn',
+  description:
+    'Cập nhật những thông tin mới nhất về thị trường phế liệu, môi trường và các kiến thức hữu ích trong lĩnh vực tái chế và bảo vệ môi trường.',
+};
+
 export default function BlogPage() {
   return (
     <main className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">
@@ -16,8 +22,8 @@ export default function BlogPage() {
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <div className="glass-effect-light dark:glass-effect-dark p-12 rounded-3xl border border-blue-200/50 dark:border-blue-800/50">
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600 bg-clip-text text-transparent">
-                BLOG
+              <span className="bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600 bg-clip-text text-transparent uppercase tracking-wider">
+                TƯ VẤN
               </span>
             </h1>
             <h2 className="text-2xl md:text-3xl font-semibold text-slate-700 dark:text-slate-200 mb-6">

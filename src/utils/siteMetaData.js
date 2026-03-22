@@ -8,14 +8,10 @@ const siteMetadata = {
   theme: 'system', // system, dark or light
   siteUrl: 'https://baolongscrap.vn', // your website URL
   siteLogo: '/logo.png',
-  socialBanner: '/social-banner.png', // add social banner in the public folder
+  socialBanner: '/social-banner.png',
   email: 'baolongscrap.vn',
-  github: 'https://www.tiktok.com/@baolongscrap.vn',
-  twitter: 'https://zaloweb.vn/',
   facebook: 'https://facebook.com',
-  youtube: 'https://youtube.com/baolongscrap',
-  linkedin: 'https://www.facebook.com/baolongscrap',
-  dribbble: 'https://youtube.com/baolongscrap',
+  zalo: 'https://zalo.me/0876789252',
   tiktok: 'https://www.tiktok.com/@baolongscrap.vn',
   locale: 'en-US',
 };

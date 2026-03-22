@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { trackPageView } from '@/src/lib/analytics.ts';
+import { trackPageView } from '@/src/lib/analytics';
 
 // Get GA ID from environment (must be NEXT_PUBLIC_ to be available in client)
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;

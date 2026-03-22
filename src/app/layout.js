@@ -19,7 +19,6 @@ import {
 import ResourcePreloader from '@/src/components/SEO/ResourcePreloader';
 import PerformanceMonitor from '@/src/components/Performance/PerformanceMonitor';
 import ServiceWorkerRegistration from '@/src/components/ServiceWorkerRegistration';
-import BackToTop from '@/src/components/UI/BackToTop';
 import { criticalCSS } from '../styles/critical';
 import DeferredResources from '../components/Performance/DeferredResources';
 import { criticalStyles } from '../utils/criticalCSS';
@@ -136,9 +135,13 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
 
         {/* Aggressive preloading for critical resources */}
-        <link rel="preload" href="/logo.png" as="image" type="image/png" fetchPriority="high" />
-        <link rel="preload" href="/_next/static/chunks/webpack.js" as="script" />
-        <link rel="modulepreload" href="/_next/static/chunks/main-app.js" />
+        <link
+          rel="preload"
+          href="/logo-baolongscrap.png"
+          as="image"
+          type="image/png"
+          fetchPriority="high"
+        />
 
         {/* Font optimization with preconnect */}
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -234,9 +237,6 @@ export default function RootLayout({ children }) {
 
         {/* Deferred Resources Loading - KHÔNG ảnh hưởng UI */}
         <DeferredResources />
-
-        {/* Back to Top Button - KHÔNG ảnh hưởng layout */}
-        <BackToTop />
 
         {/* Lazy load all scripts for better performance */}
         <LazyScriptLoader />

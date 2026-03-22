@@ -76,43 +76,9 @@ const nextConfig = {
     if (!isServer) {
       config.optimization = {
         ...config.optimization,
-        splitChunks: {
-          chunks: 'all',
-          minSize: 20000,
-          maxSize: 244000,
-          cacheGroups: {
-            default: {
-              minChunks: 2,
-              priority: -20,
-              reuseExistingChunk: true,
-            },
-            vendor: {
-              test: /[\\/]node_modules[\\/]/,
-              name: 'vendors',
-              priority: 10,
-              chunks: 'all',
-              enforce: true,
-            },
-            react: {
-              test: /[\\/]node_modules[\\/](react|react-dom)[\\/]/,
-              name: 'react',
-              priority: 20,
-              chunks: 'all',
-            },
-            common: {
-              name: 'common',
-              minChunks: 2,
-              priority: 5,
-              reuseExistingChunk: true,
-            },
-          },
-        },
+        // Tree shaking optimization
+        sideEffects: false,
       };
-
-      // Tree shaking optimization - reduce unused code
-      // Temporarily disabled usedExports to fix Windows build error
-      // config.optimization.usedExports = true;
-      config.optimization.sideEffects = false;
 
       // Remove polyfills for modern browsers only
       config.resolve.alias = {

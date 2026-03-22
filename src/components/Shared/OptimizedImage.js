@@ -22,22 +22,30 @@ const OptimizedImage = ({
 
   // Tạo blur placeholder data URL
   const createBlurDataURL = (w, h) => {
-    const canvas = typeof window !== 'undefined' ? document.createElement('canvas') : null;
-    if (!canvas) return '';
+    // Trả về một pixel màu xám nhạt làm fallback trên server (SSR)
+    const fallback =
+      'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==';
 
-    canvas.width = w || 10;
-    canvas.height = h || 10;
-    const ctx = canvas.getContext('2d');
+    if (typeof window === 'undefined') return fallback;
 
-    // Gradient xám nhạt để tạo blur effect
-    const gradient = ctx.createLinearGradient(0, 0, w || 10, h || 10);
-    gradient.addColorStop(0, '#f3f4f6');
-    gradient.addColorStop(1, '#e5e7eb');
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = w || 10;
+      canvas.height = h || 10;
+      const ctx = canvas.getContext('2d');
 
-    ctx.fillStyle = gradient;
-    ctx.fillRect(0, 0, w || 10, h || 10);
+      // Gradient xám nhạt để tạo blur effect
+      const gradient = ctx.createLinearGradient(0, 0, w || 10, h || 10);
+      gradient.addColorStop(0, '#f3f4f6');
+      gradient.addColorStop(1, '#e5e7eb');
 
-    return canvas.toDataURL();
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, w || 10, h || 10);
+
+      return canvas.toDataURL();
+    } catch (e) {
+      return fallback;
+    }
   };
 
   const handleLoad = () => {

@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import Logo from './Logo';
-import { GithubIcon, LinkedinIcon, MoonIcon, SunIcon, TwitterIcon } from '../Icons';
+import { FacebookIcon, ZaloIcon, TiktokIcon, MoonIcon, SunIcon } from '../Icons';
 import siteMetadata from '@/src/utils/siteMetaData';
 import useThemeSwitch from '../Hooks/useThemeSwitch';
 import { useState, useEffect, useCallback, useMemo } from 'react';
@@ -14,6 +14,7 @@ import BlogSearch from '../BlogSearch';
 import { KEYBOARD_KEYS, isActivationKey, generateAriaLabel } from '@/src/utils/accessibility';
 
 const Header = () => {
+  // Navigation items updated: Giới Thiệu -> Sản Phẩm, Blog -> Tư Vấn
   const [mode, setMode] = useThemeSwitch();
   const [click, setClick] = useState(false);
   const [showEcolong, setShowEcolong] = useState(false);
@@ -55,7 +56,7 @@ const Header = () => {
   // Scroll effect with performance optimization
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [handleScroll]);
@@ -63,7 +64,7 @@ const Header = () => {
   // Mouse tracking effect with performance optimization
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    
+
     if (false && !isMobile) {
       window.addEventListener('mousemove', handleMouseMove, { passive: true });
       return () => window.removeEventListener('mousemove', handleMouseMove);
@@ -74,8 +75,8 @@ const Header = () => {
   const navigationItems = useMemo(
     () => [
       { href: '/', label: 'Trang Chủ' },
-      { href: '/about', label: 'Giới Thiệu' },
-      { href: '/blog', label: 'Blog' },
+      { href: '/#products', label: 'Sản Phẩm' },
+      { href: '/blog', label: 'Tư Vấn' },
       { href: '/contact', label: 'Liên Hệ' },
       { href: '/careers', label: 'Tuyển Dụng' },
     ],
@@ -86,34 +87,28 @@ const Header = () => {
   const socialLinks = useMemo(
     () => [
       {
-        href: siteMetadata.facebook || '#',
         icon: (
-          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-          </svg>
+          <FacebookIcon className="w-4 h-4 xl:w-[18px] xl:h-[18px] transition-transform duration-300 group-hover:scale-110" />
         ),
+        href: siteMetadata.facebook || '#',
         colors:
           'from-blue-500/20 to-blue-600/20 border-blue-400/50 text-blue-300 hover:from-blue-500/30 hover:to-blue-600/30',
         lightColors: 'bg-blue-100/20 border-blue-300/50 text-blue-600 hover:bg-blue-100/30',
       },
       {
-        href: 'https://zalo.me/0876789252',
         icon: (
-          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.568 8.16c-.169-.031-.338-.049-.51-.055-.146-.006-.294.003-.44.024-.073.01-.145.025-.216.042-.144.035-.285.082-.42.14-.27.116-.516.27-.731.458-.43.377-.739.872-.875 1.41-.068.27-.089.549-.062.822.054.546.263 1.065.595 1.483.166.209.357.395.568.553.422.315.92.525 1.44.608.26.041.525.044.788.009.525-.069 1.028-.279 1.44-.6.206-.161.39-.349.544-.562.309-.428.481-.94.494-1.464.006-.262-.024-.525-.089-.78-.13-.512-.4-.984-.781-1.336-.191-.176-.407-.32-.641-.427-.234-.107-.486-.175-.744-.201-.129-.013-.26-.016-.39-.009-.065.003-.13.01-.194.02zm-5.568 5.84c-.812 0-1.597-.32-2.17-.887-.287-.284-.512-.626-.659-1.004-.074-.189-.127-.386-.158-.587-.031-.201-.04-.405-.027-.608.026-.406.12-.804.276-1.175.312-.742.83-1.37 1.496-1.813.333-.222.701-.382 1.088-.472.194-.045.393-.068.593-.069.1-.001.2.003.3.012.2.018.396.056.586.113.38.114.734.304 1.037.558.606.508.996 1.24 1.09 1.935.047.348.025.701-.065 1.04-.18.678-.573 1.28-1.12 1.71-.274.216-.583.378-.914.478-.331.1-.679.135-1.023.103-.172-.016-.342-.048-.508-.094-.332-.092-.646-.248-.919-.459-.546-.422-.94-1.01-1.128-1.675-.094-.333-.127-.683-.095-1.025.064-.684.34-1.33.787-1.842.224-.256.49-.471.786-.635.148-.082.305-.149.467-.201.162-.052.329-.089.498-.111.169-.022.34-.029.51-.021.34.016.675.084.99.201.315.117.609.285.866.495.514.42.868.98.99 1.593.061.307.062.625.003.933-.118.616-.424 1.186-.871 1.621-.224.218-.483.395-.766.523-.283.128-.588.208-.898.237-.155.015-.312.015-.467 0z" />
-          </svg>
+          <ZaloIcon className="w-4 h-4 xl:w-[18px] xl:h-[18px] transition-transform duration-300 group-hover:scale-110" />
         ),
+        href: siteMetadata.zalo || 'https://zalo.me/0876789252',
         colors:
           'from-blue-500/20 to-cyan-500/20 border-cyan-400/50 text-cyan-300 hover:from-blue-500/30 hover:to-cyan-500/30',
         lightColors: 'bg-cyan-100/20 border-cyan-300/50 text-cyan-600 hover:bg-cyan-100/30',
       },
       {
-        href: siteMetadata.tiktok || '#',
         icon: (
-          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
-          </svg>
+          <TiktokIcon className="w-4 h-4 xl:w-[18px] xl:h-[18px] transition-transform duration-300 group-hover:scale-110" />
         ),
+        href: siteMetadata.tiktok || '#',
         colors:
           'from-pink-500/20 to-purple-500/20 border-pink-400/50 text-pink-300 hover:from-pink-500/30 hover:to-purple-500/30',
         lightColors: 'bg-pink-100/20 border-pink-300/50 text-pink-600 hover:bg-pink-100/30',
@@ -253,7 +248,7 @@ const Header = () => {
                 key={index}
                 href={social.href}
                 className={cx(
-                  'w-8 h-8 xl:w-10 xl:h-10 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 border',
+                  'w-7 h-7 xl:w-8 xl:h-8 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 border',
                   debouncedScrolled || mode === 'dark'
                     ? `bg-gradient-to-br ${social.colors}`
                     : social.lightColors
@@ -275,7 +270,7 @@ const Header = () => {
             onClick={() => setMode(mode === 'light' ? 'dark' : 'light')}
             className={cx(
               'hidden',
-              'w-8 h-8 xl:w-10 xl:h-10 ease ml-2 xl:ml-3 flex items-center justify-center rounded-full p-2 transition-all duration-300 hover:scale-110 border',
+              'w-7 h-7 xl:w-8 xl:h-8 ease ml-2 xl:ml-3 flex items-center justify-center rounded-full p-2 transition-all duration-300 hover:scale-110 border',
               debouncedScrolled || mode === 'dark'
                 ? 'bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border-cyan-400/50 text-cyan-300 hover:from-cyan-500/30 hover:to-blue-500/30'
                 : 'bg-gray-100/20 border-gray-300/50 text-gray-700 hover:bg-gray-100/30'

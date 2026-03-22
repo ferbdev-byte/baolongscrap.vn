@@ -43,7 +43,7 @@ const ModernHeroSection = () => {
               transition={{ delay: 0.5 }}
             >
               <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-4">
-                <TypingEffect 
+                <TypingEffect
                   text="Bảo Long Scrap"
                   speed={60}
                   className="block"
@@ -251,20 +251,14 @@ const ModernHeroSection = () => {
                     ></div>
 
                     {/* Sun Reflection Spot */}
-                    <motion.div
+                    <div
                       className="absolute w-24 h-24 rounded-full"
                       style={{
                         top: '25%',
                         left: '25%',
                         background:
-                          'radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.3) 30%, transparent 70%)',
-                        filter: 'blur(8px)',
+                          'radial-gradient(circle, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 40%, transparent 70%)',
                       }}
-                      animate={{
-                        scale: [1, 1.2, 1],
-                        opacity: [0.6, 0.8, 0.6],
-                      }}
-                      transition={{ duration: 3, repeat: Infinity }}
                     />
 
                     {/* Grid Lines Layer */}
@@ -301,11 +295,12 @@ const ModernHeroSection = () => {
                       </motion.div>
                     </div>
 
-                    {/* Continents Layer - More Realistic Shapes */}
+                    {/* Continents Layer - Simplified to reduce repaint cost */}
                     <motion.div
                       className="absolute inset-0"
                       animate={{ rotate: 360 }}
                       transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
+                      style={{ willChange: 'transform' }}
                     >
                       {/* North America-like */}
                       <div
@@ -313,9 +308,9 @@ const ModernHeroSection = () => {
                         style={{ top: '15%', left: '15%', width: '28%', height: '35%' }}
                       >
                         <div className="relative w-full h-full">
-                          <div className="absolute top-0 left-3 w-16 h-10 bg-emerald-800/70 rounded-tl-3xl rounded-br-2xl blur-[2px]"></div>
-                          <div className="absolute top-6 left-0 w-14 h-16 bg-emerald-700/75 rounded-bl-3xl blur-[2px]"></div>
-                          <div className="absolute top-12 right-2 w-10 h-8 bg-emerald-800/65 rounded-full blur-[2px]"></div>
+                          <div className="absolute top-0 left-3 w-16 h-10 bg-emerald-800/80 rounded-tl-3xl rounded-br-2xl"></div>
+                          <div className="absolute top-6 left-0 w-14 h-16 bg-emerald-700/80 rounded-bl-3xl"></div>
+                          <div className="absolute top-12 right-2 w-10 h-8 bg-emerald-800/80 rounded-full"></div>
                         </div>
                       </div>
 
@@ -324,8 +319,8 @@ const ModernHeroSection = () => {
                         className="absolute"
                         style={{ top: '35%', left: '22%', width: '18%', height: '30%' }}
                       >
-                        <div className="w-10 h-20 bg-emerald-700/70 rounded-t-2xl rounded-bl-3xl blur-[2px]"></div>
-                        <div className="absolute bottom-2 left-2 w-8 h-6 bg-emerald-800/60 rounded-br-2xl blur-[2px]"></div>
+                        <div className="w-10 h-20 bg-emerald-700/80 rounded-t-2xl rounded-bl-3xl"></div>
+                        <div className="absolute bottom-2 left-2 w-8 h-6 bg-emerald-800/80 rounded-br-2xl"></div>
                       </div>
 
                       {/* Africa-like */}
@@ -333,9 +328,9 @@ const ModernHeroSection = () => {
                         className="absolute"
                         style={{ top: '25%', left: '48%', width: '20%', height: '35%' }}
                       >
-                        <div className="w-14 h-10 bg-emerald-800/75 rounded-t-3xl blur-[2px]"></div>
-                        <div className="absolute top-8 left-1 w-16 h-16 bg-emerald-700/70 rounded-2xl blur-[2px]"></div>
-                        <div className="absolute bottom-0 left-3 w-10 h-8 bg-emerald-800/65 rounded-b-2xl blur-[2px]"></div>
+                        <div className="w-14 h-10 bg-emerald-800/80 rounded-t-3xl"></div>
+                        <div className="absolute top-8 left-1 w-16 h-16 bg-emerald-700/80 rounded-2xl"></div>
+                        <div className="absolute bottom-0 left-3 w-10 h-8 bg-emerald-800/80 rounded-b-2xl"></div>
                       </div>
 
                       {/* Europe-like */}
@@ -343,8 +338,8 @@ const ModernHeroSection = () => {
                         className="absolute"
                         style={{ top: '18%', left: '52%', width: '15%', height: '15%' }}
                       >
-                        <div className="w-12 h-8 bg-emerald-700/75 rounded-tr-2xl blur-[2px]"></div>
-                        <div className="absolute top-4 left-2 w-8 h-6 bg-emerald-800/70 rounded-bl-2xl blur-[2px]"></div>
+                        <div className="w-12 h-8 bg-emerald-700/80 rounded-tr-2xl"></div>
+                        <div className="absolute top-4 left-2 w-8 h-6 bg-emerald-800/80 rounded-bl-2xl"></div>
                       </div>
 
                       {/* Asia-like */}
@@ -352,9 +347,9 @@ const ModernHeroSection = () => {
                         className="absolute"
                         style={{ top: '20%', left: '65%', width: '25%', height: '30%' }}
                       >
-                        <div className="w-20 h-12 bg-emerald-800/75 rounded-t-3xl blur-[2px]"></div>
-                        <div className="absolute top-8 left-2 w-16 h-14 bg-emerald-700/70 rounded-2xl blur-[2px]"></div>
-                        <div className="absolute bottom-2 right-2 w-10 h-10 bg-emerald-800/65 rounded-full blur-[2px]"></div>
+                        <div className="w-20 h-12 bg-emerald-800/80 rounded-t-3xl"></div>
+                        <div className="absolute top-8 left-2 w-16 h-14 bg-emerald-700/80 rounded-2xl"></div>
+                        <div className="absolute bottom-2 right-2 w-10 h-10 bg-emerald-800/80 rounded-full"></div>
                       </div>
 
                       {/* Australia-like */}
@@ -362,77 +357,14 @@ const ModernHeroSection = () => {
                         className="absolute"
                         style={{ top: '60%', left: '75%', width: '15%', height: '12%' }}
                       >
-                        <div className="w-12 h-10 bg-emerald-700/70 rounded-2xl blur-[2px]"></div>
+                        <div className="w-12 h-10 bg-emerald-700/80 rounded-2xl"></div>
                       </div>
 
                       {/* Antarctica-like */}
                       <div className="absolute bottom-2 left-1/4 right-1/4 h-6">
-                        <div className="w-full h-full bg-white/40 rounded-full blur-sm"></div>
+                        <div className="w-full h-full bg-white/40 rounded-full"></div>
                       </div>
                     </motion.div>
-
-                    {/* Ocean Waves Effect */}
-                    <motion.div
-                      className="absolute inset-0"
-                      animate={{
-                        backgroundPosition: ['0% 0%', '100% 100%'],
-                      }}
-                      transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-                      style={{
-                        background:
-                          'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.03) 10px, rgba(255,255,255,0.03) 20px)',
-                        backgroundSize: '200% 200%',
-                      }}
-                    />
-
-                    {/* Cloud Layer */}
-                    <div className="absolute inset-0">
-                      {[...Array(6)].map((_, i) => (
-                        <motion.div
-                          key={`cloud-${i}`}
-                          className="absolute w-16 h-4 bg-white/15 rounded-full blur-md"
-                          style={{
-                            top: `${15 + i * 12}%`,
-                            left: `${-20 + i * 5}%`,
-                          }}
-                          animate={{
-                            x: ['0%', '400%'],
-                            opacity: [0.2, 0.4, 0.2],
-                          }}
-                          transition={{
-                            duration: 15 + i * 3,
-                            repeat: Infinity,
-                            ease: 'linear',
-                            delay: i * 2,
-                          }}
-                        />
-                      ))}
-                    </div>
-
-                    {/* City Lights on dark side */}
-                    <div className="absolute inset-0">
-                      {[...Array(20)].map((_, i) => (
-                        <motion.div
-                          key={`light-${i}`}
-                          className="absolute w-1 h-1 rounded-full"
-                          style={{
-                            top: `${20 + Math.random() * 60}%`,
-                            left: `${60 + Math.random() * 30}%`,
-                            background:
-                              'radial-gradient(circle, rgba(255,200,100,0.8) 0%, transparent 70%)',
-                            boxShadow: '0 0 3px rgba(255,200,100,0.8)',
-                          }}
-                          animate={{
-                            opacity: [0.3, 0.8, 0.3],
-                          }}
-                          transition={{
-                            duration: 1 + Math.random() * 2,
-                            repeat: Infinity,
-                            delay: Math.random() * 2,
-                          }}
-                        />
-                      ))}
-                    </div>
 
                     {/* Shimmer/Light Sweep */}
                     <motion.div
