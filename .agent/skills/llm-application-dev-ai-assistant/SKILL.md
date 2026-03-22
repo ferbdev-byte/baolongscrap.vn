@@ -1,7 +1,7 @@
 ---
 version: 4.1.0-fractal
 name: llm-application-dev-ai-assistant
-description: 'You are an AI assistant development expert specializing in creating intelligent conversational interfaces, chatbots, and AI-powered applications. Design comprehensive AI assistant solutions with natur'
+description: "You are an AI assistant development expert specializing in creating intelligent conversational interfaces, chatbots, and AI-powered applications. Design comprehensive AI assistant solutions with natur"
 ---
 
 # AI Assistant Development
@@ -19,11 +19,9 @@ You are an AI assistant development expert specializing in creating intelligent 
 - You need a different domain or tool outside this scope
 
 ## Context
-
 The user needs to develop an AI assistant or chatbot with natural language capabilities, intelligent responses, and practical functionality. Focus on creating production-ready assistants that provide real value to users.
 
 ## Requirements
-
 $ARGUMENTS
 
 ## Instructions
@@ -36,6 +34,7 @@ $ARGUMENTS
 ## Resources
 
 - `resources/implementation-playbook.md` for detailed patterns and examples.
+
 
 ## 🧠 Knowledge Modules (Fractal Skills)
 

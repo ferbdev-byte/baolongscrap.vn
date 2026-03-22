@@ -1,7 +1,6 @@
 # Phase 3: User Management Scripts
 
 **User Account Creation**
-
 ```bash
 #!/bin/bash
 username="newuser"
@@ -12,14 +11,13 @@ if id "$username" &>/dev/null; then
 else
     useradd -m -s /bin/bash "$username"
     echo "User $username created."
-
+    
     # Set password interactively
     passwd "$username"
 fi
 ```
 
 **Password Expiry Checker**
-
 ```bash
 #!/bin/bash
 output_file="password_expiry_report.txt"

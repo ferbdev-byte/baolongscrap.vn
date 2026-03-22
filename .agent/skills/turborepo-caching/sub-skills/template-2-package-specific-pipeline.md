@@ -8,11 +8,18 @@
   "pipeline": {
     "build": {
       "outputs": [".next/**", "!.next/cache/**"],
-      "env": ["NEXT_PUBLIC_API_URL", "NEXT_PUBLIC_ANALYTICS_ID"]
+      "env": [
+        "NEXT_PUBLIC_API_URL",
+        "NEXT_PUBLIC_ANALYTICS_ID"
+      ]
     },
     "test": {
       "outputs": ["coverage/**"],
-      "inputs": ["src/**", "tests/**", "jest.config.js"]
+      "inputs": [
+        "src/**",
+        "tests/**",
+        "jest.config.js"
+      ]
     }
   }
 }

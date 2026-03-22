@@ -1,20 +1,20 @@
 # Test Hypotheses
 
-- What to test
-- Expected outcome
-- Primary metric
+* What to test
+* Expected outcome
+* Primary metric
 
 ---
 
 ## 11. Common Mistakes (Flag These)
 
-- Showing popup too early
-- Generic “Subscribe” copy
-- No clear value proposition
-- Hard-to-close popups
-- Overlapping popups
-- Ignoring mobile UX
-- Treating popups as page fixes
+* Showing popup too early
+* Generic “Subscribe” copy
+* No clear value proposition
+* Hard-to-close popups
+* Overlapping popups
+* Ignoring mobile UX
+* Treating popups as page fixes
 
 ---
 
@@ -31,7 +31,7 @@
 
 ## Related Skills
 
-- **form-cro** – Optimize the form inside the popup
-- **page-cro** – Optimize the surrounding page
-- **email-sequence** – Post-conversion follow-up
-- **ab-test-setup** – Test popup variants safely
+* **form-cro** – Optimize the form inside the popup
+* **page-cro** – Optimize the surrounding page
+* **email-sequence** – Post-conversion follow-up
+* **ab-test-setup** – Test popup variants safely

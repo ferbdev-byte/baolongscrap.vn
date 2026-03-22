@@ -38,6 +38,7 @@ Patterns and tools for automating changelog generation, release notes, and versi
 
 - `resources/implementation-playbook.md` for detailed patterns, templates, and examples.
 
+
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [implementation-playbook](./sub-skills/implementation-playbook.md)

@@ -12,7 +12,6 @@ metadata:
 ---
 
 # Common RE scripting environments
-
 - IDAPython (IDA Pro scripting)
 - Ghidra scripting (Java/Python via Jython)
 - r2pipe (radare2 Python API)
@@ -22,7 +21,6 @@ metadata:
 - unicorn (CPU emulator framework)
 - angr (symbolic execution)
 - Triton (dynamic binary analysis)
-
 ```
 
 ## Use this skill when
@@ -56,4 +54,3 @@ metadata:
 ### 8. [Never Assist With](./sub-skills/never-assist-with.md)
 ### 9. [CTF Binary Challenge](./sub-skills/ctf-binary-challenge.md)
 ### 10. [Library Analysis](./sub-skills/library-analysis.md)
-```

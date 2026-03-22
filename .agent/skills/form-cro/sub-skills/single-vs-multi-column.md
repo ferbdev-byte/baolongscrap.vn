@@ -1,7 +1,7 @@
 # Single vs Multi-Column
 
-- Default to single column
-- Multi-column only for closely related fields
+* Default to single column
+* Multi-column only for closely related fields
 
 ---
 

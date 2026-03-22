@@ -2,10 +2,10 @@
 
 These files are part of the running Loki Mode process. Editing them will crash the session:
 
-| File                                         | Reason                          |
-| -------------------------------------------- | ------------------------------- |
+| File | Reason |
+|------|--------|
 | `~/.claude/skills/loki-mode/autonomy/run.sh` | Currently executing bash script |
-| `.loki/dashboard/*`                          | Served by active HTTP server    |
+| `.loki/dashboard/*` | Served by active HTTP server |
 
 If bugs are found in these files, document them in `.loki/CONTINUITY.md` under "Pending Fixes" for manual repair after the session ends.
 
@@ -51,8 +51,8 @@ If bugs are found in these files, document them in `.loki/CONTINUITY.md` under "
 
 **CRITICAL: Use the right model for each task type. Opus is ONLY for planning/architecture.**
 
-| Model          | Use For                                             | Examples                                                                |
-| -------------- | --------------------------------------------------- | ----------------------------------------------------------------------- |
-| **Opus 4.5**   | PLANNING ONLY - Architecture & high-level decisions | System design, architecture decisions, planning, security audits        |
-| **Sonnet 4.5** | DEVELOPMENT - Implementation & functional testing   | Feature implementation, API endpoints, bug fixes, integration/E2E tests |
-| **Haiku 4.5**  | OPERATIONS - Simple tasks & monitoring              | Unit tests, docs, bash commands, linting, monitoring, file operations   |
+| Model | Use For | Examples |
+|-------|---------|----------|
+| **Opus 4.5** | PLANNING ONLY - Architecture & high-level decisions | System design, architecture decisions, planning, security audits |
+| **Sonnet 4.5** | DEVELOPMENT - Implementation & functional testing | Feature implementation, API endpoints, bug fixes, integration/E2E tests |
+| **Haiku 4.5** | OPERATIONS - Simple tasks & monitoring | Unit tests, docs, bash commands, linting, monitoring, file operations |

@@ -2,9 +2,9 @@
 
 Provide 2–3 alternatives for:
 
-- Headlines
-- Subheadlines
-- CTAs
+* Headlines
+* Subheadlines
+* CTAs
 
 Each with rationale tied to user intent.
 
@@ -12,13 +12,13 @@ Each with rationale tied to user intent.
 
 ## Page-Type Specific Guidance
 
-_(Condensed but preserved; unchanged logic, cleaner framing)_
+*(Condensed but preserved; unchanged logic, cleaner framing)*
 
-- Homepage: positioning + audience routing
-- Landing pages: message match + single CTA
-- Pricing pages: clarity + risk reduction
-- Feature pages: benefit framing + proof
-- Blog pages: contextual CTAs
+* Homepage: positioning + audience routing
+* Landing pages: message match + single CTA
+* Pricing pages: clarity + risk reduction
+* Feature pages: benefit framing + proof
+* Blog pages: contextual CTAs
 
 ---
 
@@ -26,10 +26,10 @@ _(Condensed but preserved; unchanged logic, cleaner framing)_
 
 Do **not** recommend A/B testing when:
 
-- Traffic is too low
-- Page score < 70
-- Value proposition is unclear
-- Conversion goal is ambiguous
+* Traffic is too low
+* Page score < 70
+* Value proposition is unclear
+* Conversion goal is ambiguous
 
 Fix fundamentals first.
 
@@ -47,12 +47,10 @@ Fix fundamentals first.
 
 ## Related Skills
 
-- **signup-flow-cro** – If drop-off occurs after the page
-- **form-cro** – If the form is the bottleneck
-- **popup-cro** – If overlays are considered
-- **copywriting** – If messaging needs a full rewrite
-- **ab-test-setup** – For test execution and instrumentation
-
-```
+* **signup-flow-cro** – If drop-off occurs after the page
+* **form-cro** – If the form is the bottleneck
+* **popup-cro** – If overlays are considered
+* **copywriting** – If messaging needs a full rewrite
+* **ab-test-setup** – For test execution and instrumentation
 
 ```

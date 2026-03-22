@@ -8,10 +8,10 @@ python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<keyword>" --domain <dom
 
 **When to use detailed searches:**
 
-| Need                  | Domain       | Example                                 |
-| --------------------- | ------------ | --------------------------------------- |
-| More style options    | `style`      | `--domain style "glassmorphism dark"`   |
-| Chart recommendations | `chart`      | `--domain chart "real-time dashboard"`  |
-| UX best practices     | `ux`         | `--domain ux "animation accessibility"` |
-| Alternative fonts     | `typography` | `--domain typography "elegant luxury"`  |
-| Landing structure     | `landing`    | `--domain landing "hero social-proof"`  |
+| Need | Domain | Example |
+|------|--------|---------|
+| More style options | `style` | `--domain style "glassmorphism dark"` |
+| Chart recommendations | `chart` | `--domain chart "real-time dashboard"` |
+| UX best practices | `ux` | `--domain ux "animation accessibility"` |
+| Alternative fonts | `typography` | `--domain typography "elegant luxury"` |
+| Landing structure | `landing` | `--domain landing "hero social-proof"` |

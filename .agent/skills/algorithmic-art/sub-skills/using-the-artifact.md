@@ -1,7 +1,6 @@
 # USING THE ARTIFACT
 
 The HTML artifact works immediately:
-
 1. **In claude.ai**: Displayed as an interactive artifact - runs instantly
 2. **As a file**: Save and open in any browser - no server needed
 3. **Sharing**: Send the HTML file - it's completely self-contained
@@ -33,13 +32,11 @@ Each request is unique. The process involves:
 5. **Build matching UI controls** - Sliders/inputs for those parameters
 
 **The constants**:
-
 - Anthropic branding (colors, fonts, layout)
 - Seed navigation (always present)
 - Self-contained HTML artifact
 
 **Everything else is variable**:
-
 - The algorithm itself
 - The parameters
 - The UI controls
@@ -65,7 +62,6 @@ This skill includes helpful templates and documentation:
   - Embed algorithms inline in the HTML artifact (don't create separate .js files)
 
 **Critical reminder**:
-
 - The **template is the STARTING POINT**, not inspiration
 - The **algorithm is where to create** something unique
 - Don't copy the flow field example - build what the philosophy demands

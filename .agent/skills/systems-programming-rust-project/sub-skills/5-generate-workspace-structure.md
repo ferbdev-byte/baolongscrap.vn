@@ -22,7 +22,6 @@ workspace/
 ```
 
 **Cargo.toml (workspace root)**:
-
 ```toml
 [workspace]
 members = [

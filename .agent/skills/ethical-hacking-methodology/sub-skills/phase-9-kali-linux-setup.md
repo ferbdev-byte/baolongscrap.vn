@@ -3,7 +3,6 @@
 Install penetration testing platform:
 
 **Hard Disk Installation**
-
 1. Download ISO from kali.org
 2. Boot from installation media
 3. Select "Graphical Install"
@@ -14,7 +13,6 @@ Install penetration testing platform:
 8. Reboot and login
 
 **Live USB (Persistent)**
-
 ```bash
 # Create bootable USB
 dd if=kali-linux.iso of=/dev/sdb bs=512k status=progress

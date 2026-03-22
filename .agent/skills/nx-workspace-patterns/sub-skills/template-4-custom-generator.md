@@ -23,7 +23,9 @@ export default async function featureLibraryGenerator(
   options: FeatureLibraryGeneratorSchema
 ) {
   const { name, scope, directory } = options;
-  const projectDirectory = directory ? `${directory}/${name}` : `libs/${scope}/feature-${name}`;
+  const projectDirectory = directory
+    ? `${directory}/${name}`
+    : `libs/${scope}/feature-${name}`;
 
   // Generate base library
   await libraryGenerator(tree, {
@@ -41,11 +43,16 @@ export default async function featureLibraryGenerator(
   const projectConfig = readProjectConfiguration(tree, `${scope}-feature-${name}`);
   const projectNames = names(name);
 
-  generateFiles(tree, joinPathFragments(__dirname, 'files'), projectConfig.sourceRoot, {
-    ...projectNames,
-    scope,
-    tmpl: '',
-  });
+  generateFiles(
+    tree,
+    joinPathFragments(__dirname, 'files'),
+    projectConfig.sourceRoot,
+    {
+      ...projectNames,
+      scope,
+      tmpl: '',
+    }
+  );
 
   await formatFiles(tree);
 }

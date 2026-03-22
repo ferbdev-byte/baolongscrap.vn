@@ -4,7 +4,6 @@ Create an actionable roadmap based on ROI:
 
 **Quick Wins (High Value, Low Effort)**
 Week 1-2:
-
 ```
 1. Extract duplicate validation logic to shared module
    Effort: 8 hours
@@ -23,7 +22,6 @@ Week 1-2:
 ```
 
 **Medium-Term Improvements (Month 1-3)**
-
 ```
 1. Refactor OrderService (God class)
    - Split into 4 focused services
@@ -37,13 +35,12 @@ Week 1-2:
    - Update component patterns
    - Migrate to hooks
    - Fix breaking changes
-   Effort: 80 hours
+   Effort: 80 hours  
    Benefits: Performance +30%, Better DX
    ROI: Positive after 3 months
 ```
 
 **Long-Term Initiatives (Quarter 2-4)**
-
 ```
 1. Implement Domain-Driven Design
    - Define bounded contexts

@@ -5,7 +5,6 @@ reason about next action, execute action, repeat. This loop integrates
 vision models with action execution through an iterative pipeline.
 
 Key components:
-
 1. PERCEPTION: Screenshot captures current screen state
 2. REASONING: Vision-language model analyzes and plans
 3. ACTION: Execute mouse/keyboard operations
@@ -13,6 +12,7 @@ Key components:
 
 Critical insight: Vision agents are completely still during "thinking"
 phase (1-5 seconds), creating a detectable pause pattern.
+
 
 **When to use**: ['Building any computer use agent from scratch', 'Integrating vision models with desktop control', 'Understanding agent behavior patterns']
 

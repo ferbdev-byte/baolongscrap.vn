@@ -7,6 +7,7 @@
 - DO NOT use `timestamptz(0)` or any other precision specification; DO use `timestamptz` instead
 - DO NOT use `serial` type; DO use `generated always as identity` instead.
 
+
 ## Table Types
 
 - **Regular**: default; fully durable, logged.

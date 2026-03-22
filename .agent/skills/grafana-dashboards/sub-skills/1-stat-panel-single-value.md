@@ -4,11 +4,9 @@
 {
   "type": "stat",
   "title": "Total Requests",
-  "targets": [
-    {
-      "expr": "sum(http_requests_total)"
-    }
-  ],
+  "targets": [{
+    "expr": "sum(http_requests_total)"
+  }],
   "options": {
     "reduceOptions": {
       "values": false,
@@ -23,9 +21,9 @@
       "thresholds": {
         "mode": "absolute",
         "steps": [
-          { "value": 0, "color": "green" },
-          { "value": 80, "color": "yellow" },
-          { "value": 90, "color": "red" }
+          {"value": 0, "color": "green"},
+          {"value": 80, "color": "yellow"},
+          {"value": 90, "color": "red"}
         ]
       }
     }

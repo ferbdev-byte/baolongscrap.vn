@@ -55,11 +55,7 @@ Configure Prometheus for comprehensive metric collection, alerting, and monitori
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Kubernetes with Helm](./sub-skills/kubernetes-with-helm.md)
-
 ### 2. [Docker Compose](./sub-skills/docker-compose.md)
-
 ### 3. [Static Targets](./sub-skills/static-targets.md)
-
 ### 4. [File-based Service Discovery](./sub-skills/file-based-service-discovery.md)
-
 ### 5. [Kubernetes Service Discovery](./sub-skills/kubernetes-service-discovery.md)

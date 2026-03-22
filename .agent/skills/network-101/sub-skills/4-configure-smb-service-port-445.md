@@ -3,7 +3,6 @@
 Set up SMB file shares for enumeration:
 
 **Windows SMB Share:**
-
 1. Create folder to share
 2. Right-click → Properties → Sharing → Advanced Sharing
 3. Enable sharing and set permissions

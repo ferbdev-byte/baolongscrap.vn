@@ -25,7 +25,6 @@ binary-project/
 ```
 
 **Cargo.toml**:
-
 ```toml
 [package]
 name = "project-name"
@@ -58,7 +57,6 @@ codegen-units = 1
 ```
 
 **src/main.rs**:
-
 ```rust
 use anyhow::Result;
 use clap::Parser;
@@ -84,7 +82,6 @@ async fn main() -> Result<()> {
 ```
 
 **src/cli.rs**:
-
 ```rust
 use clap::{Parser, Subcommand};
 
@@ -120,7 +117,6 @@ pub struct RunArgs {
 ```
 
 **src/error.rs**:
-
 ```rust
 use std::fmt;
 

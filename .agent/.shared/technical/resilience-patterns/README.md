@@ -27,5 +27,4 @@ resilience-patterns/
 ```
 
 ## 🚀 Usage
-
 Use these patterns when building interactions between Microservices or 3rd Party APIs. They prevent cascading failures.

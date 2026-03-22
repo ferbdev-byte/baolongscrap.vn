@@ -1,7 +1,6 @@
 # Phase 10: Ethical Guidelines
 
 **Legal Requirements**
-
 - Obtain written authorization
 - Define scope clearly
 - Document all testing activities
@@ -9,7 +8,6 @@
 - Maintain confidentiality
 
 **Professional Conduct**
-
 - Work ethically with integrity
 - Respect privacy of data accessed
 - Avoid unnecessary system damage

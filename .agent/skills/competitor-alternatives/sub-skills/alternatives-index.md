@@ -5,7 +5,6 @@
 **Purpose**: Lists all "[Competitor] Alternative" pages
 
 **Page structure**:
-
 1. Headline: "[Your Product] as an Alternative"
 2. Brief intro on why people switch to you
 3. List of all alternative pages with:
@@ -16,7 +15,6 @@
 5. CTA
 
 **Example**:
-
 ```markdown
 ## Explore [Your Product] as an Alternative
 

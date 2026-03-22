@@ -4,7 +4,7 @@ Modern Discord bot setup with Discord.js v14 and slash commands
 
 **When to use**: ['Building Discord bots with JavaScript/TypeScript', 'Need full gateway connection with events', 'Building bots with complex interactions']
 
-````javascript
+```javascript
 ```javascript
 // src/index.js
 const { Client, Collection, GatewayIntentBits, Events } = require('discord.js');
@@ -50,24 +50,26 @@ for (const file of eventFiles) {
 }
 
 client.login(process.env.DISCORD_TOKEN);
-````
+```
 
 ```javascript
 // src/commands/ping.js
 const { SlashCommandBuilder } = require('discord.js');
 
 module.exports = {
-  data: new SlashCommandBuilder().setName('ping').setDescription('Replies with Pong!'),
+  data: new SlashCommandBuilder()
+    .setName('ping')
+    .setDescription('Replies with Pong!'),
 
   async execute(interaction) {
     const sent = await interaction.reply({
       content: 'Pinging...',
-      fetchReply: true,
+      fetchReply: true
     });
 
     const latency = sent.createdTimestamp - interaction.createdTimestamp;
     await interaction.editReply(`Pong! Latency: ${latency}ms`);
-  },
+  }
 };
 ```
 

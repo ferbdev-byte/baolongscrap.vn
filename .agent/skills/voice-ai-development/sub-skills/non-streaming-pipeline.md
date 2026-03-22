@@ -5,8 +5,7 @@ User perceives as slow.
 Loses conversation flow.
 
 **Instead**: Stream everything:
-
 - STT: interim results
 - LLM: token streaming
 - TTS: chunk streaming
-  Start TTS before LLM finishes.
+Start TTS before LLM finishes.

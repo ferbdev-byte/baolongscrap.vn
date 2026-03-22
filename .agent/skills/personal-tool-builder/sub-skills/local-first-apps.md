@@ -6,4 +6,3 @@ Apps that work offline and own your data
 
 ```python
 ## Local-First Architecture
-```

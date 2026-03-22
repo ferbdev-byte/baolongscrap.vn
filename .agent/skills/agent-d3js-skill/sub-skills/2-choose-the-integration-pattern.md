@@ -10,7 +10,7 @@ function drawChart(data) {
   const svg = d3.select('#chart'); // Select by ID, class, or DOM element
 
   // Clear previous content
-  svg.selectAll('*').remove();
+  svg.selectAll("*").remove();
 
   // Set up dimensions
   const width = 800;
@@ -30,8 +30,7 @@ Use d3 for data calculations (scales, layouts) but render elements via your fram
 
 ```javascript
 function getChartElements(data) {
-  const xScale = d3
-    .scaleLinear()
+  const xScale = d3.scaleLinear()
     .domain([0, d3.max(data, d => d.value)])
     .range([0, 400]);
 
@@ -39,7 +38,7 @@ function getChartElements(data) {
     x: 50,
     y: i * 30,
     width: xScale(d.value),
-    height: 25,
+    height: 25
   }));
 }
 

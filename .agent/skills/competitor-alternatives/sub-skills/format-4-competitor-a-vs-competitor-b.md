@@ -5,13 +5,11 @@
 **URL pattern**: `/compare/[competitor-a]-vs-[competitor-b]`
 
 **Target keywords**:
-
 - "[Competitor A] vs [Competitor B]"
 - "[Competitor A] or [Competitor B]"
 - "[Competitor A] compared to [Competitor B]"
 
 **Page structure**:
-
 1. Overview of both products
 2. Comparison by category
 3. Who each is best for

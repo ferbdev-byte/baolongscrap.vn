@@ -17,7 +17,4 @@ Month 1: Tool that might help others
 - Config instead of hardcoding
 - Consider sharing
 ```
-
-```
-
 ```

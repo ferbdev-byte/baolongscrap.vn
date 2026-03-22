@@ -38,39 +38,21 @@ Market sizing provides the foundation for startup strategy, fundraising, and bus
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [The Three-Tier Market Framework](./sub-skills/the-three-tier-market-framework.md)
-
 ### 2. [When to Use Each Methodology](./sub-skills/when-to-use-each-methodology.md)
-
 ### 3. [Methodology 1: Top-Down Analysis](./sub-skills/methodology-1-top-down-analysis.md)
-
 ### 4. [Methodology 2: Bottom-Up Analysis](./sub-skills/methodology-2-bottom-up-analysis.md)
-
 ### 5. [Methodology 3: Value Theory](./sub-skills/methodology-3-value-theory.md)
-
 ### 6. [Step 1: Define the Market](./sub-skills/step-1-define-the-market.md)
-
 ### 7. [Step 2: Gather Data Sources](./sub-skills/step-2-gather-data-sources.md)
-
 ### 8. [Step 3: Calculate TAM](./sub-skills/step-3-calculate-tam.md)
-
 ### 9. [Step 4: Calculate SAM](./sub-skills/step-4-calculate-sam.md)
-
 ### 10. [Step 5: Calculate SOM](./sub-skills/step-5-calculate-som.md)
-
 ### 11. [Step 6: Validate and Triangulate](./sub-skills/step-6-validate-and-triangulate.md)
-
 ### 12. [SaaS Markets](./sub-skills/saas-markets.md)
-
 ### 13. [Marketplace Markets](./sub-skills/marketplace-markets.md)
-
 ### 14. [Consumer Markets](./sub-skills/consumer-markets.md)
-
 ### 15. [B2B Services](./sub-skills/b2b-services.md)
-
 ### 16. [For Investors](./sub-skills/for-investors.md)
-
 ### 17. [For Strategy](./sub-skills/for-strategy.md)
-
 ### 18. [Reference Files](./sub-skills/reference-files.md)
-
 ### 19. [Example Files](./sub-skills/example-files.md)

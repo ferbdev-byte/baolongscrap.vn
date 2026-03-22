@@ -6,4 +6,3 @@ Validating before building
 
 ```javascript
 ## Idea Validation
-```

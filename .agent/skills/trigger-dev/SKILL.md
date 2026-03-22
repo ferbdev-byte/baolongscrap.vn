@@ -1,7 +1,7 @@
 ---
 version: 4.1.0-fractal
 name: trigger-dev
-description: 'Trigger.dev expert for background jobs, AI workflows, and reliable async execution with excellent developer experience and TypeScript-first design. Use when: trigger.dev, trigger dev, background task, ai background job, long running task.'
+description: "Trigger.dev expert for background jobs, AI workflows, and reliable async execution with excellent developer experience and TypeScript-first design. Use when: trigger.dev, trigger dev, background task, ai background job, long running task."
 source: vibeship-spawner-skills (Apache 2.0)
 ---
 
@@ -33,13 +33,8 @@ of proper task design.
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Basic Task Setup](./sub-skills/basic-task-setup.md)
-
 ### 2. [AI Task with OpenAI Integration](./sub-skills/ai-task-with-openai-integration.md)
-
 ### 3. [Scheduled Task with Cron](./sub-skills/scheduled-task-with-cron.md)
-
 ### 4. [❌ Giant Monolithic Tasks](./sub-skills/giant-monolithic-tasks.md)
-
 ### 5. [❌ Ignoring Built-in Integrations](./sub-skills/ignoring-built-in-integrations.md)
-
 ### 6. [❌ No Logging](./sub-skills/no-logging.md)

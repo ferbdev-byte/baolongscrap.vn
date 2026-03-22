@@ -12,13 +12,11 @@ include("/home/user/templates/" . $template);
 ```
 
 Attack principle:
-
 - `../` sequence moves up one directory
 - Chain multiple sequences to reach root
 - Access files outside intended directory
 
 Impact:
-
 - **Confidentiality** - Read sensitive files
 - **Integrity** - Write/modify files (in some cases)
 - **Availability** - Delete files (in some cases)

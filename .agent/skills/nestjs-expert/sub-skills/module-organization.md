@@ -6,7 +6,7 @@
   imports: [CommonModule, DatabaseModule],
   controllers: [FeatureController],
   providers: [FeatureService, FeatureRepository],
-  exports: [FeatureService], // Export for other modules
+  exports: [FeatureService] // Export for other modules
 })
 export class FeatureModule {}
 ```

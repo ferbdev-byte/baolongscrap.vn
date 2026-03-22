@@ -1,7 +1,7 @@
 ---
 version: 4.1.0-fractal
 name: nosql-expert
-description: 'Expert guidance for distributed NoSQL databases (Cassandra, DynamoDB). Focuses on mental models, query-first modeling, single-table design, and avoiding hot partitions in high-scale systems.'
+description: "Expert guidance for distributed NoSQL databases (Cassandra, DynamoDB). Focuses on mental models, query-first modeling, single-table design, and avoiding hot partitions in high-scale systems."
 ---
 
 # NoSQL Expert Patterns (Cassandra & DynamoDB)
@@ -21,30 +21,24 @@ Unlike SQL (where you model data entities), or document stores (like MongoDB), t
 
 ## The Mental Shift: SQL vs. Distributed NoSQL
 
-| Feature           | SQL (Relational)                 | Distributed NoSQL (Cassandra/DynamoDB)        |
-| :---------------- | :------------------------------- | :-------------------------------------------- |
-| **Data modeling** | Model Entities + Relationships   | Model **Queries** (Access Patterns)           |
-| **Joins**         | CPU-intensive, at read time      | **Pre-computed** (Denormalized) at write time |
-| **Storage cost**  | Expensive (minimize duplication) | Cheap (duplicate data for read speed)         |
-| **Consistency**   | ACID (Strong)                    | **BASE (Eventual)** / Tunable                 |
-| **Scalability**   | Vertical (Bigger machine)        | **Horizontal** (More nodes/shards)            |
+| Feature | SQL (Relational) | Distributed NoSQL (Cassandra/DynamoDB) |
+| :--- | :--- | :--- |
+| **Data modeling** | Model Entities + Relationships | Model **Queries** (Access Patterns) |
+| **Joins** | CPU-intensive, at read time | **Pre-computed** (Denormalized) at write time |
+| **Storage cost** | Expensive (minimize duplication) | Cheap (duplicate data for read speed) |
+| **Consistency** | ACID (Strong) | **BASE (Eventual)** / Tunable |
+| **Scalability** | Vertical (Bigger machine) | **Horizontal** (More nodes/shards) |
 
-> **The Golden Rule:** In SQL, you design the data model to answer _any_ query. In NoSQL, you design the data model to answer _specific_ queries efficiently.
+> **The Golden Rule:** In SQL, you design the data model to answer *any* query. In NoSQL, you design the data model to answer *specific* queries efficiently.
 
 ## Core Design Patterns
 
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [1. Query-First Modeling (Access Patterns)](./sub-skills/1-query-first-modeling-access-patterns.md)
-
 ### 2. [2. The Partition Key is King](./sub-skills/2-the-partition-key-is-king.md)
-
 ### 3. [3. Clustering / Sort Keys](./sub-skills/3-clustering-sort-keys.md)
-
 ### 4. [4. Single-Table Design (Adjacency Lists)](./sub-skills/4-single-table-design-adjacency-lists.md)
-
 ### 5. [5. Denormalization & Duplication](./sub-skills/5-denormalization-duplication.md)
-
 ### 6. [Apache Cassandra / ScyllaDB](./sub-skills/apache-cassandra-scylladb.md)
-
 ### 7. [AWS DynamoDB](./sub-skills/aws-dynamodb.md)

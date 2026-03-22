@@ -21,7 +21,6 @@ Comprehensive web application testing:
 ```
 
 Core testing workflow:
-
 1. Configure proxy and scope
 2. Spider the application
 3. Analyze sitemap
@@ -52,7 +51,6 @@ zap.sh -daemon -port 8080 -config api.key=<your_key>
 ```
 
 ZAP automation:
-
 ```bash
 # Docker-based scanning
 docker run -t owasp/zap2docker-stable zap-full-scan.py \

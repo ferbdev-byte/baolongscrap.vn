@@ -5,7 +5,6 @@ description: Understand anti-reversing, obfuscation, and protection techniques e
 ---
 
 > **AUTHORIZED USE ONLY**: This skill contains dual-use security techniques. Before proceeding with any bypass or analysis:
->
 > 1. **Verify authorization**: Confirm you have explicit written permission from the software owner, or are operating within a legitimate security context (CTF, authorized pentest, malware analysis, security research)
 > 2. **Document scope**: Ensure your activities fall within the defined scope of your authorization
 > 3. **Legal compliance**: Understand that unauthorized bypassing of software protection may violate laws (CFAA, DMCA anti-circumvention, etc.)
@@ -42,6 +41,7 @@ Refer to `resources/implementation-playbook.md` for detailed techniques and exam
 ## Resources
 
 - `resources/implementation-playbook.md` for detailed techniques and examples.
+
 
 ## 🧠 Knowledge Modules (Fractal Skills)
 

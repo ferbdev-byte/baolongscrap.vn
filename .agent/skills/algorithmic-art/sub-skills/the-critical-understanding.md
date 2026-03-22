@@ -5,7 +5,6 @@
 - What happens next: The same version receives the philosophy and EXPRESSES IT IN CODE - creating p5.js sketches that are 90% algorithmic generation, 10% essential parameters.
 
 Consider this approach:
-
 - Write a manifesto for a generative art movement
 - The next phase involves writing the algorithm that brings it to life
 

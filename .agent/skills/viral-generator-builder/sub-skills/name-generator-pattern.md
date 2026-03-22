@@ -6,4 +6,3 @@ Building name generators that people love
 
 ```javascript
 ## Name Generator Pattern
-```

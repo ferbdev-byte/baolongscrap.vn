@@ -1,7 +1,6 @@
 # Application Dashboard
 
 **Key Panels:**
-
 - Request rate
 - Error rate
 - Response time (percentiles)

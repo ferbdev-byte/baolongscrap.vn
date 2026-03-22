@@ -4,7 +4,7 @@ Discord bot with Pycord (Python) and application commands
 
 **When to use**: ['Building Discord bots with Python', 'Prefer async/await patterns', 'Need good slash command support']
 
-````python
+```python
 ```python
 # main.py
 import os
@@ -52,7 +52,7 @@ for filename in os.listdir("./cogs"):
         bot.load_extension(f"cogs.{filename[:-3]}")
 
 bot.run(os.environ["DISCORD_TOKEN"])
-````
+```
 
 ```python
 # cogs/general.py

@@ -3,14 +3,12 @@
 **Focus:** Does the copy make the reader feel something?
 
 **What to check:**
-
 - Flat, informational language
 - Missing emotional triggers
 - Pain points mentioned but not felt
 - Aspirations stated but not evoked
 
 **Emotional dimensions to consider:**
-
 - Pain of the current state
 - Frustration with alternatives
 - Fear of missing out
@@ -19,7 +17,6 @@
 - Relief from solving the problem
 
 **Techniques for heightening emotion:**
-
 - Paint the "before" state vividly
 - Use sensory language
 - Tell micro-stories
@@ -27,7 +24,6 @@
 - Ask questions that prompt reflection
 
 **Process:**
-
 1. Read for emotional impact—does it move you?
 2. Identify flat sections that should resonate
 3. Add emotional texture while staying authentic

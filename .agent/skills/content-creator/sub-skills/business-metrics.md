@@ -9,7 +9,6 @@
 ## Integration Points
 
 This skill works best with:
-
 - Analytics platforms (Google Analytics, social media insights)
 - SEO tools (for keyword research)
 - Design tools (for visual content)

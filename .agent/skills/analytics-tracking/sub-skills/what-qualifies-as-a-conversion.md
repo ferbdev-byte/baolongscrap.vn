@@ -2,20 +2,20 @@
 
 A conversion must represent:
 
-- real value
-- completed intent
-- irreversible progress
+* real value
+* completed intent
+* irreversible progress
 
 Examples:
 
-- signup_completed
-- purchase_completed
-- demo_booked
+* signup_completed
+* purchase_completed
+* demo_booked
 
 Not conversions:
 
-- page views
-- button clicks
-- form starts
+* page views
+* button clicks
+* form starts
 
 ---

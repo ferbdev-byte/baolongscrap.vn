@@ -12,7 +12,7 @@ beforeEach(async () => {
       },
     ],
   }).compile();
-
+  
   service = module.get<ServiceUnderTest>(ServiceUnderTest);
 });
 ```

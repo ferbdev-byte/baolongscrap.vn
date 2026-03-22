@@ -3,12 +3,12 @@
 ```markdown
 ## Pricing
 
-|                | [Competitor] | [Your Product] |
-| -------------- | ------------ | -------------- |
-| Free tier      | [Details]    | [Details]      |
-| Starting price | $X/user/mo   | $X/user/mo     |
-| Business tier  | $X/user/mo   | $X/user/mo     |
-| Enterprise     | Custom       | Custom         |
+| | [Competitor] | [Your Product] |
+|---|---|---|
+| Free tier | [Details] | [Details] |
+| Starting price | $X/user/mo | $X/user/mo |
+| Business tier | $X/user/mo | $X/user/mo |
+| Enterprise | Custom | Custom |
 
 **What's included**: [Competitor]'s $X plan includes [features], while
 [Your product]'s $X plan includes [features].

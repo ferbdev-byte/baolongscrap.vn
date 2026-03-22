@@ -2,14 +2,14 @@
 
 Avoid:
 
-- cosmetic clicks
-- redundant events
-- UI noise
+* cosmetic clicks
+* redundant events
+* UI noise
 
 Prefer:
 
-- intent
-- completion
-- commitment
+* intent
+* completion
+* commitment
 
 ---

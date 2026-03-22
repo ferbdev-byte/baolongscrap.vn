@@ -3,10 +3,10 @@
 ```yaml
 - name: Deploy Grafana dashboards
   copy:
-    src: '{{ item }}'
+    src: "{{ item }}"
     dest: /etc/grafana/dashboards/
   with_fileglob:
-    - 'dashboards/*.json'
+    - "dashboards/*.json"
   notify: restart grafana
 ```
 

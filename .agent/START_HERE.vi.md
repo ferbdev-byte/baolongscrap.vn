@@ -21,7 +21,6 @@ Gõ lệnh sau vào khung chat AI:
 ```
 
 AI sẽ thực hiện:
-
 - ✅ Tải GEMINI.md (Bộ quy tắc chủ chốt)
 - ✅ Kích hoạt điều phối Agent thông minh dựa trên lĩnh vực
 - ✅ Kích hoạt Socratic Gate (Cổng nghi vấn) để đưa ra quyết định tốt hơn
@@ -34,7 +33,6 @@ AI sẽ thực hiện:
 ### **Tự động kích hoạt kỹ năng**
 
 AI sẽ tự động:
-
 1. Phân tích yêu cầu của bạn.
 2. Lựa chọn Agent chuyên gia phù hợp nhất (Frontend, Backend, Security, v.v.).
 3. Đặt các câu hỏi làm rõ (Socratic Questions) khi cần thiết.
@@ -58,13 +56,11 @@ Trước khi bắt đầu, tôi cần làm rõ một vài điểm:
 ## 📋 Tài nguyên sẵn có
 
 ### File cốt lõi:
-
 - `GEMINI.md` - Bộ quy tắc chủ chốt (Luôn luôn kích hoạt).
 - `ARCHITECTURE.md` - Tài liệu kiến trúc hệ thống.
 - `SKILLS.md` - Danh mục 550+ kỹ năng.
 
 ### Lệnh tắt (Slash Commands):
-
 - `/create` - Tạo tính năng mới.
 - `/brainstorm` - Thiết kế ý tưởng trước khi code.
 - `/debug` - Gỡ lỗi có hệ thống.
@@ -87,7 +83,6 @@ Trước khi bắt đầu, tôi cần làm rõ một vài điểm:
 ### AI có vẻ không tuân thủ quy tắc?
 
 **Hãy thử lệnh này:**
-
 ```
 Hãy đọc và áp dụng nghiêm ngặt các quy tắc từ .agent/rules/GEMINI.md
 ```
@@ -95,7 +90,6 @@ Hãy đọc và áp dụng nghiêm ngặt các quy tắc từ .agent/rules/GEMIN
 ### AI hỏi quá nhiều hoặc quá ít?
 
 **Kiểm tra xem Socratic Gate có đang hoạt động không:**
-
 ```
 Bạn có đang sử dụng Socratic Gate từ GEMINI.md không?
 ```

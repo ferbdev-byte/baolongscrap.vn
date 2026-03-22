@@ -2,9 +2,9 @@
 
 For each issue:
 
-- **Issue**
-- **Impact**
-- **Fix**
-- **Priority**
+* **Issue**
+* **Impact**
+* **Fix**
+* **Priority**
 
 ---

@@ -1,13 +1,17 @@
 # List Item Layout
 
 ```tsx
-<HStack padding="$4" gap="$3" alignItems="center" borderBottomWidth={1} borderColor="$borderLight">
+<HStack
+  padding="$4"
+  gap="$3"
+  alignItems="center"
+  borderBottomWidth={1}
+  borderColor="$borderLight"
+>
   <Avatar source={{ uri: imageUrl }} size="md" />
   <VStack flex={1}>
     <Text fontWeight="$semibold">{title}</Text>
-    <Text color="$textSecondary" fontSize="$sm">
-      {subtitle}
-    </Text>
+    <Text color="$textSecondary" fontSize="$sm">{subtitle}</Text>
   </VStack>
   <Icon name="chevron-right" color="$textTertiary" />
 </HStack>

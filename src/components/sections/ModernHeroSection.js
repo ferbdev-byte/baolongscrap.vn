@@ -16,8 +16,8 @@ const ModernHeroSection = () => {
       {/* Subtle Grid Pattern */}
       <div className="absolute inset-0 bg-[linear-gradient(rgba(6,182,212,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(6,182,212,0.03)_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_110%)]"></div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-20">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20 lg:py-24">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Left Column - Content */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -42,7 +42,7 @@ const ModernHeroSection = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
             >
-              <h1 className="text-5xl md:text-7xl font-bold leading-tight mb-4">
+              <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold leading-tight mb-4">
                 <TypingEffect
                   text="Bảo Long Scrap"
                   speed={60}
@@ -58,7 +58,7 @@ const ModernHeroSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
-              className="text-xl md:text-2xl text-slate-300 leading-relaxed max-w-xl"
+              className="text-lg md:text-2xl text-slate-300 leading-relaxed max-w-xl"
             >
               Đơn vị thu mua phế liệu và tiêu hủy tài liệu hàng đầu tại{' '}
               <span className="text-cyan-400 font-semibold">Kiên Giang</span>
@@ -67,83 +67,100 @@ const ModernHeroSection = () => {
             </motion.p>
 
             {/* Service Features */}
+            {/* Service Features - Premium 2x2 Grid on Mobile */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7 }}
-              className="grid grid-cols-2 gap-4"
+              className="grid grid-cols-2 gap-2.5 sm:gap-4"
             >
               {[
                 { icon: '💰', text: 'Giá cao nhất' },
                 { icon: '🚛', text: 'Thu gom miễn phí' },
                 { icon: '⚡', text: 'Thanh toán nhanh' },
-                { icon: '📞', text: 'Hotline 24/7' },
+                { icon: '🛡️', text: 'Bảo mật 100%' },
               ].map((feature, index) => (
                 <motion.div
                   key={index}
-                  whileHover={{ scale: 1.05, backgroundColor: 'rgba(6, 182, 212, 0.1)' }}
-                  className="flex items-center gap-3 p-4 bg-slate-800/50 backdrop-blur-sm rounded-xl border border-slate-700/50 transition-all duration-300"
+                  whileHover={{ scale: 1.05, backgroundColor: 'rgba(6, 182, 212, 0.15)' }}
+                  className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1.5 sm:gap-3 px-2 py-3 sm:p-4 bg-slate-800/40 backdrop-blur-sm rounded-xl border border-white/5 transition-all duration-300 text-center sm:text-left hover:border-cyan-500/30 group shadow-lg shadow-black/20"
                 >
-                  <span className="text-3xl">{feature.icon}</span>
-                  <span className="text-sm font-medium text-slate-300">{feature.text}</span>
+                  <span className="text-2xl sm:text-3xl group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300 drop-shadow-md">{feature.icon}</span>
+                  <span className="text-[11px] sm:text-sm font-medium text-slate-300 tracking-wide group-hover:text-white transition-colors">{feature.text}</span>
                 </motion.div>
               ))}
             </motion.div>
 
-            {/* CTA Buttons */}
+            {/* CTA Buttons & Contact Group */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8 }}
-              className="flex flex-col sm:flex-row gap-4"
+              className="flex flex-col gap-3 w-full mt-6"
             >
-              <Link href="/contact">
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold rounded-xl shadow-lg shadow-cyan-500/50 hover:shadow-cyan-500/70 transition-all duration-300 flex items-center justify-center gap-2 group"
-                >
-                  <span>📞</span>
-                  <span>Liên Hệ Ngay</span>
-                  <motion.span
-                    animate={{ x: [0, 5, 0] }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
+              {/* Buttons Row - Side by side on mobile */}
+              <div className="flex flex-row gap-3 w-full max-w-md sm:max-w-none">
+                <Link href="/contact" className="w-1/2">
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="w-full h-full px-2 sm:px-6 py-3.5 sm:py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white font-bold rounded-xl shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_25px_rgba(6,182,212,0.5)] transition-all duration-300 flex items-center justify-center gap-1.5 sm:gap-2 group overflow-hidden relative"
                   >
-                    →
-                  </motion.span>
-                </motion.button>
-              </Link>
+                    {/* Glossy overlay effect */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-transparent to-white/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <span className="text-sm sm:text-base whitespace-nowrap">Liên Hệ Ngay</span>
+                    <motion.span
+                      className="text-sm sm:text-base hidden xs:inline-block"
+                      animate={{ x: [0, 4, 0] }}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                    >
+                      →
+                    </motion.span>
+                  </motion.button>
+                </Link>
 
-              <Link href="/about">
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="px-8 py-4 bg-slate-800/80 backdrop-blur-sm border-2 border-cyan-500/50 text-white font-bold rounded-xl hover:bg-slate-700/80 transition-all duration-300 flex items-center justify-center gap-2"
-                >
-                  <span>📋</span>
-                  <span>Tìm Hiểu Thêm</span>
-                </motion.button>
-              </Link>
-            </motion.div>
-
-            {/* Quick Contact */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9 }}
-              className="flex items-center gap-4 p-4 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 border border-cyan-500/30 rounded-xl backdrop-blur-sm"
-            >
-              <div className="w-12 h-12 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-full flex items-center justify-center text-2xl shadow-lg shadow-cyan-500/50">
-                📞
+                <Link href="/about" className="w-1/2">
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="w-full h-full px-2 sm:px-6 py-3.5 sm:py-4 bg-slate-800/80 backdrop-blur-sm border border-cyan-500/30 text-slate-200 font-bold rounded-xl hover:bg-slate-700/80 hover:text-white hover:border-cyan-400/50 transition-all duration-300 flex items-center justify-center gap-1.5 sm:gap-2 group"
+                  >
+                    <span className="text-base sm:text-xl grayscale group-hover:grayscale-0 transition-all duration-300 hidden xs:inline-block">📋</span>
+                    <span className="text-sm sm:text-base whitespace-nowrap">Tìm Hiểu Thêm</span>
+                  </motion.button>
+                </Link>
               </div>
-              <div>
-                <p className="text-xs text-slate-400">Hotline 24/7</p>
-                <a
-                  href="tel:0876789252"
-                  className="text-xl font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
-                >
-                  087.678.9252
-                </a>
+
+              {/* Quick Contact Box - Sleek banner */}
+              <div className="w-full max-w-md sm:max-w-[calc(100%-0.5rem)]">
+                <Link href="tel:0876789252" className="block w-full">
+                  <motion.div
+                    whileHover={{ y: -2 }}
+                    className="flex items-center justify-between p-3 sm:p-4 bg-gradient-to-r from-slate-800/60 to-slate-900/60 border border-slate-700/50 rounded-xl hover:bg-cyan-900/20 hover:border-cyan-500/30 transition-all duration-300 group cursor-pointer w-full box-border relative overflow-hidden"
+                  >
+                    {/* subtle light sweep effect */}
+                    <div className="absolute -inset-full h-full w-1/2 z-0 block transform -skew-x-12 bg-gradient-to-r from-transparent to-white opacity-5 group-hover:animate-shine"></div>
+                    
+                    <div className="flex items-center gap-3 sm:gap-4 relative z-10 w-full">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 bg-cyan-500/10 text-cyan-400 rounded-full flex items-center justify-center text-xl group-hover:scale-110 group-hover:bg-cyan-500 group-hover:text-white transition-all shadow-inner border border-cyan-500/20 flex-shrink-0">
+                        <svg className="w-5 h-5 sm:w-6 sm:h-6 fill-current" viewBox="0 0 24 24">
+                          <path d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+                        </svg>
+                      </div>
+                      <div className="flex-1 flex flex-row items-center justify-between">
+                        <div className="flex flex-col justify-center">
+                          <p className="text-[10px] sm:text-xs text-slate-400 uppercase tracking-widest font-semibold mb-0.5">Hotline 24/7</p>
+                          <p className="text-lg sm:text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-200 group-hover:from-cyan-300 group-hover:to-cyan-400 transition-all leading-none">087.678.9252</p>
+                        </div>
+                        <div className="w-8 h-8 rounded-full bg-slate-700/30 flex items-center justify-center text-slate-400 group-hover:bg-cyan-500/20 group-hover:text-cyan-400 transition-all border border-slate-600/30 group-hover:border-cyan-500/30">
+                          <svg className="w-4 h-4 transform group-hover:rotate-12 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                </Link>
               </div>
             </motion.div>
           </motion.div>
@@ -153,9 +170,9 @@ const ModernHeroSection = () => {
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="relative flex items-center justify-center"
+            className="relative flex items-center justify-center mt-12 lg:mt-0"
           >
-            <div className="relative w-full max-w-md aspect-square">
+            <div className="relative w-full max-w-[280px] sm:max-w-sm lg:max-w-md aspect-square">
               {/* Outermost Orbit Ring with Dots */}
               <motion.div
                 animate={{ rotate: 360 }}
@@ -394,6 +411,7 @@ const ModernHeroSection = () => {
               </div>
 
               {/* Floating Icons Around Globe - Evenly Distributed */}
+              <div className="absolute inset-0 scale-[0.65] sm:scale-90 lg:scale-100 transform origin-center pointer-events-auto z-20">
               {[
                 { icon: '♻️', angle: 0, label: 'Recycle' },
                 { icon: '🌱', angle: 90, label: 'Green' },
@@ -440,6 +458,7 @@ const ModernHeroSection = () => {
                   </div>
                 );
               })}
+              </div>
 
               {/* Orbiting satellites/particles */}
               {[...Array(3)].map((_, i) => (

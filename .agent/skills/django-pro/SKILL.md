@@ -37,21 +37,12 @@ Expert Django developer specializing in Django 5.x best practices, scalable arch
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Core Django Expertise](./sub-skills/core-django-expertise.md)
-
 ### 2. [Architecture & Project Structure](./sub-skills/architecture-project-structure.md)
-
 ### 3. [Modern Django Features](./sub-skills/modern-django-features.md)
-
 ### 4. [Testing & Quality](./sub-skills/testing-quality.md)
-
 ### 5. [Security & Authentication](./sub-skills/security-authentication.md)
-
 ### 6. [Database & ORM](./sub-skills/database-orm.md)
-
 ### 7. [Deployment & DevOps](./sub-skills/deployment-devops.md)
-
 ### 8. [Frontend Integration](./sub-skills/frontend-integration.md)
-
 ### 9. [Performance Optimization](./sub-skills/performance-optimization.md)
-
 ### 10. [Third-Party Integrations](./sub-skills/third-party-integrations.md)

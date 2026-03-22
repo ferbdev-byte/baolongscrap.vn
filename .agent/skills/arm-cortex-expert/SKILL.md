@@ -84,13 +84,8 @@ metadata:
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Memory Barriers for MMIO (ARM Cortex-M7 Weakly-Ordered Memory)](./sub-skills/memory-barriers-for-mmio-arm-cortex-m7-weakly-ordered-memory.md)
-
 ### 2. [DMA and Cache Coherency](./sub-skills/dma-and-cache-coherency.md)
-
 ### 3. [Address Validation Helper (Debug Builds)](./sub-skills/address-validation-helper-debug-builds.md)
-
 ### 4. [Write-1-to-Clear (W1C) Register Pattern](./sub-skills/write-1-to-clear-w1c-register-pattern.md)
-
 ### 5. [Platform Safety & Gotchas](./sub-skills/platform-safety-gotchas.md)
-
 ### 6. [Modern Rust: Never Use `static mut`](./sub-skills/modern-rust-never-use-static-mut.md)

@@ -8,16 +8,16 @@ object_action[_context]
 
 Examples:
 
-- signup_completed
-- pricing_viewed
-- cta_hero_clicked
-- onboarding_step_completed
+* signup_completed
+* pricing_viewed
+* cta_hero_clicked
+* onboarding_step_completed
 
 Rules:
 
-- lowercase
-- underscores
-- no spaces
-- no ambiguity
+* lowercase
+* underscores
+* no spaces
+* no ambiguity
 
 ---

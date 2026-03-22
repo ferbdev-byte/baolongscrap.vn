@@ -2,8 +2,8 @@
 
 **Evaluate:**
 
-- Relevance of proof to audience
-- Specificity (numbers > adjectives)
-- Placement near CTAs
+* Relevance of proof to audience
+* Specificity (numbers > adjectives)
+* Placement near CTAs
 
 ---

@@ -6,7 +6,7 @@ services:
   prometheus:
     image: prom/prometheus:latest
     ports:
-      - '9090:9090'
+      - "9090:9090"
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
       - prometheus-data:/prometheus
@@ -22,7 +22,6 @@ volumes:
 ## Configuration File
 
 **prometheus.yml:**
-
 ```yaml
 global:
   scrape_interval: 15s
@@ -36,7 +35,7 @@ alerting:
   alertmanagers:
     - static_configs:
         - targets:
-            - alertmanager:9093
+          - alertmanager:9093
 
 # Load rules files
 rule_files:
@@ -53,9 +52,9 @@ scrape_configs:
   - job_name: 'node-exporter'
     static_configs:
       - targets:
-          - 'node1:9100'
-          - 'node2:9100'
-          - 'node3:9100'
+        - 'node1:9100'
+        - 'node2:9100'
+        - 'node3:9100'
     relabel_configs:
       - source_labels: [__address__]
         target_label: instance
@@ -90,8 +89,8 @@ scrape_configs:
   - job_name: 'my-app'
     static_configs:
       - targets:
-          - 'app1.example.com:9090'
-          - 'app2.example.com:9090'
+        - 'app1.example.com:9090'
+        - 'app2.example.com:9090'
     metrics_path: '/metrics'
     scheme: 'https'
     tls_config:

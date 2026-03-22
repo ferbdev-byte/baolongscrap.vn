@@ -19,6 +19,5 @@ Write code before test? Delete it. Start over.
 - Don't look at it
 - Delete means delete
 
-```
+````
 </Good>
-```

@@ -16,7 +16,7 @@ class ReactComponentGenerator {
       styles: this.generateStyles(spec),
       tests: options.testing ? this.generateTests(spec) : null,
       stories: options.storybook ? this.generateStories(spec) : null,
-      index: this.generateIndex(spec),
+      index: this.generateIndex(spec)
     };
   }
 
@@ -46,13 +46,11 @@ class ReactComponentGenerator {
   }
 
   generatePropTypes(spec: ComponentSpec): string {
-    const props = spec.props
-      .map(p => {
-        const optional = p.required ? '' : '?';
-        const comment = p.description ? `  /** ${p.description} */\n` : '';
-        return `${comment}  ${p.name}${optional}: ${p.type};`;
-      })
-      .join('\n');
+    const props = spec.props.map(p => {
+      const optional = p.required ? '' : '?';
+      const comment = p.description ? `  /** ${p.description} */\n` : '';
+      return `${comment}  ${p.name}${optional}: ${p.type};`;
+    }).join('\n');
 
     return `export interface ${spec.name}Props {\n${props}\n}`;
   }
@@ -65,12 +63,9 @@ class ReactComponentGenerator {
 
     // Add state hooks
     if (spec.state) {
-      body += spec.state
-        .map(
-          s =>
-            `  const [${s.name}, set${this.capitalize(s.name)}] = useState${options.typescript ? `<${s.type}>` : ''}(${s.initial});\n`
-        )
-        .join('');
+      body += spec.state.map(s =>
+        `  const [${s.name}, set${this.capitalize(s.name)}] = useState${options.typescript ? `<${s.type}>` : ''}(${s.initial});\n`
+      ).join('');
       body += '\n';
     }
 
@@ -99,15 +94,12 @@ class ReactComponentGenerator {
   }
 
   generateJSX(spec: ComponentSpec, options: GeneratorOptions): string {
-    const className =
-      spec.styling === 'css-modules' ? `className={styles.${this.camelCase(spec.name)}}` : '';
+    const className = spec.styling === 'css-modules' ? `className={styles.${this.camelCase(spec.name)}}` : '';
     const a11y = options.accessibility ? '{...a11yProps}' : '';
 
-    return (
-      `    <div ${className} ${a11y}>\n` +
-      `      {/* TODO: Add component content */}\n` +
-      `    </div>\n`
-    );
+    return `    <div ${className} ${a11y}>\n` +
+           `      {/* TODO: Add component content */}\n` +
+           `    </div>\n`;
   }
 }
 ```

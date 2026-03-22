@@ -1,9 +1,9 @@
 # Mobile Rules
 
-- Avoid full-screen blockers
-- Bottom slide-ups preferred
-- Large tap targets
-- Easy dismissal
+* Avoid full-screen blockers
+* Bottom slide-ups preferred
+* Large tap targets
+* Easy dismissal
 
 ---
 

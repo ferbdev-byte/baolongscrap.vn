@@ -7,7 +7,6 @@
 ## Common Failures
 
 **Real-world examples from Stripe, PayPal, OWASP:**
-
 - Payment processor collapse during traffic spike → webhook queue backups, revenue loss
 - Out-of-order webhooks breaking Lambda functions (no idempotency) → production failures
 - Malicious price manipulation on unencrypted payment buttons → fraudulent payments
@@ -17,7 +16,6 @@
 **Sources**: Stripe official docs, PayPal Security Guidelines, OWASP Testing Guide, production retrospectives
 
 ## Output
-
 - Payment integration code with error handling
 - Webhook endpoint implementations
 - Database schema for payment records

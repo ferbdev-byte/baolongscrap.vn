@@ -4,7 +4,6 @@
 ## Who Should Choose [Competitor]
 
 [Competitor] is the right choice if:
-
 - [Specific use case or need]
 - [Team type or size]
 - [Workflow or requirement]
@@ -15,7 +14,6 @@
 ## Who Should Choose [Your Product]
 
 [Your product] is built for teams who:
-
 - [Specific use case or need]
 - [Team type or size]
 - [Workflow or requirement]

@@ -2,7 +2,4 @@
 
 > "[Quote from customer who switched]"
 > — [Name], [Role] at [Company]
-
-```
-
 ```

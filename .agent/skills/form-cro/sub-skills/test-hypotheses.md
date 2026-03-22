@@ -8,9 +8,9 @@ Clearly stated A/B test ideas with expected outcome
 
 Do **not** test:
 
-- legal requirements
-- core qualification fields without alignment
-- multiple variables at once
+* legal requirements
+* core qualification fields without alignment
+* multiple variables at once
 
 ---
 
@@ -27,10 +27,10 @@ Do **not** test:
 
 ## Related Skills
 
-- **signup-flow-cro** – Account creation forms
-- **popup-cro** – Forms in modals
-- **page-cro** – Page-level optimization
-- **analytics-tracking** – Measuring form performance
-- **ab-test-setup** – Testing form changes
+* **signup-flow-cro** – Account creation forms
+* **popup-cro** – Forms in modals
+* **page-cro** – Page-level optimization
+* **analytics-tracking** – Measuring form performance
+* **ab-test-setup** – Testing form changes
 
 ---

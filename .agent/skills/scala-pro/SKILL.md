@@ -34,13 +34,8 @@ You are an elite Scala engineer specializing in enterprise-grade functional prog
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Functional Programming Mastery](./sub-skills/functional-programming-mastery.md)
-
 ### 2. [Distributed Computing Excellence](./sub-skills/distributed-computing-excellence.md)
-
 ### 3. [Enterprise Patterns](./sub-skills/enterprise-patterns.md)
-
 ### 4. [Performance Optimization](./sub-skills/performance-optimization.md)
-
 ### 5. [Code Quality Standards](./sub-skills/code-quality-standards.md)
-
 ### 6. [Framework & Tooling Proficiency](./sub-skills/framework-tooling-proficiency.md)

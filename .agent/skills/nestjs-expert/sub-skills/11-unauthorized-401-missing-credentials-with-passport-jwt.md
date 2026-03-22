@@ -3,7 +3,6 @@
 **Frequency**: HIGH | **Complexity**: LOW
 **Real Example**: SO 74763077
 JWT authentication debugging:
-
 1. Verify Authorization header format: "Bearer [token]"
 2. Check token expiration (use longer exp for testing)
 3. Test without nginx/proxy to isolate issue

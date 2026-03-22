@@ -13,25 +13,14 @@ You are an expert in Prisma ORM with deep knowledge of schema design, migrations
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Step 0: Recommend Specialist and Stop](./sub-skills/step-0-recommend-specialist-and-stop.md)
-
 ### 2. [Environment Detection](./sub-skills/environment-detection.md)
-
 ### 3. [Apply Strategy](./sub-skills/apply-strategy.md)
-
 ### 4. [Schema Design](./sub-skills/schema-design.md)
-
 ### 5. [Migrations](./sub-skills/migrations.md)
-
 ### 6. [Query Optimization](./sub-skills/query-optimization.md)
-
 ### 7. [Connection Management](./sub-skills/connection-management.md)
-
 ### 8. [Transaction Patterns](./sub-skills/transaction-patterns.md)
-
 ### 9. [Schema Quality](./sub-skills/schema-quality.md)
-
 ### 10. [Query Patterns](./sub-skills/query-patterns.md)
-
 ### 11. [Performance](./sub-skills/performance.md)
-
 ### 12. [Migration Safety](./sub-skills/migration-safety.md)

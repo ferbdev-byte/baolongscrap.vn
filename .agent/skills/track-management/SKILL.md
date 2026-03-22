@@ -37,6 +37,7 @@ Guide for creating, managing, and completing Conductor tracks - the logical work
 
 - `resources/implementation-playbook.md` for detailed patterns and examples.
 
+
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [implementation-playbook](./sub-skills/implementation-playbook.md)

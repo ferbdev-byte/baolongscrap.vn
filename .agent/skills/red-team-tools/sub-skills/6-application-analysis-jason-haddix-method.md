@@ -10,7 +10,6 @@
 6. **Error Pages** - Exotic injection points
 
 **Analysis Questions:**
-
 - How does the app pass data? (Params, API, Hybrid)
 - Where does the app talk about users? (UID, UUID endpoints)
 - Does the site have multi-tenancy or user levels?

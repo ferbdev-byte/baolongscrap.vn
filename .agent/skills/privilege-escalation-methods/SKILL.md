@@ -34,13 +34,8 @@ Provide comprehensive techniques for escalating privileges from a low-privileged
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Linux Privilege Escalation](./sub-skills/linux-privilege-escalation.md)
-
 ### 2. [Windows Privilege Escalation](./sub-skills/windows-privilege-escalation.md)
-
 ### 3. [Active Directory Attacks](./sub-skills/active-directory-attacks.md)
-
 ### 4. [Credential Harvesting](./sub-skills/credential-harvesting.md)
-
 ### 5. [Example 1: Linux Sudo to Root](./sub-skills/example-1-linux-sudo-to-root.md)
-
 ### 6. [Example 2: Windows Kerberoasting](./sub-skills/example-2-windows-kerberoasting.md)

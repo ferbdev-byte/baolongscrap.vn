@@ -2,15 +2,15 @@
 
 **Questions to answer:**
 
-- What problem does this solve?
-- For whom?
-- Why this over alternatives?
-- What outcome is promised?
+* What problem does this solve?
+* For whom?
+* Why this over alternatives?
+* What outcome is promised?
 
 **Failure modes:**
 
-- Vague positioning
-- Feature lists without benefit framing
-- Cleverness over clarity
+* Vague positioning
+* Feature lists without benefit framing
+* Cleverness over clarity
 
 ---

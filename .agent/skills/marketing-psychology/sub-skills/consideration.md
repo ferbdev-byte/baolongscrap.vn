@@ -1,6 +1,6 @@
 # Consideration
 
-- Framing Effect
-- Anchoring
-- Jobs to Be Done
-- Confirmation Bias
+* Framing Effect
+* Anchoring
+* Jobs to Be Done
+* Confirmation Bias

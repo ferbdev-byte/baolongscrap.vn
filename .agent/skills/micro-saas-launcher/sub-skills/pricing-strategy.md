@@ -6,4 +6,3 @@ Pricing your micro-SaaS
 
 ```javascript
 ## Pricing Strategy
-```

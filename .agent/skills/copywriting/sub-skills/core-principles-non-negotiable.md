@@ -7,7 +7,6 @@
 - **One idea per section**
 
 Always connect:
-
 > Feature → Benefit → Outcome
 
 ---

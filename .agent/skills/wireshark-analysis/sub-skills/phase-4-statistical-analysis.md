@@ -1,7 +1,6 @@
 # Phase 4: Statistical Analysis
 
 #### Protocol Hierarchy
-
 View protocol distribution:
 
 ```
@@ -15,7 +14,6 @@ Shows:
 ```
 
 #### Conversations
-
 Analyze communication pairs:
 
 ```
@@ -29,7 +27,6 @@ Tabs:
 ```
 
 #### Endpoints
-
 View active network participants:
 
 ```
@@ -42,7 +39,6 @@ Shows:
 ```
 
 #### Flow Graph
-
 Visualize packet sequence:
 
 ```
@@ -55,7 +51,6 @@ Options:
 ```
 
 #### I/O Graphs
-
 Plot traffic over time:
 
 ```

@@ -5,8 +5,6 @@
 - Reveal/hide elements
 - Color/material changes
 - Exploded view animations
-
 ```
 
 ## Anti-Patterns
-```

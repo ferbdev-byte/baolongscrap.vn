@@ -1,7 +1,6 @@
 # Phase 6: Network Scripts
 
 **Network Connectivity Checker**
-
 ```bash
 #!/bin/bash
 hosts=("8.8.8.8" "1.1.1.1" "google.com")
@@ -19,7 +18,6 @@ done
 ```
 
 **Website Uptime Checker**
-
 ```bash
 #!/bin/bash
 websites=("https://google.com" "https://github.com")
@@ -37,7 +35,6 @@ done
 ```
 
 **Network Interface Info**
-
 ```bash
 #!/bin/bash
 interface="${1:-eth0}"

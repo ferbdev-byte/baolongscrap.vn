@@ -1,13 +1,13 @@
 # Common Enumeration Tools
 
-| Tool       | Purpose                    |
-| ---------- | -------------------------- |
-| nmap       | Port scanning and scripts  |
-| nikto      | Web vulnerability scanning |
-| snmpwalk   | SNMP enumeration           |
-| enum4linux | SMB/NetBIOS enumeration    |
-| smbclient  | SMB connection             |
-| gobuster   | Directory brute forcing    |
+| Tool | Purpose |
+|------|---------|
+| nmap | Port scanning and scripts |
+| nikto | Web vulnerability scanning |
+| snmpwalk | SNMP enumeration |
+| enum4linux | SMB/NetBIOS enumeration |
+| smbclient | SMB connection |
+| gobuster | Directory brute forcing |
 
 ## Constraints
 

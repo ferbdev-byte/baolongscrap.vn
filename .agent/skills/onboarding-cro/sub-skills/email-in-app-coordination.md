@@ -1,7 +1,6 @@
 # Email + In-App Coordination
 
 **Trigger-based emails:**
-
 - Welcome email (immediate)
 - Incomplete onboarding (24h, 72h)
 - Activation achieved (celebration + next step)
@@ -9,7 +8,6 @@
 - Stalled user re-engagement
 
 **Email should:**
-
 - Reinforce in-app actions
 - Not duplicate in-app messaging
 - Drive back to product with specific CTA

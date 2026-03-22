@@ -7,7 +7,6 @@ What to measure and benchmarks
 ## Questions to Ask
 
 If you need more context:
-
 1. What triggers entry to this sequence?
 2. What's the primary goal/conversion action?
 3. Who is the audience?

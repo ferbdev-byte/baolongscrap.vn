@@ -3,7 +3,6 @@
 - Point 1 (enriching context)
 - Point 2 (related entity)
 - Point 3 (additional value)
-
 ```
 
 **Deliverables:**
@@ -29,4 +28,3 @@
 - Schema.org markup templates
 
 Focus on clear, direct answers. Format content to maximize featured snippet eligibility.
-```

@@ -8,7 +8,7 @@ const [createItem, { loading }] = useCreateItemMutation({
   onCompleted: () => {
     toast.success({ title: 'Item created' });
   },
-  onError: error => {
+  onError: (error) => {
     console.error('createItem failed:', error);
     toast.error({ title: 'Failed to create item' });
   },
@@ -16,7 +16,7 @@ const [createItem, { loading }] = useCreateItemMutation({
 
 // WRONG - Error silently caught, user has no idea
 const [createItem] = useCreateItemMutation({
-  onError: error => {
+  onError: (error) => {
     console.error(error); // User sees nothing!
   },
 });

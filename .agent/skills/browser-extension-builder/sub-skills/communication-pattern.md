@@ -5,7 +5,4 @@ Popup ←→ Background (Service Worker) ←→ Content Script
               ↓
         chrome.storage
 ```
-
-```
-
 ```

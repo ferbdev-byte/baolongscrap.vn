@@ -22,7 +22,6 @@ This iterative process ensures each edit doesn't create new problems while respe
 ## Questions to Ask
 
 If you need more context:
-
 1. What's the goal of this copy? (Awareness, conversion, retention)
 2. Who's the target audience?
 3. What action should readers take?
@@ -43,9 +42,9 @@ If you need more context:
 
 ## When to Use Each Skill
 
-| Task                                  | Skill to Use              |
-| ------------------------------------- | ------------------------- |
-| Writing new page copy from scratch    | copywriting               |
+| Task | Skill to Use |
+|------|--------------|
+| Writing new page copy from scratch | copywriting |
 | Reviewing and improving existing copy | copy-editing (this skill) |
-| Editing copy you just wrote           | copy-editing (this skill) |
-| Structural or strategic page changes  | page-cro                  |
+| Editing copy you just wrote | copy-editing (this skill) |
+| Structural or strategic page changes | page-cro |

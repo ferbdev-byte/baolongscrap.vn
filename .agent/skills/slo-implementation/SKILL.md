@@ -48,21 +48,12 @@ SLI (Service Level Indicator)
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Common SLI Types](./sub-skills/common-sli-types.md)
-
 ### 2. [Availability SLO Examples](./sub-skills/availability-slo-examples.md)
-
 ### 3. [Choose Appropriate SLOs](./sub-skills/choose-appropriate-slos.md)
-
 ### 4. [Error Budget Formula](./sub-skills/error-budget-formula.md)
-
 ### 5. [Error Budget Policy](./sub-skills/error-budget-policy.md)
-
 ### 6. [Prometheus Recording Rules](./sub-skills/prometheus-recording-rules.md)
-
 ### 7. [SLO Alerting Rules](./sub-skills/slo-alerting-rules.md)
-
 ### 8. [Weekly Review](./sub-skills/weekly-review.md)
-
 ### 9. [Monthly Review](./sub-skills/monthly-review.md)
-
 ### 10. [Quarterly Review](./sub-skills/quarterly-review.md)

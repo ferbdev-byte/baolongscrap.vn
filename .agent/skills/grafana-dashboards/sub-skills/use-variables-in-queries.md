@@ -16,11 +16,11 @@ sum(rate(http_requests_total{namespace="$namespace", service=~"$service"}[5m]))
           "params": [5],
           "type": "gt"
         },
-        "operator": { "type": "and" },
+        "operator": {"type": "and"},
         "query": {
           "params": ["A", "5m", "now"]
         },
-        "reducer": { "type": "avg" },
+        "reducer": {"type": "avg"},
         "type": "query"
       }
     ],
@@ -29,7 +29,9 @@ sum(rate(http_requests_total{namespace="$namespace", service=~"$service"}[5m]))
     "frequency": "1m",
     "message": "Error rate is above 5%",
     "noDataState": "no_data",
-    "notifications": [{ "uid": "slack-channel" }]
+    "notifications": [
+      {"uid": "slack-channel"}
+    ]
   }
 }
 ```
@@ -37,7 +39,6 @@ sum(rate(http_requests_total{namespace="$namespace", service=~"$service"}[5m]))
 ## Dashboard Provisioning
 
 **dashboards.yml:**
-
 ```yaml
 apiVersion: 1
 

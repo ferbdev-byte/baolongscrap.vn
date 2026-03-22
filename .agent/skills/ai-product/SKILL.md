@@ -18,13 +18,8 @@ prompts as code, validate all outputs, and never trust an LLM blindly.
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Structured Output with Validation](./sub-skills/structured-output-with-validation.md)
-
 ### 2. [Streaming with Progress](./sub-skills/streaming-with-progress.md)
-
 ### 3. [Prompt Versioning and Testing](./sub-skills/prompt-versioning-and-testing.md)
-
 ### 4. [❌ Demo-ware](./sub-skills/demo-ware.md)
-
 ### 5. [❌ Context window stuffing](./sub-skills/context-window-stuffing.md)
-
 ### 6. [❌ Unstructured output parsing](./sub-skills/unstructured-output-parsing.md)

@@ -8,7 +8,6 @@ Each page pulls from centralized data:
 - **[A] vs [B] page**: Pulls both competitor data + your data
 
 **Benefits**:
-
 - Update competitor pricing once, updates everywhere
 - Add new feature comparison once, appears on all pages
 - Consistent accuracy across pages

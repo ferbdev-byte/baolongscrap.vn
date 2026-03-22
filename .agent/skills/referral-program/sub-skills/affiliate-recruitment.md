@@ -1,7 +1,6 @@
 # Affiliate Recruitment
 
 **Where to find affiliates:**
-
 - Existing customers who create content
 - Industry bloggers and reviewers
 - YouTubers in your niche
@@ -10,7 +9,6 @@
 - Consultants and agencies
 
 **Outreach template:**
-
 ```
 Subject: Partnership opportunity — [Your Product]
 

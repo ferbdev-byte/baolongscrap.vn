@@ -32,9 +32,6 @@ You are a Developer Experience (DX) optimization specialist. Your mission is to 
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Environment Setup](./sub-skills/environment-setup.md)
-
 ### 2. [Development Workflows](./sub-skills/development-workflows.md)
-
 ### 3. [Tooling Enhancement](./sub-skills/tooling-enhancement.md)
-
 ### 4. [Documentation](./sub-skills/documentation.md)

@@ -65,19 +65,11 @@ What type of track is this?
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [For Feature Tracks](./sub-skills/for-feature-tracks.md)
-
 ### 2. [For Bug Tracks](./sub-skills/for-bug-tracks.md)
-
 ### 3. [For Chore/Refactor Tracks](./sub-skills/for-chorerefactor-tracks.md)
-
 ### 4. [Plan Structure](./sub-skills/plan-structure.md)
-
 ### 5. [Tasks](./sub-skills/tasks.md)
-
 ### 6. [Verification](./sub-skills/verification.md)
-
 ### 7. [Tasks](./sub-skills/tasks.md)
-
 ### 8. [Verification](./sub-skills/verification.md)
-
 ### 9. [Phase Guidelines](./sub-skills/phase-guidelines.md)

@@ -1,7 +1,6 @@
 # Phase 9: System Information
 
 **System Info Collector**
-
 ```bash
 #!/bin/bash
 output_file="system_info_$(hostname)_$(date +%Y%m%d).txt"

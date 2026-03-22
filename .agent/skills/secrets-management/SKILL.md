@@ -43,39 +43,21 @@ Implement secure secrets management in CI/CD pipelines without hardcoding sensit
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [HashiCorp Vault](./sub-skills/hashicorp-vault.md)
-
 ### 2. [AWS Secrets Manager](./sub-skills/aws-secrets-manager.md)
-
 ### 3. [Azure Key Vault](./sub-skills/azure-key-vault.md)
-
 ### 4. [Google Secret Manager](./sub-skills/google-secret-manager.md)
-
 ### 5. [Setup Vault](./sub-skills/setup-vault.md)
-
 ### 6. [GitHub Actions with Vault](./sub-skills/github-actions-with-vault.md)
-
 ### 7. [GitLab CI with Vault](./sub-skills/gitlab-ci-with-vault.md)
-
 ### 8. [Store Secret](./sub-skills/store-secret.md)
-
 ### 9. [Retrieve in GitHub Actions](./sub-skills/retrieve-in-github-actions.md)
-
 ### 10. [Terraform with AWS Secrets Manager](./sub-skills/terraform-with-aws-secrets-manager.md)
-
 ### 11. [Organization/Repository Secrets](./sub-skills/organizationrepository-secrets.md)
-
 ### 12. [Environment Secrets](./sub-skills/environment-secrets.md)
-
 ### 13. [Project Variables](./sub-skills/project-variables.md)
-
 ### 14. [Protected and Masked Variables](./sub-skills/protected-and-masked-variables.md)
-
 ### 15. [Automated Rotation with AWS](./sub-skills/automated-rotation-with-aws.md)
-
 ### 16. [Manual Rotation Process](./sub-skills/manual-rotation-process.md)
-
 ### 17. [Kubernetes Integration](./sub-skills/kubernetes-integration.md)
-
 ### 18. [Pre-commit Hook](./sub-skills/pre-commit-hook.md)
-
 ### 19. [CI/CD Secret Scanning](./sub-skills/cicd-secret-scanning.md)

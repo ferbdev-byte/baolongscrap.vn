@@ -2,9 +2,9 @@
 
 **Check for:**
 
-- Clear reading path
-- Emphasis on key claims
-- Adequate whitespace
-- Supportive (not decorative) visuals
+* Clear reading path
+* Emphasis on key claims
+* Adequate whitespace
+* Supportive (not decorative) visuals
 
 ---

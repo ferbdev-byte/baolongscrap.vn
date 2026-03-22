@@ -95,17 +95,10 @@ cd $SKILL_DIR && node run.js /tmp/playwright-test-page.js
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Test a Page (Multiple Viewports)](./sub-skills/test-a-page-multiple-viewports.md)
-
 ### 2. [Test Login Flow](./sub-skills/test-login-flow.md)
-
 ### 3. [Fill and Submit Form](./sub-skills/fill-and-submit-form.md)
-
 ### 4. [Check for Broken Links](./sub-skills/check-for-broken-links.md)
-
 ### 5. [Take Screenshot with Error Handling](./sub-skills/take-screenshot-with-error-handling.md)
-
 ### 6. [Test Responsive Design](./sub-skills/test-responsive-design.md)
-
 ### 7. [Configuration](./sub-skills/configuration.md)
-
 ### 8. [How It Works](./sub-skills/how-it-works.md)

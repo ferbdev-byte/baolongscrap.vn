@@ -4,16 +4,16 @@
 # .github/dependabot.yml
 version: 4.1.0-fractal
 updates:
-  - package-ecosystem: 'npm'
-    directory: '/'
+  - package-ecosystem: "npm"
+    directory: "/"
     schedule:
-      interval: 'weekly'
+      interval: "weekly"
     open-pull-requests-limit: 5
     reviewers:
-      - 'team-leads'
+      - "team-leads"
     commit-message:
-      prefix: 'chore'
-      include: 'scope'
+      prefix: "chore"
+      include: "scope"
 ```
 
 ## Rollback Plan

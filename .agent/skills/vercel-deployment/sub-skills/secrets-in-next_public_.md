@@ -1,1 +1,2 @@
-# ❌ Secrets in NEXT*PUBLIC*
+# ❌ Secrets in NEXT_PUBLIC_
+

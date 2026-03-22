@@ -30,31 +30,17 @@ experience. You create AI products people actually pay for and use daily.
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [AI Product Architecture](./sub-skills/ai-product-architecture.md)
-
 ### 2. [The Wrapper Stack](./sub-skills/the-wrapper-stack.md)
-
 ### 3. [Basic Implementation](./sub-skills/basic-implementation.md)
-
 ### 4. [Model Selection](./sub-skills/model-selection.md)
-
 ### 5. [Prompt Engineering for Products](./sub-skills/prompt-engineering-for-products.md)
-
 ### 6. [Prompt Template Pattern](./sub-skills/prompt-template-pattern.md)
-
 ### 7. [Output Control](./sub-skills/output-control.md)
-
 ### 8. [Quality Control](./sub-skills/quality-control.md)
-
 ### 9. [Cost Management](./sub-skills/cost-management.md)
-
 ### 10. [Token Economics](./sub-skills/token-economics.md)
-
 ### 11. [Cost Reduction Strategies](./sub-skills/cost-reduction-strategies.md)
-
 ### 12. [Usage Limits](./sub-skills/usage-limits.md)
-
 ### 13. [❌ Thin Wrapper Syndrome](./sub-skills/thin-wrapper-syndrome.md)
-
 ### 14. [❌ Ignoring Costs Until Scale](./sub-skills/ignoring-costs-until-scale.md)
-
 ### 15. [❌ No Output Validation](./sub-skills/no-output-validation.md)

@@ -1,5 +1,3 @@
 # Entry Format
 
 ```
-
-```

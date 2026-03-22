@@ -2,7 +2,7 @@
 
 ✅ **Library unchanged**
 ✅ **Your original content preserved in full**
-_(All models from your provided draft remain valid and included)_
+*(All models from your provided draft remain valid and included)*
 
 ---
 

@@ -3,7 +3,7 @@ version: 4.1.0-fractal
 name: conductor-revert
 description: Git-aware undo by logical work unit (track, phase, or task)
 metadata:
-  argument-hint: '[track-id | track-id:phase | track-id:task]'
+  argument-hint: "[track-id | track-id:phase | track-id:task]"
 ---
 
 # Revert Track
@@ -60,23 +60,13 @@ Revert changes by logical work unit with full git awareness. Supports reverting 
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [If argument provided:](./sub-skills/if-argument-provided.md)
-
 ### 2. [If no argument:](./sub-skills/if-no-argument.md)
-
 ### 3. [For Task Revert](./sub-skills/for-task-revert.md)
-
 ### 4. [For Phase Revert](./sub-skills/for-phase-revert.md)
-
 ### 5. [For Full Track Revert](./sub-skills/for-full-track-revert.md)
-
 ### 6. [On Merge Conflict](./sub-skills/on-merge-conflict.md)
-
 ### 7. [If reverting entire track:](./sub-skills/if-reverting-entire-track.md)
-
 ### 8. [If reverting to incomplete state:](./sub-skills/if-reverting-to-incomplete-state.md)
-
 ### 9. [Track Never Committed](./sub-skills/track-never-committed.md)
-
 ### 10. [Commits Already Reverted](./sub-skills/commits-already-reverted.md)
-
 ### 11. [Remote Already Pushed](./sub-skills/remote-already-pushed.md)

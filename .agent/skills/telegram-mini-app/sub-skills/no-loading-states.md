@@ -12,12 +12,12 @@ Optimistic updates.
 
 ## ⚠️ Sharp Edges
 
-| Issue                                 | Severity | Solution                     |
-| ------------------------------------- | -------- | ---------------------------- |
-| Not validating initData from Telegram | high     | ## Validating initData       |
-| TON Connect not working on mobile     | high     | ## TON Connect Mobile Issues |
-| Mini App feels slow and janky         | medium   | ## Mini App Performance      |
-| Custom buttons instead of MainButton  | medium   | ## Using MainButton Properly |
+| Issue | Severity | Solution |
+|-------|----------|----------|
+| Not validating initData from Telegram | high | ## Validating initData |
+| TON Connect not working on mobile | high | ## TON Connect Mobile Issues |
+| Mini App feels slow and janky | medium | ## Mini App Performance |
+| Custom buttons instead of MainButton | medium | ## Using MainButton Properly |
 
 ## Related Skills
 

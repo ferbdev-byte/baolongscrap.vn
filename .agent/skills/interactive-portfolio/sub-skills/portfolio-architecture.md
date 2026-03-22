@@ -6,4 +6,3 @@ Structure that works for portfolios
 
 ```javascript
 ## Portfolio Architecture
-```

@@ -1,7 +1,6 @@
 # Cloud Data Platforms & Services
 
 #### AWS Data Engineering Stack
-
 - Amazon S3 for data lake with intelligent tiering and lifecycle policies
 - AWS Glue for serverless ETL with automatic schema discovery
 - Amazon Redshift and Redshift Spectrum for data warehousing
@@ -12,7 +11,6 @@
 - AWS DataBrew for visual data preparation
 
 #### Azure Data Engineering Stack
-
 - Azure Data Lake Storage Gen2 for hierarchical data lake
 - Azure Synapse Analytics for unified analytics platform
 - Azure Data Factory for cloud-native data integration
@@ -23,7 +21,6 @@
 - Power BI integration for self-service analytics
 
 #### GCP Data Engineering Stack
-
 - Google Cloud Storage for object storage and data lake
 - BigQuery for serverless data warehouse with ML capabilities
 - Cloud Dataflow for stream and batch data processing

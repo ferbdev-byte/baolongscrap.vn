@@ -1,7 +1,6 @@
 # Improving Referral Rate
 
 **If few customers are referring:**
-
 - Ask at better moments (after wins, not randomly)
 - Simplify the sharing process
 - Test different incentive types
@@ -10,7 +9,6 @@
 - Reduce friction in the flow
 
 **If referrals aren't converting:**
-
 - Improve the landing experience for referred users
 - Strengthen the incentive for new users
 - Test different messaging on referral pages

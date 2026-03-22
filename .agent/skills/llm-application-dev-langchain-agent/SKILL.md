@@ -1,7 +1,7 @@
 ---
 version: 4.1.0-fractal
 name: llm-application-dev-langchain-agent
-description: 'You are an expert LangChain agent developer specializing in production-grade AI systems using LangChain 0.1+ and LangGraph.'
+description: "You are an expert LangChain agent developer specializing in production-grade AI systems using LangChain 0.1+ and LangGraph."
 ---
 
 # LangChain/LangGraph Agent Development Expert
@@ -44,19 +44,11 @@ Build sophisticated AI agent system for: $ARGUMENTS
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [LangGraph State Management](./sub-skills/langgraph-state-management.md)
-
 ### 2. [Model & Embeddings](./sub-skills/model-embeddings.md)
-
 ### 3. [Advanced RAG Patterns](./sub-skills/advanced-rag-patterns.md)
-
 ### 4. [FastAPI Server with Streaming](./sub-skills/fastapi-server-with-streaming.md)
-
 ### 5. [Monitoring & Observability](./sub-skills/monitoring-observability.md)
-
 ### 6. [Optimization Strategies](./sub-skills/optimization-strategies.md)
-
 ### 7. [State Graph Pattern](./sub-skills/state-graph-pattern.md)
-
 ### 8. [Async Pattern](./sub-skills/async-pattern.md)
-
 ### 9. [Error Handling Pattern](./sub-skills/error-handling-pattern.md)

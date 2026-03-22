@@ -3,14 +3,12 @@
 Start with total market size and narrow to addressable segments.
 
 **Process:**
-
 1. Identify total market category from research reports
 2. Apply geographic filters (target regions)
 3. Apply segment filters (target industries/customers)
 4. Calculate competitive positioning adjustments
 
 **Formula:**
-
 ```
 TAM = Total Market Category Size
 SAM = TAM × Geographic % × Segment %

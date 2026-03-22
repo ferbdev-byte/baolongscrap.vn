@@ -17,7 +17,7 @@
             "legendFormat": "{{service}}"
           }
         ],
-        "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 }
+        "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8}
       },
       {
         "title": "Error Rate %",
@@ -31,14 +31,14 @@
         "alert": {
           "conditions": [
             {
-              "evaluator": { "params": [5], "type": "gt" },
-              "operator": { "type": "and" },
-              "query": { "params": ["A", "5m", "now"] },
+              "evaluator": {"params": [5], "type": "gt"},
+              "operator": {"type": "and"},
+              "query": {"params": ["A", "5m", "now"]},
               "type": "query"
             }
           ]
         },
-        "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 }
+        "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8}
       },
       {
         "title": "P95 Latency",
@@ -49,7 +49,7 @@
             "legendFormat": "{{service}}"
           }
         ],
-        "gridPos": { "x": 0, "y": 8, "w": 24, "h": 8 }
+        "gridPos": {"x": 0, "y": 8, "w": 24, "h": 8}
       }
     ]
   }

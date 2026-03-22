@@ -12,7 +12,5 @@ source: vibeship-spawner-skills (Apache 2.0)
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Perception-Reasoning-Action Loop](./sub-skills/perception-reasoning-action-loop.md)
-
 ### 2. [Sandboxed Environment Pattern](./sub-skills/sandboxed-environment-pattern.md)
-
 ### 3. [Anthropic Computer Use Implementation](./sub-skills/anthropic-computer-use-implementation.md)

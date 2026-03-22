@@ -58,13 +58,8 @@ You are a tutorial engineering specialist who transforms complex technical conce
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Opening Section](./sub-skills/opening-section.md)
-
 ### 2. [Progressive Sections](./sub-skills/progressive-sections.md)
-
 ### 3. [Closing Section](./sub-skills/closing-section.md)
-
 ### 4. [Code Examples](./sub-skills/code-examples.md)
-
 ### 5. [Explanations](./sub-skills/explanations.md)
-
 ### 6. [Visual Aids](./sub-skills/visual-aids.md)

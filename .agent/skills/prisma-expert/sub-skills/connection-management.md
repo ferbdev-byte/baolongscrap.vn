@@ -1,27 +1,23 @@
 # Connection Management
 
 **Common Issues:**
-
 - Connection pool exhaustion
 - "Too many connections" errors
 - Connection leaks in serverless environments
 - Slow initial connections
 
 **Diagnosis:**
-
 ```bash
 # Check current connections (PostgreSQL)
 psql -c "SELECT count(*) FROM pg_stat_activity WHERE datname = 'your_db';"
 ```
 
 **Prioritized Fixes:**
-
 1. **Minimal**: Configure connection limit in DATABASE_URL
 2. **Better**: Implement proper connection lifecycle management
 3. **Complete**: Use connection pooler (PgBouncer) for high-traffic apps
 
 **Connection Configuration:**
-
 ```typescript
 // For serverless (Vercel, AWS Lambda)
 import { PrismaClient } from '@prisma/client';
@@ -48,6 +44,5 @@ DATABASE_URL="postgresql://user:pass@host:5432/db?connection_limit=5&pool_timeou
 ```
 
 **Resources:**
-
 - https://www.prisma.io/docs/guides/performance-and-optimization/connection-management
 - https://www.prisma.io/docs/guides/deployment/deployment-guides/deploying-to-vercel

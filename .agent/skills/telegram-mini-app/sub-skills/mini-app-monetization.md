@@ -6,4 +6,3 @@ Making money from Mini Apps
 
 ```javascript
 ## Mini App Monetization
-```

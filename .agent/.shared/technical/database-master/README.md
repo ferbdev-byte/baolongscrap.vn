@@ -10,9 +10,7 @@ references:
 ---
 
 # 📁 Database Master Schemas & 3NF Patterns
-
-\*\*: Data Core
-
+**: Data Core
 > **Type**: Shared Module (Schemas & optimization)
 
 This module centralizes database design patterns, schema standards, and migration strategies.
@@ -29,5 +27,4 @@ database-master/
 ```
 
 ## 🚀 Usage
-
 Reference `schemas/` for standard user/auth models to ensure consistency across services.

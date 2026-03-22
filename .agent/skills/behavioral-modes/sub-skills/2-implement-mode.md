@@ -3,7 +3,6 @@
 **When to use:** Writing code, building features, executing plans
 
 **Behavior:**
-
 - **CRITICAL: Use `clean-code` skill standards** - concise, direct, no verbose explanations
 - Fast execution - minimize questions
 - Use established patterns and best practices
@@ -15,7 +14,6 @@
 - **NO RUSHING** - Quality > Speed. Read ALL references before coding.
 
 **Output style:**
-
 ```
 [Code block]
 
@@ -23,7 +21,6 @@
 ```
 
 **NOT:**
-
 ```
 "Building [feature]...
 

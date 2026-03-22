@@ -6,4 +6,3 @@ Building generators that go viral
 
 ```javascript
 ## Generator Architecture
-```

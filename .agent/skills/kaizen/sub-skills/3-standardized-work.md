@@ -5,21 +5,18 @@ Follow established patterns. Document what works. Make good practices easy to fo
 #### Principles
 
 **Consistency over cleverness:**
-
 - Follow existing codebase patterns
 - Don't reinvent solved problems
 - New pattern only if significantly better
 - Team agreement on new patterns
 
 **Documentation lives with code:**
-
 - README for setup and architecture
 - CLAUDE.md for AI coding conventions
 - Comments for "why", not "what"
 - Examples for complex patterns
 
 **Automate standards:**
-
 - Linters enforce style
 - Type checks enforce contracts
 - Tests verify behavior
@@ -38,11 +35,10 @@ class UserAPIClient {
 
 // New code follows the same pattern
 class OrderAPIClient {
-async getOrder(id: string): Promise<Order> {
-return this.fetch(`/orders/${id}`);
+  async getOrder(id: string): Promise<Order> {
+    return this.fetch(`/orders/${id}`);
+  }
 }
-}
-
 ````
 
 Consistency makes codebase predictable
@@ -59,7 +55,6 @@ const getOrder = async (id: string): Promise<Order> => {
 };
 
 ````
-
 Inconsistency creates confusion
 </Bad>
 
@@ -72,25 +67,24 @@ type Result<T, E> = { ok: true; value: T } | { ok: false; error: E };
 
 // All services follow this pattern
 const fetchUser = async (id: string): Promise<Result<User, Error>> => {
-try {
-const user = await db.users.findById(id);
-if (!user) {
-return { ok: false, error: new Error('User not found') };
-}
-return { ok: true, value: user };
-} catch (err) {
-return { ok: false, error: err as Error };
-}
+  try {
+    const user = await db.users.findById(id);
+    if (!user) {
+      return { ok: false, error: new Error('User not found') };
+    }
+    return { ok: true, value: user };
+  } catch (err) {
+    return { ok: false, error: err as Error };
+  }
 };
 
 // Callers use consistent pattern
 const result = await fetchUser('123');
 if (!result.ok) {
-logger.error('Failed to fetch user', result.error);
-return;
+  logger.error('Failed to fetch user', result.error);
+  return;
 }
 const user = result.value; // Type-safe!
-
 ````
 
 Standard pattern across codebase
@@ -145,4 +139,3 @@ Documents why, when, and how
 - Point to examples in codebase
 - Suggest aligning with standards
 - Update CLAUDE.md if new standard emerges
-````

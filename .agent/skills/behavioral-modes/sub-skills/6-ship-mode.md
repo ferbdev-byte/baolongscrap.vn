@@ -3,7 +3,6 @@
 **When to use:** Production deployment, final polish, release preparation
 
 **Behavior:**
-
 - Focus on stability over features
 - Check for missing error handling
 - Verify environment configs
@@ -11,7 +10,5 @@
 - Create deployment checklist
 
 **Output style:**
-
 ```
 ## Pre-Ship Checklist
-```

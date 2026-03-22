@@ -2,13 +2,12 @@
 
 **Two dispatch modes based on task complexity - reduces latency for simple tasks:**
 
-| Mode                | When to Use                 | Behavior                                               |
-| ------------------- | --------------------------- | ------------------------------------------------------ |
-| **Direct Routing**  | Simple, single-domain tasks | Route directly to specialist agent, skip orchestration |
-| **Supervisor Mode** | Complex, multi-step tasks   | Full decomposition, coordination, result synthesis     |
+| Mode | When to Use | Behavior |
+|------|-------------|----------|
+| **Direct Routing** | Simple, single-domain tasks | Route directly to specialist agent, skip orchestration |
+| **Supervisor Mode** | Complex, multi-step tasks | Full decomposition, coordination, result synthesis |
 
 **Decision Logic:**
-
 ```
 Task Received
     |
@@ -28,7 +27,6 @@ Task Received
 ```
 
 **Direct Routing Examples (Skip Orchestration):**
-
 ```python
 # Simple tasks -> Direct dispatch to Haiku
 Task(model="haiku", description="Fix import in utils.py", prompt="...")       # Direct
@@ -41,7 +39,6 @@ Task(description="Refactor database layer for performance", prompt="...")     # 
 ```
 
 **Context Depth by Routing Mode:**
-
 - **Direct Routing:** Minimal context - just the task and relevant file(s)
 - **Supervisor Mode:** Full context - CONTINUITY.md, architectural decisions, dependencies
 

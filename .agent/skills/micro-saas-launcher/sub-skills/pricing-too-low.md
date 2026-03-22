@@ -12,12 +12,12 @@ Your time has value.
 
 ## ⚠️ Sharp Edges
 
-| Issue                                     | Severity | Solution              |
-| ----------------------------------------- | -------- | --------------------- |
-| Great product, no way to reach customers  | high     | ## Distribution First |
-| Building for market that can't/won't pay  | high     | ## Market Selection   |
-| New signups leaving as fast as they come  | high     | ## Fixing Churn       |
-| Pricing page confuses potential customers | medium   | ## Simple Pricing     |
+| Issue | Severity | Solution |
+|-------|----------|----------|
+| Great product, no way to reach customers | high | ## Distribution First |
+| Building for market that can't/won't pay | high | ## Market Selection |
+| New signups leaving as fast as they come | high | ## Fixing Churn |
+| Pricing page confuses potential customers | medium | ## Simple Pricing |
 
 ## Related Skills
 

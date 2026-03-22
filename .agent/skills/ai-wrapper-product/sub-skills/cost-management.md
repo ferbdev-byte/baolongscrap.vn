@@ -6,4 +6,3 @@ Controlling AI API costs
 
 ```javascript
 ## AI Cost Management
-```

@@ -1,7 +1,6 @@
 # Immediate Post-Signup (First 30 Seconds)
 
 **Options:**
-
 1. **Product-first**: Drop directly into product
    - Best for: Simple products, B2C, mobile apps
    - Risk: Blank slate overwhelm
@@ -15,7 +14,6 @@
    - Risk: May not feel "real"
 
 **Whatever you choose:**
-
 - Clear single next action
 - No dead ends
 - Progress indication if multi-step

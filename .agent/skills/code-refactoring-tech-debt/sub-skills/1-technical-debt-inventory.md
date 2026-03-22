@@ -3,12 +3,12 @@
 Conduct a thorough scan for all types of technical debt:
 
 **Code Debt**
-
 - **Duplicated Code**
   - Exact duplicates (copy-paste)
   - Similar logic patterns
   - Repeated business rules
   - Quantify: Lines duplicated, locations
+  
 - **Complex Code**
   - High cyclomatic complexity (>10)
   - Deeply nested conditionals (>3 levels)
@@ -24,7 +24,6 @@ Conduct a thorough scan for all types of technical debt:
   - Quantify: Coupling metrics, change frequency
 
 **Architecture Debt**
-
 - **Design Flaws**
   - Missing abstractions
   - Leaky abstractions
@@ -40,7 +39,6 @@ Conduct a thorough scan for all types of technical debt:
   - Quantify: Version lag, security vulnerabilities
 
 **Testing Debt**
-
 - **Coverage Gaps**
   - Untested code paths
   - Missing edge cases
@@ -56,7 +54,6 @@ Conduct a thorough scan for all types of technical debt:
   - Quantify: Test runtime, failure rate
 
 **Documentation Debt**
-
 - **Missing Documentation**
   - No API documentation
   - Undocumented complex logic
@@ -65,7 +62,6 @@ Conduct a thorough scan for all types of technical debt:
   - Quantify: Undocumented public APIs
 
 **Infrastructure Debt**
-
 - **Deployment Issues**
   - Manual deployment steps
   - No rollback procedures

@@ -9,12 +9,10 @@ function PaymentButton({ amount, to }) {
   const handlePay = async () => {
     const transaction = {
       validUntil: Math.floor(Date.now() / 1000) + 60,
-      messages: [
-        {
-          address: to,
-          amount: (amount * 1e9).toString(), // TON to nanoton
-        },
-      ],
+      messages: [{
+        address: to,
+        amount: (amount * 1e9).toString(), // TON to nanoton
+      }]
     };
 
     await tonConnectUI.sendTransaction(transaction);
@@ -23,7 +21,4 @@ function PaymentButton({ amount, to }) {
   return <button onClick={handlePay}>Pay {amount} TON</button>;
 }
 ```
-
-```
-
 ```

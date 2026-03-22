@@ -6,4 +6,3 @@ Building products around AI APIs
 
 ```python
 ## AI Product Architecture
-```

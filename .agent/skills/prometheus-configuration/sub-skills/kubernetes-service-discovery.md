@@ -85,8 +85,8 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: 'Service {{ $labels.instance }} is down'
-          description: '{{ $labels.job }} has been down for more than 1 minute'
+          summary: "Service {{ $labels.instance }} is down"
+          description: "{{ $labels.job }} has been down for more than 1 minute"
 
       - alert: HighErrorRate
         expr: job:http_requests_error_rate:percentage > 5
@@ -94,8 +94,8 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: 'High error rate for {{ $labels.job }}'
-          description: 'Error rate is {{ $value }}% (threshold: 5%)'
+          summary: "High error rate for {{ $labels.job }}"
+          description: "Error rate is {{ $value }}% (threshold: 5%)"
 
       - alert: HighLatency
         expr: job:http_request_duration:p95 > 1
@@ -103,8 +103,8 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: 'High latency for {{ $labels.job }}'
-          description: 'P95 latency is {{ $value }}s (threshold: 1s)'
+          summary: "High latency for {{ $labels.job }}"
+          description: "P95 latency is {{ $value }}s (threshold: 1s)"
 
   - name: resources
     interval: 1m
@@ -115,8 +115,8 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: 'High CPU usage on {{ $labels.instance }}'
-          description: 'CPU usage is {{ $value }}%'
+          summary: "High CPU usage on {{ $labels.instance }}"
+          description: "CPU usage is {{ $value }}%"
 
       - alert: HighMemoryUsage
         expr: instance:node_memory:utilization > 85
@@ -124,8 +124,8 @@ groups:
         labels:
           severity: warning
         annotations:
-          summary: 'High memory usage on {{ $labels.instance }}'
-          description: 'Memory usage is {{ $value }}%'
+          summary: "High memory usage on {{ $labels.instance }}"
+          description: "Memory usage is {{ $value }}%"
 
       - alert: DiskSpaceLow
         expr: instance:node_disk:utilization > 90
@@ -133,8 +133,8 @@ groups:
         labels:
           severity: critical
         annotations:
-          summary: 'Low disk space on {{ $labels.instance }}'
-          description: 'Disk usage is {{ $value }}%'
+          summary: "Low disk space on {{ $labels.instance }}"
+          description: "Disk usage is {{ $value }}%"
 ```
 
 ## Validation
@@ -168,19 +168,16 @@ promtool query instant http://localhost:9090 'up'
 ## Troubleshooting
 
 **Check scrape targets:**
-
 ```bash
 curl http://localhost:9090/api/v1/targets
 ```
 
 **Check configuration:**
-
 ```bash
 curl http://localhost:9090/api/v1/status/config
 ```
 
 **Test query:**
-
 ```bash
 curl 'http://localhost:9090/api/v1/query?query=up'
 ```

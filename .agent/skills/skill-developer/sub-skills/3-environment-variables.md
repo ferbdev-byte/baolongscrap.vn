@@ -3,13 +3,11 @@
 **Purpose:** Emergency disable, temporary override
 
 **Global disable:**
-
 ```bash
 export SKIP_SKILL_GUARDRAILS=true  # Disables ALL PreToolUse blocks
 ```
 
 **Skill-specific:**
-
 ```bash
 export SKIP_DB_VERIFICATION=true
 export SKIP_ERROR_REMINDER=true

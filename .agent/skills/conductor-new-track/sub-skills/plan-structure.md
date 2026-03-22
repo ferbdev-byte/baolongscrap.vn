@@ -15,4 +15,3 @@
 ## Phase 1: {Phase Name}
 
 {Phase description}
-```

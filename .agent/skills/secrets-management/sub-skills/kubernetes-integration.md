@@ -9,13 +9,13 @@ metadata:
 spec:
   provider:
     vault:
-      server: 'https://vault.example.com:8200'
-      path: 'secret'
+      server: "https://vault.example.com:8200"
+      path: "secret"
       version: 4.1.0-fractal
       auth:
         kubernetes:
-          mountPath: 'kubernetes'
-          role: 'production'
+          mountPath: "kubernetes"
+          role: "production"
 
 ---
 apiVersion: external-secrets.io/v1beta1
@@ -32,14 +32,14 @@ spec:
     name: database-credentials
     creationPolicy: Owner
   data:
-    - secretKey: username
-      remoteRef:
-        key: database/config
-        property: username
-    - secretKey: password
-      remoteRef:
-        key: database/config
-        property: password
+  - secretKey: username
+    remoteRef:
+      key: database/config
+      property: username
+  - secretKey: password
+    remoteRef:
+      key: database/config
+      property: password
 ```
 
 ## Secret Scanning

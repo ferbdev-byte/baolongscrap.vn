@@ -2,19 +2,19 @@
 
 ```javascript
 // Before: AngularJS directive
-angular.module('myApp').directive('userCard', function () {
+angular.module('myApp').directive('userCard', function() {
   return {
     restrict: 'E',
     scope: {
       user: '=',
-      onDelete: '&',
+      onDelete: '&'
     },
     template: `
       <div class="card">
         <h3>{{ user.name }}</h3>
         <button ng-click="onDelete()">Delete</button>
       </div>
-    `,
+    `
   };
 });
 ```
@@ -30,7 +30,7 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
       <h3>{{ user.name }}</h3>
       <button (click)="delete.emit()">Delete</button>
     </div>
-  `,
+  `
 })
 export class UserCardComponent {
   @Input() user: any;
@@ -44,14 +44,14 @@ export class UserCardComponent {
 
 ```javascript
 // Before: AngularJS service
-angular.module('myApp').factory('UserService', function ($http) {
+angular.module('myApp').factory('UserService', function($http) {
   return {
-    getUser: function (id) {
+    getUser: function(id) {
       return $http.get('/api/users/' + id);
     },
-    saveUser: function (user) {
+    saveUser: function(user) {
       return $http.post('/api/users', user);
-    },
+    }
   };
 });
 ```
@@ -63,7 +63,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class UserService {
   constructor(private http: HttpClient) {}

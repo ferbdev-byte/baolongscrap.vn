@@ -14,16 +14,16 @@
 PLFS = (5 + 5 + 4 + 5) − 2 = 17 (cap at 15)
 ```
 
-➡️ _Extremely high-leverage, low-risk_
+➡️ *Extremely high-leverage, low-risk*
 
 ---
 
 ## 3. Mandatory Selection Rules
 
-- Never recommend more than **5 models**
-- Never recommend models with **PLFS ≤ 0**
-- Each model must map to a **specific behavior**
-- Each model must include **an ethical note**
+* Never recommend more than **5 models**
+* Never recommend models with **PLFS ≤ 0**
+* Each model must map to a **specific behavior**
+* Each model must include **an ethical note**
 
 ---
 

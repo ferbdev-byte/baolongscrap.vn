@@ -1,7 +1,6 @@
 # Phase 2: System Monitoring Scripts
 
 **CPU Usage Monitor**
-
 ```bash
 #!/bin/bash
 threshold=90
@@ -17,7 +16,6 @@ fi
 ```
 
 **Disk Space Monitor**
-
 ```bash
 #!/bin/bash
 threshold=90
@@ -33,7 +31,6 @@ fi
 ```
 
 **CPU Usage Logger**
-
 ```bash
 #!/bin/bash
 output_file="cpu_usage_log.txt"
@@ -46,7 +43,6 @@ echo "CPU usage logged."
 ```
 
 **System Health Check**
-
 ```bash
 #!/bin/bash
 output_file="system_health_check.txt"

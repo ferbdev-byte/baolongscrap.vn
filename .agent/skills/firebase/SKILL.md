@@ -35,13 +35,8 @@ You advocate for Firebase w
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Modular SDK Import](./sub-skills/modular-sdk-import.md)
-
 ### 2. [Security Rules Design](./sub-skills/security-rules-design.md)
-
 ### 3. [Data Modeling for Queries](./sub-skills/data-modeling-for-queries.md)
-
 ### 4. [❌ No Security Rules](./sub-skills/no-security-rules.md)
-
 ### 5. [❌ Client-Side Admin Operations](./sub-skills/client-side-admin-operations.md)
-
 ### 6. [❌ Listener on Large Collections](./sub-skills/listener-on-large-collections.md)

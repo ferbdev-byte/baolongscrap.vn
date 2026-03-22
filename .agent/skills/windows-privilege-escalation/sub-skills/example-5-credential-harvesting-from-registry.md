@@ -13,10 +13,10 @@ runas /user:Administrator cmd.exe
 
 ## Troubleshooting
 
-| Issue                       | Cause                      | Solution                                                                                 |
-| --------------------------- | -------------------------- | ---------------------------------------------------------------------------------------- |
+| Issue | Cause | Solution |
+|-------|-------|----------|
 | Exploit fails (AV detected) | AV blocking known exploits | Use obfuscated exploits; living-off-the-land (mshta, certutil); custom compiled binaries |
-| Service won't start         | Binary path syntax         | Ensure space after `=` in binpath: `binpath= "C:\path\binary.exe"`                       |
-| Token impersonation fails   | Wrong privilege/version    | Check `whoami /priv`; verify Windows version compatibility                               |
-| Can't find kernel exploit   | System patched             | Run Windows Exploit Suggester: `python wes.py systeminfo.txt`                            |
-| PowerShell blocked          | Execution policy/AMSI      | Use `powershell -ep bypass -c "cmd"` or `-enc <base64>`                                  |
+| Service won't start | Binary path syntax | Ensure space after `=` in binpath: `binpath= "C:\path\binary.exe"` |
+| Token impersonation fails | Wrong privilege/version | Check `whoami /priv`; verify Windows version compatibility |
+| Can't find kernel exploit | System patched | Run Windows Exploit Suggester: `python wes.py systeminfo.txt` |
+| PowerShell blocked | Execution policy/AMSI | Use `powershell -ep bypass -c "cmd"` or `-enc <base64>` |

@@ -37,6 +37,7 @@ Comprehensive guide to using uv, an extremely fast Python package installer and 
 
 - `resources/implementation-playbook.md` for detailed patterns and examples.
 
+
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [implementation-playbook](./sub-skills/implementation-playbook.md)

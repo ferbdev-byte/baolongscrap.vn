@@ -3,7 +3,6 @@
 Gather information without direct system interaction:
 
 **Passive Reconnaissance**
-
 ```bash
 # WHOIS lookup
 whois target.com
@@ -22,7 +21,6 @@ theHarvester -d target.com -b all
 ```
 
 **Google Hacking (OSINT)**
-
 ```
 # Find exposed files
 site:target.com filetype:pdf
@@ -42,7 +40,6 @@ site:target.com filetype:env
 ```
 
 **Google Hacking Database Categories:**
-
 - Files containing passwords
 - Sensitive directories
 - Web server detection
@@ -51,7 +48,6 @@ site:target.com filetype:env
 - Login portals
 
 **Social Media Reconnaissance**
-
 - LinkedIn: Organizational charts, technologies used
 - Twitter: Company announcements, employee info
 - Facebook: Personal information, relationships

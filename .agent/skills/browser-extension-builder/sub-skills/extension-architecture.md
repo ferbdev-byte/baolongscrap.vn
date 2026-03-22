@@ -6,4 +6,3 @@ Structure for modern browser extensions
 
 ```javascript
 ## Extension Architecture
-```

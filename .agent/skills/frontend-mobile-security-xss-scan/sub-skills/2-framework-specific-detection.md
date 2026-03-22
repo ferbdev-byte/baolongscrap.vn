@@ -6,7 +6,11 @@ class ReactXSSScanner {
     const findings: XSSFinding[] = [];
 
     // Check for unsafe React patterns
-    const unsafePatterns = ['dangerouslySetInnerHTML', 'createMarkup', 'rawHtml'];
+    const unsafePatterns = [
+      'dangerouslySetInnerHTML',
+      'createMarkup',
+      'rawHtml'
+    ];
 
     unsafePatterns.forEach(pattern => {
       if (code.includes(pattern) && !code.includes('DOMPurify')) {
@@ -14,7 +18,7 @@ class ReactXSSScanner {
           severity: 'high',
           type: 'React XSS risk',
           description: `Pattern ${pattern} used without sanitization`,
-          fix: 'Apply proper HTML sanitization',
+          fix: 'Apply proper HTML sanitization'
         });
       }
     });
@@ -32,7 +36,7 @@ class VueXSSScanner {
         severity: 'high',
         type: 'Vue HTML injection',
         description: 'v-html directive renders raw HTML',
-        fix: 'Use v-text for plain text or sanitize HTML',
+        fix: 'Use v-text for plain text or sanitize HTML'
       });
     }
 

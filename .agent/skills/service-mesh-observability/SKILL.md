@@ -34,23 +34,13 @@ Complete guide to observability patterns for Istio, Linkerd, and service mesh de
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [1. Three Pillars of Observability](./sub-skills/1-three-pillars-of-observability.md)
-
 ### 2. [2. Golden Signals for Mesh](./sub-skills/2-golden-signals-for-mesh.md)
-
 ### 3. [Template 1: Istio with Prometheus & Grafana](./sub-skills/template-1-istio-with-prometheus-grafana.md)
-
 ### 4. [Template 2: Key Istio Metrics Queries](./sub-skills/template-2-key-istio-metrics-queries.md)
-
 ### 5. [Template 3: Jaeger Distributed Tracing](./sub-skills/template-3-jaeger-distributed-tracing.md)
-
 ### 6. [Template 4: Linkerd Viz Dashboard](./sub-skills/template-4-linkerd-viz-dashboard.md)
-
 ### 7. [Template 5: Grafana Dashboard JSON](./sub-skills/template-5-grafana-dashboard-json.md)
-
 ### 8. [Template 6: Kiali Service Mesh Visualization](./sub-skills/template-6-kiali-service-mesh-visualization.md)
-
 ### 9. [Template 7: OpenTelemetry Integration](./sub-skills/template-7-opentelemetry-integration.md)
-
 ### 10. [Do's](./sub-skills/dos.md)
-
 ### 11. [Don'ts](./sub-skills/donts.md)

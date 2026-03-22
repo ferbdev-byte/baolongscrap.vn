@@ -6,7 +6,6 @@ python scripts/run.py auth_manager.py setup
 ```
 
 **Important:**
-
 - Browser is VISIBLE for authentication
 - Browser window opens automatically
 - User must manually log in to Google

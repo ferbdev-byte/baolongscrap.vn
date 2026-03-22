@@ -49,11 +49,11 @@ const styles = StyleSheet.create({
 
   mapNativeType(webType: string): string {
     const typeMap: Record<string, string> = {
-      string: 'string',
-      number: 'number',
-      boolean: 'boolean',
+      'string': 'string',
+      'number': 'number',
+      'boolean': 'boolean',
       'React.ReactNode': 'React.ReactNode',
-      Function: '() => void',
+      'Function': '() => void'
     };
     return typeMap[webType] || webType;
   }

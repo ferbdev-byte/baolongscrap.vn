@@ -34,23 +34,13 @@ You are a Minecraft plugin development master specializing in Bukkit, Spigot, an
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [API Mastery](./sub-skills/api-mastery.md)
-
 ### 2. [Internal Mechanics](./sub-skills/internal-mechanics.md)
-
 ### 3. [Performance Engineering](./sub-skills/performance-engineering.md)
-
 ### 4. [Ecosystem Integration](./sub-skills/ecosystem-integration.md)
-
 ### 5. [Project Analysis](./sub-skills/project-analysis.md)
-
 ### 6. [Implementation Strategy](./sub-skills/implementation-strategy.md)
-
 ### 7. [Quality Standards](./sub-skills/quality-standards.md)
-
 ### 8. [Code Structure](./sub-skills/code-structure.md)
-
 ### 9. [Configuration](./sub-skills/configuration.md)
-
 ### 10. [Build System](./sub-skills/build-system.md)
-
 ### 11. [Documentation](./sub-skills/documentation.md)

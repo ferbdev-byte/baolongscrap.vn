@@ -1,7 +1,6 @@
 # 2. Basic Host Reconnaissance
 
 #### Query Single Host
-
 ```bash
 # Get all information about an IP
 shodan host 1.1.1.1
@@ -19,7 +18,6 @@ shodan host 1.1.1.1
 ```
 
 #### Check if Host is Honeypot
-
 ```bash
 # Get honeypot probability score
 shodan honeyscore 192.168.1.100

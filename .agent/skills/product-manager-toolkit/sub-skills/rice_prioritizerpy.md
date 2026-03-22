@@ -3,7 +3,6 @@
 Advanced RICE framework implementation with portfolio analysis.
 
 **Features**:
-
 - RICE score calculation
 - Portfolio balance analysis (quick wins vs big bets)
 - Quarterly roadmap generation
@@ -11,7 +10,6 @@ Advanced RICE framework implementation with portfolio analysis.
 - Multiple output formats (text/json/csv)
 
 **Usage Examples**:
-
 ```bash
 # Basic prioritization
 python scripts/rice_prioritizer.py features.csv

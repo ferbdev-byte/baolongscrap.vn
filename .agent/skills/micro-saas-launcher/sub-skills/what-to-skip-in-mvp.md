@@ -5,7 +5,4 @@
 - Scale optimization (worry later)
 - Custom auth (use a service)
 - Multiple pricing tiers (start simple)
-
-```
-
 ```

@@ -1,7 +1,6 @@
 # 7. Configure Development Tools
 
 **Makefile**:
-
 ```makefile
 .PHONY: build test lint fmt run clean bench
 
@@ -28,7 +27,6 @@ bench:
 ```
 
 **rustfmt.toml**:
-
 ```toml
 edition = "2021"
 max_width = 100
@@ -37,7 +35,6 @@ use_small_heuristics = "Max"
 ```
 
 **clippy.toml**:
-
 ```toml
 cognitive-complexity-threshold = 30
 ```

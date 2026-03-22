@@ -35,29 +35,16 @@ Master comprehensive evaluation strategies for LLM applications, from automated 
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [1. Automated Metrics](./sub-skills/1-automated-metrics.md)
-
 ### 2. [2. Human Evaluation](./sub-skills/2-human-evaluation.md)
-
 ### 3. [3. LLM-as-Judge](./sub-skills/3-llm-as-judge.md)
-
 ### 4. [BLEU Score](./sub-skills/bleu-score.md)
-
 ### 5. [ROUGE Score](./sub-skills/rouge-score.md)
-
 ### 6. [BERTScore](./sub-skills/bertscore.md)
-
 ### 7. [Custom Metrics](./sub-skills/custom-metrics.md)
-
 ### 8. [Single Output Evaluation](./sub-skills/single-output-evaluation.md)
-
 ### 9. [Pairwise Comparison](./sub-skills/pairwise-comparison.md)
-
 ### 10. [Annotation Guidelines](./sub-skills/annotation-guidelines.md)
-
 ### 11. [Inter-Rater Agreement](./sub-skills/inter-rater-agreement.md)
-
 ### 12. [Statistical Testing Framework](./sub-skills/statistical-testing-framework.md)
-
 ### 13. [Regression Detection](./sub-skills/regression-detection.md)
-
 ### 14. [Running Benchmarks](./sub-skills/running-benchmarks.md)

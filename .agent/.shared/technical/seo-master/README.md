@@ -27,6 +27,5 @@ seo-master/
 ```
 
 ## 🚀 Usage
-
 Use `json_ld_schema.json` to inject structured data into your Next.js Head component.
 Run `technical_seo.md` audit before every major content release.

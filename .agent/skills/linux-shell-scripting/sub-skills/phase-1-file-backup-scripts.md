@@ -1,7 +1,6 @@
 # Phase 1: File Backup Scripts
 
 **Basic Directory Backup**
-
 ```bash
 #!/bin/bash
 backup_dir="/path/to/backup"
@@ -13,7 +12,6 @@ echo "Backup completed: backup_$(date +%Y%m%d_%H%M%S).tar.gz"
 ```
 
 **Remote Server Backup**
-
 ```bash
 #!/bin/bash
 source_dir="/path/to/source"
@@ -25,7 +23,6 @@ echo "Files backed up to remote server."
 ```
 
 **Backup Rotation Script**
-
 ```bash
 #!/bin/bash
 backup_dir="/path/to/backups"
@@ -41,7 +38,6 @@ echo "Backup rotation completed."
 ```
 
 **Database Backup Script**
-
 ```bash
 #!/bin/bash
 database_name="your_database"

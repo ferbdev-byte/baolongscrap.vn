@@ -2,4 +2,3 @@
 
 ```markdown
 ## Pre-Shift Checklist
-```

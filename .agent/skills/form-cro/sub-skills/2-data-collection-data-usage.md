@@ -2,9 +2,9 @@
 
 If a field is:
 
-- not used
-- not acted upon
-- not required legally
+* not used
+* not acted upon
+* not required legally
 
 → it is friction, not value.
 

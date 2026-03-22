@@ -1,7 +1,6 @@
 # Example Files
 
 Working examples with complete calculations:
-
 - **`examples/saas-market-sizing.md`** - Complete TAM/SAM/SOM for a B2B SaaS product
 - **`examples/marketplace-sizing.md`** - Marketplace platform market opportunity calculation
 - **`examples/value-theory-example.md`** - Value-based market sizing for disruptive innovation

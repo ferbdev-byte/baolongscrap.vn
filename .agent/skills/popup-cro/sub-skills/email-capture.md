@@ -4,6 +4,6 @@
 
 **Requirements**
 
-- Specific benefit (not “Subscribe”)
-- Email-only field preferred
-- Clear frequency expectation
+* Specific benefit (not “Subscribe”)
+* Email-only field preferred
+* Clear frequency expectation

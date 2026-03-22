@@ -34,23 +34,13 @@ Production patterns for Turborepo build optimization.
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [1. Turborepo Architecture](./sub-skills/1-turborepo-architecture.md)
-
 ### 2. [2. Pipeline Concepts](./sub-skills/2-pipeline-concepts.md)
-
 ### 3. [Template 1: turbo.json Configuration](./sub-skills/template-1-turbojson-configuration.md)
-
 ### 4. [Template 2: Package-Specific Pipeline](./sub-skills/template-2-package-specific-pipeline.md)
-
 ### 5. [Template 3: Remote Caching with Vercel](./sub-skills/template-3-remote-caching-with-vercel.md)
-
 ### 6. [Template 4: Self-Hosted Remote Cache](./sub-skills/template-4-self-hosted-remote-cache.md)
-
 ### 7. [Template 5: Filtering and Scoping](./sub-skills/template-5-filtering-and-scoping.md)
-
 ### 8. [Template 6: Advanced Pipeline Configuration](./sub-skills/template-6-advanced-pipeline-configuration.md)
-
 ### 9. [Template 7: Root package.json Setup](./sub-skills/template-7-root-packagejson-setup.md)
-
 ### 10. [Do's](./sub-skills/dos.md)
-
 ### 11. [Don'ts](./sub-skills/donts.md)

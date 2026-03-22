@@ -2,11 +2,11 @@
 
 **Look for:**
 
-- Excessive form fields
-- Slow load times
-- Mobile issues
-- Confusing flows
-- Unclear next steps
+* Excessive form fields
+* Slow load times
+* Mobile issues
+* Confusing flows
+* Unclear next steps
 
 ---
 
@@ -14,9 +14,9 @@
 
 All recommendations must map to:
 
-- a **scoring category**
-- a **conversion constraint**
-- a **measurable hypothesis**
+* a **scoring category**
+* a **conversion constraint**
+* a **measurable hypothesis**
 
 ---
 

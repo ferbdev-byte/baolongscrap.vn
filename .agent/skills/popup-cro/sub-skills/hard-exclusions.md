@@ -1,8 +1,8 @@
 # Hard Exclusions
 
-- Checkout
-- Signup flows
-- Critical conversion steps
+* Checkout
+* Signup flows
+* Critical conversion steps
 
 ---
 

@@ -3,7 +3,6 @@
 **Team Size: 5-15 people**
 
 **Key Hires:**
-
 - Engineering lead + 2-3 engineers
 - First sales/business development
 - Product manager

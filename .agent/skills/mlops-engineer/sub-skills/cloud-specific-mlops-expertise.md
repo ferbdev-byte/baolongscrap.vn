@@ -1,7 +1,6 @@
 # Cloud-Specific MLOps Expertise
 
 #### AWS MLOps Stack
-
 - SageMaker Pipelines, Experiments, and Model Registry
 - SageMaker Processing, Training, and Batch Transform jobs
 - SageMaker Endpoints for real-time and serverless inference
@@ -12,7 +11,6 @@
 - EventBridge for event-driven ML pipeline triggers
 
 #### Azure MLOps Stack
-
 - Azure ML Pipelines, Experiments, and Model Registry
 - Azure ML Compute Clusters and Compute Instances
 - Azure ML Endpoints for managed inference and deployment
@@ -23,7 +21,6 @@
 - Event Grid for event-driven ML workflows
 
 #### GCP MLOps Stack
-
 - Vertex AI Pipelines, Experiments, and Model Registry
 - Vertex AI Training and Prediction for managed ML services
 - Vertex AI Endpoints and Batch Prediction for inference

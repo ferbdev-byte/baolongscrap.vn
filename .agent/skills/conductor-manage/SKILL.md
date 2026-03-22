@@ -1,9 +1,9 @@
 ---
 version: 4.1.0-fractal
 name: conductor-manage
-description: 'Manage track lifecycle: archive, restore, delete, rename, and cleanup'
+description: "Manage track lifecycle: archive, restore, delete, rename, and cleanup"
 metadata:
-  argument-hint: '[--archive | --restore | --delete | --rename | --list | --cleanup]'
+  argument-hint: "[--archive | --restore | --delete | --rename | --list | --cleanup]"
 ---
 
 # Track Manager
@@ -38,6 +38,7 @@ Manage the complete track lifecycle including archiving, restoring, deleting, re
 ## Resources
 
 - `resources/implementation-playbook.md` for detailed modes, prompts, and workflows.
+
 
 ## 🧠 Knowledge Modules (Fractal Skills)
 

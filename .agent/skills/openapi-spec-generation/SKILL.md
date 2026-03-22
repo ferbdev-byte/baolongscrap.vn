@@ -33,6 +33,7 @@ Comprehensive patterns for creating, maintaining, and validating OpenAPI 3.1 spe
 
 - `resources/implementation-playbook.md` for detailed patterns and examples.
 
+
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [implementation-playbook](./sub-skills/implementation-playbook.md)

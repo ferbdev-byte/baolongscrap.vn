@@ -1,7 +1,6 @@
 # OUTPUT FORMAT
 
 Output:
-
 1. **Algorithmic Philosophy** - As markdown or text explaining the generative aesthetic
 2. **Single HTML Artifact** - Self-contained interactive generative art built from `templates/viewer.html` (see STEP 0 and next section)
 

@@ -5,7 +5,6 @@
 **Purpose**: Lists all "[Competitor] Alternatives" roundup pages
 
 **Page structure**:
-
 1. Headline: "Software Alternatives & Comparisons"
 2. Brief intro on your comparison methodology
 3. List of all alternatives roundup pages with:
@@ -15,7 +14,6 @@
 4. CTA
 
 **Example**:
-
 ```markdown
 ## Find the Right Tool
 

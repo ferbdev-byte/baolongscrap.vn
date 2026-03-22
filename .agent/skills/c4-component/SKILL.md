@@ -58,11 +58,7 @@ This component contains the following code-level elements:
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Interface Name](./sub-skills/interface-name.md)
-
 ### 2. [Components Used](./sub-skills/components-used.md)
-
 ### 3. [External Systems](./sub-skills/external-systems.md)
-
 ### 4. [Component 1](./sub-skills/component-1.md)
-
 ### 5. [Component 2](./sub-skills/component-2.md)

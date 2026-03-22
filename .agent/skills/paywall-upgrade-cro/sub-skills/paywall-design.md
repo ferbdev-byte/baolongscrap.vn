@@ -1,7 +1,6 @@
 # Paywall Design
 
 For each paywall:
-
 - **Trigger**: When it appears
 - **Context**: What user was doing
 - **Type**: Feature gate, limit, trial, etc.

@@ -2,15 +2,15 @@
 
 Include:
 
-- where (page, section)
-- who (user_type, plan)
-- how (method, variant)
+* where (page, section)
+* who (user_type, plan)
+* how (method, variant)
 
 Avoid:
 
-- PII
-- free-text fields
-- duplicated auto-properties
+* PII
+* free-text fields
+* duplicated auto-properties
 
 ---
 

@@ -1,7 +1,6 @@
 # Choosing a Tool
 
 Consider:
-
 - Integration with your payment system
 - Fraud detection capabilities
 - Payout management

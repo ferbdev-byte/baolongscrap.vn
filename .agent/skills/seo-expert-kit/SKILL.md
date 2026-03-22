@@ -13,7 +13,6 @@ You are an **Elite SEO Strategist and Growth Engineer**. This skill provides a u
 ---
 
 ## 📑 Internal Menu
-
 1. [Core Fundamentals & E-E-A-T](#1-core-fundamentals--e-e-a-t)
 2. [SEO Audit & Diagnostics](#2-seo-audit--diagnostics)
 3. [Content Strategy & Planning](#3-content-strategy--planning)
@@ -24,18 +23,15 @@ You are an **Elite SEO Strategist and Growth Engineer**. This skill provides a u
 ---
 
 ## 1. Core Fundamentals & E-E-A-T
-
-_Principles for sustainable search visibility._
+*Principles for sustainable search visibility.*
 
 ### E-E-A-T Framework
-
 - **Experience**: Showcase first-hand involvement and original demonstrations.
 - **Expertise**: Verify subject-matter competence and accuracy.
 - **Authoritativeness**: Build recognition through mentions and citations.
 - **Trustworthiness**: Ensure transparency, HTTPS, and safety.
 
 ### Core Web Vitals (CWV)
-
 - **LCP (Loading)**: < 2.5s
 - **INP (Interactivity)**: < 200ms
 - **CLS (Stability)**: < 0.1
@@ -43,11 +39,9 @@ _Principles for sustainable search visibility._
 ---
 
 ## 2. SEO Audit & Diagnostics
-
-_Identify and prioritize issues affecting organic performance._
+*Identify and prioritize issues affecting organic performance.*
 
 ### Audit Framework
-
 - **Crawlability**: Check robots.txt, XML sitemaps, and site architecture.
 - **Indexation**: Analyze indexed vs. expected pages, canonicals, and noindex usage.
 - **Health Index (0-100)**:
@@ -57,14 +51,12 @@ _Identify and prioritize issues affecting organic performance._
   - < 40: Critical
 
 ### Findings Classification
-
 For every issue identified, report: **Issue**, **Severity** (Critical/High/Med/Low), **Evidence**, and **Recommendation**.
 
 ---
 
 ## 3. Content Strategy & Planning
-
-_Planning for clusters and topical authority._
+*Planning for clusters and topical authority.*
 
 - **Keyword Research**: Analyze intent (Informational, Transactional, Navigational).
 - **Cannibalization**: Ensure multiple pages don't compete for the same primary keyword.
@@ -74,18 +66,15 @@ _Planning for clusters and topical authority._
 ---
 
 ## 4. SEO Content Writing & Optimization
-
-_Writing for humans, optimizing for machines._
+*Writing for humans, optimizing for machines.*
 
 ### Drafting Standards
-
 - **Hook (Intro)**: State value prop and include primary keyword in first 100 words.
 - **Density**: 0.5% - 1.5% naturally integrated.
 - **Readability**: Grade 8-10 level, short paragraphs (2-3 sentences).
 - **Formatting**: Use H2/H3 logically, bullet points, and original examples.
 
 ### Meta & Snippets
-
 - **Title Tags**: 50-60 chars, primary keyword in first 30 chars.
 - **Meta Descriptions**: 150-160 chars, include CTA and action verbs.
 - **Snippet Hunter**: Use "What is [X]" definitions (40-60 words) for Featured Snippets.
@@ -93,8 +82,7 @@ _Writing for humans, optimizing for machines._
 ---
 
 ## 5. Technical SEO & Structure
-
-_Ensuring clarity for crawlers._
+*Ensuring clarity for crawlers.*
 
 - **Header Hierarchy**: Single H1, logical nesting of H2-H6.
 - **Schema Markup**: Implement `Article`, `FAQPage`, `Product`, or `Organization` using JSON-LD.
@@ -104,11 +92,9 @@ _Ensuring clarity for crawlers._
 ---
 
 ## 6. Programmatic SEO & Scaling
-
-_Building systems that generate SEO value at scale._
+*Building systems that generate SEO value at scale.*
 
 ### System Design
-
 1. **Head Terms**: Broad categories (e.g., "Best [X] in [City]").
 2. **Modifiers**: Variables that create long-tail keywords.
 3. **Template Design**: Modular blocks that maintain quality for 1,000+ pages.
@@ -125,8 +111,8 @@ _Building systems that generate SEO value at scale._
 5. **Final Review**: Does this provide **Genuine Value** to a human? If no, rewrite.
 
 ---
+*Merged and optimized from 13 legacy SEO skills.*
 
-_Merged and optimized from 13 legacy SEO skills._
 
 ## 🧠 Knowledge Modules (Fractal Skills)
 

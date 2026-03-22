@@ -14,10 +14,11 @@ export class NewService {
 // Make available to AngularJS
 import { downgradeInjectable } from '@angular/upgrade/static';
 
-angular.module('myApp').factory('newService', downgradeInjectable(NewService));
+angular.module('myApp')
+  .factory('newService', downgradeInjectable(NewService));
 
 // Use in AngularJS
-angular.module('myApp').controller('OldController', function (newService) {
+angular.module('myApp').controller('OldController', function(newService) {
   console.log(newService.getData());
 });
 ```

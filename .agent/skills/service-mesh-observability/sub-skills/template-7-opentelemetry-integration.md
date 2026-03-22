@@ -74,7 +74,7 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: 'High error rate for {{ $labels.destination_service_name }}'
+            summary: "High error rate for {{ $labels.destination_service_name }}"
 
         - alert: HighLatency
           expr: |
@@ -84,7 +84,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: 'High P99 latency for {{ $labels.destination_service_name }}'
+            summary: "High P99 latency for {{ $labels.destination_service_name }}"
 
         - alert: MeshCertExpiring
           expr: |
@@ -92,7 +92,7 @@ spec:
           labels:
             severity: warning
           annotations:
-            summary: 'Mesh certificate expiring in less than 7 days'
+            summary: "Mesh certificate expiring in less than 7 days"
 ```
 
 ## Best Practices

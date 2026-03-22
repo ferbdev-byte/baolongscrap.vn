@@ -37,5 +37,5 @@ spec:
     8080:
       mode: STRICT
     9090:
-      mode: DISABLE # Metrics port, no mTLS
+      mode: DISABLE  # Metrics port, no mTLS
 ```

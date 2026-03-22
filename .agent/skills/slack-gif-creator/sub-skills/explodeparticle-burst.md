@@ -1,7 +1,6 @@
 # Explode/Particle Burst
 
 Create particles radiating outward:
-
 - Generate particles with random angles and velocities
 - Update each particle: `x += vx`, `y += vy`
 - Add gravity: `vy += gravity_constant`
@@ -30,13 +29,11 @@ builder.save(
 ## Philosophy
 
 This skill provides:
-
 - **Knowledge**: Slack's requirements and animation concepts
 - **Utilities**: GIFBuilder, validators, easing functions
 - **Flexibility**: Create the animation logic using PIL primitives
 
 It does NOT provide:
-
 - Rigid animation templates or pre-made functions
 - Emoji font rendering (unreliable across platforms)
 - A library of pre-packaged graphics built into the skill

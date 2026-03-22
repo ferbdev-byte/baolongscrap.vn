@@ -2,4 +2,3 @@
 
 ```markdown
 ## Meeting Structure (60 minutes)
-```

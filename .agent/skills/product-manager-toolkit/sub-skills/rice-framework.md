@@ -4,7 +4,7 @@
 Score = (Reach × Impact × Confidence) / Effort
 
 Reach: # of users/quarter
-Impact:
+Impact: 
   - Massive = 3x
   - High = 2x
   - Medium = 1x

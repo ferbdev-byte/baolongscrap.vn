@@ -6,7 +6,6 @@
 - Long-term: Weekly or bi-weekly
 
 Consider:
-
 - B2B: Avoid weekends
 - B2C: Test weekends
 - Time zones: Send at local time

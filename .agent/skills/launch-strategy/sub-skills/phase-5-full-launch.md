@@ -3,13 +3,11 @@
 Open the floodgates.
 
 **Actions:**
-
 - Open self-serve signups
 - Start charging (if not already)
 - Announce general availability across all channels
 
 **Launch touchpoints:**
-
 - Customer emails
 - In-app popups and product tours
 - Website banner linking to launch assets

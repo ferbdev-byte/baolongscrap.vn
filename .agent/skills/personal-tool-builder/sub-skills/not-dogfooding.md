@@ -12,12 +12,12 @@ Your needs = user needs.
 
 ## ⚠️ Sharp Edges
 
-| Issue                                        | Severity | Solution                      |
-| -------------------------------------------- | -------- | ----------------------------- |
-| Tool only works in your specific environment | medium   | ## Making Tools Portable      |
-| Configuration becomes unmanageable           | medium   | ## Taming Configuration       |
-| Personal tool becomes unmaintained           | low      | ## Sustainable Personal Tools |
-| Personal tools with security vulnerabilities | high     | ## Security in Personal Tools |
+| Issue | Severity | Solution |
+|-------|----------|----------|
+| Tool only works in your specific environment | medium | ## Making Tools Portable |
+| Configuration becomes unmanageable | medium | ## Taming Configuration |
+| Personal tool becomes unmaintained | low | ## Sustainable Personal Tools |
+| Personal tools with security vulnerabilities | high | ## Security in Personal Tools |
 
 ## Related Skills
 

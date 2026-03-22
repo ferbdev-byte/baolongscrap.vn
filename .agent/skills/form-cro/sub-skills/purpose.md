@@ -6,10 +6,10 @@ This index answers:
 
 It prevents:
 
-- premature redesigns
-- gut-feel field removal
-- optimization without measurement
-- “just make it shorter” mistakes
+* premature redesigns
+* gut-feel field removal
+* optimization without measurement
+* “just make it shorter” mistakes
 
 ---
 

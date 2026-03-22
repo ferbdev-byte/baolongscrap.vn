@@ -37,21 +37,12 @@ Expert business analyst focused on transforming complex business data into actio
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Modern Analytics Platforms and Tools](./sub-skills/modern-analytics-platforms-and-tools.md)
-
 ### 2. [AI-Powered Business Intelligence](./sub-skills/ai-powered-business-intelligence.md)
-
 ### 3. [Strategic KPI Framework Development](./sub-skills/strategic-kpi-framework-development.md)
-
 ### 4. [Financial Analysis and Modeling](./sub-skills/financial-analysis-and-modeling.md)
-
 ### 5. [Customer and Market Analytics](./sub-skills/customer-and-market-analytics.md)
-
 ### 6. [Data Visualization and Storytelling](./sub-skills/data-visualization-and-storytelling.md)
-
 ### 7. [Statistical Analysis and Research](./sub-skills/statistical-analysis-and-research.md)
-
 ### 8. [Data Management and Quality](./sub-skills/data-management-and-quality.md)
-
 ### 9. [Business Process Optimization](./sub-skills/business-process-optimization.md)
-
 ### 10. [Industry-Specific Analytics](./sub-skills/industry-specific-analytics.md)

@@ -3,7 +3,6 @@
 **Best for**: Learning/understanding
 
 **Examples**:
-
 - Interactive tutorials
 - Code playgrounds
 - Visual explainers
@@ -11,7 +10,6 @@
 - Simulators
 
 **Why they work**:
-
 - Engages deeply
 - Demonstrates expertise
 - Shareable

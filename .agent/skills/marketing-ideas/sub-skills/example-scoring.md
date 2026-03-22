@@ -14,7 +14,7 @@
 MFS = (5 + 4 + 2) − (4 + 3) = 4
 ```
 
-➡️ _Viable, but not a short-term win_
+➡️ *Viable, but not a short-term win*
 
 ---
 
@@ -22,10 +22,10 @@ MFS = (5 + 4 + 2) − (4 + 3) = 4
 
 When recommending ideas:
 
-- Always present **MFS score**
-- Never recommend ideas with **MFS ≤ 0**
-- Never recommend more than **5 ideas**
-- Prefer **high-signal, low-effort tests first**
+* Always present **MFS score**
+* Never recommend ideas with **MFS ≤ 0**
+* Never recommend more than **5 ideas**
+* Prefer **high-signal, low-effort tests first**
 
 ---
 
@@ -34,7 +34,7 @@ When recommending ideas:
 > Each idea is a **pattern**, not a tactic.
 > Feasibility depends on context — that’s why scoring exists.
 
-_(Library unchanged; same ideas as previous revision, omitted here for brevity but assumed intact in file.)_
+*(Library unchanged; same ideas as previous revision, omitted here for brevity but assumed intact in file.)*
 
 ---
 

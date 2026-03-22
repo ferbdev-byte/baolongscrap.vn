@@ -6,10 +6,10 @@ This index answers:
 
 It prevents:
 
-- event sprawl
-- vanity tracking
-- misleading conversion data
-- false confidence in broken analytics
+* event sprawl
+* vanity tracking
+* misleading conversion data
+* false confidence in broken analytics
 
 ---
 

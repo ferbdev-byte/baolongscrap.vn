@@ -3,7 +3,6 @@
 **Frequency**: HIGH | **Complexity**: MEDIUM
 **Real Examples**: SO 75483101, 62942112, 62822943
 Proven testing solutions:
-
 1. Use @golevelup/ts-jest for createMock() helper
 2. Mock JwtService in test module providers
 3. Import all required modules in Test.createTestingModule()

@@ -8,7 +8,7 @@
   - Caching and offline strategies
   - Error handling and retry policies
   - Platform-specific adapter patterns
-    Consider Kotlin Multiplatform for mobile or TypeScript for web/desktop sharing."
+  Consider Kotlin Multiplatform for mobile or TypeScript for web/desktop sharing."
 - Context from previous: API contracts, data models, UI requirements
 - Expected output: Shared code architecture, platform abstraction layers, implementation guide
 

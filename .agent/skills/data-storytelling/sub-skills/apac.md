@@ -29,8 +29,6 @@ Enter EMEA in Year 2 with localization ready.
 - Timezone coverage: Hire 24/7 support
 - Cultural fit: Local partnerships
 - Payment: Multi-currency from day 1
-
 ```
 
 ## Visualization Techniques
-```

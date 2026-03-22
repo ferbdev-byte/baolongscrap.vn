@@ -6,4 +6,3 @@ How to present work effectively
 
 ```javascript
 ## Project Showcase
-```

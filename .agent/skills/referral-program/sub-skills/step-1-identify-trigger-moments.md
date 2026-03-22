@@ -3,7 +3,6 @@
 When are customers most likely to refer?
 
 **High-intent moments:**
-
 - Right after first "aha" moment
 - After achieving a milestone
 - After receiving exceptional support
@@ -11,7 +10,6 @@ When are customers most likely to refer?
 - When they tell you they love the product
 
 **Natural sharing moments:**
-
 - When the product involves collaboration
 - When they're asked "what tool do you use?"
 - When they share results publicly

@@ -3,7 +3,6 @@
 You own the channel (though not the audience). Direct access without algorithms or platform rules.
 
 **Examples:**
-
 - Email list
 - Blog
 - Podcast
@@ -11,14 +10,12 @@ You own the channel (though not the audience). Direct access without algorithms 
 - Website/product
 
 **Why they matter:**
-
 - Get more effective over time
 - No algorithm changes or pay-to-play
 - Direct relationship with audience
 - Compound value from content
 
 **Start with 1-2 based on audience:**
-
 - Industry lacks quality content → Start a blog
 - People want direct updates → Focus on email
 - Engagement matters → Build a community

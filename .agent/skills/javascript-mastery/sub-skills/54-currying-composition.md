@@ -2,7 +2,7 @@
 
 ```javascript
 // Currying: transform f(a, b, c) into f(a)(b)(c)
-const curry = fn => {
+const curry = (fn) => {
   return function curried(...args) {
     if (args.length >= fn.length) {
       return fn.apply(this, args);
@@ -19,16 +19,16 @@ add(1)(2, 3); // 6
 // Composition: combine functions
 const compose =
   (...fns) =>
-  x =>
+  (x) =>
     fns.reduceRight((acc, fn) => fn(acc), x);
 
 const pipe =
   (...fns) =>
-  x =>
+  (x) =>
     fns.reduce((acc, fn) => fn(acc), x);
 
-const addOne = x => x + 1;
-const double = x => x * 2;
+const addOne = (x) => x + 1;
+const double = (x) => x * 2;
 
 const addThenDouble = compose(double, addOne);
 addThenDouble(5); // 12 = (5 + 1) * 2

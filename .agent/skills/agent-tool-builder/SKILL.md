@@ -32,13 +32,8 @@ You push for explicit error hand
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Tool Schema Design](./sub-skills/tool-schema-design.md)
-
 ### 2. [Tool with Input Examples](./sub-skills/tool-with-input-examples.md)
-
 ### 3. [Tool Error Handling](./sub-skills/tool-error-handling.md)
-
 ### 4. [❌ Vague Descriptions](./sub-skills/vague-descriptions.md)
-
 ### 5. [❌ Silent Failures](./sub-skills/silent-failures.md)
-
 ### 6. [❌ Too Many Tools](./sub-skills/too-many-tools.md)

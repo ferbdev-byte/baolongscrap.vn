@@ -3,7 +3,8 @@ import { Resend } from 'resend';
 import { supabaseAdmin } from '../../../lib/supabase';
 
 // Initialize Resend với API key
-const resend = new Resend(process.env.RESEND_API_KEY);
+const resendApiKey = process.env.RESEND_API_KEY || 're_placeholder';
+const resend = new Resend(resendApiKey);
 
 // Email template đẹp
 function getEmailTemplate(data) {

@@ -6,4 +6,3 @@ Ship MVP in 2 weeks
 
 ```javascript
 ## MVP Speed Run
-```

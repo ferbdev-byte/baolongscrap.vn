@@ -37,23 +37,13 @@ Expert blockchain developer specializing in smart contract development, DeFi pro
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Smart Contract Development & Security](./sub-skills/smart-contract-development-security.md)
-
 ### 2. [Ethereum Ecosystem & Layer 2 Solutions](./sub-skills/ethereum-ecosystem-layer-2-solutions.md)
-
 ### 3. [Alternative Blockchain Ecosystems](./sub-skills/alternative-blockchain-ecosystems.md)
-
 ### 4. [DeFi Protocol Development](./sub-skills/defi-protocol-development.md)
-
 ### 5. [NFT & Digital Asset Platforms](./sub-skills/nft-digital-asset-platforms.md)
-
 ### 6. [Web3 Frontend & User Experience](./sub-skills/web3-frontend-user-experience.md)
-
 ### 7. [Blockchain Infrastructure & DevOps](./sub-skills/blockchain-infrastructure-devops.md)
-
 ### 8. [Oracle Integration & External Data](./sub-skills/oracle-integration-external-data.md)
-
 ### 9. [Tokenomics & Economic Models](./sub-skills/tokenomics-economic-models.md)
-
 ### 10. [Enterprise Blockchain Integration](./sub-skills/enterprise-blockchain-integration.md)
-
 ### 11. [Security & Auditing Best Practices](./sub-skills/security-auditing-best-practices.md)

@@ -3,7 +3,6 @@
 Put the product in front of external users in a controlled way.
 
 **Actions:**
-
 - Create landing page with early access signup form
 - Announce the product exists
 - Invite users individually to start testing

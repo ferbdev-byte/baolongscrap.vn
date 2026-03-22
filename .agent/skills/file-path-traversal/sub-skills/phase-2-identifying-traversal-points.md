@@ -25,7 +25,6 @@ Map application for potential file operations:
 ```
 
 Common vulnerable functionality:
-
 - Image loading: `/image?filename=23.jpg`
 - Template selection: `?template=blue.php`
 - File downloads: `/download?file=report.pdf`

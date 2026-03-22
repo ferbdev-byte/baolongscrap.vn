@@ -5,8 +5,8 @@ async function checkUsageLimits(userId) {
   const usage = await db.usage.sum({
     where: {
       userId,
-      createdAt: { gte: startOfMonth() },
-    },
+      createdAt: { gte: startOfMonth() }
+    }
   });
 
   const limits = await getUserLimits(userId);
@@ -16,8 +16,6 @@ async function checkUsageLimits(userId) {
   return true;
 }
 ```
-
 ```
 
 ## Anti-Patterns
-```

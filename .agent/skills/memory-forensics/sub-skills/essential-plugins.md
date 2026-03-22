@@ -1,7 +1,6 @@
 # Essential Plugins
 
 #### Process Analysis
-
 ```bash
 # List processes
 vol -f memory.raw windows.pslist
@@ -23,7 +22,6 @@ vol -f memory.raw windows.cmdline
 ```
 
 #### Network Analysis
-
 ```bash
 # Network connections
 vol -f memory.raw windows.netscan
@@ -33,7 +31,6 @@ vol -f memory.raw windows.netstat
 ```
 
 #### DLL and Module Analysis
-
 ```bash
 # Loaded DLLs per process
 vol -f memory.raw windows.dlllist --pid <PID>
@@ -49,7 +46,6 @@ vol -f memory.raw windows.moddump --pid <PID>
 ```
 
 #### Memory Injection Detection
-
 ```bash
 # Detect code injection
 vol -f memory.raw windows.malfind
@@ -62,7 +58,6 @@ vol -f memory.raw windows.vadyarascan --yara-rules rules.yar
 ```
 
 #### Registry Analysis
-
 ```bash
 # List registry hives
 vol -f memory.raw windows.registry.hivelist
@@ -75,7 +70,6 @@ vol -f memory.raw windows.registry.hivescan --dump
 ```
 
 #### File System Artifacts
-
 ```bash
 # Scan for file objects
 vol -f memory.raw windows.filescan

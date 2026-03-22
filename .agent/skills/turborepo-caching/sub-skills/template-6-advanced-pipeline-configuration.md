@@ -7,12 +7,20 @@
     "build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**"],
-      "inputs": ["$TURBO_DEFAULT$", "!**/*.md", "!**/*.test.*"]
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "!**/*.md",
+        "!**/*.test.*"
+      ]
     },
     "test": {
       "dependsOn": ["^build"],
       "outputs": ["coverage/**"],
-      "inputs": ["src/**", "tests/**", "*.config.*"],
+      "inputs": [
+        "src/**",
+        "tests/**",
+        "*.config.*"
+      ],
       "env": ["CI", "NODE_ENV"]
     },
     "test:e2e": {

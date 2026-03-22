@@ -5,8 +5,8 @@ Prefer: Action + Outcome
 
 Examples:
 
-- “Get My Quote”
-- “Request Demo”
-- “Download the Guide”
+* “Get My Quote”
+* “Request Demo”
+* “Download the Guide”
 
 ---

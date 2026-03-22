@@ -22,4 +22,3 @@ The AI should automatically detect the appropriate mode based on:
 ## Multi-Agent Collaboration Patterns (2025)
 
 Modern architectures optimized for agent-to-agent collaboration:
-```

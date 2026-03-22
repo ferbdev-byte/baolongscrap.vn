@@ -1,5 +1,3 @@
-'use client';
-
 import { allBlogs } from '.contentlayer/generated';
 import Script from 'next/script';
 import Head from 'next/head';
@@ -7,22 +5,19 @@ import businessData from '../data/businessData.json';
 import OptimizedImage from '../components/Shared/OptimizedImage';
 import Link from 'next/link';
 import BlogCard from '../components/Blog/BlogCard';
-import { Suspense, lazy, useState, useEffect } from 'react';
+import { Suspense } from 'react';
 import LoadingSpinner from '../components/LoadingSpinner';
 import dynamic from 'next/dynamic';
 import { UltraLazySection } from '../components/UltraLazyLoading';
 import ModernHeroSection from '../components/sections/ModernHeroSection';
+import AnimatedCounter from '../components/UI/AnimatedCounter';
 
 export default function Home() {
-  // Initialize with first 3 blogs for SSR (stable, prevents hydration mismatch)
-  const initialBlogs = allBlogs.slice(0, 3);
-  const [randomBlogs, setRandomBlogs] = useState(initialBlogs);
-
-  // Shuffle blogs only on client-side (prevents hydration error from Math.random)
-  useEffect(() => {
-    const shuffled = [...allBlogs].sort(() => 0.5 - Math.random());
-    setRandomBlogs(shuffled.slice(0, 3));
-  }, []);
+  // Lấy 3 blog mới nhất dựa trên ngày xuất bản để hiển thị ở trang chủ 
+  // (Tránh gửi toàn bộ blogs xuống client như việc dùng shuffle random client-side)
+  const latestBlogs = [...allBlogs]
+    .sort((a, b) => new Date(b.publishedAt || b.date || 0) < new Date(a.publishedAt || a.date || 0) ? -1 : 1)
+    .slice(0, 3);
 
   const services = [
     {
@@ -103,10 +98,10 @@ export default function Home() {
         <ModernHeroSection />
 
         {/* Services Section */}
-        <section className="py-20 px-6 bg-gradient-to-r from-slate-100/50 to-blue-100/50 dark:from-slate-900/20 dark:to-blue-900/20">
+        <section className="py-12 md:py-20 px-4 md:px-6 bg-gradient-to-r from-slate-100/50 to-blue-100/50 dark:from-slate-900/20 dark:to-blue-900/20">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16 animate-slide-up">
-              <h2 className="text-4xl md:text-5xl font-bold text-slate-800 dark:text-white mb-6">
+            <div className="text-center mb-12 md:mb-16 animate-slide-up">
+              <h2 className="text-3xl md:text-5xl font-bold text-slate-800 dark:text-white mb-4 md:mb-6">
                 🔧 Dịch vụ của chúng tôi
               </h2>
               <p className="text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto font-medium">
@@ -173,15 +168,15 @@ export default function Home() {
         </section>
 
         {/* Why Choose Us Section */}
-        <section className="py-20 px-6">
+        <section className="py-12 md:py-20 px-4 md:px-6">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16 animate-slide-up">
-              <h2 className="text-4xl md:text-5xl font-bold text-slate-800 dark:text-white mb-6">
+            <div className="text-center mb-12 md:mb-16 animate-slide-up">
+              <h2 className="text-3xl md:text-5xl font-bold text-slate-800 dark:text-white mb-4 md:mb-6">
                 🌟 Tại sao chọn Bảo Long Scrap?
               </h2>
             </div>
 
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
               <div className="space-y-8">
                 <div className="flex items-start gap-4 animate-slide-left delay-200 hover:scale-105 transition-all duration-300">
                   <div className="flex-shrink-0 w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center">
@@ -247,7 +242,7 @@ export default function Home() {
                     📈 Thành tích nổi bật
                   </h3>
 
-                  <div className="grid grid-cols-2 gap-6">
+                  <div className="grid grid-cols-2 gap-4 sm:gap-6">
                     {stats.map((stat, index) => (
                       <div
                         key={index}
@@ -290,10 +285,10 @@ export default function Home() {
         </section>
 
         {/* Trusted Partners Logo Section */}
-        <section className="py-16 px-6 bg-gradient-to-r from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900">
+        <section className="py-12 md:py-16 px-4 md:px-6 bg-gradient-to-r from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-12 animate-slide-up">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-800 dark:text-white mb-4">
+            <div className="text-center mb-10 md:mb-12 animate-slide-up">
+              <h2 className="text-2xl md:text-4xl font-bold text-slate-800 dark:text-white mb-4">
                 🤝 Khách hàng tin tưởng
               </h2>
               <p className="text-lg text-slate-600 dark:text-slate-300 font-medium">
@@ -301,7 +296,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
               {[
                 { name: 'BV ĐA KHOA KIÊN GIANG', logo: '/blogs/dakhoalogo.png' },
                 { name: 'MM MEGA MARKET', logo: '/blogs/logo-mm-mega-mart-compressed.png' },
@@ -348,12 +343,12 @@ export default function Home() {
 
         {/* Testimonials Section */}
         <UltraLazySection
-          className="py-20 px-6 bg-gradient-to-r from-slate-100/50 to-blue-100/50 dark:from-slate-900/20 dark:to-blue-900/20"
+          className="py-12 md:py-20 px-4 md:px-6 bg-gradient-to-r from-slate-100/50 to-blue-100/50 dark:from-slate-900/20 dark:to-blue-900/20"
           rootMargin="100px"
         >
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16 animate-slide-up">
-              <h2 className="text-4xl md:text-5xl font-bold text-slate-800 dark:text-white mb-6">
+            <div className="text-center mb-12 md:mb-16 animate-slide-up">
+              <h2 className="text-3xl md:text-5xl font-bold text-slate-800 dark:text-white mb-4 md:mb-6">
                 💬 Khách hàng nói gì về chúng tôi
               </h2>
             </div>
@@ -393,61 +388,64 @@ export default function Home() {
           </div>
         </UltraLazySection>
 
-        {/* CTA Section */}
-        <section className="py-20 px-6 bg-slate-800 text-white  relative overflow-hidden">
+        {/* CTA Section - Premium Redesign */}
+        <section className="py-16 md:py-24 px-4 md:px-6 relative overflow-hidden bg-slate-900">
           {/* Background Animation */}
-          <div className="absolute inset-0">
-            <div className="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full blur-2xl animate-float"></div>
-            <div className="absolute bottom-10 right-10 w-48 h-48 bg-white/10 rounded-full blur-2xl animate-float animation-delay-300"></div>
-            <div className="absolute top-1/2 left-1/3 w-24 h-24 bg-white/10 rounded-full blur-2xl animate-float animation-delay-500"></div>
+          <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute top-10 right-10 w-[300px] h-[300px] bg-cyan-500/10 rounded-full blur-[100px] mix-blend-screen animate-float"></div>
+            <div className="absolute bottom-10 left-10 w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-[120px] mix-blend-screen animate-float" style={{ animationDelay: '2s' }}></div>
           </div>
 
-          <div className="max-w-4xl mx-auto text-center relative z-10">
-            <div className="bg-slate-100/80 dark:bg-slate-800/60 p-12 rounded-3xl  animate-fade-scale backdrop-blur-sm">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 animate-slide-up">
-                <span className="animate-sparkle inline-block">🚀</span> Sẵn sàng hợp tác với chúng
-                tôi?
-              </h2>
-              <p className="text-xl md:text-2xl leading-relaxed mb-8 animate-slide-up delay-200">
-                Liên hệ ngay để được tư vấn miễn phí và báo giá tốt nhất cho phế liệu của bạn!
-              </p>
+          <div className="max-w-5xl mx-auto relative z-10">
+            <div className="bg-slate-800/40 backdrop-blur-2xl border border-white/10 p-8 sm:p-16 rounded-[2.5rem] shadow-2xl overflow-hidden relative group animate-fade-scale">
+              
+              {/* Decorative inner glow */}
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up delay-400">
-                <a
-                  href="tel:087.6789.252"
-                  className="px-8 py-4 bg-gradient-to-r from-slate-800 to-slate-700 border-2 border-white text-white font-bold rounded-xl  flex items-center justify-center gap-2 "
-                >
-                  <span className="text-xl animate-bounce">📞</span>
-                  <span className="highlight-text">087.6789.252</span>
-                </a>
-                <Link
-                  href="/contact"
-                  className="px-8 py-4 border-2 border-white text-white font-bold rounded-xl flex items-center justify-center gap-2 contact-button"
-                >
-                  <span className="text-xl animate-bounce" style={{ animationDelay: '0.2s' }}>
-                    ✉️
-                  </span>
-                  <span>Liên hệ online</span>
-                </Link>
-              </div>
+              <div className="text-center max-w-3xl mx-auto relative z-10">
+                <h2 className="text-3xl md:text-5xl font-extrabold mb-6 text-white tracking-tight animate-slide-up">
+                  <span className="inline-block animate-sparkle mr-3">🚀</span> 
+                  Sẵn sàng hợp tác với chúng tôi?
+                </h2>
+                <p className="text-lg md:text-2xl text-slate-300 leading-relaxed mb-10 font-light animate-slide-up delay-200">
+                  Liên hệ ngay để được <span className="text-cyan-400 font-semibold">tư vấn miễn phí</span> và báo giá tốt nhất cho phế liệu của bạn!
+                </p>
 
-              {/* Floating stats */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8">
-                <div className="text-center animate-fade-scale delay-600">
-                  <div className="text-2xl font-bold text-white animate-number-count">500+</div>
-                  <div className="text-sm text-white/90 font-medium">Tấn/Năm</div>
+                <div className="flex flex-col sm:flex-row gap-5 justify-center mt-8 animate-slide-up delay-400">
+                  <a
+                    href="tel:0876789252"
+                    className="relative px-8 py-4 sm:py-5 bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-lg font-bold rounded-2xl shadow-[0_0_30px_rgba(6,182,212,0.4)] hover:shadow-[0_0_40px_rgba(6,182,212,0.6)] hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3 group/btn overflow-hidden w-full sm:w-auto"
+                  >
+                    <div className="absolute inset-0 bg-white/20 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300 ease-in-out"></div>
+                    <span className="text-2xl relative z-10 group-hover/btn:scale-110 transition-transform">📞</span>
+                    <span className="relative z-10 tracking-wide text-xl">087.6789.252</span>
+                  </a>
+                  
+                  <Link
+                    href="/contact"
+                    className="px-8 py-4 sm:py-5 bg-slate-800/50 backdrop-blur-md border border-cyan-500/30 text-white text-lg font-bold rounded-2xl hover:bg-slate-700/80 hover:border-cyan-400/80 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3 group/btn w-full sm:w-auto shadow-lg"
+                  >
+                    <span className="text-2xl group-hover/btn:scale-110 transition-transform duration-300">✉️</span>
+                    <span className="tracking-wide text-xl">Liên hệ online</span>
+                  </Link>
                 </div>
-                <div className="text-center animate-fade-scale delay-700">
-                  <div className="text-2xl font-bold text-white animate-number-count">15+</div>
-                  <div className="text-sm text-white/90 font-medium">Năm KN</div>
-                </div>
-                <div className="text-center animate-fade-scale delay-800">
-                  <div className="text-2xl font-bold text-white animate-number-count">1000+</div>
-                  <div className="text-sm text-white/90 font-medium">Khách hàng</div>
-                </div>
-                <div className="text-center animate-fade-scale delay-[900ms]">
-                  <div className="text-2xl font-bold text-white animate-number-count">100%</div>
-                  <div className="text-sm text-white/90 font-medium">An toàn</div>
+
+                {/* Floating stats */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mt-16 pt-10 border-t border-white/5 relative">
+                  {/* Decorative line */}
+                  <div className="absolute top-0 left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent"></div>
+                  
+                  {[
+                    { value: '500+', label: 'Tấn/Năm', delay: 'delay-600' },
+                    { value: '5+', label: 'Năm KN', delay: 'delay-700' },
+                    { value: '1000+', label: 'Khách hàng', delay: 'delay-800' },
+                    { value: '100%', label: 'An toàn', delay: 'delay-[900ms]' }
+                  ].map((stat, i) => (
+                    <div key={i} className={`text-center p-4 rounded-2xl transition-all duration-300 hover:bg-slate-700/30 border border-transparent hover:border-slate-600/50 group animate-fade-scale ${stat.delay}`}>
+                      <div className="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-br from-white to-slate-400 group-hover:from-cyan-300 group-hover:to-cyan-500 transition-colors duration-300 mb-2 animate-number-count">{stat.value}</div>
+                      <div className="text-xs md:text-sm text-slate-400 font-semibold tracking-wide uppercase">{stat.label}</div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -455,10 +453,10 @@ export default function Home() {
         </section>
 
         {/* Featured Posts - Keep some blog content */}
-        <UltraLazySection className="py-20 px-6" rootMargin="150px">
+        <UltraLazySection className="py-12 md:py-20 px-4 md:px-6" rootMargin="150px">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16 animate-slide-up">
-              <h2 className="text-4xl md:text-5xl font-bold text-slate-800 dark:text-white mb-6">
+            <div className="text-center mb-12 md:mb-16 animate-slide-up">
+              <h2 className="text-3xl md:text-5xl font-bold text-slate-800 dark:text-white mb-4 md:mb-6">
                 📰 Tin tức & Kiến thức
               </h2>
               <p className="text-lg text-slate-600 dark:text-slate-300 font-medium">
@@ -467,7 +465,7 @@ export default function Home() {
             </div>
 
             <div className="grid md:grid-cols-3 gap-8">
-              {randomBlogs.map((blog, index) => (
+              {latestBlogs.map((blog, index) => (
                 <BlogCard key={blog._id || index} blog={blog} index={index} />
               ))}
             </div>

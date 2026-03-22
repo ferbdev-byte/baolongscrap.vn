@@ -2,17 +2,17 @@
 
 ```typescript
 // For continuous data ingestion
-import { createWriteStream } from 'fs';
-import { pipeline } from 'stream/promises';
+import { createWriteStream } from 'fs'
+import { pipeline } from 'stream/promises'
 
 async function streamInserts() {
-  const stream = clickhouse.insert('trades').stream();
+  const stream = clickhouse.insert('trades').stream()
 
   for await (const batch of dataSource) {
-    stream.write(batch);
+    stream.write(batch)
   }
 
-  await stream.end();
+  await stream.end()
 }
 ```
 

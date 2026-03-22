@@ -10,6 +10,6 @@
   - Progressive Web App capabilities
   - SSR/SSG optimization where appropriate
   - Web vitals optimization (LCP < 2.5s, FID < 100ms)
-    Follow shared business logic: [architecture doc]"
+  Follow shared business logic: [architecture doc]"
 - Context from previous: API contracts, design system, shared logic patterns
 - Expected output: Complete web implementation with tests

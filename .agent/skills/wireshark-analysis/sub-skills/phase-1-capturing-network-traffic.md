@@ -1,7 +1,6 @@
 # Phase 1: Capturing Network Traffic
 
 #### Start Live Capture
-
 Begin capturing packets on network interface:
 
 ```
@@ -12,16 +11,14 @@ Begin capturing packets on network interface:
 ```
 
 #### Capture Controls
-
-| Action             | Shortcut | Description                |
-| ------------------ | -------- | -------------------------- |
-| Start/Stop Capture | Ctrl+E   | Toggle capture on/off      |
-| Restart Capture    | Ctrl+R   | Stop and start new capture |
-| Open PCAP File     | Ctrl+O   | Load existing capture file |
-| Save Capture       | Ctrl+S   | Save current capture       |
+| Action | Shortcut | Description |
+|--------|----------|-------------|
+| Start/Stop Capture | Ctrl+E | Toggle capture on/off |
+| Restart Capture | Ctrl+R | Stop and start new capture |
+| Open PCAP File | Ctrl+O | Load existing capture file |
+| Save Capture | Ctrl+S | Save current capture |
 
 #### Capture Filters
-
 Apply filters before capture to limit data collection:
 
 ```

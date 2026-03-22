@@ -5,7 +5,6 @@ TwiML (Twilio Markup Language) is XML that tells Twilio what to do
 when receiving calls.
 
 Core TwiML verbs:
-
 - <Say>: Text-to-speech
 - <Play>: Play audio file
 - <Gather>: Collect keypad/speech input
@@ -15,6 +14,7 @@ Core TwiML verbs:
 
 Key insight: Twilio makes HTTP request to your webhook, you return
 TwiML, Twilio executes it. Stateless, so use URL params or sessions.
+
 
 **When to use**: ['Phone menu systems (press 1 for sales...)', 'Automated customer support', 'Appointment reminders with confirmation', 'Voicemail systems']
 
@@ -88,17 +88,17 @@ def menu_selection():
 
     elif digit == "3":
         # Voicemail
-        response.say("Please leave a message after
+        response.say("Please leave a message after 
 ```
 
 ## ⚠️ Sharp Edges
 
-| Issue | Severity | Solution                                         |
-| ----- | -------- | ------------------------------------------------ |
-| Issue | high     | ## Track opt-out status in your database         |
-| Issue | medium   | ## Implement retry logic for transient failures  |
-| Issue | high     | ## Register for A2P 10DLC (US requirement)       |
-| Issue | critical | ## ALWAYS validate the signature                 |
-| Issue | high     | ## Track session windows per user                |
-| Issue | critical | ## Never hardcode credentials                    |
-| Issue | medium   | ## Implement application-level rate limiting too |
+| Issue | Severity | Solution |
+|-------|----------|----------|
+| Issue | high | ## Track opt-out status in your database |
+| Issue | medium | ## Implement retry logic for transient failures |
+| Issue | high | ## Register for A2P 10DLC (US requirement) |
+| Issue | critical | ## ALWAYS validate the signature |
+| Issue | high | ## Track session windows per user |
+| Issue | critical | ## Never hardcode credentials |
+| Issue | medium | ## Implement application-level rate limiting too |

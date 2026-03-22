@@ -8,7 +8,6 @@ npm test / cargo test / pytest / go test ./...
 ```
 
 **If tests fail:**
-
 ```
 Tests failing (<N> failures). Must fix before completing:
 

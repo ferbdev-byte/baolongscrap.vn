@@ -49,7 +49,6 @@ Report: "Keeping branch <name>. Worktree preserved at <path>."
 #### Option 4: Discard
 
 **Confirm first:**
-
 ```
 This will permanently delete:
 - Branch <name>
@@ -62,7 +61,6 @@ Type 'discard' to confirm.
 Wait for exact confirmation.
 
 If confirmed:
-
 ```bash
 git checkout <base-branch>
 git branch -D <feature-branch>

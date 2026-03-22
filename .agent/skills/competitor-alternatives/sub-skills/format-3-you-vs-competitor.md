@@ -5,14 +5,12 @@
 **URL pattern**: `/vs/[competitor]` or `/compare/[you]-vs-[competitor]`
 
 **Target keywords**:
-
 - "[You] vs [Competitor]"
 - "[Competitor] vs [You]"
 - "[You] compared to [Competitor]"
 - "[You] or [Competitor]"
 
 **Page structure**:
-
 1. TL;DR summary (key differences in 2-3 sentences)
 2. At-a-glance comparison table
 3. Detailed comparison by category:

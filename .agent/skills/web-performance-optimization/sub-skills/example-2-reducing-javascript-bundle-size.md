@@ -2,4 +2,3 @@
 
 ```markdown
 ## Bundle Size Optimization
-```

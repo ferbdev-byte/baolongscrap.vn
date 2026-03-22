@@ -1,7 +1,6 @@
 # Annotations
 
 For key sections, explain:
-
 - Why this copy was chosen
 - Which principle it applies
 - What alternatives were considered
@@ -11,7 +10,6 @@ For key sections, explain:
 ## Testability Guidance
 
 Write copy with testing in mind:
-
 - Clear, isolated value propositions
 - Headlines and CTAs that can be A/B tested
 - Avoid combining multiple messages into one element
@@ -23,7 +21,6 @@ If the copy is intended for experimentation, recommend next-step testing.
 ## Completion Criteria (Hard Stop)
 
 This skill is complete ONLY when:
-
 - Copy brief has been confirmed
 - Page copy is delivered in structured form
 - Headline and CTA alternatives are provided

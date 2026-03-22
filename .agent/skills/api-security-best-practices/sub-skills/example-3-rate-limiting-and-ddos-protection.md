@@ -2,4 +2,3 @@
 
 ```markdown
 ## Implementing Rate Limiting
-```

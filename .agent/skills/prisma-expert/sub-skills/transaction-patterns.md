@@ -1,14 +1,12 @@
 # Transaction Patterns
 
 **Common Issues:**
-
 - Inconsistent data from non-atomic operations
 - Deadlocks in concurrent transactions
 - Long-running transactions blocking reads
 - Nested transaction confusion
 
 **Diagnosis:**
-
 ```typescript
 // Check for transaction issues
 try {
@@ -21,7 +19,6 @@ try {
 ```
 
 **Transaction Patterns:**
-
 ```typescript
 // Sequential operations (auto-transaction)
 const [user, profile] = await prisma.$transaction([
@@ -32,16 +29,16 @@ const [user, profile] = await prisma.$transaction([
 // Interactive transaction with manual control
 const result = await prisma.$transaction(async (tx) => {
   const user = await tx.user.create({ data: userData });
-
+  
   // Business logic validation
   if (user.email.endsWith('@blocked.com')) {
     throw new Error('Email domain blocked');
   }
-
+  
   const profile = await tx.profile.create({
     data: { ...profileData, userId: user.id }
   });
-
+  
   return { user, profile };
 }, {
   maxWait: 5000,  // Wait for transaction slot
@@ -51,7 +48,7 @@ const result = await prisma.$transaction(async (tx) => {
 
 // Optimistic concurrency control
 const updateWithVersion = await prisma.post.update({
-  where: {
+  where: { 
     id: postId,
     version: 4.1.0-fractal
   },
@@ -63,7 +60,6 @@ const updateWithVersion = await prisma.post.update({
 ```
 
 **Resources:**
-
 - https://www.prisma.io/docs/concepts/components/prisma-client/transactions
 
 ## Code Review Checklist

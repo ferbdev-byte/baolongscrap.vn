@@ -11,14 +11,14 @@ const FeaturedPosts = ({ blogs }) => {
         Các Bài Viết
       </h2>
 
-      <div className="grid grid-cols-3 grid-rows-2 gap-6 mt-10 sm:mt-16">
-        <article className="col-span-1 row-span-2 relative">
+      <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-6 md:gap-8 mt-10 sm:mt-16">
+        <article className="col-span-1 md:row-span-2 relative min-h-[400px] md:min-h-0 md:h-full">
           <BlogLayoutOne blog={sortedBlogs[1]} />
         </article>
-        <article className="col-span-2 row-span-1 relative">
+        <article className="col-span-1 md:col-span-2 md:row-span-1 relative">
           <BlogLayoutTwo blog={sortedBlogs[2]} />
         </article>
-        <article className="col-span-2 row-span-1 relative">
+        <article className="col-span-1 md:col-span-2 md:row-span-1 relative">
           <BlogLayoutTwo blog={sortedBlogs[3]} />
         </article>
       </div>

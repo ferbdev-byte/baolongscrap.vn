@@ -9,12 +9,12 @@
 
 ## 10. Anti-Patterns
 
-| ❌ Don't             | ✅ Do                  |
-| -------------------- | ---------------------- |
-| Rush to exploitation | Follow methodology     |
-| Cause damage         | Minimize impact        |
-| Skip reporting       | Document everything    |
-| Ignore scope         | Stay within boundaries |
+| ❌ Don't | ✅ Do |
+|----------|-------|
+| Rush to exploitation | Follow methodology |
+| Cause damage | Minimize impact |
+| Skip reporting | Document everything |
+| Ignore scope | Stay within boundaries |
 
 ---
 

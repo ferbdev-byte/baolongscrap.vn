@@ -3,7 +3,6 @@
 **Best for**: Reference material
 
 **Examples**:
-
 - Icon library
 - Template library
 - Code snippet library
@@ -11,7 +10,6 @@
 - Directory
 
 **Why they work**:
-
 - High SEO value
 - Ongoing traffic
 - Establishes authority

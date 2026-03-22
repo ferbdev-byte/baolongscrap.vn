@@ -44,27 +44,15 @@ This skill provides comprehensive guidance for setting up and configuring SAST t
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [1. Semgrep Configuration](./sub-skills/1-semgrep-configuration.md)
-
 ### 2. [2. SonarQube Setup](./sub-skills/2-sonarqube-setup.md)
-
 ### 3. [3. CodeQL Analysis](./sub-skills/3-codeql-analysis.md)
-
 ### 4. [Initial Assessment](./sub-skills/initial-assessment.md)
-
 ### 5. [Basic Setup](./sub-skills/basic-setup.md)
-
 ### 6. [CI/CD Pipeline Integration](./sub-skills/cicd-pipeline-integration.md)
-
 ### 7. [Pre-commit Hook](./sub-skills/pre-commit-hook.md)
-
 ### 8. [New Project Setup](./sub-skills/new-project-setup.md)
-
 ### 9. [Custom Rule Development](./sub-skills/custom-rule-development.md)
-
 ### 10. [Compliance Scanning](./sub-skills/compliance-scanning.md)
-
 ### 11. [High False Positive Rate](./sub-skills/high-false-positive-rate.md)
-
 ### 12. [Performance Issues](./sub-skills/performance-issues.md)
-
 ### 13. [Integration Failures](./sub-skills/integration-failures.md)

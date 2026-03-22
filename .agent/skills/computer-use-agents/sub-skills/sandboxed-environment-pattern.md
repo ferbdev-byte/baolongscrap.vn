@@ -5,7 +5,6 @@ Never give agents direct access to your main system - the security
 risks are too high. Use Docker containers with virtual desktops.
 
 Key isolation requirements:
-
 1. NETWORK: Restrict to necessary endpoints only
 2. FILESYSTEM: Read-only or scoped to temp directories
 3. CREDENTIALS: No access to host credentials
@@ -14,6 +13,7 @@ Key isolation requirements:
 
 The goal is "blast radius minimization" - if the agent goes wrong,
 damage is contained to the sandbox.
+
 
 **When to use**: ['Deploying any computer use agent', 'Testing agent behavior safely', 'Running untrusted automation tasks']
 

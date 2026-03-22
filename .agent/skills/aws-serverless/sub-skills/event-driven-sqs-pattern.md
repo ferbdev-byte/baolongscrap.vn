@@ -4,7 +4,7 @@ Lambda triggered by SQS for reliable async processing
 
 **When to use**: ['Decoupled, asynchronous processing', 'Need retry logic and DLQ', 'Processing messages in batches']
 
-````python
+```python
 ```yaml
 # template.yaml
 Resources:
@@ -33,11 +33,11 @@ Resources:
     Type: AWS::SQS::Queue
     Properties:
       MessageRetentionPeriod: 1209600  # 14 days
-````
+```
 
 ```javascript
 // src/handlers/processor.js
-exports.handler = async event => {
+exports.handler = async (event) => {
   const batchItemFailures = [];
 
   for (const record of event.Records) {
@@ -48,7 +48,7 @@ exports.handler = async event => {
       console.error(`Failed to process message ${record.messageId}:`, error);
       // Report this item as failed (will be retried)
       batchItemFailures.push({
-        itemIdentifier: record.messageId,
+        itemIdentifier: record.messageId
       });
     }
   }

@@ -3,14 +3,12 @@
 **Focus:** Is every claim supported with evidence?
 
 **What to check:**
-
 - Unsubstantiated claims
 - Missing social proof
 - Assertions without backup
 - "Best" or "leading" without evidence
 
 **Types of proof to look for:**
-
 - Testimonials with names and specifics
 - Case study references
 - Statistics and data
@@ -20,14 +18,12 @@
 - Review scores
 
 **Common proof gaps:**
-
 - "Trusted by thousands" (which thousands?)
 - "Industry-leading" (according to whom?)
 - "Customers love us" (show them saying it)
 - Results claims without specifics
 
 **Process:**
-
 1. Identify every claim that needs proof
 2. Check if proof exists nearby
 3. Flag unsupported assertions

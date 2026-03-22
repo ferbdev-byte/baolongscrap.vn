@@ -2,7 +2,7 @@
 version: 4.1.0-fractal
 name: last30days
 description: Research a topic from the last 30 days on Reddit + X + Web, become an expert, and write copy-paste-ready prompts for the user's target tool.
-argument-hint: '[topic] for [tool] or [topic]'
+argument-hint: "[topic] for [tool] or [topic]"
 context: fork
 agent: Explore
 disable-model-invocation: true
@@ -66,13 +66,8 @@ The skill works in three modes based on available API keys:
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [First-Time Setup (Optional but Recommended)](./sub-skills/first-time-setup-optional-but-recommended.md)
-
 ### 2. [If QUERY_TYPE = RECOMMENDATIONS](./sub-skills/if-query_type-recommendations.md)
-
 ### 3. [For all QUERY_TYPEs](./sub-skills/for-all-query_types.md)
-
 ### 4. [CRITICAL: Match the FORMAT the research recommends](./sub-skills/critical-match-the-format-the-research-recommends.md)
-
 ### 5. [Output Format:](./sub-skills/output-format.md)
-
 ### 6. [Quality Checklist:](./sub-skills/quality-checklist.md)

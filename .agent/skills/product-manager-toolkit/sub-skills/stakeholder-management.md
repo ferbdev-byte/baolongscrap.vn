@@ -19,7 +19,6 @@
 ## Integration Points
 
 This toolkit integrates with:
-
 - **Analytics**: Amplitude, Mixpanel, Google Analytics
 - **Roadmapping**: ProductBoard, Aha!, Roadmunk
 - **Design**: Figma, Sketch, Miro

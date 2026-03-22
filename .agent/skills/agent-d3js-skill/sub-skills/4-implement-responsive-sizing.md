@@ -36,7 +36,9 @@ Or use ResizeObserver for more direct container monitoring:
 function setupResponsiveChartWithObserver(svgElement, data) {
   const observer = new ResizeObserver(() => {
     const { width, height } = svgElement.getBoundingClientRect();
-    d3.select(svgElement).attr('width', width).attr('height', height);
+    d3.select(svgElement)
+      .attr('width', width)
+      .attr('height', height);
 
     // Redraw visualisation
     drawChart(data, d3.select(svgElement), width, height);

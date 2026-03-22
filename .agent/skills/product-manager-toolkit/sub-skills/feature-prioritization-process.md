@@ -7,12 +7,10 @@
    - Strategic initiatives
 
 2. **Score with RICE**
-
    ```bash
    # Create CSV with: name,reach,impact,confidence,effort
    python scripts/rice_prioritizer.py features.csv
    ```
-
    - **Reach**: Users affected per quarter
    - **Impact**: massive/high/medium/low/minimal
    - **Confidence**: high/medium/low

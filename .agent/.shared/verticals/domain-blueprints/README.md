@@ -25,5 +25,4 @@ domain-blueprints/
 ```
 
 ## 🚀 Usage
-
 Select the relevant folder to find architecture diagrams and data flows for your specific industry.

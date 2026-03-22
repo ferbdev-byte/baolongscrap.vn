@@ -20,4 +20,4 @@ Algorithmic expression: Vector fields constructed from mathematical functions or
 Philosophy: Random processes crystallizing into ordered structures.
 Algorithmic expression: Randomized circle packing or Voronoi tessellation. Start with random points, let them evolve through relaxation algorithms. Cells push apart until equilibrium. Color based on cell size, neighbor count, or distance from center. The organic tiling that emerges feels both random and inevitable. Every seed produces unique crystalline beauty - the mark of a master-level generative algorithm.
 
-_These are condensed examples. The actual algorithmic philosophy should be 4-6 substantial paragraphs._
+*These are condensed examples. The actual algorithmic philosophy should be 4-6 substantial paragraphs.*

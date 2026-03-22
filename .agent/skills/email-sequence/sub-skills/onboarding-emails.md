@@ -1,7 +1,6 @@
 # Onboarding Emails
 
 #### New Users Series
-
 **Trigger**: User signs up (free or trial)
 **Goal**: Activate user, drive to aha moment
 **Typical sequence**: 5-7 emails over 14 days
@@ -19,7 +18,6 @@
 ---
 
 #### New Customers Series
-
 **Trigger**: User converts to paid
 **Goal**: Reinforce purchase decision, drive adoption, reduce early churn
 **Typical sequence**: 3-5 emails over 14 days
@@ -35,19 +33,16 @@
 ---
 
 #### Key Onboarding Step Reminder
-
 **Trigger**: User hasn't completed critical setup step after X time
 **Goal**: Nudge completion of high-value action
 **Format**: Single email or 2-3 email mini-sequence
 
 **Example triggers**:
-
 - Hasn't connected integration after 48 hours
 - Hasn't invited team member after 3 days
 - Hasn't completed profile after 24 hours
 
 **Copy approach**:
-
 - Remind them what they started
 - Explain why this step matters
 - Make it easy (direct link to complete)
@@ -56,7 +51,6 @@
 ---
 
 #### New User Invite
-
 **Trigger**: Existing user invites teammate
 **Goal**: Activate the invited user
 **Recipient**: The person being invited
@@ -66,7 +60,6 @@
 - Email 3: Final reminder (day 5)
 
 **Copy approach**:
-
 - Personalize with inviter's name
 - Explain what they're joining
 - Single CTA to accept invite

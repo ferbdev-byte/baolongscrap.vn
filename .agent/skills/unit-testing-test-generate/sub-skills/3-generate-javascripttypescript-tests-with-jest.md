@@ -14,18 +14,18 @@ class JestTestGenerator {
       {
         name: `${functionName} returns expected result with valid input`,
         execution: `const result = ${functionName}(${this.generateMockParams(params)})`,
-        assertions: ['expect(result).toBeDefined()', 'expect(result).not.toBeNull()'],
+        assertions: ['expect(result).toBeDefined()', 'expect(result).not.toBeNull()']
       },
       {
         name: `${functionName} handles null input gracefully`,
         execution: `const result = ${functionName}(null)`,
-        assertions: ['expect(result).toBeDefined()'],
+        assertions: ['expect(result).toBeDefined()']
       },
       {
         name: `${functionName} throws error for invalid input`,
         execution: `() => ${functionName}(undefined)`,
-        assertions: ['expect(execution).toThrow()'],
-      },
+        assertions: ['expect(execution).toThrow()']
+      }
     ];
 
     return this.formatJestSuite(functionName, tests);

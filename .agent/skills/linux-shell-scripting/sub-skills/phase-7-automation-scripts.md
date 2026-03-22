@@ -1,7 +1,6 @@
 # Phase 7: Automation Scripts
 
 **Automated Package Installation**
-
 ```bash
 #!/bin/bash
 packages=("vim" "htop" "curl" "wget" "git")
@@ -21,7 +20,6 @@ echo "Package installation completed."
 ```
 
 **Task Scheduler (Cron Setup)**
-
 ```bash
 #!/bin/bash
 scheduled_task="/path/to/your_script.sh"
@@ -33,7 +31,6 @@ echo "Task scheduled: $schedule_time $scheduled_task"
 ```
 
 **Service Restart Script**
-
 ```bash
 #!/bin/bash
 service_name="${1:-apache2}"

@@ -1,6 +1,6 @@
 ---
 name: tdd-workflows-tdd-refactor
-description: 'Use when working with tdd workflows tdd refactor'
+description: "Use when working with tdd workflows tdd refactor"
 ---
 
 ## Use this skill when
@@ -33,14 +33,12 @@ Prompt: "Refactor this code while keeping all tests green: $ARGUMENTS. Apply TDD
 ## Core Process
 
 **1. Pre-Assessment**
-
 - Run tests to establish green baseline
 - Analyze code smells and test coverage
 - Document current performance metrics
 - Create incremental refactoring plan
 
 **2. Code Smell Detection**
-
 - Duplicated code → Extract methods/classes
 - Long methods → Decompose into focused functions
 - Large classes → Split responsibilities
@@ -51,7 +49,6 @@ Prompt: "Refactor this code while keeping all tests green: $ARGUMENTS. Apply TDD
 - Dead code → Remove
 
 **3. Design Patterns**
-
 - Apply Creational (Factory, Builder, Singleton)
 - Apply Structural (Adapter, Facade, Decorator)
 - Apply Behavioral (Strategy, Observer, Command)
@@ -59,7 +56,6 @@ Prompt: "Refactor this code while keeping all tests green: $ARGUMENTS. Apply TDD
 - Use patterns only where they add clear value
 
 **4. SOLID Principles**
-
 - Single Responsibility: One reason to change
 - Open/Closed: Open for extension, closed for modification
 - Liskov Substitution: Subtypes substitutable
@@ -67,7 +63,6 @@ Prompt: "Refactor this code while keeping all tests green: $ARGUMENTS. Apply TDD
 - Dependency Inversion: 4.1.0-fractal
 
 **5. Refactoring Techniques**
-
 - Extract Method/Variable/Interface
 - Inline unnecessary indirection
 - Rename for clarity
@@ -78,7 +73,6 @@ Prompt: "Refactor this code while keeping all tests green: $ARGUMENTS. Apply TDD
 - Introduce Null Object
 
 **6. Performance Optimization**
-
 - Profile to identify bottlenecks
 - Optimize algorithms and data structures
 - Implement caching where beneficial
@@ -87,7 +81,6 @@ Prompt: "Refactor this code while keeping all tests green: $ARGUMENTS. Apply TDD
 - Always measure before and after
 
 **7. Incremental Steps**
-
 - Make small, atomic changes
 - Run tests after each modification
 - Commit after each successful refactoring
@@ -95,21 +88,18 @@ Prompt: "Refactor this code while keeping all tests green: $ARGUMENTS. Apply TDD
 - Use scaffolding when needed
 
 **8. Architecture Evolution**
-
 - Layer separation and dependency management
 - Module boundaries and interface definition
 - Event-driven patterns for decoupling
 - Database access pattern optimization
 
 **9. Safety Verification**
-
 - Run full test suite after each change
 - Performance regression testing
 - Mutation testing for test effectiveness
 - Rollback plan for major changes
 
 **10. Advanced Patterns**
-
 - Strangler Fig: Gradual legacy replacement
 - Branch by Abstraction: Large-scale changes
 - Parallel Change: Expand-contract pattern
@@ -127,7 +117,6 @@ Prompt: "Refactor this code while keeping all tests green: $ARGUMENTS. Apply TDD
 ## Safety Checklist
 
 Before committing:
-
 - ✓ All tests pass (100% green)
 - ✓ No functionality regression
 - ✓ Performance metrics acceptable
@@ -137,7 +126,6 @@ Before committing:
 ## Recovery Protocol
 
 If tests fail:
-
 - Immediately revert last change
 - Identify breaking refactoring
 - Apply smaller incremental changes
@@ -146,13 +134,12 @@ If tests fail:
 ## Example: Extract Method Pattern
 
 **Before:**
-
 ```typescript
 class OrderProcessor {
   processOrder(order: Order): ProcessResult {
     // Validation
     if (!order.customerId || order.items.length === 0) {
-      return { success: false, error: 'Invalid order' };
+      return { success: false, error: "Invalid order" };
     }
 
     // Calculate totals
@@ -160,7 +147,7 @@ class OrderProcessor {
     for (const item of order.items) {
       subtotal += item.price * item.quantity;
     }
-    let total = subtotal + subtotal * 0.08 + (subtotal > 100 ? 0 : 15);
+    let total = subtotal + (subtotal * 0.08) + (subtotal > 100 ? 0 : 15);
 
     // Process payment...
     // Update inventory...
@@ -170,7 +157,6 @@ class OrderProcessor {
 ```
 
 **After:**
-
 ```typescript
 class OrderProcessor {
   async processOrder(order: Order): Promise<ProcessResult> {
@@ -189,8 +175,8 @@ class OrderProcessor {
   }
 
   private validateOrder(order: Order): ValidationResult {
-    if (!order.customerId) return ValidationResult.invalid('Customer ID required');
-    if (order.items.length === 0) return ValidationResult.invalid('Order must contain items');
+    if (!order.customerId) return ValidationResult.invalid("Customer ID required");
+    if (order.items.length === 0) return ValidationResult.invalid("Order must contain items");
     return ValidationResult.valid();
   }
 }

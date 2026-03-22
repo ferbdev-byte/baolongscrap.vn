@@ -3,7 +3,6 @@
 **Best for**: Evaluating existing work or assets
 
 **Examples**:
-
 - Website grader
 - SEO analyzer
 - Email subject tester
@@ -11,7 +10,6 @@
 - Security checker
 
 **Why they work**:
-
 - Curiosity-driven
 - Personalized insights
 - Creates awareness of problems

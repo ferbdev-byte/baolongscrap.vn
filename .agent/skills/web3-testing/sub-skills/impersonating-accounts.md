@@ -1,30 +1,35 @@
 # Impersonating Accounts
 
 ```javascript
-it('Should impersonate whale account', async function () {
-  const whaleAddress = '0x...';
+it("Should impersonate whale account", async function () {
+  const whaleAddress = "0x...";
 
   await network.provider.request({
-    method: 'hardhat_impersonateAccount',
+    method: "hardhat_impersonateAccount",
     params: [whaleAddress],
   });
 
   const whale = await ethers.getSigner(whaleAddress);
 
   // Use whale's tokens
-  await dai.connect(whale).transfer(addr1.address, ethers.utils.parseEther('1000'));
+  await dai
+    .connect(whale)
+    .transfer(addr1.address, ethers.utils.parseEther("1000"));
 });
 ```
 
 ## Gas Optimization Testing
 
 ```javascript
-const { expect } = require('chai');
+const { expect } = require("chai");
 
-describe('Gas Optimization', function () {
-  it('Compare gas usage between implementations', async function () {
-    const Implementation1 = await ethers.getContractFactory('OptimizedContract');
-    const Implementation2 = await ethers.getContractFactory('UnoptimizedContract');
+describe("Gas Optimization", function () {
+  it("Compare gas usage between implementations", async function () {
+    const Implementation1 =
+      await ethers.getContractFactory("OptimizedContract");
+    const Implementation2 = await ethers.getContractFactory(
+      "UnoptimizedContract",
+    );
 
     const contract1 = await Implementation1.deploy();
     const contract2 = await Implementation2.deploy();
@@ -35,8 +40,8 @@ describe('Gas Optimization', function () {
     const tx2 = await contract2.doSomething();
     const receipt2 = await tx2.wait();
 
-    console.log('Optimized gas:', receipt1.gasUsed.toString());
-    console.log('Unoptimized gas:', receipt2.gasUsed.toString());
+    console.log("Optimized gas:", receipt1.gasUsed.toString());
+    console.log("Unoptimized gas:", receipt2.gasUsed.toString());
 
     expect(receipt1.gasUsed).to.be.lessThan(receipt2.gasUsed);
   });
@@ -59,7 +64,7 @@ npx hardhat coverage
 
 ```javascript
 // Verify on Etherscan
-await hre.run('verify:verify', {
+await hre.run("verify:verify", {
   address: contractAddress,
   constructorArguments: [arg1, arg2],
 });
@@ -86,7 +91,7 @@ jobs:
       - uses: actions/checkout@v2
       - uses: actions/setup-node@v2
         with:
-          node-version: '16'
+          node-version: "16"
 
       - run: npm install
       - run: npx hardhat compile

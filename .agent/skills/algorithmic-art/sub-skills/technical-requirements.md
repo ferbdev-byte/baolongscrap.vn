@@ -1,7 +1,6 @@
 # TECHNICAL REQUIREMENTS
 
 **Seeded Randomness (Art Blocks Pattern)**:
-
 ```javascript
 // ALWAYS use a seed for reproducibility
 let seed = 12345; // or hash from user input
@@ -15,7 +14,7 @@ To establish parameters that emerge naturally from the algorithmic philosophy, c
 
 ```javascript
 let params = {
-  seed: 12345, // Always include seed for reproducibility
+  seed: 12345,  // Always include seed for reproducibility
   // colors
   // Add parameters that control YOUR algorithm:
   // - Quantities (how many?)
@@ -36,19 +35,16 @@ let params = {
 To express the philosophy through code, avoid thinking "which pattern should I use?" and instead think "how to express this philosophy through code?"
 
 If the philosophy is about **organic emergence**, consider using:
-
 - Elements that accumulate or grow over time
 - Random processes constrained by natural rules
 - Feedback loops and interactions
 
 If the philosophy is about **mathematical beauty**, consider using:
-
 - Geometric relationships and ratios
 - Trigonometric functions and harmonics
 - Precise calculations creating unexpected patterns
 
 If the philosophy is about **controlled chaos**, consider using:
-
 - Random variation within strict boundaries
 - Bifurcation and phase transitions
 - Order emerging from disorder
@@ -58,7 +54,6 @@ If the philosophy is about **controlled chaos**, consider using:
 To guide the implementation, let the conceptual essence inform creative and original choices. Build something that expresses the vision for this particular request.
 
 **Canvas Setup**: Standard p5.js structure:
-
 ```javascript
 function setup() {
   createCanvas(1200, 1200);

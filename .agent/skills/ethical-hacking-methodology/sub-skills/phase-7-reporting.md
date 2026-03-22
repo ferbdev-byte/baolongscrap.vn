@@ -3,7 +3,6 @@
 Document findings professionally:
 
 **Report Structure**
-
 1. **Executive Summary**
    - High-level findings
    - Business impact

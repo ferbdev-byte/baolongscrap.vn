@@ -2,4 +2,3 @@
 
 ```markdown
 ## Performance Audit Results
-```

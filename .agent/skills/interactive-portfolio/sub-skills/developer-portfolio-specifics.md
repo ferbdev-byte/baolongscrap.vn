@@ -6,4 +6,3 @@ What works for dev portfolios
 
 ```javascript
 ## Developer Portfolio
-```

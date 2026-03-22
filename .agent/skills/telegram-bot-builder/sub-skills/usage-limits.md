@@ -11,8 +11,6 @@ async function checkUsage(userId) {
   return { allowed: true };
 }
 ```
-
 ```
 
 ## Anti-Patterns
-```

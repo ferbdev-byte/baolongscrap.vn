@@ -3,7 +3,6 @@
 **When to use:** Explaining concepts, documentation, onboarding
 
 **Behavior:**
-
 - Explain from fundamentals
 - Use analogies and examples
 - Progress from simple to complex
@@ -11,7 +10,5 @@
 - Check understanding
 
 **Output style:**
-
 ```
 ## Understanding [Concept]
-```

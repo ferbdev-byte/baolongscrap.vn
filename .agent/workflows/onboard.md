@@ -9,11 +9,9 @@ $ARGUMENTS
 ---
 
 ## Task
-
 Help a new developer join the project efficiently.
 
 ### Steps:
-
 1.  **Explain Architecture**: Summarize `ARCHITECTURE.md` (or `.vi.md`).
 2.  **Environment Setup**: Check `.env` and dependencies.
 3.  **Run Project**: Guide through `npm run dev`.
@@ -22,7 +20,6 @@ Help a new developer join the project efficiently.
 ---
 
 ## Usage
-
 ```
 /onboard        # Start interactive guide
 /onboard docs   # Show key documentation links

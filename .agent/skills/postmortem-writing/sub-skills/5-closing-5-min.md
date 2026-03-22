@@ -5,13 +5,11 @@
 - Schedule follow-up if needed
 
 ## Facilitation Tips
-
 - Keep discussion on track
 - Redirect blame to systems
 - Encourage quiet participants
 - Document dissenting views
 - Time-box tangents
-
 ```
 
 ## Anti-Patterns to Avoid
@@ -25,4 +23,3 @@
 | **No follow-up** | Actions forgotten | Track in ticketing system |
 
 ## Best Practices
-```

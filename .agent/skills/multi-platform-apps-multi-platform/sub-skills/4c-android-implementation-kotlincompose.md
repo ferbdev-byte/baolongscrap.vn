@@ -10,6 +10,6 @@
   - Material You dynamic theming: [design specs]
   - Platform features (biometric auth, widgets)
   - Clean architecture with MVI pattern
-    Follow shared logic: [architecture doc]"
+  Follow shared logic: [architecture doc]"
 - Context from previous: API contracts, Material Design specs, shared patterns
 - Expected output: Native Android implementation with tests

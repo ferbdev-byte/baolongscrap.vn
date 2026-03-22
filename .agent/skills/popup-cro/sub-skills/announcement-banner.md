@@ -4,6 +4,6 @@
 
 **Requirements**
 
-- One message
-- Dismissable
-- Time-bound
+* One message
+* Dismissable
+* Time-bound

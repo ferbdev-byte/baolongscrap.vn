@@ -18,13 +18,13 @@ allowed-tools: Read, Write, Edit, Glob, Grep
 
 ## 📑 Content Map
 
-| File            | Description                                                    | When to Read                      |
-| --------------- | -------------------------------------------------------------- | --------------------------------- |
-| `themes.md`     | Theme organization and shared styles                           | Setting up or refining app themes |
-| `containers.md` | Semantic containers (`HeaderedContainer`, `EdgePanel`, `Card`) | Structuring views and layouts     |
-| `icons.md`      | Icon usage with `IconExtension` and `IconOptions`              | Adding and customizing icons      |
-| `behaviors.md`  | `Xaml.Interaction.Behaviors` and avoiding Converters           | Implementing complex interactions |
-| `components.md` | Generic components and avoiding nesting                        | Creating reusable UI elements     |
+| File | Description | When to Read |
+|------|-------------|--------------|
+| `themes.md` | Theme organization and shared styles | Setting up or refining app themes |
+| `containers.md` | Semantic containers (`HeaderedContainer`, `EdgePanel`, `Card`) | Structuring views and layouts |
+| `icons.md` | Icon usage with `IconExtension` and `IconOptions` | Adding and customizing icons |
+| `behaviors.md` | `Xaml.Interaction.Behaviors` and avoiding Converters | Implementing complex interactions |
+| `components.md` | Generic components and avoiding nesting | Creating reusable UI elements |
 
 ---
 
@@ -49,14 +49,12 @@ For a real-world example, refer to the **Angor** project:
 ## ❌ Anti-Patterns
 
 **DON'T:**
-
 - Use hardcoded colors or sizes (literals) in views.
 - Create deep nesting of `Grid` and `StackPanel`.
 - Repeat visual properties across multiple elements (use Styles).
 - Use `IValueConverter` for simple logic that belongs in the ViewModel.
 
 **DO:**
-
 - Use `DynamicResource` for colors and brushes.
 - Extract repeated layouts into generic components.
 - Leverage `Zafiro.Avalonia` specific panels like `EdgePanel` for common UI patterns.

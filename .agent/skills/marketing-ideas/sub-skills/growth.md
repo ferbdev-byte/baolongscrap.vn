@@ -1,4 +1,4 @@
 # Growth
 
-- Impact > Speed
-- Favor: paid acquisition, partnerships, PLG loops
+* Impact > Speed
+* Favor: paid acquisition, partnerships, PLG loops

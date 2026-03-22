@@ -4,7 +4,7 @@ REST API and HTTP API integration with Lambda
 
 **When to use**: ['Building REST APIs backed by Lambda', 'Need HTTP endpoints for functions']
 
-````javascript
+```javascript
 ```yaml
 # template.yaml (SAM)
 AWSTemplateFormatVersion: '2010-09-09'
@@ -81,7 +81,7 @@ Resources:
 Outputs:
   ApiUrl:
     Value: !Sub "https://${HttpApi}.execute-api.${AWS::Region}.amazonaws.com/prod"
-````
+```
 
 ```javascript
 // src/handlers/get.js

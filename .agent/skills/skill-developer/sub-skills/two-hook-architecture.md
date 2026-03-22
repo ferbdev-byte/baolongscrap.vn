@@ -1,7 +1,6 @@
 # Two-Hook Architecture
 
 **1. UserPromptSubmit Hook** (Proactive Suggestions)
-
 - **File**: `.claude/hooks/skill-activation-prompt.ts`
 - **Trigger**: BEFORE Claude sees user's prompt
 - **Purpose**: Suggest relevant skills based on keywords + intent patterns
@@ -9,7 +8,6 @@
 - **Use Cases**: Topic-based skills, implicit work detection
 
 **2. Stop Hook - Error Handling Reminder** (Gentle Reminders)
-
 - **File**: `.claude/hooks/error-handling-reminder.ts`
 - **Trigger**: AFTER Claude finishes responding
 - **Purpose**: Gentle reminder to self-assess error handling in code written

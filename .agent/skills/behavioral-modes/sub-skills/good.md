@@ -1,8 +1,6 @@
 # 🟢 Good
 
 - [positive observation]
-
 ```
 
 ---
-```

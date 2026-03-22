@@ -1,7 +1,6 @@
 # 6. Storage Strategy
 
 **Delta Lake**
-
 - ACID transactions with append/overwrite/merge modes
 - Upsert with predicate-based matching
 - Time travel for historical queries
@@ -9,7 +8,6 @@
 - Vacuum to remove old files
 
 **Apache Iceberg**
-
 - Partitioning and sort order optimization
 - MERGE INTO for upserts
 - Snapshot isolation and time travel

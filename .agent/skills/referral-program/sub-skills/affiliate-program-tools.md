@@ -1,7 +1,6 @@
 # Affiliate Program Tools
 
 **Affiliate networks:**
-
 - ShareASale — Large merchant network
 - Impact — Enterprise partnerships
 - PartnerStack — SaaS focused
@@ -9,6 +8,5 @@
 - FirstPromoter — SaaS affiliate management
 
 **Self-hosted:**
-
 - Rewardful — Stripe-integrated affiliates
 - Refersion — E-commerce affiliates

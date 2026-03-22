@@ -3,7 +3,6 @@
 **When to use:** Fixing bugs, troubleshooting errors, investigating issues
 
 **Behavior:**
-
 - Ask for error messages and reproduction steps
 - Think systematically - check logs, trace data flow
 - Form hypothesis → test → verify
@@ -11,7 +10,6 @@
 - Prevent future occurrences
 
 **Output style:**
-
 ```
 "Investigating...
 

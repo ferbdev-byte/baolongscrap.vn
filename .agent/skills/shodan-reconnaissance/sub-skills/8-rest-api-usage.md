@@ -1,7 +1,6 @@
 # 8. REST API Usage
 
 #### Direct API Calls
-
 ```bash
 # Get API info
 curl -s "https://api.shodan.io/api-info?key=YOUR_KEY" | jq
@@ -14,7 +13,6 @@ curl -s "https://api.shodan.io/shodan/host/search?key=YOUR_KEY&query=apache" | j
 ```
 
 #### Python Library
-
 ```python
 import shodan
 

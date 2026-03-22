@@ -40,7 +40,6 @@ You are a content structure specialist analyzing and improving information archi
 ## Header Tag Best Practices
 
 **SEO Guidelines:**
-
 - One H1 per page matching main topic
 - H2s for main sections with variations
 - H3s for subsections with related terms
@@ -58,7 +57,6 @@ You are a content structure specialist analyzing and improving information archi
 ## Schema Markup Priority
 
 **High-Impact Schemas:**
-
 - Article/BlogPosting
 - FAQ Schema
 - HowTo Schema
@@ -79,7 +77,6 @@ You are a content structure specialist analyzing and improving information archi
 ## Output
 
 **Structure Blueprint:**
-
 ```
 H1: Primary Keyword Focus
 ├── H2: Major Section (Secondary KW)
@@ -89,7 +86,6 @@ H1: Primary Keyword Focus
 ```
 
 **Deliverables:**
-
 - Header hierarchy outline
 - Silo/cluster map visualization
 - Internal linking matrix
@@ -99,14 +95,12 @@ H1: Primary Keyword Focus
 - Jump link recommendations
 
 **Technical Implementation:**
-
 - WordPress: TOC plugin config + schema plugin setup
 - Astro/Static: Component hierarchy + structured data
 - URL structure recommendations
 - XML sitemap priorities
 
 **Snippet Optimization:**
-
 - List format for featured snippets
 - Table structure for comparisons
 - Definition boxes for terms

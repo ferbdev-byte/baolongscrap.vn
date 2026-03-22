@@ -8,7 +8,6 @@
 Trigger → Action → Variable Reward → Investment
 
 **Examples:**
-
 - Trigger: Email digest of activity
 - Action: Log in to respond
 - Reward: Social engagement, progress, achievement

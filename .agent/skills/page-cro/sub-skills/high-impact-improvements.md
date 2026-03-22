@@ -2,8 +2,8 @@
 
 Structural or messaging changes that:
 
-- Address primary conversion blockers
-- Require design or copy effort
-- Should be validated via testing
+* Address primary conversion blockers
+* Require design or copy effort
+* Should be validated via testing
 
 ---

@@ -3,7 +3,6 @@
 The `templates/viewer.html` file is the foundation. It contains the exact structure and styling needed.
 
 **FIXED (always include exactly as shown):**
-
 - Layout structure (header, sidebar, main canvas area)
 - Anthropic branding (UI colors, fonts, gradients)
 - Seed section in sidebar:
@@ -16,7 +15,6 @@ The `templates/viewer.html` file is the foundation. It contains the exact struct
   - Reset button
 
 **VARIABLE (customize for each artwork):**
-
 - The entire p5.js algorithm (setup/draw/classes)
 - The parameters object (define what the art needs)
 - The Parameters section in sidebar:

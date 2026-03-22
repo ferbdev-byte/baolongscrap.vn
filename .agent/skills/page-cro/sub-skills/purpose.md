@@ -6,9 +6,9 @@ This index answers:
 
 It prevents:
 
-- cosmetic CRO
-- premature A/B testing
-- optimizing the wrong thing
+* cosmetic CRO
+* premature A/B testing
+* optimizing the wrong thing
 
 ---
 

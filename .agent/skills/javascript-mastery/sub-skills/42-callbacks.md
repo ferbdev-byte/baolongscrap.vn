@@ -4,7 +4,7 @@
 // Callback pattern
 function fetchData(callback) {
   setTimeout(() => {
-    callback(null, { data: 'result' });
+    callback(null, { data: "result" });
   }, 1000);
 }
 
@@ -18,9 +18,9 @@ fetchData((error, result) => {
 });
 
 // Callback hell (avoid this!)
-getData(data => {
-  processData(data, processed => {
-    saveData(processed, saved => {
+getData((data) => {
+  processData(data, (processed) => {
+    saveData(processed, (saved) => {
       notify(saved, () => {
         // 😱 Pyramid of doom
       });

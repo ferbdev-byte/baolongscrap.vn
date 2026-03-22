@@ -20,7 +20,6 @@ sudo systemctl restart snmpd
 ```
 
 **Windows SNMP Setup:**
-
 1. Open Server Manager → Add Features
 2. Select SNMP Service
 3. Configure community strings in Services → SNMP Service → Properties

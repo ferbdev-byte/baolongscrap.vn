@@ -9,7 +9,6 @@ layer: master-skill
 # PostgreSQL MCP Skill
 
 ## 🎯 Goal
-
 Enable the AI Agent to inspect schemas and execute queries on PostgreSQL databases using the official Model Context Protocol standard.
 
 ## 🛠️ Tools
@@ -17,7 +16,5 @@ Enable the AI Agent to inspect schemas and execute queries on PostgreSQL databas
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [`query`](./sub-skills/query.md)
-
 ### 2. [`get_schema`](./sub-skills/get_schema.md)
-
 ### 3. [`analyze_query_performance`](./sub-skills/analyze_query_performance.md)

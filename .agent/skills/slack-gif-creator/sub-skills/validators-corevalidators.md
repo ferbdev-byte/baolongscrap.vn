@@ -1,7 +1,6 @@
 # Validators (`core.validators`)
 
 Check if GIF meets Slack requirements:
-
 ```python
 from core.validators import validate_gif, is_slack_ready
 

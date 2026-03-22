@@ -1,7 +1,6 @@
 # Phase 5: Log Analysis Scripts
 
 **Error Log Extractor**
-
 ```bash
 #!/bin/bash
 logfile="${1:-/var/log/syslog}"
@@ -14,7 +13,6 @@ echo "Total errors found: $(wc -l < "$output_file")"
 ```
 
 **Web Server Log Analyzer**
-
 ```bash
 #!/bin/bash
 log_file="${1:-/var/log/apache2/access.log}"

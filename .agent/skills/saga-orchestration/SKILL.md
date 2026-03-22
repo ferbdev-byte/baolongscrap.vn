@@ -34,17 +34,10 @@ Patterns for managing distributed transactions and long-running business process
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [1. Saga Types](./sub-skills/1-saga-types.md)
-
 ### 2. [2. Saga Execution States](./sub-skills/2-saga-execution-states.md)
-
 ### 3. [Template 1: Saga Orchestrator Base](./sub-skills/template-1-saga-orchestrator-base.md)
-
 ### 4. [Template 2: Order Fulfillment Saga](./sub-skills/template-2-order-fulfillment-saga.md)
-
 ### 5. [Template 3: Choreography-Based Saga](./sub-skills/template-3-choreography-based-saga.md)
-
 ### 6. [Template 4: Saga with Timeouts](./sub-skills/template-4-saga-with-timeouts.md)
-
 ### 7. [Do's](./sub-skills/dos.md)
-
 ### 8. [Don'ts](./sub-skills/donts.md)

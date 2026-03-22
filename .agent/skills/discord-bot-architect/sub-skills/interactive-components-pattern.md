@@ -4,7 +4,7 @@ Using buttons, select menus, and modals for rich UX
 
 **When to use**: ['Need interactive user interfaces', 'Collecting user input beyond slash command options', 'Building menus, confirmations, or forms']
 
-````python
+```python
 ```javascript
 // Discord.js - Buttons and Select Menus
 const {
@@ -72,6 +72,6 @@ module.exports = {
         await i.update({ content: 'Confirmed!', components: [] });
         collector.stop();
       } else if (i.custo
-````
+```
 
 ## Anti-Patterns

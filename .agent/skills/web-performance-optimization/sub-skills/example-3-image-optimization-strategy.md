@@ -2,4 +2,3 @@
 
 ```markdown
 ## Image Optimization
-```

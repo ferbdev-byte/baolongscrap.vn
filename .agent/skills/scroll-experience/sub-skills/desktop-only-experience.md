@@ -12,12 +12,12 @@ Graceful degradation.
 
 ## ⚠️ Sharp Edges
 
-| Issue                                    | Severity | Solution                         |
-| ---------------------------------------- | -------- | -------------------------------- |
-| Animations stutter during scroll         | high     | ## Fixing Scroll Jank            |
-| Parallax breaks on mobile devices        | high     | ## Mobile-Safe Parallax          |
-| Scroll experience is inaccessible        | medium   | ## Accessible Scroll Experiences |
-| Critical content hidden below animations | medium   | ## Content-First Scroll Design   |
+| Issue | Severity | Solution |
+|-------|----------|----------|
+| Animations stutter during scroll | high | ## Fixing Scroll Jank |
+| Parallax breaks on mobile devices | high | ## Mobile-Safe Parallax |
+| Scroll experience is inaccessible | medium | ## Accessible Scroll Experiences |
+| Critical content hidden below animations | medium | ## Content-First Scroll Design |
 
 ## Related Skills
 

@@ -7,7 +7,6 @@
 - Disaster recovery and backup procedures
 
 ## Success Criteria
-
 - Pipeline meets defined SLA (latency, throughput)
 - Data quality checks pass with >99% success rate
 - Automatic retry and alerting on failures

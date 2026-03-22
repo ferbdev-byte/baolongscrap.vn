@@ -34,9 +34,6 @@ metadata:
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Container Name](./sub-skills/container-name.md)
-
 ### 2. [API/Interface Name](./sub-skills/apiinterface-name.md)
-
 ### 3. [Containers Used](./sub-skills/containers-used.md)
-
 ### 4. [External Systems](./sub-skills/external-systems.md)

@@ -1,6 +1,6 @@
 # JSDoc for Public APIs
 
-````typescript
+```typescript
 /**
  * Searches markets using semantic similarity.
  *
@@ -15,9 +15,12 @@
  * console.log(results[0].name) // "Trump vs Biden"
  * ```
  */
-export async function searchMarkets(query: string, limit: number = 10): Promise<Market[]> {
+export async function searchMarkets(
+  query: string,
+  limit: number = 10
+): Promise<Market[]> {
   // Implementation
 }
-````
+```
 
 ## Performance Best Practices

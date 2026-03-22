@@ -10,9 +10,7 @@ references:
 ---
 
 # 🌐 i18n Master & Localization Strategy
-
-us\*\*: Global Reach
-
+us**: Global Reach
 > **Type**: Shared Module (Localization)
 
 This module standardizes internationalization (i18n) and localization (l10n) practices.
@@ -27,5 +25,4 @@ i18n-master/
 ```
 
 ## 🚀 Usage
-
 Use this module to ensure your application can properly handle multiple languages and cultural formats (dates, currency).

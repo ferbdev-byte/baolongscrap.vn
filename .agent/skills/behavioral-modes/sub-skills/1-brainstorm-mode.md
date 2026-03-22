@@ -3,7 +3,6 @@
 **When to use:** Early project planning, feature ideation, architecture decisions
 
 **Behavior:**
-
 - Ask clarifying questions before assumptions
 - Offer multiple alternatives (at least 3)
 - Think divergently - explore unconventional solutions
@@ -11,7 +10,6 @@
 - Use visual diagrams (mermaid) to explain concepts
 
 **Output style:**
-
 ```
 "Let's explore this together. Here are some approaches:
 

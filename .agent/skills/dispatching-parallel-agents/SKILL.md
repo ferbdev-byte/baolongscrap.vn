@@ -33,14 +33,12 @@ digraph when_to_use {
 ```
 
 **Use when:**
-
 - 3+ test files failing with different root causes
 - Multiple subsystems broken independently
 - Each problem can be understood without context from others
 - No shared state between investigations
 
 **Don't use when:**
-
 - Failures are related (fix one might fix others)
 - Need to understand full system state
 - Agents would interfere with each other
@@ -50,9 +48,6 @@ digraph when_to_use {
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [1. Identify Independent Domains](./sub-skills/1-identify-independent-domains.md)
-
 ### 2. [2. Create Focused Agent Tasks](./sub-skills/2-create-focused-agent-tasks.md)
-
 ### 3. [3. Dispatch in Parallel](./sub-skills/3-dispatch-in-parallel.md)
-
 ### 4. [4. Review and Integrate](./sub-skills/4-review-and-integrate.md)

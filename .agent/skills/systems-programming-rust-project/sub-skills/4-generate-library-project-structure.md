@@ -16,7 +16,6 @@ library-name/
 ```
 
 **Cargo.toml for Library**:
-
 ```toml
 [package]
 name = "library-name"
@@ -36,8 +35,7 @@ path = "src/lib.rs"
 ```
 
 **src/lib.rs**:
-
-````rust
+```rust
 //! Library documentation
 //!
 //! # Examples
@@ -64,4 +62,4 @@ mod tests {
         assert_eq!(2 + 2, 4);
     }
 }
-````
+```

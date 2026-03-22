@@ -3,7 +3,6 @@
 See [SKILL_RULES_REFERENCE.md](SKILL_RULES_REFERENCE.md) for complete schema.
 
 **Basic Template:**
-
 ```json
 {
   "my-new-skill": {

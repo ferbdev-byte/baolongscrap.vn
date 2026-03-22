@@ -1,11 +1,11 @@
 # Monitoring Tool Selection
 
-| Need               | Options              |
-| ------------------ | -------------------- |
-| Simple/Free        | PM2 metrics, htop    |
-| Full observability | Grafana, Datadog     |
-| Error tracking     | Sentry               |
-| Uptime             | UptimeRobot, Pingdom |
+| Need | Options |
+|------|---------|
+| Simple/Free | PM2 metrics, htop |
+| Full observability | Grafana, Datadog |
+| Error tracking | Sentry |
+| Uptime | UptimeRobot, Pingdom |
 
 ---
 

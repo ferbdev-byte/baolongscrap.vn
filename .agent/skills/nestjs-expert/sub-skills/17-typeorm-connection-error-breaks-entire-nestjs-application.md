@@ -3,7 +3,6 @@
 **Frequency**: MEDIUM | **Complexity**: MEDIUM
 **Real Example**: typeorm#520
 Preventing app crash on DB failure:
-
 1. Wrap connection in try-catch in useFactory
 2. Allow app to start without database
 3. Implement health checks for DB status

@@ -5,10 +5,8 @@
 - **Documentation**: [c4-component-name-2.md](./c4-component-name-2.md)
 
 ## Component Relationships
-
 [Mermaid diagram showing all components and their relationships]
-
-```
+````
 
 ## Example Interactions
 
@@ -36,4 +34,3 @@ When synthesizing components, provide:
 - Mermaid component diagrams showing relationships
 - Master component index with all components
 - Consistent documentation format across all components
-```

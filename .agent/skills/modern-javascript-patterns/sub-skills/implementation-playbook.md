@@ -22,7 +22,6 @@ Comprehensive guide for mastering modern JavaScript (ES6+) features, functional 
 ### 1. Arrow Functions
 
 **Syntax and Use Cases:**
-
 ```javascript
 // Traditional function
 function add(a, b) {
@@ -49,7 +48,6 @@ const createUser = (name, age) => ({ name, age });
 ```
 
 **Lexical 'this' Binding:**
-
 ```javascript
 class Counter {
   constructor() {
@@ -63,15 +61,15 @@ class Counter {
 
   // Traditional function loses 'this' in callbacks
   incrementTraditional() {
-    setTimeout(function () {
-      this.count++; // 'this' is undefined
+    setTimeout(function() {
+      this.count++;  // 'this' is undefined
     }, 1000);
   }
 
   // Arrow function maintains 'this'
   incrementArrow() {
     setTimeout(() => {
-      this.count++; // 'this' refers to Counter instance
+      this.count++;  // 'this' refers to Counter instance
     }, 1000);
   }
 }
@@ -80,7 +78,6 @@ class Counter {
 ### 2. Destructuring
 
 **Object Destructuring:**
-
 ```javascript
 const user = {
   id: 1,
@@ -88,8 +85,8 @@ const user = {
   email: 'john@example.com',
   address: {
     city: 'New York',
-    country: 'USA',
-  },
+    country: 'USA'
+  }
 };
 
 // Basic destructuring
@@ -102,9 +99,7 @@ const { name: userName, email: userEmail } = user;
 const { age = 25 } = user;
 
 // Nested destructuring
-const {
-  address: { city, country },
-} = user;
+const { address: { city, country } } = user;
 
 // Rest operator
 const { id, ...userWithoutId } = user;
@@ -117,7 +112,6 @@ greet(user);
 ```
 
 **Array Destructuring:**
-
 ```javascript
 const numbers = [1, 2, 3, 4, 5];
 
@@ -131,8 +125,7 @@ const [, , third] = numbers;
 const [head, ...tail] = numbers;
 
 // Swapping variables
-let a = 1,
-  b = 2;
+let a = 1, b = 2;
 [a, b] = [b, a];
 
 // Function return values
@@ -148,7 +141,6 @@ const [one, two, three = 0] = [1, 2];
 ### 3. Spread and Rest Operators
 
 **Spread Operator:**
-
 ```javascript
 // Array spreading
 const arr1 = [1, 2, 3];
@@ -174,7 +166,6 @@ const newObj = { ...user, age: 30 };
 ```
 
 **Rest Parameters:**
-
 ```javascript
 // Collect function arguments
 function sum(...numbers) {
@@ -244,7 +235,7 @@ const calculator = {
   },
   subtract(a, b) {
     return a - b;
-  },
+  }
 };
 
 // Computed property names
@@ -254,18 +245,15 @@ const user = {
   [field]: 'john@example.com',
   [`get${field.charAt(0).toUpperCase()}${field.slice(1)}`]() {
     return this[field];
-  },
+  }
 };
 
 // Dynamic property creation
 const createUser = (name, ...props) => {
-  return props.reduce(
-    (user, [key, value]) => ({
-      ...user,
-      [key]: value,
-    }),
-    { name }
-  );
+  return props.reduce((user, [key, value]) => ({
+    ...user,
+    [key]: value
+  }), { name });
 };
 
 const user = createUser('John', ['age', 30], ['email', 'john@example.com']);
@@ -276,10 +264,9 @@ const user = createUser('John', ['age', 30], ['email', 'john@example.com']);
 ### 1. Promises
 
 **Creating and Using Promises:**
-
 ```javascript
 // Creating a promise
-const fetchUser = id => {
+const fetchUser = (id) => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       if (id > 0) {
@@ -306,25 +293,29 @@ fetchUser(1)
 ```
 
 **Promise Combinators:**
-
 ```javascript
 // Promise.all - Wait for all promises
-const promises = [fetchUser(1), fetchUser(2), fetchUser(3)];
+const promises = [
+  fetchUser(1),
+  fetchUser(2),
+  fetchUser(3)
+];
 
 Promise.all(promises)
   .then(users => console.log(users))
   .catch(error => console.error('At least one failed:', error));
 
 // Promise.allSettled - Wait for all, regardless of outcome
-Promise.allSettled(promises).then(results => {
-  results.forEach(result => {
-    if (result.status === 'fulfilled') {
-      console.log('Success:', result.value);
-    } else {
-      console.log('Error:', result.reason);
-    }
+Promise.allSettled(promises)
+  .then(results => {
+    results.forEach(result => {
+      if (result.status === 'fulfilled') {
+        console.log('Success:', result.value);
+      } else {
+        console.log('Error:', result.reason);
+      }
+    });
   });
-});
 
 // Promise.race - First to complete
 Promise.race(promises)
@@ -340,7 +331,6 @@ Promise.any(promises)
 ### 2. Async/Await
 
 **Basic Usage:**
-
 ```javascript
 // Async function always returns a Promise
 async function fetchUser(id) {
@@ -363,19 +353,21 @@ async function getUserData(id) {
 
 // Sequential vs Parallel execution
 async function sequential() {
-  const user1 = await fetchUser(1); // Wait
-  const user2 = await fetchUser(2); // Then wait
+  const user1 = await fetchUser(1);  // Wait
+  const user2 = await fetchUser(2);  // Then wait
   return [user1, user2];
 }
 
 async function parallel() {
-  const [user1, user2] = await Promise.all([fetchUser(1), fetchUser(2)]);
+  const [user1, user2] = await Promise.all([
+    fetchUser(1),
+    fetchUser(2)
+  ]);
   return [user1, user2];
 }
 ```
 
 **Advanced Patterns:**
-
 ```javascript
 // Async IIFE
 (async () => {
@@ -408,7 +400,9 @@ async function fetchWithRetry(url, retries = 3) {
 
 // Timeout wrapper
 async function withTimeout(promise, ms) {
-  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), ms));
+  const timeout = new Promise((_, reject) =>
+    setTimeout(() => reject(new Error('Timeout')), ms)
+  );
   return Promise.race([promise, timeout]);
 }
 ```
@@ -418,12 +412,11 @@ async function withTimeout(promise, ms) {
 ### 1. Array Methods
 
 **Map, Filter, Reduce:**
-
 ```javascript
 const users = [
   { id: 1, name: 'John', age: 30, active: true },
   { id: 2, name: 'Jane', age: 25, active: false },
-  { id: 3, name: 'Bob', age: 35, active: true },
+  { id: 3, name: 'Bob', age: 35, active: true }
 ];
 
 // Map - Transform array
@@ -443,7 +436,7 @@ const byActive = users.reduce((groups, user) => {
   const key = user.active ? 'active' : 'inactive';
   return {
     ...groups,
-    [key]: [...(groups[key] || []), user],
+    [key]: [...(groups[key] || []), user]
   };
 }, {});
 
@@ -456,7 +449,6 @@ const result = users
 ```
 
 **Advanced Array Methods:**
-
 ```javascript
 // Find - First matching element
 const user = users.find(u => u.id === 2);
@@ -473,7 +465,7 @@ const allAdults = users.every(u => u.age >= 18);
 // FlatMap - Map and flatten
 const userTags = [
   { name: 'John', tags: ['admin', 'user'] },
-  { name: 'Jane', tags: ['user'] },
+  { name: 'Jane', tags: ['user'] }
 ];
 const allTags = userTags.flatMap(u => u.tags);
 
@@ -489,7 +481,6 @@ const arr = Array.of(1, 2, 3);
 ### 2. Higher-Order Functions
 
 **Functions as Arguments:**
-
 ```javascript
 // Custom forEach
 function forEach(array, callback) {
@@ -520,15 +511,14 @@ function filter(array, predicate) {
 ```
 
 **Functions Returning Functions:**
-
 ```javascript
 // Currying
 const multiply = a => b => a * b;
 const double = multiply(2);
 const triple = multiply(3);
 
-console.log(double(5)); // 10
-console.log(triple(5)); // 15
+console.log(double(5));  // 10
+console.log(triple(5));  // 15
 
 // Partial application
 function partial(fn, ...args) {
@@ -537,7 +527,7 @@ function partial(fn, ...args) {
 
 const add = (a, b, c) => a + b + c;
 const add5 = partial(add, 5);
-console.log(add5(3, 2)); // 10
+console.log(add5(3, 2));  // 10
 
 // Memoization
 function memoize(fn) {
@@ -553,7 +543,7 @@ function memoize(fn) {
   };
 }
 
-const fibonacci = memoize(n => {
+const fibonacci = memoize((n) => {
   if (n <= 1) return n;
   return fibonacci(n - 1) + fibonacci(n - 2);
 });
@@ -563,15 +553,11 @@ const fibonacci = memoize(n => {
 
 ```javascript
 // Function composition
-const compose =
-  (...fns) =>
-  x =>
-    fns.reduceRight((acc, fn) => fn(acc), x);
+const compose = (...fns) => x =>
+  fns.reduceRight((acc, fn) => fn(acc), x);
 
-const pipe =
-  (...fns) =>
-  x =>
-    fns.reduce((acc, fn) => fn(acc), x);
+const pipe = (...fns) => x =>
+  fns.reduce((acc, fn) => fn(acc), x);
 
 // Example usage
 const addOne = x => x + 1;
@@ -579,10 +565,10 @@ const double = x => x * 2;
 const square = x => x * x;
 
 const composed = compose(square, double, addOne);
-console.log(composed(3)); // ((3 + 1) * 2)^2 = 64
+console.log(composed(3));  // ((3 + 1) * 2)^2 = 64
 
 const piped = pipe(addOne, double, square);
-console.log(piped(3)); // ((3 + 1) * 2)^2 = 64
+console.log(piped(3));  // ((3 + 1) * 2)^2 = 64
 
 // Practical example
 const processUser = pipe(
@@ -594,7 +580,7 @@ const processUser = pipe(
 const user = processUser({
   name: '  John  ',
   email: 'JOHN@EXAMPLE.COM',
-  age: '30',
+  age: '30'
 });
 ```
 
@@ -613,7 +599,7 @@ function addItemPure(cart, item) {
   return {
     ...cart,
     items: [...cart.items, item],
-    total: cart.total + item.price,
+    total: cart.total + item.price
   };
 }
 
@@ -627,7 +613,7 @@ const withSix = [...numbers, 6];
 const withoutThree = numbers.filter(n => n !== 3);
 
 // Update array element
-const doubled = numbers.map(n => (n === 3 ? n * 2 : n));
+const doubled = numbers.map(n => n === 3 ? n * 2 : n);
 
 // Immutable object operations
 const user = { name: 'John', age: 30 };
@@ -767,13 +753,13 @@ const range = {
         } else {
           return { done: true };
         }
-      },
+      }
     };
-  },
+  }
 };
 
 for (const num of range) {
-  console.log(num); // 1, 2, 3, 4, 5
+  console.log(num);  // 1, 2, 3, 4, 5
 }
 
 // Generator function
@@ -819,7 +805,7 @@ for await (const page of fetchPages('/api/users')) {
 // Optional chaining
 const user = { name: 'John', address: { city: 'NYC' } };
 const city = user?.address?.city;
-const zipCode = user?.address?.zipCode; // undefined
+const zipCode = user?.address?.zipCode;  // undefined
 
 // Function call
 const result = obj.method?.();
@@ -828,21 +814,21 @@ const result = obj.method?.();
 const first = arr?.[0];
 
 // Nullish coalescing
-const value = null ?? 'default'; // 'default'
+const value = null ?? 'default';      // 'default'
 const value = undefined ?? 'default'; // 'default'
-const value = 0 ?? 'default'; // 0 (not 'default')
-const value = '' ?? 'default'; // '' (not 'default')
+const value = 0 ?? 'default';         // 0 (not 'default')
+const value = '' ?? 'default';        // '' (not 'default')
 
 // Logical assignment
 let a = null;
-a ??= 'default'; // a = 'default'
+a ??= 'default';  // a = 'default'
 
 let b = 5;
-b ??= 10; // b = 5 (unchanged)
+b ??= 10;  // b = 5 (unchanged)
 
 let obj = { count: 0 };
-obj.count ||= 1; // obj.count = 1
-obj.count &&= 2; // obj.count = 2
+obj.count ||= 1;  // obj.count = 1
+obj.count &&= 2;  // obj.count = 2
 ```
 
 ## Performance Optimization
@@ -866,7 +852,7 @@ function throttle(fn, limit) {
     if (!inThrottle) {
       fn(...args);
       inThrottle = true;
-      setTimeout(() => (inThrottle = false), limit);
+      setTimeout(() => inThrottle = false, limit);
     }
   };
 }
@@ -883,7 +869,7 @@ function* lazyMap(iterable, transform) {
 // Use only what you need
 const numbers = [1, 2, 3, 4, 5];
 const doubled = lazyMap(numbers, x => x * 2);
-const first = doubled.next().value; // Only computes first value
+const first = doubled.next().value;  // Only computes first value
 ```
 
 ## Best Practices

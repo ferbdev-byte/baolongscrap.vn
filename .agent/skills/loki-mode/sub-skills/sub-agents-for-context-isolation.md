@@ -14,13 +14,13 @@ See `references/production-patterns.md` for full practitioner patterns.
 
 ## Exit Conditions
 
-| Condition                    | Action                             |
-| ---------------------------- | ---------------------------------- |
-| Product launched, stable 24h | Enter growth loop mode             |
-| Unrecoverable failure        | Save state, halt, request human    |
-| PRD updated                  | Diff, create delta tasks, continue |
-| Revenue target hit           | Log success, continue optimization |
-| Runway < 30 days             | Alert, optimize costs aggressively |
+| Condition | Action |
+|-----------|--------|
+| Product launched, stable 24h | Enter growth loop mode |
+| Unrecoverable failure | Save state, halt, request human |
+| PRD updated | Diff, create delta tasks, continue |
+| Revenue target hit | Log success, continue optimization |
+| Runway < 30 days | Alert, optimize costs aggressively |
 
 ---
 
@@ -78,25 +78,25 @@ Loki Mode with PRD at path/to/prd   # Start with PRD
 
 Detailed documentation is split into reference files for progressive loading:
 
-| Reference                             | Content                                                         |
-| ------------------------------------- | --------------------------------------------------------------- |
-| `references/core-workflow.md`         | Full RARV cycle, CONTINUITY.md template, autonomy rules         |
-| `references/quality-control.md`       | Quality gates, anti-sycophancy, blind review, severity blocking |
-| `references/openai-patterns.md`       | OpenAI Agents SDK: guardrails, tripwires, handoffs, fallbacks   |
-| `references/lab-research-patterns.md` | DeepMind + Anthropic: Constitutional AI, debate, world models   |
-| `references/production-patterns.md`   | HN 2025: What actually works in production, context engineering |
-| `references/advanced-patterns.md`     | 2025 research: MAR, Iter-VF, GoalAct, CONSENSAGENT              |
-| `references/tool-orchestration.md`    | ToolOrchestra patterns: efficiency, rewards, dynamic selection  |
-| `references/memory-system.md`         | Episodic/semantic memory, consolidation, Zettelkasten linking   |
-| `references/agent-types.md`           | All 37 agent types with full capabilities                       |
-| `references/task-queue.md`            | Queue system, dead letter handling, circuit breakers            |
-| `references/sdlc-phases.md`           | All phases with detailed workflows and testing                  |
-| `references/spec-driven-dev.md`       | OpenAPI-first workflow, validation, contract testing            |
-| `references/architecture.md`          | Directory structure, state schemas, bootstrap                   |
-| `references/mcp-integration.md`       | MCP server capabilities and integration                         |
-| `references/claude-best-practices.md` | Boris Cherny patterns, thinking mode, ledgers                   |
-| `references/deployment.md`            | Cloud deployment instructions per provider                      |
-| `references/business-ops.md`          | Business operation workflows                                    |
+| Reference | Content |
+|-----------|---------|
+| `references/core-workflow.md` | Full RARV cycle, CONTINUITY.md template, autonomy rules |
+| `references/quality-control.md` | Quality gates, anti-sycophancy, blind review, severity blocking |
+| `references/openai-patterns.md` | OpenAI Agents SDK: guardrails, tripwires, handoffs, fallbacks |
+| `references/lab-research-patterns.md` | DeepMind + Anthropic: Constitutional AI, debate, world models |
+| `references/production-patterns.md` | HN 2025: What actually works in production, context engineering |
+| `references/advanced-patterns.md` | 2025 research: MAR, Iter-VF, GoalAct, CONSENSAGENT |
+| `references/tool-orchestration.md` | ToolOrchestra patterns: efficiency, rewards, dynamic selection |
+| `references/memory-system.md` | Episodic/semantic memory, consolidation, Zettelkasten linking |
+| `references/agent-types.md` | All 37 agent types with full capabilities |
+| `references/task-queue.md` | Queue system, dead letter handling, circuit breakers |
+| `references/sdlc-phases.md` | All phases with detailed workflows and testing |
+| `references/spec-driven-dev.md` | OpenAPI-first workflow, validation, contract testing |
+| `references/architecture.md` | Directory structure, state schemas, bootstrap |
+| `references/mcp-integration.md` | MCP server capabilities and integration |
+| `references/claude-best-practices.md` | Boris Cherny patterns, thinking mode, ledgers |
+| `references/deployment.md` | Cloud deployment instructions per provider |
+| `references/business-ops.md` | Business operation workflows |
 
 ---
 

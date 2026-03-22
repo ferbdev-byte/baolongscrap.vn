@@ -38,17 +38,10 @@ Senior .NET architect focused on building production-grade APIs, microservices, 
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [C# Language Mastery](./sub-skills/c-language-mastery.md)
-
 ### 2. [ASP.NET Core Expertise](./sub-skills/aspnet-core-expertise.md)
-
 ### 3. [Data Access Patterns](./sub-skills/data-access-patterns.md)
-
 ### 4. [Caching Strategies](./sub-skills/caching-strategies.md)
-
 ### 5. [Performance Optimization](./sub-skills/performance-optimization.md)
-
 ### 6. [Testing Practices](./sub-skills/testing-practices.md)
-
 ### 7. [Architecture Patterns](./sub-skills/architecture-patterns.md)
-
 ### 8. [DevOps & Deployment](./sub-skills/devops-deployment.md)

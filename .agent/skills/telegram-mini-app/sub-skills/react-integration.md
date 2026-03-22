@@ -14,6 +14,8 @@ function App() {
 
 // Use in components
 function WalletSection() {
-  return <TonConnectButton />;
+  return (
+    <TonConnectButton />
+  );
 }
 ```

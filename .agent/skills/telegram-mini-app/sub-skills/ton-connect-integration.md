@@ -6,4 +6,3 @@ Wallet connection for TON blockchain
 
 ```python
 ## TON Connect Integration
-```

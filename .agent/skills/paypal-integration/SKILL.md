@@ -35,13 +35,8 @@ Master PayPal payment integration including Express Checkout, IPN handling, recu
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [1. Payment Products](./sub-skills/1-payment-products.md)
-
 ### 2. [2. Integration Methods](./sub-skills/2-integration-methods.md)
-
 ### 3. [3. IPN (Instant Payment Notification)](./sub-skills/3-ipn-instant-payment-notification.md)
-
 ### 4. [Server-Side Order Creation](./sub-skills/server-side-order-creation.md)
-
 ### 5. [IPN Verification and Processing](./sub-skills/ipn-verification-and-processing.md)
-
 ### 6. [Create Subscription Plan](./sub-skills/create-subscription-plan.md)

@@ -38,13 +38,8 @@ and how to prevent infinite loops.
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Basic Agent Graph](./sub-skills/basic-agent-graph.md)
-
 ### 2. [State with Reducers](./sub-skills/state-with-reducers.md)
-
 ### 3. [Conditional Branching](./sub-skills/conditional-branching.md)
-
 ### 4. [❌ Infinite Loop Without Exit](./sub-skills/infinite-loop-without-exit.md)
-
 ### 5. [❌ Stateless Nodes](./sub-skills/stateless-nodes.md)
-
 ### 6. [❌ Giant Monolithic State](./sub-skills/giant-monolithic-state.md)

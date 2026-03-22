@@ -12,7 +12,7 @@ experiment_config:
   min_sample_size: 10000
   confidence_level: 0.95
   runtime_days: 14
-  traffic_allocation: 'gradual' # gradual, fixed, or adaptive
+  traffic_allocation: "gradual"  # gradual, fixed, or adaptive
 
 analytics_platforms:
   - amplitude
@@ -20,7 +20,7 @@ analytics_platforms:
   - mixpanel
 
 feature_flags:
-  provider: 'launchdarkly' # launchdarkly, split, optimizely, unleash
+  provider: "launchdarkly"  # launchdarkly, split, optimizely, unleash
 
 statistical_methods:
   - frequentist

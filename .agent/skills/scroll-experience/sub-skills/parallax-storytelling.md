@@ -6,4 +6,3 @@ Tell stories through scroll depth
 
 ```javascript
 ## Parallax Storytelling
-```

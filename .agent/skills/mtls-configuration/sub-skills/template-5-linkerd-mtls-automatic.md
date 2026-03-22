@@ -16,7 +16,7 @@ spec:
     matchLabels:
       app: my-app
   port: external-api
-  proxyProtocol: HTTP/1 # or TLS for passthrough
+  proxyProtocol: HTTP/1  # or TLS for passthrough
 ---
 # Skip TLS for specific port
 apiVersion: v1
@@ -24,7 +24,7 @@ kind: Service
 metadata:
   name: my-service
   annotations:
-    config.linkerd.io/skip-outbound-ports: '3306' # MySQL
+    config.linkerd.io/skip-outbound-ports: "3306"  # MySQL
 ```
 
 ## Certificate Rotation

@@ -1,7 +1,6 @@
 # Phase 6: Expert Information
 
 #### Access Expert Analysis
-
 View Wireshark's automated findings:
 
 ```
@@ -15,13 +14,12 @@ Categories:
 ```
 
 #### Common Expert Findings
-
-| Finding            | Meaning           | Action                             |
-| ------------------ | ----------------- | ---------------------------------- |
-| TCP Retransmission | Packet resent     | Check for packet loss              |
-| Duplicate ACK      | Possible loss     | Investigate network path           |
-| Zero Window        | Buffer full       | Check receiver performance         |
-| RST                | Connection reset  | Check for blocks/errors            |
-| Out-of-Order       | Packets reordered | Usually normal, excessive is issue |
+| Finding | Meaning | Action |
+|---------|---------|--------|
+| TCP Retransmission | Packet resent | Check for packet loss |
+| Duplicate ACK | Possible loss | Investigate network path |
+| Zero Window | Buffer full | Check receiver performance |
+| RST | Connection reset | Check for blocks/errors |
+| Out-of-Order | Packets reordered | Usually normal, excessive is issue |
 
 ## Quick Reference

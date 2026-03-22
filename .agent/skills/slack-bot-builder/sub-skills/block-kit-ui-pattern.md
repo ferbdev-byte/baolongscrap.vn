@@ -5,12 +5,12 @@ Compose messages using blocks (sections, actions, inputs) and elements
 (buttons, menus, text inputs).
 
 Limits:
-
 - Up to 50 blocks per message
 - Up to 100 blocks in modals/Home tabs
 - Block text limited to 3000 characters
 
 Use Block Kit Builder to prototype: https://app.slack.com/block-kit-builder
+
 
 **When to use**: ['Building rich message layouts', 'Adding interactive components to messages', 'Creating forms in modals', 'Building Home tab experiences']
 

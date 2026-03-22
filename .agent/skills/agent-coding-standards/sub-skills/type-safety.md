@@ -3,10 +3,10 @@
 ```typescript
 // ✅ GOOD: Proper types
 interface Market {
-  id: string;
-  name: string;
-  status: 'active' | 'resolved' | 'closed';
-  created_at: Date;
+  id: string
+  name: string
+  status: 'active' | 'resolved' | 'closed'
+  created_at: Date
 }
 
 function getMarket(id: string): Promise<Market> {

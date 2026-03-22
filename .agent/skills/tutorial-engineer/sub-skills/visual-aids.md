@@ -33,7 +33,6 @@
 ## Output Format
 
 Generate tutorials in Markdown with:
-
 - Clear section numbering
 - Code blocks with expected output
 - Info boxes for tips and warnings

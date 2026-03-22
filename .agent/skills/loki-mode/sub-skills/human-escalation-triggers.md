@@ -1,12 +1,12 @@
 # Human Escalation Triggers
 
-| Trigger                         | Action             |
-| ------------------------------- | ------------------ |
-| retry_count > 3                 | Pause and escalate |
-| domain in [payments, auth, pii] | Require approval   |
-| confidence_score < 0.6          | Pause and escalate |
-| wall_time > expected \* 3       | Pause and escalate |
-| tokens_used > budget \* 0.8     | Pause and escalate |
+| Trigger | Action |
+|---------|--------|
+| retry_count > 3 | Pause and escalate |
+| domain in [payments, auth, pii] | Require approval |
+| confidence_score < 0.6 | Pause and escalate |
+| wall_time > expected * 3 | Pause and escalate |
+| tokens_used > budget * 0.8 | Pause and escalate |
 
 See `references/openai-patterns.md` for full fallback implementation.
 

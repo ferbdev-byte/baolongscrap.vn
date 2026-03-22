@@ -27,5 +27,4 @@ compliance/
 ```
 
 ## 🚀 Usage
-
 Use the checklists to ensure data handling meets legal standards before launch.

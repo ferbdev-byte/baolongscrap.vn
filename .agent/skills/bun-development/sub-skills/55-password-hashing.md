@@ -2,7 +2,7 @@
 
 ```typescript
 // Hash password
-const password = 'super-secret';
+const password = "super-secret";
 const hash = await Bun.password.hash(password);
 
 // Verify password
@@ -11,7 +11,7 @@ console.log(isValid); // true
 
 // With algorithm options
 const bcryptHash = await Bun.password.hash(password, {
-  algorithm: 'bcrypt',
+  algorithm: "bcrypt",
   cost: 12,
 });
 ```

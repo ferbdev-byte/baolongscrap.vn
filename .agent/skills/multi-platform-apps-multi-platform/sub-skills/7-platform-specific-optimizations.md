@@ -7,8 +7,8 @@
   - Android: APK size, startup time, frame rate, battery
   - Desktop: Binary size, resource usage, startup time
   - API: Response time, caching, compression
-    Maintain feature parity while leveraging platform strengths.
-    Document optimization techniques and trade-offs."
+  Maintain feature parity while leveraging platform strengths.
+  Document optimization techniques and trade-offs."
 - Context from previous: Test results, performance metrics
 - Expected output: Optimized implementations, performance improvements
 

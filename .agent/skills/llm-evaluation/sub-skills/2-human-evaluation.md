@@ -3,7 +3,6 @@
 Manual assessment for quality aspects difficult to automate.
 
 **Dimensions:**
-
 - **Accuracy**: Factual correctness
 - **Coherence**: Logical flow
 - **Relevance**: Answers the question

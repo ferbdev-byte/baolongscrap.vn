@@ -5,7 +5,7 @@
 
 // Access environment variables
 const apiKey = Bun.env.API_KEY;
-const port = Bun.env.PORT ?? '3000';
+const port = Bun.env.PORT ?? "3000";
 
 // Or use process.env (Node.js compatible)
 const dbUrl = process.env.DATABASE_URL;

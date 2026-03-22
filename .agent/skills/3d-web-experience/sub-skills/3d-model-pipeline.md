@@ -6,4 +6,3 @@ Getting models web-ready
 
 ```python
 ## 3D Model Pipeline
-```

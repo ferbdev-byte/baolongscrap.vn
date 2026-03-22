@@ -6,4 +6,3 @@ Making money from Telegram bots
 
 ```javascript
 ## Bot Monetization
-```

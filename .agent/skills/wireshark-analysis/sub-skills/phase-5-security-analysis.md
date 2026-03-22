@@ -1,7 +1,6 @@
 # Phase 5: Security Analysis
 
 #### Detect Port Scanning
-
 Identify reconnaissance activity:
 
 ```
@@ -13,7 +12,6 @@ ip.src == SUSPECT_IP && tcp.flags.syn == 1
 ```
 
 #### Identify Suspicious Traffic
-
 Filter for anomalies:
 
 ```
@@ -31,7 +29,6 @@ frame.len > 1400
 ```
 
 #### ARP Spoofing Detection
-
 Identify ARP attacks:
 
 ```
@@ -48,7 +45,6 @@ arp
 ```
 
 #### Examine Downloads
-
 Analyze file transfers:
 
 ```
@@ -60,7 +56,6 @@ http.request.method == "GET" && http contains "Content-Disposition"
 ```
 
 #### DNS Analysis
-
 Investigate DNS activity:
 
 ```

@@ -3,7 +3,6 @@
 Calculate based on value created and willingness to pay.
 
 **Process:**
-
 1. Identify problem being solved
 2. Quantify current cost of problem (time, money, inefficiency)
 3. Calculate value of solution (savings, gains, efficiency)
@@ -11,7 +10,6 @@ Calculate based on value created and willingness to pay.
 5. Multiply by addressable customer base
 
 **Formula:**
-
 ```
 Value per Customer = Problem Cost × % Solved by Solution
 Price per Customer = Value × Willingness to Pay % (10-30%)

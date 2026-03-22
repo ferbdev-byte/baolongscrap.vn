@@ -1,7 +1,6 @@
 # Phase 4: Security Scripts
 
 **Password Generator**
-
 ```bash
 #!/bin/bash
 length=${1:-16}
@@ -12,7 +11,6 @@ echo "Generated password: $password"
 ```
 
 **File Encryption Script**
-
 ```bash
 #!/bin/bash
 file="$1"

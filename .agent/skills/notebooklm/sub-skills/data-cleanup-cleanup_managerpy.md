@@ -9,14 +9,12 @@ python scripts/run.py cleanup_manager.py --preserve-library # Keep notebooks
 ## Environment Management
 
 The virtual environment is automatically managed:
-
 - First run creates `.venv` automatically
 - Dependencies install automatically
 - Chromium browser installs automatically
 - Everything isolated in skill directory
 
 Manual setup (only if automatic fails):
-
 ```bash
 python -m venv .venv
 source .venv/bin/activate  # Linux/Mac
@@ -27,7 +25,6 @@ python -m patchright install chromium
 ## Data Storage
 
 All data stored in `~/.claude/skills/notebooklm/data/`:
-
 - `library.json` - Notebook metadata
 - `auth_info.json` - Authentication status
 - `browser_state/` - Browser cookies and session
@@ -37,7 +34,6 @@ All data stored in `~/.claude/skills/notebooklm/data/`:
 ## Configuration
 
 Optional `.env` file in skill directory:
-
 ```env
 HEADLESS=false           # Browser visibility
 SHOW_BROWSER=false       # Default browser display
@@ -69,13 +65,13 @@ Synthesize and respond to user
 
 ## Troubleshooting
 
-| Problem              | Solution                                                      |
-| -------------------- | ------------------------------------------------------------- |
-| ModuleNotFoundError  | Use `run.py` wrapper                                          |
-| Authentication fails | Browser must be visible for setup! --show-browser             |
-| Rate limit (50/day)  | Wait or switch Google account                                 |
-| Browser crashes      | `python scripts/run.py cleanup_manager.py --preserve-library` |
-| Notebook not found   | Check with `notebook_manager.py list`                         |
+| Problem | Solution |
+|---------|----------|
+| ModuleNotFoundError | Use `run.py` wrapper |
+| Authentication fails | Browser must be visible for setup! --show-browser |
+| Rate limit (50/day) | Wait or switch Google account |
+| Browser crashes | `python scripts/run.py cleanup_manager.py --preserve-library` |
+| Notebook not found | Check with `notebook_manager.py list` |
 
 ## Best Practices
 

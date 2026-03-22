@@ -1,8 +1,8 @@
 # Google Interstitial Guidelines
 
-- Avoid intrusive mobile interstitials
-- Allowed: cookie notices, age gates, banners
-- Risky: full-screen mobile popups before content
+* Avoid intrusive mobile interstitials
+* Allowed: cookie notices, age gates, banners
+* Risky: full-screen mobile popups before content
 
 ---
 

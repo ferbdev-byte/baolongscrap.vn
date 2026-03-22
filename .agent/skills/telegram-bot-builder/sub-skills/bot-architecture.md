@@ -6,4 +6,3 @@ Structure for maintainable Telegram bots
 
 ```python
 ## Bot Architecture
-```

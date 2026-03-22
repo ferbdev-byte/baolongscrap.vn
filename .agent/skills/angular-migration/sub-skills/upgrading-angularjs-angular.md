@@ -38,13 +38,13 @@ export class NewComponent {
 
 ```javascript
 // Before: AngularJS routing
-angular.module('myApp').config(function ($routeProvider) {
+angular.module('myApp').config(function($routeProvider) {
   $routeProvider
     .when('/users', {
-      template: '<user-list></user-list>',
+      template: '<user-list></user-list>'
     })
     .when('/users/:id', {
-      template: '<user-detail></user-detail>',
+      template: '<user-detail></user-detail>'
     });
 });
 ```
@@ -56,12 +56,12 @@ import { RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
   { path: 'users', component: UserListComponent },
-  { path: 'users/:id', component: UserDetailComponent },
+  { path: 'users/:id', component: UserDetailComponent }
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
 export class AppRoutingModule {}
 ```
@@ -71,8 +71,8 @@ export class AppRoutingModule {}
 ```html
 <!-- Before: AngularJS -->
 <form name="userForm" ng-submit="saveUser()">
-  <input type="text" ng-model="user.name" required />
-  <input type="email" ng-model="user.email" required />
+  <input type="text" ng-model="user.name" required>
+  <input type="email" ng-model="user.email" required>
   <button ng-disabled="userForm.$invalid">Save</button>
 </form>
 ```

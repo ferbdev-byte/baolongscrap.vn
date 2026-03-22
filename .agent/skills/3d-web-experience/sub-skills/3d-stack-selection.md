@@ -6,4 +6,3 @@ Choosing the right 3D approach
 
 ```python
 ## 3D Stack Selection
-```

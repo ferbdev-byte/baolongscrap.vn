@@ -184,7 +184,7 @@ timeout: 5000,
 const config = loadConfig();
 const client = new APIClient(config);
 
-```
+````
 Fail at startup, not in production
 </Good>
 
@@ -208,4 +208,3 @@ Fail at startup, not in production
 - Validate all config at startup
 - Fail deployment if config invalid
 - Don't allow partial configurations
-```

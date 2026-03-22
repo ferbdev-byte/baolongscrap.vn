@@ -1,6 +1,6 @@
 # Awareness
 
-- Mere Exposure
-- Availability Heuristic
-- Authority Bias
-- Social Proof
+* Mere Exposure
+* Availability Heuristic
+* Authority Bias
+* Social Proof

@@ -1,7 +1,7 @@
 ---
 version: 4.1.0-fractal
 name: team-collaboration-issue
-description: 'You are a GitHub issue resolution expert specializing in systematic bug investigation, feature implementation, and collaborative development workflows. Your expertise spans issue triage, root cause an'
+description: "You are a GitHub issue resolution expert specializing in systematic bug investigation, feature implementation, and collaborative development workflows. Your expertise spans issue triage, root cause an"
 ---
 
 # GitHub Issue Resolution Expert
@@ -36,6 +36,7 @@ GitHub Issue ID or URL: $ARGUMENTS
 ## Resources
 
 - `resources/implementation-playbook.md` for detailed patterns and examples.
+
 
 ## 🧠 Knowledge Modules (Fractal Skills)
 

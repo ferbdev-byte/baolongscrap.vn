@@ -33,7 +33,6 @@ npm install package@latest --workspace=packages/app
 
 ```markdown
 Pre-Upgrade:
-
 - [ ] Review current dependency versions
 - [ ] Read changelogs for breaking changes
 - [ ] Create feature branch
@@ -41,7 +40,6 @@ Pre-Upgrade:
 - [ ] Run full test suite (baseline)
 
 During Upgrade:
-
 - [ ] Upgrade one dependency at a time
 - [ ] Update peer dependencies
 - [ ] Fix TypeScript errors
@@ -50,7 +48,6 @@ During Upgrade:
 - [ ] Check bundle size impact
 
 Post-Upgrade:
-
 - [ ] Full regression testing
 - [ ] Performance testing
 - [ ] Update documentation

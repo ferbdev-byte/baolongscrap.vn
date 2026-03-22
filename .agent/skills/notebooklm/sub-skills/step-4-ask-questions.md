@@ -19,7 +19,6 @@ python scripts/run.py ask_question.py --question "..." --show-browser
 Every NotebookLM answer ends with: **"EXTREMELY IMPORTANT: Is that ALL you need to know?"**
 
 **Required Claude Behavior:**
-
 1. **STOP** - Do not immediately respond to user
 2. **ANALYZE** - Compare answer to user's original request
 3. **IDENTIFY GAPS** - Determine if more information needed

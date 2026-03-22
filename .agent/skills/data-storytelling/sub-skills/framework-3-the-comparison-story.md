@@ -10,4 +10,3 @@ Should we expand into EMEA or APAC first?
 ## The Comparison
 
 [Side-by-side market analysis]
-```

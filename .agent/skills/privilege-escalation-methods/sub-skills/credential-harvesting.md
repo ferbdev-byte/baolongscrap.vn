@@ -32,39 +32,36 @@ copy \\?\GLOBALROOT\Device\HarddiskVolumeShadowCopy1\Windows\System32\config\SYS
 
 ## Quick Reference
 
-| Technique           | OS      | Domain Required | Tool            |
-| ------------------- | ------- | --------------- | --------------- |
-| Sudo Binary Abuse   | Linux   | No              | GTFOBins        |
-| Cron Job Exploit    | Linux   | No              | Manual          |
-| Capability Abuse    | Linux   | No              | getcap          |
-| NFS no_root_squash  | Linux   | No              | mount           |
-| Token Impersonation | Windows | No              | SweetPotato     |
-| Service Abuse       | Windows | No              | PowerUp         |
-| Kerberoasting       | Windows | Yes             | Rubeus/Impacket |
-| AS-REP Roasting     | Windows | Yes             | Rubeus          |
-| Golden Ticket       | Windows | Yes             | Mimikatz        |
-| Pass-the-Ticket     | Windows | Yes             | Rubeus          |
-| DCSync              | Windows | Yes             | Mimikatz        |
-| LLMNR Poisoning     | Windows | Yes             | Responder       |
+| Technique | OS | Domain Required | Tool |
+|-----------|-----|-----------------|------|
+| Sudo Binary Abuse | Linux | No | GTFOBins |
+| Cron Job Exploit | Linux | No | Manual |
+| Capability Abuse | Linux | No | getcap |
+| NFS no_root_squash | Linux | No | mount |
+| Token Impersonation | Windows | No | SweetPotato |
+| Service Abuse | Windows | No | PowerUp |
+| Kerberoasting | Windows | Yes | Rubeus/Impacket |
+| AS-REP Roasting | Windows | Yes | Rubeus |
+| Golden Ticket | Windows | Yes | Mimikatz |
+| Pass-the-Ticket | Windows | Yes | Rubeus |
+| DCSync | Windows | Yes | Mimikatz |
+| LLMNR Poisoning | Windows | Yes | Responder |
 
 ---
 
 ## Constraints
 
 **Must:**
-
 - Have initial shell access before attempting escalation
 - Verify target OS and environment before selecting technique
 - Use appropriate tool for domain vs local escalation
 
 **Must Not:**
-
 - Attempt techniques on production systems without authorization
 - Leave persistence mechanisms without client approval
 - Ignore detection mechanisms (EDR, SIEM)
 
 **Should:**
-
 - Enumerate thoroughly before exploitation
 - Document all successful escalation paths
 - Clean up artifacts after engagement

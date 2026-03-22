@@ -2,16 +2,16 @@
 
 Rate each factor 1-5:
 
-| Factor                        | Score  |
-| ----------------------------- | ------ |
-| Search demand exists          | \_\_\_ |
-| Audience match to buyers      | \_\_\_ |
-| Uniqueness vs. existing tools | \_\_\_ |
-| Natural path to product       | \_\_\_ |
-| Build feasibility             | \_\_\_ |
-| Maintenance burden (inverse)  | \_\_\_ |
-| Link-building potential       | \_\_\_ |
-| Share-worthiness              | \_\_\_ |
+| Factor | Score |
+|--------|-------|
+| Search demand exists | ___ |
+| Audience match to buyers | ___ |
+| Uniqueness vs. existing tools | ___ |
+| Natural path to product | ___ |
+| Build feasibility | ___ |
+| Maintenance burden (inverse) | ___ |
+| Link-building potential | ___ |
+| Share-worthiness | ___ |
 
 **25+**: Strong candidate
 **15-24**: Promising, needs refinement

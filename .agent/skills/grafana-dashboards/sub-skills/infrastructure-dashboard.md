@@ -1,7 +1,6 @@
 # Infrastructure Dashboard
 
 **Key Panels:**
-
 - CPU utilization per node
 - Memory usage per node
 - Disk I/O

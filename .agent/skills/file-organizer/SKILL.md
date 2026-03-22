@@ -32,6 +32,7 @@ When a user requests file organization help:
 1. **Understand the Scope**
 
    Ask clarifying questions:
+
    - Which directory needs organization? (Downloads, Documents, entire home folder?)
    - What's the main problem? (Can't find things, duplicates, too messy, no structure?)
    - Any files or folders to avoid? (Current projects, sensitive data?)
@@ -56,6 +57,7 @@ When a user requests file organization help:
    ```
 
    Summarize findings:
+
    - Total files and folders
    - File type breakdown
    - Size distribution
@@ -67,6 +69,7 @@ When a user requests file organization help:
    Based on the files, determine logical groupings:
 
    **By Type**:
+
    - Documents (PDFs, DOCX, TXT)
    - Images (JPG, PNG, SVG)
    - Videos (MP4, MOV)
@@ -76,6 +79,7 @@ When a user requests file organization help:
    - Presentations (PPTX, KEY)
 
    **By Purpose**:
+
    - Work vs. Personal
    - Active vs. Archive
    - Project-specific
@@ -83,6 +87,7 @@ When a user requests file organization help:
    - Temporary/scratch files
 
    **By Date**:
+
    - Current year/month
    - Previous years
    - Very old (archive candidates)
@@ -103,6 +108,7 @@ When a user requests file organization help:
    ```
 
    For each set of duplicates:
+
    - Show all file paths
    - Display sizes and modification dates
    - Recommend which to keep (usually newest or best-named)
@@ -170,6 +176,7 @@ When a user requests file organization help:
    ```
 
    **Important Rules**:
+
    - Always confirm before deleting anything
    - Log all moves for potential undo
    - Preserve original modification dates
@@ -225,7 +232,5 @@ When a user requests file organization help:
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Folder Naming](./sub-skills/folder-naming.md)
-
 ### 2. [File Naming](./sub-skills/file-naming.md)
-
 ### 3. [When to Archive](./sub-skills/when-to-archive.md)

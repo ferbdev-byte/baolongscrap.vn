@@ -4,7 +4,7 @@ Event-driven functions (formerly Cloud Functions)
 
 **When to use**: ['Simple event handlers', 'Pub/Sub message processing', 'Cloud Storage triggers', 'HTTP webhooks']
 
-````javascript
+```javascript
 ```javascript
 // HTTP Function
 // index.js
@@ -14,16 +14,18 @@ functions.http('helloHttp', (req, res) => {
   const name = req.query.name || req.body.name || 'World';
   res.send(`Hello, ${name}!`);
 });
-````
+```
 
 ```javascript
 // Pub/Sub Function
 const functions = require('@google-cloud/functions-framework');
 
-functions.cloudEvent('processPubSub', cloudEvent => {
+functions.cloudEvent('processPubSub', (cloudEvent) => {
   // Decode Pub/Sub message
   const message = cloudEvent.data.message;
-  const data = message.data ? JSON.parse(Buffer.from(message.data, 'base64').toString()) : {};
+  const data = message.data
+    ? JSON.parse(Buffer.from(message.data, 'base64').toString())
+    : {};
 
   console.log('Received message:', data);
 
@@ -36,7 +38,7 @@ functions.cloudEvent('processPubSub', cloudEvent => {
 // Cloud Storage Function
 const functions = require('@google-cloud/functions-framework');
 
-functions.cloudEvent('processStorageEvent', async cloudEvent => {
+functions.cloudEvent('processStorageEvent', async (cloudEvent) => {
   const file = cloudEvent.data;
 
   console.log(`Event: ${cloudEvent.type}`);
@@ -73,7 +75,4 @@ gcloud functions deploy process-uploads \
   --trigger-event-filters="bucket=my-bucket" \
   --region us-central1
 ```
-
-```
-
 ```

@@ -1,14 +1,12 @@
 # Case Studies
 
 **SavvyCal** (Scheduling tool):
-
 - Optimized landing page and onboarding before launch
 - Built relationships with productivity/SaaS influencers in advance
 - Responded to every comment on launch day
 - Result: #2 Product of the Month
 
 **Reform** (Form builder):
-
 - Studied successful launches and applied insights
 - Crafted clear tagline, polished visuals, demo video
 - Engaged in communities before launch (provided value first)

@@ -3,7 +3,6 @@
 **Best for**: Creating something useful quickly
 
 **Examples**:
-
 - Policy generator
 - Template generator
 - Name/tagline generator
@@ -11,7 +10,6 @@
 - Resume builder
 
 **Why they work**:
-
 - Tangible output
 - Saves time
 - Easily shared

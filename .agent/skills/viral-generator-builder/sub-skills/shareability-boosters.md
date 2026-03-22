@@ -4,8 +4,6 @@
 - Certificate/badge design
 - Compare with friends feature
 - Daily/weekly changing results
-
 ```
 
 ## Anti-Patterns
-```

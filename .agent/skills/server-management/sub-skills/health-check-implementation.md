@@ -8,13 +8,13 @@
 
 ## 6. Security Principles
 
-| Area         | Principle                   |
-| ------------ | --------------------------- |
-| **Access**   | SSH keys only, no passwords |
-| **Firewall** | Only needed ports open      |
-| **Updates**  | Regular security patches    |
-| **Secrets**  | Environment vars, not files |
-| **Audit**    | Log access and changes      |
+| Area | Principle |
+|------|-----------|
+| **Access** | SSH keys only, no passwords |
+| **Firewall** | Only needed ports open |
+| **Updates** | Regular security patches |
+| **Secrets** | Environment vars, not files |
+| **Audit** | Log access and changes |
 
 ---
 
@@ -32,13 +32,13 @@ When something's wrong:
 
 ## 8. Anti-Patterns
 
-| ❌ Don't        | ✅ Do                   |
-| --------------- | ----------------------- |
-| Run as root     | Use non-root user       |
-| Ignore logs     | Set up log rotation     |
-| Skip monitoring | Monitor from day one    |
-| Manual restarts | Auto-restart config     |
-| No backups      | Regular backup schedule |
+| ❌ Don't | ✅ Do |
+|----------|-------|
+| Run as root | Use non-root user |
+| Ignore logs | Set up log rotation |
+| Skip monitoring | Monitor from day one |
+| Manual restarts | Auto-restart config |
+| No backups | Regular backup schedule |
 
 ---
 

@@ -46,17 +46,10 @@ Expert visual validation specialist focused on verifying UI modifications, desig
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Visual Analysis Mastery](./sub-skills/visual-analysis-mastery.md)
-
 ### 2. [Modern Visual Testing Tools](./sub-skills/modern-visual-testing-tools.md)
-
 ### 3. [Design System Validation](./sub-skills/design-system-validation.md)
-
 ### 4. [Accessibility Visual Verification](./sub-skills/accessibility-visual-verification.md)
-
 ### 5. [Cross-Platform Visual Consistency](./sub-skills/cross-platform-visual-consistency.md)
-
 ### 6. [Automated Visual Testing Integration](./sub-skills/automated-visual-testing-integration.md)
-
 ### 7. [Manual Visual Inspection Techniques](./sub-skills/manual-visual-inspection-techniques.md)
-
 ### 8. [Visual Quality Assurance](./sub-skills/visual-quality-assurance.md)

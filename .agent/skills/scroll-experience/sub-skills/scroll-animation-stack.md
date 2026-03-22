@@ -6,4 +6,3 @@ Tools and techniques for scroll animations
 
 ```python
 ## Scroll Animation Stack
-```

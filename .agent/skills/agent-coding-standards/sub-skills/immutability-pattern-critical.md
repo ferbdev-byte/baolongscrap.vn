@@ -4,12 +4,12 @@
 // ✅ ALWAYS use spread operator
 const updatedUser = {
   ...user,
-  name: 'New Name',
-};
+  name: 'New Name'
+}
 
-const updatedArray = [...items, newItem];
+const updatedArray = [...items, newItem]
 
 // ❌ NEVER mutate directly
-user.name = 'New Name'; // BAD
-items.push(newItem); // BAD
+user.name = 'New Name'  // BAD
+items.push(newItem)     // BAD
 ```

@@ -4,7 +4,4 @@
 - Typewriter effect on trigger
 - Word-by-word highlight
 - Sticky text with changing visuals
-
-```
-
 ```

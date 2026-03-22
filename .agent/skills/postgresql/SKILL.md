@@ -4,7 +4,7 @@ name: postgresql
 description: Design a PostgreSQL-specific schema. Covers best-practices, data types, indexing, constraints, performance patterns, and advanced features
 ---
 
-# PostgreSQL Table Design
+# PostgreSQL Table Design 
 
 ## Use this skill when
 
@@ -73,17 +73,10 @@ description: Design a PostgreSQL-specific schema. Covers best-practices, data ty
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Do not use the following data types](./sub-skills/do-not-use-the-following-data-types.md)
-
 ### 2. [Update-Heavy Tables](./sub-skills/update-heavy-tables.md)
-
 ### 3. [Insert-Heavy Workloads](./sub-skills/insert-heavy-workloads.md)
-
 ### 4. [Upsert-Friendly Design](./sub-skills/upsert-friendly-design.md)
-
 ### 5. [Safe Schema Evolution](./sub-skills/safe-schema-evolution.md)
-
 ### 6. [Users](./sub-skills/users.md)
-
 ### 7. [Orders](./sub-skills/orders.md)
-
 ### 8. [JSONB](./sub-skills/jsonb.md)

@@ -6,4 +6,3 @@ Building from personal pain points
 
 ```javascript
 ## The Itch-to-Tool Process
-```

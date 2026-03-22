@@ -9,8 +9,8 @@ try {
 }
 
 // CORRECT - Error surfaced
-onError: error => {
+onError: (error) => {
   console.error('operation failed:', error);
   toast.error({ title: 'Operation failed' });
-};
+}
 ```

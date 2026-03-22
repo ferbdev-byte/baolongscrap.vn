@@ -3,7 +3,6 @@
 Active enumeration of target systems:
 
 **Host Discovery**
-
 ```bash
 # Ping sweep
 nmap -sn 192.168.1.0/24
@@ -16,7 +15,6 @@ nmap -sP 192.168.1.0/24
 ```
 
 **Port Scanning**
-
 ```bash
 # TCP SYN scan (stealth)
 nmap -sS target.com
@@ -38,7 +36,6 @@ nmap -A target.com
 ```
 
 **Service Enumeration**
-
 ```bash
 # Specific service scripts
 nmap --script=http-enum target.com

@@ -5,7 +5,6 @@ Single point of failure.
 Harder to optimize.
 
 **Instead**: Mix best providers:
-
 - Deepgram for STT (speed + accuracy)
 - ElevenLabs for TTS (voice quality)
 - OpenAI/Anthropic for LLM

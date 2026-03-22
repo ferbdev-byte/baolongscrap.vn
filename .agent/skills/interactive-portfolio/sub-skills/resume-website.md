@@ -12,12 +12,12 @@ Personality throughout.
 
 ## ⚠️ Sharp Edges
 
-| Issue                                              | Severity | Solution                       |
-| -------------------------------------------------- | -------- | ------------------------------ |
-| Portfolio more complex than your actual work       | medium   | ## Right-Sizing Your Portfolio |
-| Portfolio looks great on desktop, broken on mobile | high     | ## Mobile-First Portfolio      |
-| Visitors don't know what to do next                | medium   | ## Portfolio CTAs              |
-| Portfolio shows old or irrelevant work             | medium   | ## Portfolio Freshness         |
+| Issue | Severity | Solution |
+|-------|----------|----------|
+| Portfolio more complex than your actual work | medium | ## Right-Sizing Your Portfolio |
+| Portfolio looks great on desktop, broken on mobile | high | ## Mobile-First Portfolio |
+| Visitors don't know what to do next | medium | ## Portfolio CTAs |
+| Portfolio shows old or irrelevant work | medium | ## Portfolio Freshness |
 
 ## Related Skills
 

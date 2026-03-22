@@ -33,21 +33,21 @@ Antigravity Kit là một hệ thống nhất thể hóa (Unified), được thi
 
 ## 🤖 Hệ thống Agent (15 Chuyên gia chính)
 
-| Agent                 | Vai trò            | Trách nhiệm                                          |
-| --------------------- | ------------------ | ---------------------------------------------------- |
-| `orchestrator`        | **Thuyền trưởng**  | Điều phối luồng chiến lược & Quyết định cuối cùng    |
-| `quality-inspector`   | **Thanh tra viên** | Kiểm tra, Xác thực & Kiểm toán (Cổng chặn cuối cùng) |
-| `project-planner`     | **Kiến trúc sư**   | Chiến lược, Yêu cầu & MVP Mapping                    |
-| `backend-specialist`  | **Worker**         | Logic, API & Cấu trúc Dữ liệu (SQL Master)           |
-| `frontend-specialist` | **Worker**         | UI, UX & Hiệu suất Web (Premium UI)                  |
-| `security-auditor`    | **Worker**         | Bảo mật phòng thủ & Tấn công (Security Armor)        |
-| `test-engineer`       | **Worker**         | Hạ tầng kiểm thử & TDD                               |
-| `cloud-architect`     | **Worker**         | CI/CD, Cloud & Triển khai hệ thống                   |
-| `codebase-expert`     | **Worker**         | Phân tích & Tái cấu trúc mã nguồn (Refactoring)      |
-| `mobile-developer`    | **Worker**         | Phát triển ứng dụng di động Full-stack               |
-| `game-developer`      | **Worker**         | Phát triển Game và trải nghiệm nhúng                 |
-| `debugger`            | **Worker**         | Xử lý sự cố & Sửa lỗi nóng (Hotfixing)               |
-| `seo-specialist`      | **Worker**         | Tăng trưởng & Tối ưu hóa tìm kiếm (GEO/SEO)          |
+| Agent | Vai trò | Trách nhiệm |
+| ----- | ---- | -------------- |
+| `orchestrator` | **Thuyền trưởng** | Điều phối luồng chiến lược & Quyết định cuối cùng |
+| `quality-inspector` | **Thanh tra viên** | Kiểm tra, Xác thực & Kiểm toán (Cổng chặn cuối cùng) |
+| `project-planner` | **Kiến trúc sư** | Chiến lược, Yêu cầu & MVP Mapping |
+| `backend-specialist` | **Worker** | Logic, API & Cấu trúc Dữ liệu (SQL Master) |
+| `frontend-specialist`| **Worker** | UI, UX & Hiệu suất Web (Premium UI) |
+| `security-auditor` | **Worker** | Bảo mật phòng thủ & Tấn công (Security Armor) |
+| `test-engineer` | **Worker** | Hạ tầng kiểm thử & TDD |
+| `cloud-architect` | **Worker** | CI/CD, Cloud & Triển khai hệ thống |
+| `codebase-expert` | **Worker** | Phân tích & Tái cấu trúc mã nguồn (Refactoring) |
+| `mobile-developer` | **Worker** | Phát triển ứng dụng di động Full-stack |
+| `game-developer` | **Worker** | Phát triển Game và trải nghiệm nhúng |
+| `debugger` | **Worker** | Xử lý sự cố & Sửa lỗi nóng (Hotfixing) |
+| `seo-specialist` | **Worker** | Tăng trưởng & Tối ưu hóa tìm kiếm (GEO/SEO) |
 
 ---
 
@@ -56,19 +56,16 @@ Antigravity Kit là một hệ thống nhất thể hóa (Unified), được thi
 Các miền tri thức mô-đun mà Agent có thể tải theo yêu cầu dựa trên ngữ cảnh công việc.
 
 ### Phát triển Web & giao diện:
-
 - `modern-web-architect`: Kiến trúc Next.js/React hiện đại.
 - `ui-ux-pro-max`: Thư viện 50+ style và 21 bảng màu cao cấp.
 - `frontend-design`: Các mẫu thiết kế UI/UX và Design System.
 
 ### Backend & Infrastructure:
-
 - `api-patterns`: Chuẩn thiết kế REST, GraphQL, tRPC.
 - `database-design`: Thiết kế Schema 3NF và tối ưu hóa truy vấn.
 - `deployment-engineer`: Quy trình CI/CD và triển khai Docker/K8s.
 
 ### Bảo mật & Chất lượng:
-
 - `security-auditor`: Kiểm toán bảo mật theo chuẩn OWASP.
 - `testing-master`: Chiến lược kiểm thử TDD/E2E toàn diện.
 - `production-code-audit`: Quét và chuẩn hóa mã nguồn lên cấp độ doanh nghiệp.
@@ -98,12 +95,12 @@ Hệ thống sử dụng các kịch bản kiểm tra tự động để đảm 
 
 ## 📊 Chỉ số hệ thống
 
-| Chỉ số                   | Giá trị                             |
-| ------------------------ | ----------------------------------- |
-| **Tổng số Agent**        | 15                                  |
-| **Tổng số Kỹ năng**      | 26 Master Kits (Chứa 600+ năng lực) |
-| **Quy trình tiêu chuẩn** | 17                                  |
-| **Độ phủ nghiệp vụ**     | ~98% Web/Mobile/DevOps/AI/Security  |
+| Chỉ số | Giá trị |
+| ------ | ----- |
+| **Tổng số Agent** | 15 |
+| **Tổng số Kỹ năng** | 26 Master Kits (Chứa 600+ năng lực) |
+| **Quy trình tiêu chuẩn** | 17 |
+| **Độ phủ nghiệp vụ** | ~98% Web/Mobile/DevOps/AI/Security |
 
 ---
 

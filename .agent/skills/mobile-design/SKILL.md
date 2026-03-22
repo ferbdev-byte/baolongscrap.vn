@@ -17,8 +17,8 @@ layer: master-skill
 
 **Execute these for validation (don't read, just run):**
 
-| Script                    | Purpose                 | Usage                                           |
-| ------------------------- | ----------------------- | ----------------------------------------------- |
+| Script | Purpose | Usage |
+|--------|---------|-------|
 | `scripts/mobile_audit.py` | Mobile UX & Touch Audit | `python scripts/mobile_audit.py <project_path>` |
 
 ---
@@ -30,31 +30,17 @@ layer: master-skill
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Universal (Always Read)](./sub-skills/universal-always-read.md)
-
 ### 2. [Platform-Specific (Read Based on Target)](./sub-skills/platform-specific-read-based-on-target.md)
-
 ### 3. [You MUST Ask If Not Specified:](./sub-skills/you-must-ask-if-not-specified.md)
-
 ### 4. [⛔ AI MOBILE ANTI-PATTERNS (YASAK LİSTESİ)](./sub-skills/ai-mobile-anti-patterns-yasak-listesi.md)
-
 ### 5. [When to Unify vs Diverge](./sub-skills/when-to-unify-vs-diverge.md)
-
 ### 6. [Quick Reference: Platform Defaults](./sub-skills/quick-reference-platform-defaults.md)
-
 ### 7. [Fitts' Law for Touch](./sub-skills/fitts-law-for-touch.md)
-
 ### 8. [Thumb Zone (One-Handed Usage)](./sub-skills/thumb-zone-one-handed-usage.md)
-
 ### 9. [Mobile-Specific Cognitive Load](./sub-skills/mobile-specific-cognitive-load.md)
-
 ### 10. [React Native Critical Rules](./sub-skills/react-native-critical-rules.md)
-
 ### 11. [Flutter Critical Rules](./sub-skills/flutter-critical-rules.md)
-
 ### 12. [Animation Performance](./sub-skills/animation-performance.md)
-
 ### 13. [Before Starting ANY Mobile Project](./sub-skills/before-starting-any-mobile-project.md)
-
 ### 14. [Before Every Screen](./sub-skills/before-every-screen.md)
-
 ### 15. [Before Release](./sub-skills/before-release.md)

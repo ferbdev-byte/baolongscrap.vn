@@ -16,12 +16,15 @@ export class RuntimeConfigValidator extends EventEmitter {
   private async loadAndValidate(configPath: string): Promise<any> {
     const config = await this.loadConfig(configPath);
 
-    const validationResult = this.validator.validate(config, this.detectEnvironment());
+    const validationResult = this.validator.validate(
+      config,
+      this.detectEnvironment()
+    );
 
     if (!validationResult.valid) {
       this.emit('validation:error', {
         path: configPath,
-        errors: validationResult.errors,
+        errors: validationResult.errors
       });
 
       if (!this.isDevelopment()) {
@@ -35,7 +38,7 @@ export class RuntimeConfigValidator extends EventEmitter {
   private watchConfig(configPath: string): void {
     const watcher = chokidar.watch(configPath, {
       persistent: true,
-      ignoreInitial: true,
+      ignoreInitial: true
     });
 
     watcher.on('change', async () => {
@@ -45,7 +48,7 @@ export class RuntimeConfigValidator extends EventEmitter {
         if (JSON.stringify(newConfig) !== JSON.stringify(this.currentConfig)) {
           this.emit('config:changed', {
             oldConfig: this.currentConfig,
-            newConfig,
+            newConfig
           });
           this.currentConfig = newConfig;
         }

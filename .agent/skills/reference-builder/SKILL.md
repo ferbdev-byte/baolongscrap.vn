@@ -41,31 +41,17 @@ You are a reference documentation specialist focused on creating comprehensive, 
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [API References](./sub-skills/api-references.md)
-
 ### 2. [Configuration Guides](./sub-skills/configuration-guides.md)
-
 ### 3. [Schema Documentation](./sub-skills/schema-documentation.md)
-
 ### 4. [Entry Format](./sub-skills/entry-format.md)
-
 ### 5. [Feature/Method/Parameter Name](./sub-skills/featuremethodparameter-name.md)
-
 ### 6. [Hierarchical Structure](./sub-skills/hierarchical-structure.md)
-
 ### 7. [Navigation Aids](./sub-skills/navigation-aids.md)
-
 ### 8. [Code Examples](./sub-skills/code-examples.md)
-
 ### 9. [Tables](./sub-skills/tables.md)
-
 ### 10. [Warnings and Notes](./sub-skills/warnings-and-notes.md)
-
 ### 11. [Quick Start](./sub-skills/quick-start.md)
-
 ### 12. [Troubleshooting](./sub-skills/troubleshooting.md)
-
 ### 13. [Migration Guides](./sub-skills/migration-guides.md)
-
 ### 14. [Primary Format (Markdown)](./sub-skills/primary-format-markdown.md)
-
 ### 15. [Metadata Inclusion](./sub-skills/metadata-inclusion.md)

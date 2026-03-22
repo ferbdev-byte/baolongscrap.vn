@@ -4,9 +4,9 @@
 
 **Requirements**
 
-- Does not block content
-- Easy dismiss
-- Good for secondary CTAs
+* Does not block content
+* Easy dismiss
+* Good for secondary CTAs
 
 ---
 

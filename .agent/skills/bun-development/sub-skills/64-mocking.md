@@ -1,7 +1,7 @@
 # 6.4 Mocking
 
 ```typescript
-import { mock, spyOn } from 'bun:test';
+import { mock, spyOn } from "bun:test";
 
 // Mock function
 const mockFn = mock((x: number) => x * 2);
@@ -12,10 +12,10 @@ expect(mockFn.mock.results[0].value).toBe(10);
 
 // Spy on method
 const obj = {
-  method: () => 'original',
+  method: () => "original",
 };
-const spy = spyOn(obj, 'method').mockReturnValue('mocked');
-expect(obj.method()).toBe('mocked');
+const spy = spyOn(obj, "method").mockReturnValue("mocked");
+expect(obj.method()).toBe("mocked");
 expect(spy).toHaveBeenCalled();
 ```
 

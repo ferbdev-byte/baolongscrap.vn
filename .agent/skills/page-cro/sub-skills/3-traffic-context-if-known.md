@@ -1,8 +1,8 @@
 # 3. Traffic Context (If Known)
 
-- Organic (what intent?)
-- Paid (what promise?)
-- Email / referral / direct
+* Organic (what intent?)
+* Paid (what promise?)
+* Email / referral / direct
 
 ---
 

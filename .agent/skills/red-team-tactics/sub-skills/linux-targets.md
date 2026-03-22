@@ -1,11 +1,11 @@
 # Linux Targets
 
-| Check                  | Opportunity       |
-| ---------------------- | ----------------- |
-| SUID binaries          | Execute as owner  |
-| Sudo misconfiguration  | Command execution |
-| Kernel vulnerabilities | Kernel exploits   |
-| Cron jobs              | Writable scripts  |
+| Check | Opportunity |
+|-------|-------------|
+| SUID binaries | Execute as owner |
+| Sudo misconfiguration | Command execution |
+| Kernel vulnerabilities | Kernel exploits |
+| Cron jobs | Writable scripts |
 
 ---
 

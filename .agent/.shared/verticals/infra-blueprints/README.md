@@ -26,5 +26,4 @@ infra-blueprints/
 ```
 
 ## 🚀 Usage
-
 Copy templates from the relevant cloud provider folder to jumpstart infrastructure setup.

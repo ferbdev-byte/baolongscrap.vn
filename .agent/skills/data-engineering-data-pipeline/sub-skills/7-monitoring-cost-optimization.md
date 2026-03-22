@@ -1,7 +1,6 @@
 # 7. Monitoring & Cost Optimization
 
 **Monitoring**
-
 - Track: records processed/failed, data size, execution time, success/failure rates
 - CloudWatch metrics and custom namespaces
 - SNS alerts for critical/warning/info events
@@ -9,7 +8,6 @@
 - Performance trend analysis
 
 **Cost Optimization**
-
 - Partitioning: date/entity-based, avoid over-partitioning (keep >1GB)
 - File sizes: 512MB-1GB for Parquet
 - Lifecycle policies: hot (Standard) → warm (IA) → cold (Glacier)

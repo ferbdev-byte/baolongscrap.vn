@@ -6,7 +6,4 @@
 [One line that differentiates you]
 [CTA: View Work / Contact]
 ```
-
-```
-
 ```

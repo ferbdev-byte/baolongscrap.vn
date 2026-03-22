@@ -12,6 +12,6 @@ const sortedData = [...data].sort((a, b) => b.value - a.value);
 // Parse dates
 const parsedData = data.map(d => ({
   ...d,
-  date: d3.timeParse('%Y-%m-%d')(d.date),
+  date: d3.timeParse("%Y-%m-%d")(d.date)
 }));
 ```

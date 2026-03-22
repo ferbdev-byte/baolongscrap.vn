@@ -5,13 +5,13 @@ It handles authentication, event routing, request verification, and
 HTTP request processing so you can focus on app logic.
 
 Key benefits:
-
 - Event handling in a few lines of code
 - Security checks and payload validation built-in
 - Organized, consistent patterns
 - Works for experiments and production
 
 Available in: Python, JavaScript (Node.js), Java
+
 
 **When to use**: ['Starting any new Slack app', 'Migrating from legacy Slack APIs', 'Building production Slack integrations']
 
@@ -75,5 +75,5 @@ def handle_ticket_command(ack, body, client):
                     "element": {
                         "type": "static_select",
                         "action_id": "priority_select",
-
+   
 ```

@@ -4,7 +4,7 @@ Proper Lambda function structure with error handling
 
 **When to use**: ['Any Lambda function implementation', 'API handlers, event processors, scheduled tasks']
 
-````python
+```python
 ```javascript
 // Node.js Lambda Handler
 // handler.js
@@ -64,7 +64,7 @@ async function processRequest(data) {
   }));
   return result.Item;
 }
-````
+```
 
 ```python
 # Python Lambda Handler

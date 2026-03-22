@@ -5,14 +5,12 @@
 **URL pattern**: `/alternatives/[competitor]-alternatives` or `/best-[competitor]-alternatives`
 
 **Target keywords**:
-
 - "[Competitor] alternatives"
 - "best [Competitor] alternatives"
 - "tools like [Competitor]"
 - "[Competitor] competitors"
 
 **Page structure**:
-
 1. Why people look for alternatives (common pain points)
 2. What to look for in an alternative (criteria framework)
 3. List of alternatives (you first, but include real options)

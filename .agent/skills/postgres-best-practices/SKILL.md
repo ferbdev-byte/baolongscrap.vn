@@ -20,9 +20,9 @@ layer: master-skill
 ## 2. Performance & Indexing
 
 - **Indexes**:
-  - **B-Tree**: Default for equality and range queries.
-  - **GIN**: For JSONB and Full-Text Search (`tsvector`).
-  - **GiST**: For Geo-spatial data (`PostGIS`).
+    - **B-Tree**: Default for equality and range queries.
+    - **GIN**: For JSONB and Full-Text Search (`tsvector`).
+    - **GiST**: For Geo-spatial data (`PostGIS`).
 - **Composite Indexes**: Create composite indexes for columns frequently queried together (order matters: equality first, then range).
 - **Explain Analyze**: Always check `EXPLAIN ANALYZE` on complex queries to verify index usage.
 
@@ -30,17 +30,17 @@ layer: master-skill
 
 - **Enable RLS**: `ALTER TABLE "table_name" ENABLE ROW LEVEL SECURITY;`
 - **Policies**: Define strict policies for `SELECT`, `INSERT`, `UPDATE`, `DELETE`.
-  - _Example_: `auth.uid() = user_id` for user-private data.
+    - *Example*: `auth.uid() = user_id` for user-private data.
 - **Service Role**: Use service role keys only for backend admin tasks; never expose to client.
 
 ## 4. JSONB vs Relational
 
 - **When to use JSONB**:
-  - Dynamic payload (e.g., webhook responses, configuration settings).
-  - Data structure varies significantly per row.
+    - Dynamic payload (e.g., webhook responses, configuration settings).
+    - Data structure varies significantly per row.
 - **When NOT to use JSONB**:
-  - Data that needs frequent joining or aggregating.
-  - Data that requires foreign key constraints.
+    - Data that needs frequent joining or aggregating.
+    - Data that requires foreign key constraints.
 
 ## 5. Application Usage (Prisma/Supabase JS)
 
@@ -50,6 +50,5 @@ layer: master-skill
 ---
 
 **Supabase Specific**:
-
 - **Realtime**: Only enable Realtime for tables that specifically need it (to save resources).
 - **Storage**: Use RLS policies for Storage Buckets file access as well.

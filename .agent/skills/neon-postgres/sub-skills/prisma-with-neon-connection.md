@@ -3,7 +3,6 @@
 Configure Prisma for Neon with connection pooling.
 
 Use two connection strings:
-
 - DATABASE_URL: Pooled connection for Prisma Client
 - DIRECT_URL: Direct connection for Prisma Migrate
 

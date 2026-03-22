@@ -1,13 +1,11 @@
 # Phase 3 — Integration & Arbitration
 
 The Integrator / Arbiter reviews:
-
 - the final design
 - the Decision Log
 - unresolved objections
 
 The Arbiter must explicitly decide:
-
 - which objections are accepted
 - which are rejected (with rationale)
 
@@ -35,11 +33,11 @@ You may exit multi-agent brainstorming **only when all are true**:
 - All objections are resolved or explicitly rejected
 - Decision Log is complete
 - Arbiter has declared the design acceptable
-- If any criterion is unmet:
+- 
+If any criterion is unmet:
 - Continue review
 - Do NOT proceed to implementation
-  If this skill was invoked by a routing or orchestration layer, you MUST report the final disposition explicitly as one of: APPROVED, REVISE, or REJECT, with a brief rationale.
-
+If this skill was invoked by a routing or orchestration layer, you MUST report the final disposition explicitly as one of: APPROVED, REVISE, or REJECT, with a brief rationale.
 ---
 
 ## Failure Modes This Skill Prevents

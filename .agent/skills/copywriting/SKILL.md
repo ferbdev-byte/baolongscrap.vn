@@ -16,7 +16,6 @@ Produce **clear, credible, and action-oriented marketing copy** that aligns with
 user intent and business goals.
 
 This skill exists to prevent:
-
 - writing before understanding the audience
 - vague or hype-driven messaging
 - misaligned CTAs
@@ -48,29 +47,16 @@ If information is missing, ask for it **before proceeding**.
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [1️⃣ Page Purpose](./sub-skills/1-page-purpose.md)
-
 ### 2. [2️⃣ Audience](./sub-skills/2-audience.md)
-
 ### 3. [3️⃣ Product / Offer](./sub-skills/3-product-offer.md)
-
 ### 4. [4️⃣ Context](./sub-skills/4-context.md)
-
 ### 5. [Copy Brief Summary](./sub-skills/copy-brief-summary.md)
-
 ### 6. [Assumptions](./sub-skills/assumptions.md)
-
 ### 7. [Core Principles (Non-Negotiable)](./sub-skills/core-principles-non-negotiable.md)
-
 ### 8. [Style Guidelines](./sub-skills/style-guidelines.md)
-
 ### 9. [Claim Discipline](./sub-skills/claim-discipline.md)
-
 ### 10. [Above the Fold](./sub-skills/above-the-fold.md)
-
 ### 11. [Core Sections (Use as Appropriate)](./sub-skills/core-sections-use-as-appropriate.md)
-
 ### 12. [Page Copy](./sub-skills/page-copy.md)
-
 ### 13. [Alternatives](./sub-skills/alternatives.md)
-
 ### 14. [Annotations](./sub-skills/annotations.md)

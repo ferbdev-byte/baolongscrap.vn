@@ -15,7 +15,4 @@ telegram-bot/
 ├── .env
 └── package.json
 ```
-
-```
-
 ```

@@ -1,5 +1,5 @@
 # Subheadlines
 
-- Clarify value
-- Reduce fear (“No spam”)
-- Set expectations
+* Clarify value
+* Reduce fear (“No spam”)
+* Set expectations

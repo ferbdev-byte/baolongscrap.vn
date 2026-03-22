@@ -21,12 +21,10 @@ async function generateContent(userInput, context) {
     model: 'claude-3-haiku-20240307',
     max_tokens: 1000,
     system: systemPrompt,
-    messages: [
-      {
-        role: 'user',
-        content: userInput,
-      },
-    ],
+    messages: [{
+      role: 'user',
+      content: userInput
+    }]
   });
 
   // 4. Parse and validate output

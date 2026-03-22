@@ -42,6 +42,7 @@ Master automated billing systems including recurring billing, invoice generation
 
 - `resources/implementation-playbook.md` for detailed patterns, checklists, and examples.
 
+
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [implementation-playbook](./sub-skills/implementation-playbook.md)

@@ -31,7 +31,7 @@ export class SecureConfigManager {
       value: encrypted,
       algorithm,
       iv: iv.toString('hex'),
-      authTag: cipher.getAuthTag().toString('hex'),
+      authTag: cipher.getAuthTag().toString('hex')
     };
   }
 

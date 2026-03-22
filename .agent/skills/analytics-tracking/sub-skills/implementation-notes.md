@@ -1,8 +1,8 @@
 # Implementation Notes
 
-- Tool-specific setup
-- Ownership
-- Validation steps
+* Tool-specific setup
+* Ownership
+* Validation steps
 
 ---
 
@@ -18,9 +18,9 @@
 
 ## Related Skills
 
-- **page-cro** – Uses this data for optimization
-- **ab-test-setup** – Requires clean conversions
-- **seo-audit** – Organic performance analysis
-- **programmatic-seo** – Scale requires reliable signals
+* **page-cro** – Uses this data for optimization
+* **ab-test-setup** – Requires clean conversions
+* **seo-audit** – Organic performance analysis
+* **programmatic-seo** – Scale requires reliable signals
 
 ---

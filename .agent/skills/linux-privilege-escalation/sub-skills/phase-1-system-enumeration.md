@@ -1,7 +1,6 @@
 # Phase 1: System Enumeration
 
 #### Basic System Information
-
 Gather fundamental system details for vulnerability research:
 
 ```bash

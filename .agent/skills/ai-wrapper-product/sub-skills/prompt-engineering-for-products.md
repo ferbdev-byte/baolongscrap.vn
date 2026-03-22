@@ -6,4 +6,3 @@ Production-grade prompt design
 
 ```javascript
 ## Prompt Engineering for Products
-```

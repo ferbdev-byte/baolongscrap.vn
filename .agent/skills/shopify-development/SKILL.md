@@ -98,13 +98,8 @@ Common scopes:
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Query Products](./sub-skills/query-products.md)
-
 ### 2. [Query Orders](./sub-skills/query-orders.md)
-
 ### 3. [Set Metafields](./sub-skills/set-metafields.md)
-
 ### 4. [API Usage](./sub-skills/api-usage.md)
-
 ### 5. [Security](./sub-skills/security.md)
-
 ### 6. [Performance](./sub-skills/performance.md)

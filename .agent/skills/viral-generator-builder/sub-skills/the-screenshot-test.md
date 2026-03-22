@@ -4,7 +4,4 @@
 - Include branding subtly
 - Make text readable on mobile
 - Add share buttons but design for screenshots
-
-```
-
 ```

@@ -3,14 +3,12 @@
 Tap into someone else's audience to shortcut the hardest part—getting noticed.
 
 **Examples:**
-
 - Guest content (blog posts, podcast interviews, newsletter features)
 - Collaborations (webinars, co-marketing, social takeovers)
 - Speaking engagements (conferences, panels, virtual summits)
 - Influencer partnerships
 
 **Be proactive, not passive:**
-
 1. List industry leaders your audience follows
 2. Pitch win-win collaborations
 3. Use tools like SparkToro or Listen Notes to find audience overlap

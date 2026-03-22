@@ -25,7 +25,4 @@ classDiagram
     Class1 ..|> Interface1 : implements
     Class1 --> Class2 : uses
 ```
-
-```
-
-```
+````

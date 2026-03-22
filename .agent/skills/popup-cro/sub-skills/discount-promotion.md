@@ -4,6 +4,6 @@
 
 **Requirements**
 
-- Clear incentive (%, $, shipping)
-- Single-use or limited
-- Obvious application method
+* Clear incentive (%, $, shipping)
+* Single-use or limited
+* Obvious application method

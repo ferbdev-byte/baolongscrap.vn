@@ -35,6 +35,7 @@ Comprehensive guide to implementing CQRS (Command Query Responsibility Segregati
 
 - `resources/implementation-playbook.md` for detailed CQRS patterns and templates.
 
+
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [implementation-playbook](./sub-skills/implementation-playbook.md)

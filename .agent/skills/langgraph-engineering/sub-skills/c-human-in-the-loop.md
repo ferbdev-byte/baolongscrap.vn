@@ -38,6 +38,5 @@ app = workflow.compile()
 ---
 
 **V1.0 Migration Note**:
-
 - `create_react_agent` prebuilt is good for simple starts.
 - For custom flows, build `StateGraph` manually.

@@ -1,7 +1,6 @@
 # 1. System Enumeration
 
 #### Basic System Information
-
 ```powershell
 # OS version and patches
 systeminfo | findstr /B /C:"OS Name" /C:"OS Version"
@@ -20,7 +19,6 @@ wmic logicaldisk get caption,description,providername
 ```
 
 #### User Enumeration
-
 ```powershell
 # Current user
 whoami
@@ -46,7 +44,6 @@ Get-LocalGroupMember Administrators | ft Name,PrincipalSource
 ```
 
 #### Network Enumeration
-
 ```powershell
 # Network interfaces
 ipconfig /all
@@ -70,7 +67,6 @@ nltest /DCLIST:DomainName
 ```
 
 #### Antivirus Enumeration
-
 ```powershell
 # Check AV products
 WMIC /Node:localhost /Namespace:\\root\SecurityCenter2 Path AntivirusProduct Get displayName

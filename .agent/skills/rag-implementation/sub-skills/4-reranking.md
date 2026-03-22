@@ -3,7 +3,6 @@
 **Purpose**: Improve retrieval quality by reordering results
 
 **Methods:**
-
 - **Cross-Encoders**: BERT-based reranking
 - **Cohere Rerank**: API-based reranking
 - **Maximal Marginal Relevance (MMR)**: Diversity + relevance

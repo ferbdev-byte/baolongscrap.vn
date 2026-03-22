@@ -1,7 +1,6 @@
 # Phase 10: Git and Development
 
 **Git Repository Updater**
-
 ```bash
 #!/bin/bash
 git_repos=("/path/to/repo1" "/path/to/repo2")
@@ -22,7 +21,6 @@ echo "All repositories updated."
 ```
 
 **Remote Script Execution**
-
 ```bash
 #!/bin/bash
 remote_server="${1:-user@remote-server}"

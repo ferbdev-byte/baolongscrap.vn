@@ -26,6 +26,5 @@ This skill provides a set of best practices and patterns for creating ViewModels
 ## Example Reference
 
 For real-world implementations, refer to the **Angor** project:
-
 - `CreateProjectFlowV2.cs`: Excellent example of complex Wizard building.
 - `HomeViewModel.cs`: Simple section ViewModel using functional-reactive commands.

@@ -34,13 +34,8 @@ step but add latency. Mos
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Speech-to-Speech Architecture](./sub-skills/speech-to-speech-architecture.md)
-
 ### 2. [Pipeline Architecture](./sub-skills/pipeline-architecture.md)
-
 ### 3. [Voice Activity Detection Pattern](./sub-skills/voice-activity-detection-pattern.md)
-
 ### 4. [❌ Ignoring Latency Budget](./sub-skills/ignoring-latency-budget.md)
-
 ### 5. [❌ Silence-Only Turn Detection](./sub-skills/silence-only-turn-detection.md)
-
 ### 6. [❌ Long Responses](./sub-skills/long-responses.md)

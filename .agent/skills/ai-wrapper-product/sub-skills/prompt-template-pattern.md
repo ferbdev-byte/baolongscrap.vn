@@ -7,7 +7,7 @@ const promptTemplates = {
       Write professional, concise emails.
       Match the requested tone.
       Never include placeholder text.`,
-    user: input => `Write an email:
+    user: (input) => `Write an email:
       Purpose: ${input.purpose}
       Recipient: ${input.recipient}
       Tone: ${input.tone}

@@ -3,7 +3,6 @@
 **Location**: `.claude/skills/skill-rules.json`
 
 Defines:
-
 - All skills and their trigger conditions
 - Enforcement levels (block, suggest, warn)
 - File path patterns (glob)

@@ -12,13 +12,10 @@
 
 ## Systemic Improvements
 
-| Root Cause    | Improvement                       | Type       |
-| ------------- | --------------------------------- | ---------- |
+| Root Cause | Improvement | Type |
+|------------|-------------|------|
 | Missing tests | Add infrastructure behavior tests | Prevention |
-| Missing docs  | Document connection patterns      | Prevention |
-| Review gaps   | Update review checklist           | Detection  |
-| No canary     | Implement canary deployments      | Mitigation |
-
-```
-
+| Missing docs | Document connection patterns | Prevention |
+| Review gaps | Update review checklist | Detection |
+| No canary | Implement canary deployments | Mitigation |
 ```

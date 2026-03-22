@@ -5,7 +5,4 @@
 - Process artifacts (wireframes, etc.)
 - Video walkthroughs for complex work
 - Hover effects for engagement
-
-```
-
 ```

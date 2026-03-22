@@ -66,55 +66,29 @@ The entire skill creation process follows RED-GREEN-REFACTOR.
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Technique](./sub-skills/technique.md)
-
 ### 2. [Pattern](./sub-skills/pattern.md)
-
 ### 3. [Reference](./sub-skills/reference.md)
-
 ### 4. [1. Rich Description Field](./sub-skills/1-rich-description-field.md)
-
 ### 5. [2. Keyword Coverage](./sub-skills/2-keyword-coverage.md)
-
 ### 6. [3. Descriptive Naming](./sub-skills/3-descriptive-naming.md)
-
 ### 7. [4. Token Efficiency (Critical)](./sub-skills/4-token-efficiency-critical.md)
-
 ### 8. [4. Cross-Referencing Other Skills](./sub-skills/4-cross-referencing-other-skills.md)
-
 ### 9. [Self-Contained Skill](./sub-skills/self-contained-skill.md)
-
 ### 10. [Skill with Reusable Tool](./sub-skills/skill-with-reusable-tool.md)
-
 ### 11. [Skill with Heavy Reference](./sub-skills/skill-with-heavy-reference.md)
-
 ### 12. [Discipline-Enforcing Skills (rules/requirements)](./sub-skills/discipline-enforcing-skills-rulesrequirements.md)
-
 ### 13. [Technique Skills (how-to guides)](./sub-skills/technique-skills-how-to-guides.md)
-
 ### 14. [Pattern Skills (mental models)](./sub-skills/pattern-skills-mental-models.md)
-
 ### 15. [Reference Skills (documentation/APIs)](./sub-skills/reference-skills-documentationapis.md)
-
 ### 16. [Close Every Loophole Explicitly](./sub-skills/close-every-loophole-explicitly.md)
-
 ### 17. [Address "Spirit vs Letter" Arguments](./sub-skills/address-spirit-vs-letter-arguments.md)
-
 ### 18. [Build Rationalization Table](./sub-skills/build-rationalization-table.md)
-
 ### 19. [Create Red Flags List](./sub-skills/create-red-flags-list.md)
-
 ### 20. [Update CSO for Violation Symptoms](./sub-skills/update-cso-for-violation-symptoms.md)
-
 ### 21. [RED: Write Failing Test (Baseline)](./sub-skills/red-write-failing-test-baseline.md)
-
 ### 22. [GREEN: Write Minimal Skill](./sub-skills/green-write-minimal-skill.md)
-
 ### 23. [REFACTOR: Close Loopholes](./sub-skills/refactor-close-loopholes.md)
-
 ### 24. [❌ Narrative Example](./sub-skills/narrative-example.md)
-
 ### 25. [❌ Multi-Language Dilution](./sub-skills/multi-language-dilution.md)
-
 ### 26. [❌ Code in Flowcharts](./sub-skills/code-in-flowcharts.md)
-
 ### 27. [❌ Generic Labels](./sub-skills/generic-labels.md)

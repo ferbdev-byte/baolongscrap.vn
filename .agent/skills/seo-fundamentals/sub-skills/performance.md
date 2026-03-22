@@ -1,10 +1,10 @@
 # Performance
 
-| Factor          | Impact         |
-| --------------- | -------------- |
-| Page speed      | Core Web Vital |
+| Factor | Impact |
+|--------|--------|
+| Page speed | Core Web Vital |
 | Mobile-friendly | Ranking factor |
-| Clean URLs      | Crawlability   |
+| Clean URLs | Crawlability |
 
 ---
 

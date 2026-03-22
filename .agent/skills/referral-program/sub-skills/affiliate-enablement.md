@@ -1,7 +1,6 @@
 # Affiliate Enablement
 
 Provide affiliates with:
-
 - [ ] Unique tracking links/codes
 - [ ] Product overview and key benefits
 - [ ] Target audience description

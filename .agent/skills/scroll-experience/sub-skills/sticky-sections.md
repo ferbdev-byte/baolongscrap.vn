@@ -6,4 +6,3 @@ Pin elements while scrolling through content
 
 ```javascript
 ## Sticky Sections
-```

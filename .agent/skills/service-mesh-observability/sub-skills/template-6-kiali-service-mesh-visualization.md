@@ -9,10 +9,10 @@ metadata:
   namespace: istio-system
 spec:
   auth:
-    strategy: anonymous # or openid, token
+    strategy: anonymous  # or openid, token
   deployment:
     accessible_namespaces:
-      - '**'
+      - "**"
   external_services:
     prometheus:
       url: http://prometheus.istio-system:9090

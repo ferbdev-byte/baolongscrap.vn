@@ -10,7 +10,6 @@
 ## Questions to Ask
 
 If you need more context:
-
 1. What's your core product/service?
 2. What problems does your audience commonly face?
 3. What existing tools do they use for workarounds?

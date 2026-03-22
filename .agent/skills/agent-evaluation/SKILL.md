@@ -1,7 +1,7 @@
 ---
 version: 4.1.0-fractal
 name: agent-evaluation
-description: 'Testing and benchmarking LLM agents including behavioral testing, capability assessment, reliability metrics, and production monitoring—where even top agents achieve less than 50% on real-world benchmarks Use when: agent testing, agent evaluation, benchmark agents, agent reliability, test agent.'
+description: "Testing and benchmarking LLM agents including behavioral testing, capability assessment, reliability metrics, and production monitoring—where even top agents achieve less than 50% on real-world benchmarks Use when: agent testing, agent evaluation, benchmark agents, agent reliability, test agent."
 source: vibeship-spawner-skills (Apache 2.0)
 ---
 
@@ -34,13 +34,8 @@ tests, capability assessments, and reliability metrics. You understand that the 
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Statistical Test Evaluation](./sub-skills/statistical-test-evaluation.md)
-
 ### 2. [Behavioral Contract Testing](./sub-skills/behavioral-contract-testing.md)
-
 ### 3. [Adversarial Testing](./sub-skills/adversarial-testing.md)
-
 ### 4. [❌ Single-Run Testing](./sub-skills/single-run-testing.md)
-
 ### 5. [❌ Only Happy Path Tests](./sub-skills/only-happy-path-tests.md)
-
 ### 6. [❌ Output String Matching](./sub-skills/output-string-matching.md)

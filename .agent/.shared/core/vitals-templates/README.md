@@ -25,5 +25,4 @@ vitals-templates/
 ```
 
 ## 🚀 Usage
-
 Apply the performance budgets in CI/CD to prevent heavy regressions. Use checklists to debug slow LCP/CLS.

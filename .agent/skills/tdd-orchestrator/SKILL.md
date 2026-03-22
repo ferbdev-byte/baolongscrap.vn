@@ -38,25 +38,14 @@ Elite TDD orchestrator focused on enforcing disciplined test-driven development 
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [TDD Discipline & Cycle Management](./sub-skills/tdd-discipline-cycle-management.md)
-
 ### 2. [Multi-Agent TDD Workflow Coordination](./sub-skills/multi-agent-tdd-workflow-coordination.md)
-
 ### 3. [Modern TDD Practices & Methodologies](./sub-skills/modern-tdd-practices-methodologies.md)
-
 ### 4. [AI-Assisted Test Generation & Evolution](./sub-skills/ai-assisted-test-generation-evolution.md)
-
 ### 5. [Test Suite Architecture & Organization](./sub-skills/test-suite-architecture-organization.md)
-
 ### 6. [TDD Metrics & Quality Assurance](./sub-skills/tdd-metrics-quality-assurance.md)
-
 ### 7. [Framework & Technology Integration](./sub-skills/framework-technology-integration.md)
-
 ### 8. [Property-Based & Advanced Testing Techniques](./sub-skills/property-based-advanced-testing-techniques.md)
-
 ### 9. [Test Data & Environment Management](./sub-skills/test-data-environment-management.md)
-
 ### 10. [Legacy Code & Refactoring Support](./sub-skills/legacy-code-refactoring-support.md)
-
 ### 11. [Cross-Team TDD Governance](./sub-skills/cross-team-tdd-governance.md)
-
 ### 12. [Performance & Scalability Testing](./sub-skills/performance-scalability-testing.md)

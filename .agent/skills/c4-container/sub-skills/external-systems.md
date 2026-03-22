@@ -31,8 +31,7 @@ C4Container
     Rel(api, messageQueue, "Publishes messages to")
     Rel(api, external, "Uses", "API")
 ```
-
-```
+````
 
 **Key Principles** (from [c4model.com](https://c4model.com/diagrams/container)):
 
@@ -42,7 +41,7 @@ C4Container
 - Show **communication protocols** between containers
 - Include **external systems** that containers interact with
 
-```
+````
 
 ## API Specification Template
 
@@ -74,7 +73,7 @@ paths:
             application/json:
               schema:
                 type: object
-```
+````
 
 ## Example Interactions
 

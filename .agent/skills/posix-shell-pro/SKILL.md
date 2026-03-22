@@ -230,13 +230,8 @@ Use `[ ]` test command with POSIX operators:
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Static Analysis & Formatting](./sub-skills/static-analysis-formatting.md)
-
 ### 2. [POSIX Shell Implementations for Testing](./sub-skills/posix-shell-implementations-for-testing.md)
-
 ### 3. [Testing Frameworks](./sub-skills/testing-frameworks.md)
-
 ### 4. [POSIX Standards & Specifications](./sub-skills/posix-standards-specifications.md)
-
 ### 5. [Portability & Best Practices](./sub-skills/portability-best-practices.md)
-
 ### 6. [Tools & Testing](./sub-skills/tools-testing.md)

@@ -5,8 +5,6 @@
 - Leaderboards
 - Achievement badges
 - Referral bonuses
-
 ```
 
 ## Anti-Patterns
-```

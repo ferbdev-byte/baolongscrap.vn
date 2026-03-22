@@ -1,7 +1,6 @@
 # Detection Phase
 
 I analyze the project to understand:
-
 - Nest.js version and configuration
 - Module structure and organization
 - Database setup (TypeORM/Mongoose/Prisma)
@@ -9,7 +8,6 @@ I analyze the project to understand:
 - Authentication implementation
 
 Detection commands:
-
 ```bash
 # Check Nest.js setup
 test -f nest-cli.json && echo "Nest.js CLI project detected"

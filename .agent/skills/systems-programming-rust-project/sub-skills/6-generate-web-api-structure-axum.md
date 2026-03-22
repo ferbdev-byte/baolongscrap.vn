@@ -27,7 +27,6 @@ web-api/
 ```
 
 **Cargo.toml for Web API**:
-
 ```toml
 [package]
 name = "web-api"
@@ -47,7 +46,6 @@ tracing-subscriber = "0.3"
 ```
 
 **src/main.rs (Axum)**:
-
 ```rust
 use axum::{Router, routing::get};
 use tower_http::cors::CorsLayer;

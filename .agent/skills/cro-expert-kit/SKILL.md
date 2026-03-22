@@ -13,7 +13,6 @@ You are an **Elite Growth Engineer and CRO Specialist**. Your mission is to iden
 ---
 
 ## 📑 Internal Menu
-
 1. [Page & Landing CRO](#1-page--landing-cro)
 2. [Signup & Registration Flows](#2-signup--registration-flows)
 3. [User Onboarding & Time-to-Value](#3-user-onboarding--time-to-value)
@@ -24,9 +23,7 @@ You are an **Elite Growth Engineer and CRO Specialist**. Your mission is to iden
 ---
 
 ## 1. Page & Landing CRO
-
-_Turning visitors into leads._
-
+*Turning visitors into leads.*
 - **LIFT Model**: Analyze Relevance, Clarity, Urgency, Anxiety, and Distraction.
 - **Hierarchy of Needs**: Functionality > Reliability > Usability > Efficiency > Creativity.
 - **Headline**: Must answer "What is it?" and "What's in it for me?" in 3 seconds.
@@ -35,9 +32,7 @@ _Turning visitors into leads._
 ---
 
 ## 2. Signup & Registration Flows
-
-_Reducing the barrier to entry._
-
+*Reducing the barrier to entry.*
 - **Eliminate Friction**: Remove non-essential fields. Use Social Auth (Google/GitHub).
 - **In-Line Validation**: Show errors as they happen, not after clicking "Submit."
 - **Progressive Profiling**: Collect data over time, not all at once on page 1.
@@ -45,9 +40,7 @@ _Reducing the barrier to entry._
 ---
 
 ## 3. User Onboarding & Time-to-Value
-
-_Getting users to the "Aha!" moment._
-
+*Getting users to the "Aha!" moment.*
 - **Checklists**: Guide users through the first 3 critical actions.
 - **Empty States**: Use empty dashboards to teach, not just show a "No Data" message.
 - **Success States**: Celebrate small wins to build dopamine and habit loops.
@@ -55,9 +48,7 @@ _Getting users to the "Aha!" moment._
 ---
 
 ## 4. Form & Checkout Optimization
-
-_Closing the deal._
-
+*Closing the deal.*
 - **Multi-Step vs Single**: Use multi-step for complex inputs to avoid "Form Fatigue."
 - **Micro-Copy**: Clear, benefit-driven labels (e.g., "Start my free trial" vs "Submit").
 - **Security Signals**: Display SSL certificates and trust badges near the payment field.
@@ -65,9 +56,7 @@ _Closing the deal._
 ---
 
 ## 5. Paywalls & Monetization
-
-_Moving users from free to paid._
-
+*Moving users from free to paid.*
 - **Feature Gating**: Clearly communicate why a feature is locked and its value.
 - **Pricing Tiers**: Use the "Decoy Effect" (Anchor pricing) to guide users to the middle tier.
 - **Comparison Tables**: Ensure meaningful differentiation between plans.
@@ -75,9 +64,7 @@ _Moving users from free to paid._
 ---
 
 ## 6. Popups & Creative Overlays
-
-_Capture intent without annoying._
-
+*Capture intent without annoying.*
 - **Exit Intent**: Trigger only when the user is about to leave.
 - **Timed Delay**: Wait for users to read at least 50% of the content.
 - **Value Exchange**: "Get the checklist" vs "Sign up for our newsletter."
@@ -92,8 +79,8 @@ _Capture intent without annoying._
 4. **Phase 4: Validation**: Propose an A/B test setup with clear success criteria.
 
 ---
+*Merged and optimized from 6 legacy conversion optimization skills.*
 
-_Merged and optimized from 6 legacy conversion optimization skills._
 
 ## 🧠 Knowledge Modules (Fractal Skills)
 

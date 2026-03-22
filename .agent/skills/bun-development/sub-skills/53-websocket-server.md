@@ -9,13 +9,13 @@ const server = Bun.serve({
     if (server.upgrade(req)) {
       return; // Upgraded
     }
-    return new Response('Upgrade failed', { status: 500 });
+    return new Response("Upgrade failed", { status: 500 });
   },
 
   websocket: {
     open(ws) {
-      console.log('Client connected');
-      ws.send('Welcome!');
+      console.log("Client connected");
+      ws.send("Welcome!");
     },
 
     message(ws, message) {
@@ -24,7 +24,7 @@ const server = Bun.serve({
     },
 
     close(ws) {
-      console.log('Client disconnected');
+      console.log("Client disconnected");
     },
   },
 });

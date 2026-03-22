@@ -1,7 +1,6 @@
 # Reporting Structure
 
 **Pre-Seed:**
-
 ```
 Founders (flat structure)
 ├── Contractors
@@ -9,7 +8,6 @@ Founders (flat structure)
 ```
 
 **Seed:**
-
 ```
 CEO
 ├── Engineering Lead (2-4 engineers)
@@ -19,7 +17,6 @@ CEO
 ```
 
 **Series A:**
-
 ```
 CEO
 ├── CTO / VP Engineering (6-20 people)

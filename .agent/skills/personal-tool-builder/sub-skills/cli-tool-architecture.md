@@ -6,4 +6,3 @@ Building command-line tools that last
 
 ```python
 ## CLI Tool Stack
-```

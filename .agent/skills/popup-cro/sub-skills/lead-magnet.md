@@ -4,6 +4,6 @@
 
 **Requirements**
 
-- Show what they get (preview, bullets, cover)
-- Minimal fields
-- Instant delivery expectation
+* Show what they get (preview, bullets, cover)
+* Minimal fields
+* Instant delivery expectation

@@ -1,7 +1,6 @@
 # Frame Helpers (`core.frame_composer`)
 
 Convenience functions for common needs:
-
 ```python
 from core.frame_composer import (
     create_blank_frame,         # Solid color background

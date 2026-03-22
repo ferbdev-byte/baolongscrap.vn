@@ -31,39 +31,21 @@ have to try this" moment.
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Generator Architecture](./sub-skills/generator-architecture.md)
-
 ### 2. [The Viral Generator Formula](./sub-skills/the-viral-generator-formula.md)
-
 ### 3. [Input Design](./sub-skills/input-design.md)
-
 ### 4. [Result Types That Get Shared](./sub-skills/result-types-that-get-shared.md)
-
 ### 5. [The Screenshot Test](./sub-skills/the-screenshot-test.md)
-
 ### 6. [Quiz Builder Pattern](./sub-skills/quiz-builder-pattern.md)
-
 ### 7. [Quiz Structure](./sub-skills/quiz-structure.md)
-
 ### 8. [Question Design](./sub-skills/question-design.md)
-
 ### 9. [Result Categories](./sub-skills/result-categories.md)
-
 ### 10. [Scoring Logic](./sub-skills/scoring-logic.md)
-
 ### 11. [Result Page Elements](./sub-skills/result-page-elements.md)
-
 ### 12. [Name Generator Pattern](./sub-skills/name-generator-pattern.md)
-
 ### 13. [Generator Types](./sub-skills/generator-types.md)
-
 ### 14. [The Deterministic Trick](./sub-skills/the-deterministic-trick.md)
-
 ### 15. [Making Results Feel Personal](./sub-skills/making-results-feel-personal.md)
-
 ### 16. [Shareability Boosters](./sub-skills/shareability-boosters.md)
-
 ### 17. [❌ Forgettable Results](./sub-skills/forgettable-results.md)
-
 ### 18. [❌ Too Much Input](./sub-skills/too-much-input.md)
-
 ### 19. [❌ Boring Share Cards](./sub-skills/boring-share-cards.md)

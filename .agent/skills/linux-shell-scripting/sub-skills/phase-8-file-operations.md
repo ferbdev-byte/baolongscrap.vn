@@ -1,7 +1,6 @@
 # Phase 8: File Operations
 
 **Directory Synchronization**
-
 ```bash
 #!/bin/bash
 source_dir="/path/to/source"
@@ -13,7 +12,6 @@ echo "Directories synchronized successfully."
 ```
 
 **Data Cleanup Script**
-
 ```bash
 #!/bin/bash
 directory="${1:-/tmp}"
@@ -27,7 +25,6 @@ echo "Cleanup completed."
 ```
 
 **Folder Size Checker**
-
 ```bash
 #!/bin/bash
 folder_path="${1:-.}"

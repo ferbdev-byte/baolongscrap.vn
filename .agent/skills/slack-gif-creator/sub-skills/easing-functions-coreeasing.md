@@ -1,7 +1,6 @@
 # Easing Functions (`core.easing`)
 
 Smooth motion instead of linear:
-
 ```python
 from core.easing import interpolate
 

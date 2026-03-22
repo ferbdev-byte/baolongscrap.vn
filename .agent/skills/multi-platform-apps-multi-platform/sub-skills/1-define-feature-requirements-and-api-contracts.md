@@ -9,5 +9,5 @@
   - Authentication and authorization requirements
   - Rate limiting and caching strategies
   - Error response formats and codes
-    Define shared data models that all platforms will consume."
+  Define shared data models that all platforms will consume."
 - Expected output: Complete API specification, data models, and integration guidelines

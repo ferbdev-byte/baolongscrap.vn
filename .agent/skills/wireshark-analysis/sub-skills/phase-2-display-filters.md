@@ -1,7 +1,6 @@
 # Phase 2: Display Filters
 
 #### Basic Filter Syntax
-
 Filter captured packets for analysis:
 
 ```
@@ -18,7 +17,6 @@ tcp.srcport == 22                    # Source port 22
 ```
 
 #### Protocol Filters
-
 Filter by specific protocols:
 
 ```
@@ -35,7 +33,6 @@ smb or smb2                          # SMB file sharing
 ```
 
 #### TCP Flag Filters
-
 Identify specific connection states:
 
 ```
@@ -47,7 +44,6 @@ tcp.flags.syn == 1 && tcp.flags.ack == 0  # SYN-only (initial connection)
 ```
 
 #### Content Filters
-
 Search for specific content:
 
 ```
@@ -57,7 +53,6 @@ tcp contains "GET"                   # TCP packets with string
 ```
 
 #### Analysis Filters
-
 Identify potential issues:
 
 ```
@@ -69,7 +64,6 @@ dns.flags.rcode != 0                 # DNS errors
 ```
 
 #### Combining Filters
-
 Use logical operators for complex queries:
 
 ```

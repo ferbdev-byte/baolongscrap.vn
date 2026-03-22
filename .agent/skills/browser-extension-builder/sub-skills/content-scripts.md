@@ -6,4 +6,3 @@ Code that runs on web pages
 
 ```javascript
 ## Content Scripts
-```

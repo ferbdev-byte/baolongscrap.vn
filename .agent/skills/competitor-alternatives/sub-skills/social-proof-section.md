@@ -4,4 +4,3 @@ Focus on switchers:
 
 ```markdown
 ## What Customers Say
-```

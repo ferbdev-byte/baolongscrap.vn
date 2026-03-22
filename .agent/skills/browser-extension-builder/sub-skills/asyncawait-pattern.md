@@ -3,13 +3,13 @@
 ```javascript
 // Modern async wrapper
 async function getStorage(keys) {
-  return new Promise(resolve => {
+  return new Promise((resolve) => {
     chrome.storage.local.get(keys, resolve);
   });
 }
 
 async function setStorage(data) {
-  return new Promise(resolve => {
+  return new Promise((resolve) => {
     chrome.storage.local.set(data, resolve);
   });
 }
@@ -18,8 +18,6 @@ async function setStorage(data) {
 const { settings } = await getStorage(['settings']);
 await setStorage({ settings: { ...settings, theme: 'dark' } });
 ```
-
 ```
 
 ## Anti-Patterns
-```

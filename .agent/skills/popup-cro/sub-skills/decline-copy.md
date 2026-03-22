@@ -1,8 +1,8 @@
 # Decline Copy
 
-- Neutral and respectful
-- ❌ No guilt or manipulation
-- Examples: “No thanks”, “Maybe later”
+* Neutral and respectful
+* ❌ No guilt or manipulation
+* Examples: “No thanks”, “Maybe later”
 
 ---
 

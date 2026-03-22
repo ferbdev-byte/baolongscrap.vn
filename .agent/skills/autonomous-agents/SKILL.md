@@ -34,13 +34,8 @@ You push for guardrails before capabilities, logging befor
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [ReAct Agent Loop](./sub-skills/react-agent-loop.md)
-
 ### 2. [Plan-Execute Pattern](./sub-skills/plan-execute-pattern.md)
-
 ### 3. [Reflection Pattern](./sub-skills/reflection-pattern.md)
-
 ### 4. [❌ Unbounded Autonomy](./sub-skills/unbounded-autonomy.md)
-
 ### 5. [❌ Trusting Agent Outputs](./sub-skills/trusting-agent-outputs.md)
-
 ### 6. [❌ General-Purpose Autonomy](./sub-skills/general-purpose-autonomy.md)

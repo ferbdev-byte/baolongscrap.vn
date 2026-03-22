@@ -36,13 +36,8 @@ For scraping, yo
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Test Isolation Pattern](./sub-skills/test-isolation-pattern.md)
-
 ### 2. [User-Facing Locator Pattern](./sub-skills/user-facing-locator-pattern.md)
-
 ### 3. [Auto-Wait Pattern](./sub-skills/auto-wait-pattern.md)
-
 ### 4. [❌ Arbitrary Timeouts](./sub-skills/arbitrary-timeouts.md)
-
 ### 5. [❌ CSS/XPath First](./sub-skills/cssxpath-first.md)
-
 ### 6. [❌ Single Browser Context for Everything](./sub-skills/single-browser-context-for-everything.md)

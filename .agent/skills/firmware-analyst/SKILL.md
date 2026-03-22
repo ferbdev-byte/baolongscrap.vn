@@ -11,25 +11,17 @@ metadata:
 ---
 
 # Download from vendor
-
 wget http://vendor.com/firmware/update.bin
 
 # Extract from device via debug interface
-
 # UART console access
-
 screen /dev/ttyUSB0 115200
-
 # Copy firmware partition
-
 dd if=/dev/mtd0 of=/tmp/firmware.bin
 
 # Extract via network protocols
-
 # TFTP during boot
-
 # HTTP/FTP from device web interface
-
 ```
 
 ## 🧠 Knowledge Modules (Fractal Skills)
@@ -54,4 +46,3 @@ dd if=/dev/mtd0 of=/tmp/firmware.bin
 ### 18. [Finding 1: Title](./sub-skills/finding-1-title.md)
 ### 19. [Appropriate Use](./sub-skills/appropriate-use.md)
 ### 20. [Never Assist With](./sub-skills/never-assist-with.md)
-```

@@ -165,5 +165,4 @@ contract GameItems is ERC1155, Ownable {
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Off-Chain Metadata (IPFS)](./sub-skills/off-chain-metadata-ipfs.md)
-
 ### 2. [On-Chain Metadata](./sub-skills/on-chain-metadata.md)

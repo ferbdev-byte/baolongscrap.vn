@@ -8,8 +8,8 @@ function processMarketData() {
 
 // ✅ GOOD: Split into smaller functions
 function processMarketData() {
-  const validated = validateData();
-  const transformed = transformData(validated);
-  return saveData(transformed);
+  const validated = validateData()
+  const transformed = transformData(validated)
+  return saveData(transformed)
 }
 ```

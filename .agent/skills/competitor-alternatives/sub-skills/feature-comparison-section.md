@@ -4,4 +4,3 @@ Go beyond checkmarks:
 
 ```markdown
 ## Feature Comparison
-```

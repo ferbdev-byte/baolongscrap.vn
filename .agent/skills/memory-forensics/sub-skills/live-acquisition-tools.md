@@ -1,7 +1,6 @@
 # Live Acquisition Tools
 
 #### Windows
-
 ```powershell
 # WinPmem (Recommended)
 winpmem_mini_x64.exe memory.raw
@@ -17,7 +16,6 @@ DumpIt.exe
 ```
 
 #### Linux
-
 ```bash
 # LiME (Linux Memory Extractor)
 sudo insmod lime.ko "path=/tmp/memory.lime format=lime"
@@ -30,7 +28,6 @@ sudo cp /proc/kcore memory.elf
 ```
 
 #### macOS
-
 ```bash
 # osxpmem
 sudo ./osxpmem -o memory.raw

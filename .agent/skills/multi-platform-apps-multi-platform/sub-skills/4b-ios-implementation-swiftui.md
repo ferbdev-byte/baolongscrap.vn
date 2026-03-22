@@ -10,6 +10,6 @@
   - Widget extensions if applicable
   - Platform-specific features (Face ID, Haptics, Live Activities)
   - Testable MVVM architecture
-    Follow shared patterns: [architecture doc]"
+  Follow shared patterns: [architecture doc]"
 - Context from previous: API contracts, iOS design guidelines, shared models
 - Expected output: Native iOS implementation with unit/UI tests

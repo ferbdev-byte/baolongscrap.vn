@@ -1,7 +1,6 @@
 # Choose Appropriate SLOs
 
 **Consider:**
-
 - User expectations
 - Business requirements
 - Current performance
@@ -9,7 +8,6 @@
 - Competitor benchmarks
 
 **Example SLOs:**
-
 ```yaml
 slos:
   - name: api_availability

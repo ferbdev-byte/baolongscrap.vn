@@ -27,6 +27,5 @@ ui-ux-pro-max/
 ```
 
 ## 🚀 Usage
-
 Run `scripts/search.py` to generate complete design systems based on product keywords.
 See `MANUAL.md` (if available) or the main Workflow for detailed command flags.

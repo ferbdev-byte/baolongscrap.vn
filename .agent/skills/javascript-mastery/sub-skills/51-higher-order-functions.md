@@ -5,7 +5,7 @@ Functions that take or return functions:
 ```javascript
 // Takes a function
 const numbers = [1, 2, 3];
-const doubled = numbers.map(n => n * 2); // [2, 4, 6]
+const doubled = numbers.map((n) => n * 2); // [2, 4, 6]
 
 // Returns a function
 function multiply(a) {

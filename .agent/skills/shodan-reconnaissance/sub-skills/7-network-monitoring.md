@@ -1,7 +1,6 @@
 # 7. Network Monitoring
 
 #### Setup Alerts (Web Interface)
-
 ```
 1. Navigate to Monitor Dashboard
 2. Add IP, range, or domain to monitor

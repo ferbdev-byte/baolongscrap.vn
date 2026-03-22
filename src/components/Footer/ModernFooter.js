@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function ModernFooter() {
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -8,102 +9,13 @@ export default function ModernFooter() {
 
   // Services list
   const services = [
-    'Tiêu hủy tài liệu định kỳ',
-    'Thu mua phế phẩm nông nghiệp',
-    'Xử lý chất thải nguy hại',
-    'Thu hồi pin cũ',
-    'Tiêu hủy thuốc hết hạn',
-    'Phá dỡ công trình',
-    'Tư vấn giải pháp xanh',
-  ];
-
-  // Contact info
-  const contactInfo = [
-    {
-      icon: (
-        <svg
-          className="w-5 h-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          strokeWidth={1.5}
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"
-          />
-        </svg>
-      ),
-      label: 'Hotline',
-      value: '0876 789 252',
-      href: 'tel:0876789252',
-    },
-    {
-      icon: (
-        <svg
-          className="w-5 h-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          strokeWidth={1.5}
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"
-          />
-        </svg>
-      ),
-      label: 'Email',
-      value: 'info@baolongscrap.vn',
-      href: 'mailto:info@baolongscrap.vn',
-    },
-    {
-      icon: (
-        <svg
-          className="w-5 h-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          strokeWidth={1.5}
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"
-          />
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"
-          />
-        </svg>
-      ),
-      label: 'Địa chỉ',
-      value:
-        'A17-36A đường số 02, khu Nam An Hòa, phường Rạch Giá, tỉnh An Giang',
-      multiline: true,
-    },
-    {
-      icon: (
-        <svg
-          className="w-5 h-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          strokeWidth={1.5}
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
-          />
-        </svg>
-      ),
-      label: 'Giờ làm việc',
-      value: 'Thứ 2 - Thứ 7: 8:00 - 17:00',
-    },
+    { title: 'Tiêu hủy tài liệu định kỳ', href: '/services' },
+    { title: 'Thu mua phế phẩm nông nghiệp', href: '/services' },
+    { title: 'Xử lý chất thải nguy hại', href: '/services' },
+    { title: 'Thu hồi pin cũ', href: '/services' },
+    { title: 'Tiêu hủy thuốc hết hạn', href: '/services' },
+    { title: 'Phá dỡ công trình', href: '/services' },
+    { title: 'Tư vấn giải pháp xanh', href: '/services' },
   ];
 
   // Back to top scroll handler
@@ -133,189 +45,184 @@ export default function ModernFooter() {
   };
 
   return (
-    <footer className="relative bg-[#0B1220] border-t border-white/10">
-      <div className="max-w-7xl mx-auto px-6 py-12 md:py-16 lg:px-8">
-        {/* Main Grid - 3 Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-12">
-          {/* 1. Liên Hệ Column */}
-          <div className="space-y-6">
-            <h3 className="text-white text-base font-semibold tracking-tight">Liên Hệ</h3>
+    <footer className="relative bg-[#050B14] border-t border-white/5 pt-20 overflow-hidden font-mr">
+      {/* Background glow effects */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        <div className="absolute top-0 right-[10%] w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[120px] opacity-40 mix-blend-screen"></div>
+        <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[100px] opacity-30 mix-blend-screen"></div>
+      </div>
 
-            <div className="space-y-4">
-              {contactInfo.map((item, index) => (
-                <div key={index} className="group">
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      className="flex items-start gap-3 transition-colors duration-200 hover:text-[#00E0B8] focus:outline-none focus:text-[#00E0B8]"
-                    >
-                      <div className="flex-shrink-0 text-slate-400 group-hover:text-[#00E0B8] transition-colors duration-200">
-                        {item.icon}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-xs text-slate-500 font-medium uppercase tracking-wide mb-1">
-                          {item.label}
-                        </p>
-                        <p className="text-slate-300 text-sm leading-relaxed group-hover:text-[#00E0B8] transition-colors duration-200">
-                          {item.value}
-                        </p>
-                      </div>
-                    </a>
-                  ) : (
-                    <div className="flex items-start gap-3">
-                      <div className="flex-shrink-0 text-slate-400">{item.icon}</div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-xs text-slate-500 font-medium uppercase tracking-wide mb-1">
-                          {item.label}
-                        </p>
-                        <p
-                          className={`text-slate-300 text-sm leading-relaxed ${item.multiline ? '' : ''}`}
-                        >
-                          {item.value}
-                        </p>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        
+        {/* Pre-footer Call to Action */}
+        <div className="relative mb-20 p-8 md:p-12 rounded-3xl bg-gradient-to-br from-slate-900/80 to-[#0A1628]/80 border border-white/10 shadow-2xl overflow-hidden group">
+          <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+          <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+            <div className="max-w-xl">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4 tracking-tight">
+                Sẵn sàng kiến tạo <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">tương lai xanh?</span>
+              </h2>
+              <p className="text-slate-400 text-lg leading-relaxed">
+                Đồng hành cùng Bảo Long Scrap để tối ưu hóa quy trình quản lý chất thải và đóng góp vào mục tiêu phát triển bền vững của doanh nghiệp bạn.
+              </p>
             </div>
-
-            {/* Company Info Button */}
-            <div className="pt-2">
-              <Link
-                href="/about"
-                className="inline-flex items-center gap-2 px-5 py-2.5 border border-slate-700 rounded-lg text-slate-300 text-sm font-medium hover:border-[#00E0B8] hover:text-[#00E0B8] transition-all duration-200 focus:outline-none focus:border-[#00E0B8] focus:text-[#00E0B8]"
-              >
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  strokeWidth={1.5}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"
-                  />
+            <div className="flex-shrink-0">
+              <Link href="/contact" className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white rounded-xl font-bold text-lg shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] transform hover:-translate-y-1 transition-all duration-300">
+                <span>Liên Hệ Ngay</span>
+                <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
-                <span>Thông Tin Công Ty</span>
               </Link>
             </div>
           </div>
+        </div>
 
-          {/* 2. Dịch Vụ Column */}
-          <div className="space-y-6">
-            <h3 className="text-white text-base font-semibold tracking-tight">Dịch Vụ</h3>
+        {/* Main Footer Content */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
+          
+          {/* Col 1: Brand Info */}
+          <div className="lg:col-span-4 space-y-6">
+            <div className="flex items-center gap-3 group cursor-pointer">
+              <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shadow-lg overflow-hidden group-hover:bg-white/10 transition-colors duration-300 relative">
+                <Image 
+                  src="/logo.png" 
+                  alt="Bảo Long Scrap Logo" 
+                  fill
+                  className="object-contain p-1 transform group-hover:scale-110 transition-transform duration-300"
+                  sizes="48px"
+                />
+              </div>
+              <span className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-300 group-hover:to-white transition-colors">
+                Bảo Long Scrap
+              </span>
+            </div>
+            <p className="text-slate-400 leading-relaxed max-w-sm">
+              Đơn vị tiên phong cung cấp các giải pháp thu gom, xử lý, và tái chế phế liệu toàn diện, hướng tới một môi trường xanh và bền vững tại Đồng Bằng Sông Cửu Long.
+            </p>
+            <div className="flex items-center gap-4 pt-2">
+              {[
+                { name: 'Facebook', icon: 'M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z' },
+                { name: 'LinkedIn', icon: 'M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z M4 2a2 2 0 11-2 2 2 2 0 012-2z' },
+                { name: 'YouTube', icon: 'M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33 2.78 2.78 0 001.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.33 29 29 0 00-.46-5.33zM9.75 15.02V8.48l5.75 3.27-5.75 3.27z' }
+              ].map((social, i) => (
+                <a key={i} href="#" aria-label={social.name} className="w-10 h-10 rounded-full bg-slate-800/50 flex items-center justify-center text-slate-400 hover:bg-cyan-500/10 hover:text-cyan-400 border border-slate-700/50 hover:border-cyan-500/30 transition-all duration-300 transform hover:-translate-y-1">
+                  <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d={social.icon}/></svg>
+                </a>
+              ))}
+            </div>
+          </div>
 
-            <ul className="space-y-2">
+          {/* Col 2: Services */}
+          <div className="lg:col-span-3 space-y-6">
+            <h3 className="text-white text-lg font-bold tracking-wide flex items-center gap-2">
+              Dịch Vụ
+              <span className="w-8 h-px bg-gradient-to-r from-cyan-400 to-transparent"></span>
+            </h3>
+            <ul className="space-y-4">
               {services.map((service, index) => (
                 <li key={index}>
-                  <Link
-                    href="/blog"
-                    className="group flex items-center gap-2.5 py-1.5 text-slate-400 text-sm hover:text-slate-200 transition-colors duration-200 focus:outline-none focus:text-slate-200"
-                  >
-                    <span className="flex-shrink-0 w-1 h-1 rounded-full bg-[#00E0B8]" />
-                    <span className="group-hover:translate-x-0.5 transition-transform duration-200 underline-offset-4 group-hover:underline decoration-1">
-                      {service}
-                    </span>
+                  <Link href={service.href} className="group flex items-start gap-3 text-slate-400 hover:text-cyan-400 transition-colors duration-300">
+                    <svg className="w-5 h-5 shrink-0 mt-0.5 text-slate-600 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                    <span className="leading-snug">{service.title}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* 3. Vị Trí Column */}
-          <div className="space-y-6">
-            <h3 className="text-white text-base font-semibold tracking-tight">Vị Trí</h3>
-
-            <div className="space-y-4">
-              {/* Google Maps */}
-              <div className="relative rounded-xl overflow-hidden border border-slate-800">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d982.3653267542196!2d105.10262856962211!3d9.978699799382852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31a0b554b75f0c41%3A0xbd4d768eeec11fb3!2zQ8O0bmcgTHkgVE5ISCBC4bqjbyBMb25nIFNjcmFwIC0gUGjhur8gTGnhu4d1IC0gTnBY4butIGzDvSByw6FjIHRh4bqjaSB5IHThur8gLSBOZ3V5IGjhuqFpIC0gQ8O0bmcgTmdoaeG7h3A!5e0!3m2!1svi!2s!4v1708390865079!5m2!1svi!2s"
-                  width="100%"
-                  height="240"
-                  style={{ border: 0 }}
-                  allowFullScreen=""
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Vị trí Bảo Long Scrap"
-                  className="w-full"
-                />
-              </div>
-
-              {/* Map Link */}
-              <a
-                href="https://maps.app.goo.gl/7qYqyqYqyqYqyqYq6"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-slate-400 text-sm hover:text-[#00E0B8] transition-colors duration-200 focus:outline-none focus:text-[#00E0B8]"
-              >
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  strokeWidth={1.5}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
-                  />
-                </svg>
-                <span>Mở bản đồ lớn hơn</span>
-              </a>
-            </div>
+          {/* Col 3: Contact */}
+          <div className="lg:col-span-2 space-y-6">
+            <h3 className="text-white text-lg font-bold tracking-wide flex items-center gap-2">
+              Liên Hệ
+              <span className="w-8 h-px bg-gradient-to-r from-blue-400 to-transparent"></span>
+            </h3>
+            <ul className="space-y-5">
+              <li className="flex flex-col gap-1">
+                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
+                  Hotline
+                </span>
+                <a href="tel:0876789252" className="text-white text-lg font-medium hover:text-cyan-400 transition-colors">0876 789 252</a>
+              </li>
+              <li className="flex flex-col gap-1">
+                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+                  Email
+                </span>
+                <a href="mailto:info@baolongscrap.vn" className="text-slate-300 hover:text-cyan-400 transition-colors">info@baolongscrap.vn</a>
+              </li>
+              <li className="flex flex-col gap-1">
+                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                  Địa Chỉ
+                </span>
+                <span className="text-slate-300 leading-relaxed text-sm">A17-36A khu Nam An Hòa, Rạch Giá, An Giang</span>
+              </li>
+              <li className="flex flex-col gap-1">
+                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  Giờ làm việc
+                </span>
+                <span className="text-slate-300 leading-relaxed text-sm">Thứ 2 - Thứ 7: 8:00 - 17:00</span>
+              </li>
+            </ul>
           </div>
-        </div>
 
-        {/* Footer Bottom */}
-        <div className="mt-12 pt-8 border-t border-white/10">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-            <p className="text-slate-500">© 2025 Bảo Long Scrap. Bảo lưu mọi quyền.</p>
-
-            {currentDate && (
-              <div className="flex items-center gap-2 text-slate-500">
-                <svg
-                  className="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                  strokeWidth={1.5}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-                <span>Cập nhật: {currentDate}</span>
-              </div>
-            )}
+          {/* Col 4: Map */}
+          <div className="lg:col-span-3 space-y-6">
+            <h3 className="text-white text-lg font-bold tracking-wide flex items-center gap-2">
+              Bản Đồ Vị Trí
+              <span className="w-8 h-px bg-gradient-to-r from-cyan-400 to-transparent"></span>
+            </h3>
+            <div className="relative h-48 md:h-full min-h-[12rem] rounded-xl overflow-hidden border border-slate-700/50 shadow-lg group hover:border-cyan-500/50 transition-colors duration-500">
+              <div className="absolute inset-0 bg-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10 pointer-events-none"></div>
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d982.3653267542196!2d105.10262856962211!3d9.978699799382852!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31a0b554b75f0c41%3A0xbd4d768eeec11fb3!2zQ8O0bmcgTHkgVE5ISCBC4bqjbyBMb25nIFNjcmFwIC0gUGjhur8gTGnhu4d1IC0gTnBY4butIGzDvSByw6FjIHRh4bqjaSB5IHThur8gLSBOZ3V5IGjhuqFpIC0gQ8O0bmcgTmdoaeG7h3A!5e0!3m2!1svi!2s!4v1708390865079!5m2!1svi!2s"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="Vị trí Bảo Long Scrap"
+                className="absolute inset-0 w-full h-full object-cover filter contrast-125 grayscale-[20%]"
+              />
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Back to Top Button */}
+      {/* Bottom Footer Bar */}
+      <div className="border-t border-white/5 bg-[#03070D]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-slate-500 text-sm">
+            &copy; 2025 Bảo Long Scrap. Tất cả quyền được bảo lưu.
+          </p>
+          <div className="flex items-center gap-6 text-sm text-slate-500 hover:[&>a]:text-cyan-400 [&>a]:transition-colors">
+            <Link href="/terms">Điều khoản</Link>
+            <Link href="/privacy">Bảo mật</Link>
+            <span className="flex items-center gap-1.5">
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Cập nhật: {currentDate}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Back to top button */}
       <button
         onClick={scrollToTop}
-        className={`fixed bottom-8 right-8 w-11 h-11 bg-[#00E0B8] rounded-full flex items-center justify-center text-[#0B1220] shadow-lg hover:bg-[#00F5C8] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#00E0B8] focus:ring-offset-2 focus:ring-offset-[#0B1220] z-50 ${
-          showBackToTop
-            ? 'opacity-100 translate-y-0'
-            : 'opacity-0 translate-y-4 pointer-events-none'
+        className={`fixed bottom-8 right-8 p-3 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_20px_rgba(6,182,212,0.4)] transition-all duration-300 z-50 hover:-translate-y-2 hover:shadow-[0_0_25px_rgba(6,182,212,0.6)] focus:outline-none ${
+          showBackToTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12 pointer-events-none'
         }`}
-        aria-label="Về đầu trang"
+        aria-label="Cuộn lên đầu trang"
       >
-        <svg
-          className="w-5 h-5"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          strokeWidth={2}
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 15l7-7 7 7" />
         </svg>
       </button>
     </footer>

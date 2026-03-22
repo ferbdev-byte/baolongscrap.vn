@@ -6,7 +6,4 @@
 - "Share your result" buttons
 - "See what friends got" CTA
 - Subtle retake option
-
-```
-
 ```

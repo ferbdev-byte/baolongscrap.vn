@@ -2,4 +2,3 @@
 
 ```markdown
 ## Switching from [Competitor]
-```

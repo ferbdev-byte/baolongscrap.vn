@@ -21,7 +21,5 @@ layer: master-skill
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [A. The ReAct Agent (Standard)](./sub-skills/a-the-react-agent-standard.md)
-
 ### 2. [B. Plan-and-Execute (Advanced)](./sub-skills/b-plan-and-execute-advanced.md)
-
 ### 3. [C. Human-in-the-Loop](./sub-skills/c-human-in-the-loop.md)

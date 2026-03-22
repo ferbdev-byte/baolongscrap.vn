@@ -6,11 +6,9 @@
    - Record with permission
 
 2. **Analyze Insights**
-
    ```bash
    python scripts/customer_interview_analyzer.py transcript.txt
    ```
-
    Extracts:
    - Pain points with severity
    - Feature requests with priority

@@ -1,7 +1,6 @@
 # Page Set Plan
 
 Recommended pages to create:
-
 1. [List of alternative pages]
 2. [List of vs pages]
 3. Priority order based on search volume
@@ -11,7 +10,6 @@ Recommended pages to create:
 ## Questions to Ask
 
 If you need more context:
-
 1. Who are your top 3-5 competitors?
 2. What's your core differentiator?
 3. What are common reasons people switch to you?

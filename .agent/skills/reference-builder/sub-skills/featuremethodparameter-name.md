@@ -10,25 +10,20 @@
 [Comprehensive description of purpose and behavior]
 
 **Parameters**:
-
 - `paramName` (type): Description [constraints]
 
 **Returns**:
 [Return type and description]
 
 **Throws**:
-
 - `ExceptionType`: When this occurs
 
 **Examples**:
 [Multiple examples showing different use cases]
 
 **See Also**:
-
 - [Related Feature 1]
 - [Related Feature 2]
-
 ```
 
 ## Content Organization
-```

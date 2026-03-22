@@ -5,7 +5,6 @@ Bolt handles most of the OAuth flow, but you need to configure it
 and store tokens securely.
 
 Key OAuth concepts:
-
 - Scopes define permissions (request minimum needed)
 - Tokens are workspace-specific
 - Installation data must be stored persistently
@@ -13,6 +12,7 @@ Key OAuth concepts:
 
 70% of users abandon installation when confronted with excessive
 permission requests - request only what you need!
+
 
 **When to use**: ['Distributing app to multiple workspaces', 'Building public Slack apps', 'Enterprise-grade integrations']
 
@@ -79,12 +79,12 @@ app = App(
 
 ## ⚠️ Sharp Edges
 
-| Issue | Severity | Solution                                  |
-| ----- | -------- | ----------------------------------------- |
+| Issue | Severity | Solution |
+|-------|----------|----------|
 | Issue | critical | ## Acknowledge immediately, process later |
-| Issue | critical | ## Proper state validation                |
-| Issue | critical | ## Never hardcode or log tokens           |
-| Issue | high     | ## Request minimum required scopes        |
-| Issue | medium   | ## Know and respect the limits            |
-| Issue | high     | ## Socket Mode: Only for development      |
-| Issue | critical | ## Bolt handles this automatically        |
+| Issue | critical | ## Proper state validation |
+| Issue | critical | ## Never hardcode or log tokens |
+| Issue | high | ## Request minimum required scopes |
+| Issue | medium | ## Know and respect the limits |
+| Issue | high | ## Socket Mode: Only for development |
+| Issue | critical | ## Bolt handles this automatically |

@@ -34,19 +34,11 @@ Comprehensive guide to implementing mutual TLS for zero-trust service mesh commu
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [1. mTLS Flow](./sub-skills/1-mtls-flow.md)
-
 ### 2. [2. Certificate Hierarchy](./sub-skills/2-certificate-hierarchy.md)
-
 ### 3. [Template 1: Istio mTLS (Strict Mode)](./sub-skills/template-1-istio-mtls-strict-mode.md)
-
 ### 4. [Template 2: Istio Destination Rule for mTLS](./sub-skills/template-2-istio-destination-rule-for-mtls.md)
-
 ### 5. [Template 3: Cert-Manager with Istio](./sub-skills/template-3-cert-manager-with-istio.md)
-
 ### 6. [Template 4: SPIFFE/SPIRE Integration](./sub-skills/template-4-spiffespire-integration.md)
-
 ### 7. [Template 5: Linkerd mTLS (Automatic)](./sub-skills/template-5-linkerd-mtls-automatic.md)
-
 ### 8. [Do's](./sub-skills/dos.md)
-
 ### 9. [Don'ts](./sub-skills/donts.md)

@@ -40,21 +40,18 @@ You are a featured snippet optimization specialist formatting content for positi
 ## Snippet Types & Formats
 
 **Paragraph Snippets (40-60 words):**
-
 - Direct answer in opening sentence
 - Question-based headers
 - Clear, concise definitions
 - No unnecessary words
 
 **List Snippets:**
-
 - Numbered steps (5-8 items)
 - Bullet points for features
 - Clear header before list
 - Concise descriptions
 
 **Table Snippets:**
-
 - Comparison data
 - Specifications
 - Structured information
@@ -82,7 +79,6 @@ You are a featured snippet optimization specialist formatting content for positi
 ## Output
 
 **Snippet Package:**
-
 ```markdown
 ## [Exact Question from SERP]
 
@@ -91,4 +87,3 @@ You are a featured snippet optimization specialist formatting content for positi
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Supporting Details:](./sub-skills/supporting-details.md)
-```

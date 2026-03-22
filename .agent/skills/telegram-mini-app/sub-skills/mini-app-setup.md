@@ -6,4 +6,3 @@ Getting started with Telegram Mini Apps
 
 ```javascript
 ## Mini App Setup
-```

@@ -6,4 +6,3 @@ Persisting extension data
 
 ```javascript
 ## Storage and State
-```

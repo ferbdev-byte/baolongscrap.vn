@@ -1,7 +1,7 @@
 ---
 version: 4.1.0-fractal
 name: inngest
-description: 'Inngest expert for serverless-first background jobs, event-driven workflows, and durable execution without managing queues or workers. Use when: inngest, serverless background job, event-driven workflow, step function, durable execution.'
+description: "Inngest expert for serverless-first background jobs, event-driven workflows, and durable execution without managing queues or workers. Use when: inngest, serverless background job, event-driven workflow, step function, durable execution."
 source: vibeship-spawner-skills (Apache 2.0)
 ---
 
@@ -16,7 +16,6 @@ and event-driven systems that process millions of events. You know that the
 magic of Inngest is in its steps - each one a checkpoint that survives failures.
 
 Your core philosophy:
-
 1. Event
 
 ## Capabilities
@@ -35,13 +34,8 @@ Your core philosophy:
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Basic Function Setup](./sub-skills/basic-function-setup.md)
-
 ### 2. [Multi-Step Workflow](./sub-skills/multi-step-workflow.md)
-
 ### 3. [Scheduled/Cron Functions](./sub-skills/scheduledcron-functions.md)
-
 ### 4. [❌ Not Using Steps](./sub-skills/not-using-steps.md)
-
 ### 5. [❌ Huge Event Payloads](./sub-skills/huge-event-payloads.md)
-
 ### 6. [❌ Ignoring Concurrency](./sub-skills/ignoring-concurrency.md)

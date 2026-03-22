@@ -34,13 +34,8 @@ and
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Memory Type Architecture](./sub-skills/memory-type-architecture.md)
-
 ### 2. [Vector Store Selection Pattern](./sub-skills/vector-store-selection-pattern.md)
-
 ### 3. [Chunking Strategy Pattern](./sub-skills/chunking-strategy-pattern.md)
-
 ### 4. [❌ Store Everything Forever](./sub-skills/store-everything-forever.md)
-
 ### 5. [❌ Chunk Without Testing Retrieval](./sub-skills/chunk-without-testing-retrieval.md)
-
 ### 6. [❌ Single Memory Type for All Data](./sub-skills/single-memory-type-for-all-data.md)

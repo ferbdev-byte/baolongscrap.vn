@@ -2,7 +2,7 @@
 
 ```javascript
 // In your bot
-bot.command('premium', ctx => {
+bot.command('premium', (ctx) => {
   ctx.replyWithInvoice({
     title: 'Premium Access',
     description: 'Unlock all features',

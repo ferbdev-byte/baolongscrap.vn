@@ -7,7 +7,7 @@ chrome.storage.local.set({ key: 'value' }, () => {
 });
 
 // Get data
-chrome.storage.local.get(['key'], result => {
+chrome.storage.local.get(['key'], (result) => {
   console.log(result.key);
 });
 

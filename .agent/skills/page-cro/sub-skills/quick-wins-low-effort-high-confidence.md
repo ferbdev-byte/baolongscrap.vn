@@ -2,8 +2,8 @@
 
 Changes that:
 
-- Require minimal effort
-- Address obvious constraints
-- Do not require testing to validate
+* Require minimal effort
+* Address obvious constraints
+* Do not require testing to validate
 
 ---

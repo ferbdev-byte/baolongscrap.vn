@@ -42,21 +42,12 @@ metadata:
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [Functions/Methods](./sub-skills/functionsmethods.md)
-
 ### 2. [Classes/Modules](./sub-skills/classesmodules.md)
-
 ### 3. [Internal Dependencies](./sub-skills/internal-dependencies.md)
-
 ### 4. [External Dependencies](./sub-skills/external-dependencies.md)
-
 ### 5. [Object-Oriented Code (Classes, Interfaces)](./sub-skills/object-oriented-code-classes-interfaces.md)
-
 ### 6. [Functional/Procedural Code (Modules, Functions)](./sub-skills/functionalprocedural-code-modules-functions.md)
-
 ### 7. [Choosing the Right Diagram](./sub-skills/choosing-the-right-diagram.md)
-
 ### 8. [Object-Oriented Codebases](./sub-skills/object-oriented-codebases.md)
-
 ### 9. [Functional/Procedural Codebases](./sub-skills/functionalprocedural-codebases.md)
-
 ### 10. [Mixed Paradigm](./sub-skills/mixed-paradigm.md)

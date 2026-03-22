@@ -1,7 +1,7 @@
 ---
 version: 4.1.0-fractal
 name: data-engineering-data-driven-feature
-description: 'Build features guided by data insights, A/B testing, and continuous measurement using specialized agents for analysis, implementation, and experimentation.'
+description: "Build features guided by data insights, A/B testing, and continuous measurement using specialized agents for analysis, implementation, and experimentation."
 ---
 
 # Data-Driven Feature Development
@@ -32,33 +32,18 @@ Build features guided by data insights, A/B testing, and continuous measurement 
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [1. Exploratory Data Analysis](./sub-skills/1-exploratory-data-analysis.md)
-
 ### 2. [2. Business Hypothesis Development](./sub-skills/2-business-hypothesis-development.md)
-
 ### 3. [3. Statistical Experiment Design](./sub-skills/3-statistical-experiment-design.md)
-
 ### 4. [4. Feature Architecture Planning](./sub-skills/4-feature-architecture-planning.md)
-
 ### 5. [5. Analytics Instrumentation Design](./sub-skills/5-analytics-instrumentation-design.md)
-
 ### 6. [6. Data Pipeline Architecture](./sub-skills/6-data-pipeline-architecture.md)
-
 ### 7. [7. Backend Implementation](./sub-skills/7-backend-implementation.md)
-
 ### 8. [8. Frontend Implementation](./sub-skills/8-frontend-implementation.md)
-
 ### 9. [9. ML Model Integration (if applicable)](./sub-skills/9-ml-model-integration-if-applicable.md)
-
 ### 10. [10. Analytics Validation](./sub-skills/10-analytics-validation.md)
-
 ### 11. [11. Experiment Setup](./sub-skills/11-experiment-setup.md)
-
 ### 12. [12. Gradual Rollout](./sub-skills/12-gradual-rollout.md)
-
 ### 13. [13. Real-time Monitoring](./sub-skills/13-real-time-monitoring.md)
-
 ### 14. [14. Statistical Analysis](./sub-skills/14-statistical-analysis.md)
-
 ### 15. [15. Business Impact Assessment](./sub-skills/15-business-impact-assessment.md)
-
 ### 16. [16. Post-Launch Optimization](./sub-skills/16-post-launch-optimization.md)

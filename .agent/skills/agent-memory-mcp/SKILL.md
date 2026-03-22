@@ -48,9 +48,6 @@ This skill provides a persistent, searchable memory bank that automatically sync
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [`memory_search`](./sub-skills/memory_search.md)
-
 ### 2. [`memory_write`](./sub-skills/memory_write.md)
-
 ### 3. [`memory_read`](./sub-skills/memory_read.md)
-
 ### 4. [`memory_stats`](./sub-skills/memory_stats.md)

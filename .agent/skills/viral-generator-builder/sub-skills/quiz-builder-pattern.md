@@ -6,4 +6,3 @@ Building personality quizzes that spread
 
 ```javascript
 ## Quiz Builder Pattern
-```

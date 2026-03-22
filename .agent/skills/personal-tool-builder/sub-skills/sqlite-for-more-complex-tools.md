@@ -20,8 +20,6 @@ db.exec(`
 // Fast synchronous queries
 const items = db.prepare('SELECT * FROM items').all();
 ```
-
 ```
 
 ## Anti-Patterns
-```

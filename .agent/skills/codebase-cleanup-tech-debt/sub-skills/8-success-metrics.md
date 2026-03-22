@@ -3,7 +3,6 @@
 Track progress with clear KPIs:
 
 **Monthly Metrics**
-
 - Debt score reduction: Target -5%
 - New bug rate: Target -20%
 - Deployment frequency: Target +50%
@@ -11,7 +10,6 @@ Track progress with clear KPIs:
 - Test coverage: Target +10%
 
 **Quarterly Reviews**
-
 - Architecture health score
 - Developer satisfaction survey
 - Performance benchmarks

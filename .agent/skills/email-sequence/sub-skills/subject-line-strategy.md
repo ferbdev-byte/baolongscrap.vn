@@ -7,7 +7,6 @@
 - Test emoji (they're polarizing)
 
 **Patterns that work:**
-
 - Question: "Still struggling with X?"
 - How-to: "How to [achieve outcome] in [timeframe]"
 - Number: "3 ways to [benefit]"

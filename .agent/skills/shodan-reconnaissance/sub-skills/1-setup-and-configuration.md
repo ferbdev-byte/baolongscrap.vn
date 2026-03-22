@@ -1,7 +1,6 @@
 # 1. Setup and Configuration
 
 #### Install Shodan CLI
-
 ```bash
 # Using pip
 pip install shodan
@@ -14,7 +13,6 @@ sudo pacman -S python-shodan
 ```
 
 #### Initialize API Key
-
 ```bash
 # Set your API key
 shodan init YOUR_API_KEY
@@ -26,7 +24,6 @@ shodan info
 ```
 
 #### Check Account Status
-
 ```bash
 # View credits and plan info
 shodan info

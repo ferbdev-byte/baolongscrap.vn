@@ -1,7 +1,6 @@
 # Equity Pool Sizing
 
 **Option Pool by Round:**
-
 - Pre-Seed: 10-15% reserved
 - Seed: 10-15% top-up
 - Series A: 10-15% top-up
@@ -11,7 +10,6 @@
 Investors often require option pool creation before investment, diluting founders.
 
 **Example:**
-
 ```
 Pre-money: $10M
 Investors want 15% option pool post-money

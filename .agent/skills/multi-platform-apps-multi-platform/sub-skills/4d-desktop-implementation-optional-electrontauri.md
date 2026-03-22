@@ -9,7 +9,7 @@
   - Code signing and notarization setup
   - Keyboard shortcuts and menu bar
   - Multi-window support if applicable
-    Reuse web components: [web implementation]"
+  Reuse web components: [web implementation]"
 - Context from previous: Web implementation, desktop-specific requirements
 - Expected output: Desktop application with platform packages
 

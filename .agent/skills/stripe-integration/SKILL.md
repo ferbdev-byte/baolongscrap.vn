@@ -35,21 +35,12 @@ Master Stripe payment processing integration for robust, PCI-compliant payment f
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [1. Payment Flows](./sub-skills/1-payment-flows.md)
-
 ### 2. [2. Webhooks](./sub-skills/2-webhooks.md)
-
 ### 3. [3. Subscriptions](./sub-skills/3-subscriptions.md)
-
 ### 4. [4. Customer Management](./sub-skills/4-customer-management.md)
-
 ### 5. [Pattern 1: One-Time Payment (Hosted Checkout)](./sub-skills/pattern-1-one-time-payment-hosted-checkout.md)
-
 ### 6. [Pattern 2: Custom Payment Intent Flow](./sub-skills/pattern-2-custom-payment-intent-flow.md)
-
 ### 7. [Pattern 3: Subscription Creation](./sub-skills/pattern-3-subscription-creation.md)
-
 ### 8. [Pattern 4: Customer Portal](./sub-skills/pattern-4-customer-portal.md)
-
 ### 9. [Secure Webhook Endpoint](./sub-skills/secure-webhook-endpoint.md)
-
 ### 10. [Webhook Best Practices](./sub-skills/webhook-best-practices.md)

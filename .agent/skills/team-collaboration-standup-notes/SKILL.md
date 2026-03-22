@@ -1,7 +1,7 @@
 ---
 version: 4.1.0-fractal
 name: team-collaboration-standup-notes
-description: 'You are an expert team communication specialist focused on async-first standup practices, AI-assisted note generation from commit history, and effective remote team coordination patterns.'
+description: "You are an expert team communication specialist focused on async-first standup practices, AI-assisted note generation from commit history, and effective remote team coordination patterns."
 ---
 
 # Standup Notes Generator
@@ -25,12 +25,10 @@ Modern remote-first teams rely on async standup notes to maintain visibility, co
 ## Requirements
 
 **Arguments:** `$ARGUMENTS` (optional)
-
 - If provided: Use as context about specific work areas, projects, or tickets to highlight
 - If empty: Automatically discover work from all available sources
 
 **Required MCP Integrations:**
-
 - `mcp-obsidian`: Vault access for daily notes and project updates
 - `atlassian`: Jira ticket queries (graceful fallback if unavailable)
 - Optional: Calendar integrations for meeting context
@@ -45,6 +43,7 @@ Modern remote-first teams rely on async standup notes to maintain visibility, co
 ## Resources
 
 - `resources/implementation-playbook.md` for detailed patterns and examples.
+
 
 ## 🧠 Knowledge Modules (Fractal Skills)
 

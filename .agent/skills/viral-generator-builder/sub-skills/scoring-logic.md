@@ -8,5 +8,6 @@ answers.forEach(answer => {
   scores[answer.type] += answer.weight;
 });
 
-const result = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+const result = Object.entries(scores)
+  .sort((a, b) => b[1] - a[1])[0][0];
 ```

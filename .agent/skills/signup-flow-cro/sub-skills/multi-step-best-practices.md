@@ -8,7 +8,6 @@
 - Save progress (don't lose data on refresh)
 
 **Progressive commitment pattern:**
-
 1. Email only (lowest barrier)
 2. Password + name
 3. Customization questions (optional)

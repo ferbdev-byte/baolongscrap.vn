@@ -34,19 +34,11 @@ Guide to selecting and optimizing embedding models for vector search application
 ## 🧠 Knowledge Modules (Fractal Skills)
 
 ### 1. [1. Embedding Model Comparison](./sub-skills/1-embedding-model-comparison.md)
-
 ### 2. [2. Embedding Pipeline](./sub-skills/2-embedding-pipeline.md)
-
 ### 3. [Template 1: OpenAI Embeddings](./sub-skills/template-1-openai-embeddings.md)
-
 ### 4. [Template 2: Local Embeddings with Sentence Transformers](./sub-skills/template-2-local-embeddings-with-sentence-transformers.md)
-
 ### 5. [Template 3: Chunking Strategies](./sub-skills/template-3-chunking-strategies.md)
-
 ### 6. [Template 4: Domain-Specific Embedding Pipeline](./sub-skills/template-4-domain-specific-embedding-pipeline.md)
-
 ### 7. [Template 5: Embedding Quality Evaluation](./sub-skills/template-5-embedding-quality-evaluation.md)
-
 ### 8. [Do's](./sub-skills/dos.md)
-
 ### 9. [Don'ts](./sub-skills/donts.md)

@@ -1,7 +1,6 @@
 # Referral Program Launch
 
 **Email 1: Announcement**
-
 ```
 Subject: You can now earn [reward] for sharing [Product]
 

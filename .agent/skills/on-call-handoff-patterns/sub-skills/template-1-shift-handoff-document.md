@@ -10,4 +10,3 @@
 ---
 
 ## 🔴 Active Incidents
-```

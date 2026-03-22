@@ -1,7 +1,6 @@
 # Web Scanner Missing Vulnerabilities
 
 **Solutions:**
-
 1. Authenticate to access protected areas
 2. Increase crawl depth
 3. Add custom injection points

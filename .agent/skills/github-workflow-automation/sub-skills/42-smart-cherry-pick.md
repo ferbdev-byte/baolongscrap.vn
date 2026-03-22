@@ -7,7 +7,9 @@ async function smartCherryPick(commitHash: string, targetBranch: string) {
   const commitInfo = await exec(`git show ${commitHash} --stat`);
 
   // Check for potential conflicts
-  const targetDiff = await exec(`git diff ${targetBranch}...HEAD -- ${affectedFiles}`);
+  const targetDiff = await exec(
+    `git diff ${targetBranch}...HEAD -- ${affectedFiles}`
+  );
 
   // AI analysis
   const analysis = await ai.analyze(`
@@ -23,7 +25,9 @@ async function smartCherryPick(commitHash: string, targetBranch: string) {
 
   if (analysis.willConflict) {
     // Create branch for manual resolution
-    await exec(`git checkout -b cherry-pick-${commitHash.slice(0, 7)} ${targetBranch}`);
+    await exec(
+      `git checkout -b cherry-pick-${commitHash.slice(0, 7)} ${targetBranch}`
+    );
     const result = await exec(`git cherry-pick ${commitHash}`, {
       allowFail: true,
     });

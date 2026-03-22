@@ -5,14 +5,12 @@
 **URL pattern**: `/alternatives/[competitor]` or `/[competitor]-alternative`
 
 **Target keywords**:
-
 - "[Competitor] alternative"
 - "alternative to [Competitor]"
 - "switch from [Competitor]"
 - "[Competitor] replacement"
 
 **Page structure**:
-
 1. Why people look for alternatives (validate their pain)
 2. Summary: You as the alternative (quick positioning)
 3. Detailed comparison (features, service, pricing)

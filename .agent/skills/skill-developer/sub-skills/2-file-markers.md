@@ -5,7 +5,6 @@
 **Marker:** `// @skip-validation`
 
 **Usage:**
-
 ```typescript
 // @skip-validation
 import { PrismaService } from './prisma';

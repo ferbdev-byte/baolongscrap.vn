@@ -66,7 +66,6 @@ my_crate/
 ---
 
 **Anti-Patterns to Avoid**:
-
 - Excessive use of `Box<dyn Trait>` (prefer generics with static dispatch).
 - Ignoring `Result` (always handle or propagate).
 - Global mutable state (use dependency injection or actor pattern).

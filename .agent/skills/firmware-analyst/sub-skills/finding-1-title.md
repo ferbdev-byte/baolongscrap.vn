@@ -7,10 +7,7 @@
 - Remediation:
 
 ## Recommendations
-
 1. ...
-
 ```
 
 ## Ethical Guidelines
-```

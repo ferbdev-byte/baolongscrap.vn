@@ -3,7 +3,6 @@
 Use stronger LLMs to evaluate weaker model outputs.
 
 **Approaches:**
-
 - **Pointwise**: Score individual responses
 - **Pairwise**: Compare two responses
 - **Reference-based**: Compare to gold standard

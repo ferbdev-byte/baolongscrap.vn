@@ -11,7 +11,6 @@
    - Aim for 1,500-2,500 words for comprehensive coverage
 
 3. **Optimization Check**
-
    ```bash
    python scripts/seo_optimizer.py blog_post.md "primary keyword" "secondary,keywords,list"
    ```

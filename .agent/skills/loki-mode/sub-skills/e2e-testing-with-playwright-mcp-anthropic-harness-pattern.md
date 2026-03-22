@@ -13,7 +13,6 @@ mcp_servers = {
 ```
 
 **E2E Verification Flow:**
-
 1. Feature implemented and unit tests pass
 2. Start dev server via init script
 3. Use Playwright MCP to automate browser
