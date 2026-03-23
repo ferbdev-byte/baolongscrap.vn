@@ -3,6 +3,7 @@ import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import TypingEffect from '../Shared/TypingEffect';
+import { Rocket, Zap, ShieldCheck, TrendingUp, BookOpen, Recycle, Leaf, Globe2, Sparkles } from 'lucide-react';
 
 const ModernHeroSection = () => {
   return (
@@ -75,17 +76,17 @@ const ModernHeroSection = () => {
               className="grid grid-cols-2 gap-2.5 sm:gap-4"
             >
               {[
-                { icon: '💰', text: 'Giá cao nhất' },
-                { icon: '🚛', text: 'Thu gom miễn phí' },
-                { icon: '⚡', text: 'Thanh toán nhanh' },
-                { icon: '🛡️', text: 'Bảo mật 100%' },
+                { icon: <TrendingUp className="w-6 h-6 sm:w-8 sm:h-8 text-yellow-400" strokeWidth={1.5} />, text: 'Giá cao nhất' },
+                { icon: <Rocket className="w-6 h-6 sm:w-8 sm:h-8 text-blue-400" strokeWidth={1.5} />, text: 'Thu gom miễn phí' },
+                { icon: <Zap className="w-6 h-6 sm:w-8 sm:h-8 text-amber-400" strokeWidth={1.5} />, text: 'Thanh toán nhanh' },
+                { icon: <ShieldCheck className="w-6 h-6 sm:w-8 sm:h-8 text-emerald-400" strokeWidth={1.5} />, text: 'Bảo mật 100%' },
               ].map((feature, index) => (
                 <motion.div
                   key={index}
                   whileHover={{ scale: 1.05, backgroundColor: 'rgba(6, 182, 212, 0.15)' }}
                   className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-1.5 sm:gap-3 px-2 py-3 sm:p-4 bg-slate-800/40 backdrop-blur-sm rounded-xl border border-white/5 transition-all duration-300 text-center sm:text-left hover:border-cyan-500/30 group shadow-lg shadow-black/20"
                 >
-                  <span className="text-2xl sm:text-3xl group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300 drop-shadow-md">{feature.icon}</span>
+                  <span className="flex items-center justify-center group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300 drop-shadow-md">{feature.icon}</span>
                   <span className="text-[11px] sm:text-sm font-medium text-slate-300 tracking-wide group-hover:text-white transition-colors">{feature.text}</span>
                 </motion.div>
               ))}
@@ -125,7 +126,9 @@ const ModernHeroSection = () => {
                     whileTap={{ scale: 0.98 }}
                     className="w-full h-full px-2 sm:px-6 py-3.5 sm:py-4 bg-slate-800/80 backdrop-blur-sm border border-cyan-500/30 text-slate-200 font-bold rounded-xl hover:bg-slate-700/80 hover:text-white hover:border-cyan-400/50 transition-all duration-300 flex items-center justify-center gap-1.5 sm:gap-2 group"
                   >
-                    <span className="text-base sm:text-xl grayscale group-hover:grayscale-0 transition-all duration-300 hidden xs:inline-block">📋</span>
+                    <span className="text-emerald-400 group-hover:text-emerald-300 transition-colors hidden xs:inline-block">
+                      <BookOpen className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={1.5} />
+                    </span>
                     <span className="text-sm sm:text-base whitespace-nowrap">Tìm Hiểu Thêm</span>
                   </motion.button>
                 </Link>
@@ -413,10 +416,10 @@ const ModernHeroSection = () => {
               {/* Floating Icons Around Globe - Evenly Distributed */}
               <div className="absolute inset-0 scale-[0.65] sm:scale-90 lg:scale-100 transform origin-center pointer-events-auto z-20">
               {[
-                { icon: '♻️', angle: 0, label: 'Recycle' },
-                { icon: '🌱', angle: 90, label: 'Green' },
-                { icon: '🌍', angle: 180, label: 'Earth' },
-                { icon: '✨', angle: 270, label: 'Clean' },
+                { icon: <Recycle className="w-8 h-8 text-emerald-400" strokeWidth={1.5} />, angle: 0, label: 'Recycle' },
+                { icon: <Leaf className="w-8 h-8 text-green-400" strokeWidth={1.5} />, angle: 90, label: 'Green' },
+                { icon: <Globe2 className="w-8 h-8 text-blue-400" strokeWidth={1.5} />, angle: 180, label: 'Earth' },
+                { icon: <Sparkles className="w-8 h-8 text-amber-400" strokeWidth={1.5} />, angle: 270, label: 'Clean' },
               ].map((item, index) => {
                 const radius = 170;
                 const x = Math.cos((item.angle * Math.PI) / 180) * radius;
@@ -453,7 +456,7 @@ const ModernHeroSection = () => {
                           '0 8px 32px rgba(6, 182, 212, 0.4), inset 0 2px 8px rgba(255, 255, 255, 0.1)',
                       }}
                     >
-                      <span className="text-3xl">{item.icon}</span>
+                      <span className="flex items-center justify-center drop-shadow-md">{item.icon}</span>
                     </motion.div>
                   </div>
                 );
