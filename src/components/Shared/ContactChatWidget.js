@@ -41,173 +41,249 @@ const ContactChatWidget = () => {
   };
 
   return (
-    <div className="fixed bottom-4 left-4 z-50 hidden md:block">
-      {/* Popup */}
-      {showPopup && (
-        <div className="absolute bottom-full left-0 mb-3 w-80 bg-slate-900/95 backdrop-blur-xl rounded-2xl shadow-2xl border border-slate-700/50 overflow-hidden animate-slideInUp">
-          {/* Header */}
-          <div className="relative bg-gradient-to-r from-slate-800 to-slate-900 px-5 py-4 border-b border-slate-700/50">
-            <button
-              onClick={() => setShowPopup(false)}
-              className="absolute top-3 right-3 w-6 h-6 flex items-center justify-center rounded-full bg-slate-700/50 hover:bg-slate-600/50 text-slate-300 hover:text-white transition-all duration-300"
-            >
-              <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div className="fixed bottom-6 left-6 z-50 hidden md:block font-sans text-slate-100">
+      {/* Premium Widget Container */}
+      <div
+        className={`
+          absolute bottom-[calc(100%+16px)] left-0 transition-all duration-300 origin-bottom-left
+          ${showPopup ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-4 pointer-events-none'}
+          w-[340px] bg-slate-900 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-700 overflow-hidden flex flex-col
+        `}
+      >
+        {/* Header */}
+        <div className="px-5 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-800/50">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/30 text-white">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
+                  d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"
                 />
               </svg>
-            </button>
-
-            <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center shadow-lg">
-                <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold text-white">Liên Hệ & Hỗ Trợ</h3>
-                <p className="text-slate-300 text-sm">Hỗ trợ 24/7 • Phản hồi nhanh</p>
-              </div>
+            </div>
+            <div>
+              <h3 className="font-semibold text-lg leading-tight text-white">Liên Hệ & Hỗ Trợ</h3>
+              <p className="text-xs text-slate-400 mt-0.5">Phản hồi nhanh chóng 24/7</p>
             </div>
           </div>
+          <button
+            onClick={() => setShowPopup(false)}
+            className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-slate-700 text-slate-400 hover:text-white transition-colors"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
 
-          {/* Tabs */}
-          <div className="flex border-b border-slate-700/50">
+        {/* Tabs - Segmented Control */}
+        <div className="p-4 border-b border-slate-800">
+          <div className="flex p-1 bg-slate-950/50 rounded-lg">
             <button
               onClick={() => setActiveTab('contact')}
-              className={`flex-1 px-4 py-3 text-sm font-medium transition-all duration-300 ${
-                activeTab === 'contact'
-                  ? 'text-blue-400 border-b-2 border-blue-500 bg-slate-800/50'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/30'
-              }`}
+              className={`flex-1 py-1.5 text-sm font-medium rounded-md transition-colors flex items-center justify-center gap-2 ${activeTab === 'contact' ? 'bg-slate-800 text-white shadow' : 'text-slate-400 hover:text-slate-200'}`}
             >
-              <div className="flex items-center justify-center space-x-2">
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
-                </svg>
-                <span>Liên Hệ</span>
-              </div>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                />
+              </svg>
+              Liên Hệ
             </button>
             <button
               onClick={() => setActiveTab('chat')}
-              className={`flex-1 px-4 py-3 text-sm font-medium transition-all duration-300 ${
-                activeTab === 'chat'
-                  ? 'text-green-400 border-b-2 border-green-500 bg-slate-800/50'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800/30'
-              }`}
+              className={`flex-1 py-1.5 text-sm font-medium rounded-md transition-colors flex items-center justify-center gap-2 ${activeTab === 'chat' ? 'bg-slate-800 text-white shadow' : 'text-slate-400 hover:text-slate-200'}`}
             >
-              <div className="flex items-center justify-center space-x-2">
-                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                  <path
-                    fillRule="evenodd"
-                    d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                <span>Chat AI</span>
-              </div>
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
+                />
+              </svg>
+              Chat AI
             </button>
           </div>
+        </div>
 
-          {/* Tab Content */}
+        {/* Tab Content */}
+        <div className="p-4 bg-slate-900">
           {activeTab === 'contact' ? (
-            <div className="p-4 space-y-3">
+            <div className="flex flex-col gap-3">
+              {/* Phone Item */}
               <a
                 href="tel:+84876789252"
                 onClick={handlePhoneClick}
-                className="group flex items-center space-x-3 p-3 bg-slate-800/50 hover:bg-slate-700/70 rounded-xl border border-slate-700/30 hover:border-blue-500/50 transition-all duration-300 cursor-pointer"
+                className="flex items-center gap-4 p-3 rounded-xl bg-slate-800/40 hover:bg-slate-800 border border-transparent hover:border-slate-700 transition-colors group"
               >
-                <div className="flex-shrink-0 w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
-                  <svg className="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                <div className="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-blue-400 group-hover:bg-blue-600 group-hover:border-blue-500 group-hover:text-white transition-all shrink-0">
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                   </svg>
                 </div>
                 <div>
-                  <p className="text-xs text-blue-400 font-medium uppercase">Hotline</p>
-                  <p className="text-base font-bold text-white">(+84) 876.789.252</p>
+                  <span className="block text-[11px] font-bold text-slate-400 tracking-wider mb-0.5 uppercase">
+                    Hotline 24/7
+                  </span>
+                  <span className="block text-white font-semibold text-lg tracking-wide group-hover:text-blue-400 transition-colors">
+                    (+84) 876.789.252
+                  </span>
                 </div>
               </a>
 
+              {/* Email Item */}
               <a
                 href="mailto:info@baolongscrap.vn"
                 onClick={handleEmailClick}
-                className="group flex items-center space-x-3 p-3 bg-slate-800/50 hover:bg-slate-700/70 rounded-xl border border-slate-700/30 hover:border-green-500/50 transition-all duration-300 cursor-pointer"
+                className="flex items-center gap-4 p-3 rounded-xl bg-slate-800/40 hover:bg-slate-800 border border-transparent hover:border-slate-700 transition-colors group"
               >
-                <div className="flex-shrink-0 w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
-                  <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                <div className="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-600 group-hover:border-emerald-500 group-hover:text-white transition-all shrink-0">
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                     <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
                   </svg>
                 </div>
-                <div>
-                  <p className="text-xs text-green-400 font-medium uppercase">Email</p>
-                  <p className="text-sm font-semibold text-white truncate">info@baolongscrap.vn</p>
+                <div className="min-w-0">
+                  <span className="block text-[11px] font-bold text-slate-400 tracking-wider mb-0.5 uppercase">
+                    Email Hỗ Trợ
+                  </span>
+                  <span className="block text-white font-medium text-sm truncate group-hover:text-emerald-400 transition-colors">
+                    info@baolongscrap.vn
+                  </span>
                 </div>
               </a>
 
-              <div className="p-3 bg-slate-800/50 rounded-xl border border-slate-700/30">
-                <p className="text-xs text-orange-400 font-medium uppercase mb-1">Địa chỉ</p>
-                <p className="text-xs text-slate-300">
-                  A17-36A đường số 02, khu Nam An Hòa, phường Rạch Giá, tỉnh An Giang.
-                </p>
+              {/* Address Item */}
+              <div className="flex items-start gap-4 p-3 rounded-xl bg-slate-800/40 border border-transparent">
+                <div className="w-10 h-10 rounded-full bg-slate-900 border border-slate-700 flex items-center justify-center text-orange-400 shrink-0">
+                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path
+                      fillRule="evenodd"
+                      d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                </div>
+                <div className="pt-0.5">
+                  <span className="block text-[11px] font-bold text-slate-400 tracking-wider mb-1 uppercase">
+                    Địa Chỉ Thu Mua
+                  </span>
+                  <span className="block text-sm text-slate-300 leading-snug">
+                    A17-36A đường số 02, khu Nam An Hòa, phường Rạch Giá, tỉnh An Giang.
+                  </span>
+                </div>
               </div>
 
-              <div className="flex space-x-2">
+              {/* Quick Actions */}
+              <div className="flex gap-3 mt-1 pt-3 border-t border-slate-800">
                 <a
                   href="tel:+84876789252"
-                  className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg text-center text-sm transition-all duration-300"
+                  onClick={handlePhoneClick}
+                  className="flex-[3] py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold rounded-lg text-center shadow shadow-blue-900/20 transition-all"
                 >
                   Gọi ngay
                 </a>
                 <a
                   href="mailto:info@baolongscrap.vn"
-                  className="flex-1 bg-green-600 hover:bg-green-700 text-white font-medium py-2.5 px-4 rounded-lg text-center text-sm transition-all duration-300"
+                  onClick={handleEmailClick}
+                  className="flex-[2] py-2.5 bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold rounded-lg text-center transition-all border border-slate-700"
                 >
-                  Email
+                  Gửi Email
                 </a>
               </div>
             </div>
           ) : (
-            <div className="p-6 h-80 bg-slate-800/30 flex flex-col items-center justify-center text-center space-y-4">
-              <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center animate-pulse">
-                <svg className="w-8 h-8 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+            <div className="flex flex-col items-center justify-center text-center py-6 px-4">
+              <div className="w-20 h-20 bg-slate-800 rounded-full flex items-center justify-center border border-slate-700 mb-5 relative shadow-inner">
+                <svg
+                  className="w-10 h-10 text-indigo-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
                   <path
-                    fillRule="evenodd"
-                    d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z"
-                    clipRule="evenodd"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"
                   />
                 </svg>
+                <span className="absolute 0 right-0 flex h-4 w-4">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-4 w-4 bg-indigo-500 border-2 border-slate-800"></span>
+                </span>
               </div>
-              <div>
-                <h4 className="text-lg font-bold text-white mb-2">💬 Chat với AI Assistant</h4>
-                <p className="text-sm text-slate-300 mb-4">
-                  Trợ lý AI thông minh sẵn sàng hỗ trợ bạn 24/7
-                </p>
-                <button
-                  onClick={openTawkChat}
-                  className="bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-medium py-3 px-6 rounded-lg text-sm transition-all duration-300 shadow-lg hover:scale-105"
-                >
-                  Mở Chat AI Ngay
-                </button>
-              </div>
-              <p className="text-xs text-slate-400">Powered by Tawk.to AI ✨</p>
+
+              <h4 className="text-lg font-bold text-white mb-2">Trợ lý Tawk.to AI</h4>
+              <p className="text-[13px] text-slate-400 mb-6 leading-relaxed">
+                Bạn có câu hỏi? Trợ lý AI của chúng tôi sẵn sàng giải đáp và hỗ trợ bạn ngay lập
+                tức.
+              </p>
+
+              <button
+                onClick={openTawkChat}
+                className="w-full py-3 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-semibold rounded-xl transition-colors shadow shadow-indigo-900/20 flex items-center justify-center gap-2"
+              >
+                Bắt Đầu Trò Chuyện
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M14 5l7 7m0 0l-7 7m7-7H3"
+                  />
+                </svg>
+              </button>
             </div>
           )}
         </div>
-      )}
+      </div>
 
-      {/* Floating Button */}
+      {/* Floating Action Button */}
       <button
         onClick={() => setShowPopup(!showPopup)}
-        className="w-14 h-14 bg-gradient-to-r from-blue-500 via-purple-600 to-pink-500 hover:from-blue-600 hover:via-purple-700 hover:to-pink-600 text-white rounded-full shadow-lg hover:shadow-xl transform transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-4 focus:ring-blue-500/30"
+        className="group relative flex items-center justify-center w-[56px] h-[56px] rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-900/30 transition-all duration-300 hover:scale-105 active:scale-95 z-50 focus:outline-none"
       >
-        <svg className="w-7 h-7 mx-auto" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
-        </svg>
-        <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-400 rounded-full border-2 border-white shadow-sm animate-pulse"></div>
+        <div className="relative flex items-center justify-center w-full h-full">
+          {showPopup ? (
+            <svg
+              className="w-6 h-6 animate-[spin_0.3s_ease-out]"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          ) : (
+            <svg className="w-[24px] h-[24px]" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+            </svg>
+          )}
+        </div>
+
+        {/* Pulse indicator when closed */}
+        {!showPopup && (
+          <span className="absolute top-0 right-0 flex h-3.5 w-3.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-green-500 border-2 border-white"></span>
+          </span>
+        )}
       </button>
     </div>
   );
