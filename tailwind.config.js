@@ -103,8 +103,12 @@ module.exports = {
         'spin-slow': 'spin 20s linear infinite',
         'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
         'smooth-type': 'smooth-type 0.15s cubic-bezier(0.4, 0, 0.2, 1) forwards',
+        shimmer: 'shimmer 1.5s infinite',
       },
       keyframes: {
+        shimmer: {
+          '100%': { transform: 'translateX(100%)' },
+        },
         roll: {
           '0%': { transform: 'translateX(100%)' },
           '100%': { transform: 'translateX(-100%)' },
@@ -356,6 +360,7 @@ module.exports = {
       addUtilities(newUtilities);
       addComponents(newComponents);
     },
+    require('@tailwindcss/typography'),
   ],
   // Optimize build size
   future: { removeDeprecatedGapUtilities: true },
