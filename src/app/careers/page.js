@@ -151,6 +151,8 @@ export default function CareersPage() {
     cv: null,
   });
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Hydration friendly ID fallback
   const uniqueId = useId();
@@ -181,14 +183,46 @@ export default function CareersPage() {
     setFormData(prev => ({ ...prev, cv: e.target.files[0] }));
   };
 
-  const handleSubmit = e => {
+  const handleSubmit = async e => {
     e.preventDefault();
-    setSubmitSuccess(true);
-    setTimeout(() => {
-      setSubmitSuccess(false);
-      setShowForm(false);
-      setFormData({ name: '', email: '', phone: '', position: '', cv: null });
-    }, 4000);
+    setIsSubmitting(true);
+    setSubmitError('');
+
+    try {
+      // Use FormData to support CV file attachment
+      const fd = new FormData();
+      fd.append('name', formData.name);
+      fd.append('email', formData.email);
+      fd.append('phone', formData.phone);
+      fd.append('position', formData.position);
+      if (formData.cv) {
+        fd.append('cv', formData.cv); // Attach the actual CV file
+      }
+
+      const res = await fetch('/api/careers', {
+        method: 'POST',
+        // DO NOT set Content-Type header - browser sets it automatically with boundary for FormData
+        body: fd,
+      });
+
+      const result = await res.json();
+
+      if (!res.ok) {
+        setSubmitError(result.error || 'Có lỗi xảy ra. Vui lòng thử lại.');
+        return;
+      }
+
+      setSubmitSuccess(true);
+      setTimeout(() => {
+        setSubmitSuccess(false);
+        setShowForm(false);
+        setFormData({ name: '', email: '', phone: '', position: '', cv: null });
+      }, 5000);
+    } catch (err) {
+      setSubmitError('Không thể kết nối máy chủ. Vui lòng thử lại hoặc gọi: 087.6789.252');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const scrollToForm = jobTitle => {
@@ -709,17 +743,50 @@ export default function CareersPage() {
                       </div>
                     </div>
 
+                    {/* Error message */}
+                    {submitError && (
+                      <div className="flex items-start gap-3 bg-red-500/10 border border-red-500/20 rounded-xl px-5 py-4 text-red-400 text-sm">
+                        <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                        <span>{submitError}</span>
+                      </div>
+                    )}
+
                     <div className="pt-6 border-t border-slate-800 flex flex-col md:flex-row gap-4 relative z-10">
                       <button
                         type="submit"
-                        className="flex-1 flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold rounded-xl transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_30px_rgba(6,182,212,0.5)]"
+                        disabled={isSubmitting}
+                        className="flex-1 flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold rounded-xl transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] disabled:opacity-60 disabled:cursor-not-allowed"
                       >
-                        Nộp Hồ Sơ Ngay <Send className="w-5 h-5 ml-2" />
+                        {isSubmitting ? (
+                          <>
+                            <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                              <circle
+                                className="opacity-25"
+                                cx="12"
+                                cy="12"
+                                r="10"
+                                stroke="currentColor"
+                                strokeWidth="4"
+                              />
+                              <path
+                                className="opacity-75"
+                                fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                              />
+                            </svg>
+                            Đang gửi...
+                          </>
+                        ) : (
+                          <>
+                            Nộp Hồ Sơ Ngay <Send className="w-5 h-5 ml-2" />
+                          </>
+                        )}
                       </button>
                       <button
                         type="button"
                         onClick={() => setShowForm(false)}
-                        className="px-8 py-4 border border-slate-700 bg-slate-800/50 hover:bg-slate-700/80 text-white font-semibold rounded-xl transition-all"
+                        disabled={isSubmitting}
+                        className="px-8 py-4 border border-slate-700 bg-slate-800/50 hover:bg-slate-700/80 text-white font-semibold rounded-xl transition-all disabled:opacity-50"
                       >
                         Đóng
                       </button>

@@ -158,12 +158,21 @@ export async function POST(request) {
     let emailError;
 
     try {
+      // Generate unique timestamp to prevent Gmail threading
+      const timestamp = new Date().toLocaleString('vi-VN', {
+        timeZone: 'Asia/Ho_Chi_Minh',
+        day: '2-digit',
+        month: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+
       const emailData = await resend.emails.send({
         from: process.env.EMAIL_FROM || 'onboarding@resend.dev',
         to: [process.env.EMAIL_TO || 'baolongscrap@gmail.com'],
-        subject: `🔔 Liên hệ từ ${name} - ${service || 'Tư vấn chung'}`,
+        subject: `🔔 [${timestamp}] Liên hệ từ ${name} - ${service || 'Tư vấn chung'}`,
         html: getEmailTemplate({ name, email, phone, service, message }),
-        reply_to: email, // Cho phép reply trực tiếp
+        reply_to: email,
       });
 
       emailResult = emailData.data;
