@@ -26,7 +26,7 @@ const BlogCard = ({ blog, index }) => {
       <div className="flex items-center justify-between mt-auto">
         <div className="flex items-center text-xs text-slate-500 dark:text-slate-400 transition-colors duration-200 group-hover:text-slate-600 dark:group-hover:text-slate-300">
           <span className="mr-2 group-hover:scale-110 transition-transform duration-200">📅</span>
-          <span className="font-medium">
+          <span className="font-medium" suppressHydrationWarning>
             {new Date(blog.publishedAt).toLocaleDateString('vi-VN')}
           </span>
         </div>

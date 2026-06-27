@@ -1,19 +1,19 @@
 'use client';
 import { useState, useEffect, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  MapPin, 
-  Mail, 
-  Phone, 
-  Clock, 
-  ShieldCheck, 
-  Send, 
-  CheckCircle2, 
+import {
+  MapPin,
+  Mail,
+  Phone,
+  Clock,
+  ShieldCheck,
+  Send,
+  CheckCircle2,
   AlertCircle,
   Building2,
   Lock,
   Leaf,
-  ChevronDown
+  ChevronDown,
 } from 'lucide-react';
 
 export default function ModernContactSection() {
@@ -48,11 +48,11 @@ export default function ModernContactSection() {
   const messageId = `${uniqueId}-message`;
 
   const services = [
-    'Tiêu hủy tài liệu định kỳ',
-    'Thu mua phế phẩm nông nghiệp',
-    'Xử lý chất thải nguy hại',
-    'Thu hồi pin cũ',
-    'Tiêu hủy thuốc hết hạn',
+    'Thu mua sắt thép phế liệu',
+    'Thu mua đồng, nhôm phế liệu',
+    'Thu mua giấy, nhựa tái chế',
+    'Tiêu hủy tài liệu bảo mật',
+    'Xử lý rác thải công nghiệp',
     'Dịch vụ khác',
   ];
 
@@ -63,9 +63,9 @@ export default function ModernContactSection() {
       content: 'A17-36A đường số 02, KDC Nam An Hòa',
       subContent: 'Phường An Hòa, TP. Rạch Giá, Tỉnh Kiên Giang',
       color: 'blue',
-      gradient: 'from-blue-500/20 to-indigo-500/20',
-      iconColor: 'text-blue-400',
-      delay: 0.1
+      gradient: 'from-blue-500/10 to-indigo-500/10',
+      iconColor: 'text-blue-600',
+      delay: 0.1,
     },
     {
       icon: <Mail className="w-6 h-6" />,
@@ -73,9 +73,9 @@ export default function ModernContactSection() {
       content: 'info@baolongscrap.vn',
       subContent: 'Phản hồi trong vòng 24h',
       color: 'cyan',
-      gradient: 'from-cyan-500/20 to-blue-500/20',
-      iconColor: 'text-cyan-400',
-      delay: 0.2
+      gradient: 'from-cyan-500/10 to-blue-500/10',
+      iconColor: 'text-cyan-600',
+      delay: 0.2,
     },
     {
       icon: <Phone className="w-6 h-6" />,
@@ -83,19 +83,19 @@ export default function ModernContactSection() {
       content: '(+84) 876 789 252',
       subContent: 'Hỗ trợ khách hàng liên tục',
       color: 'emerald',
-      gradient: 'from-emerald-500/20 to-teal-500/20',
-      iconColor: 'text-emerald-400',
-      delay: 0.3
+      gradient: 'from-emerald-500/10 to-teal-500/10',
+      iconColor: 'text-eco-600',
+      delay: 0.3,
     },
     {
       icon: <Clock className="w-6 h-6" />,
       title: 'Giờ làm việc',
       content: 'Thứ 2 - Thứ 6',
       subContent: '8:00 Sáng - 5:00 Chiều',
-      color: 'purple',
-      gradient: 'from-purple-500/20 to-pink-500/20',
-      iconColor: 'text-purple-400',
-      delay: 0.4
+      color: 'orange',
+      gradient: 'from-orange-500/10 to-amber-500/10',
+      iconColor: 'text-orange-500',
+      delay: 0.4,
     },
   ];
 
@@ -114,7 +114,8 @@ export default function ModernContactSection() {
       case 'phone':
         const phoneRegex = /^[0-9]{10,11}$/;
         if (!value.trim()) errors.phone = 'Vui lòng nhập số điện thoại';
-        else if (!phoneRegex.test(value.replace(/\s/g, ''))) errors.phone = 'Số điện thoại không hợp lệ (10-11 chữ số)';
+        else if (!phoneRegex.test(value.replace(/\s/g, '')))
+          errors.phone = 'Số điện thoại không hợp lệ (10-11 chữ số)';
         break;
       case 'service':
         if (!value) errors.service = 'Vui lòng chọn dịch vụ';
@@ -169,7 +170,11 @@ export default function ModernContactSection() {
     setTouchedFields(allTouched);
 
     if (!isFormValid()) {
-      setStatus({ loading: false, success: false, error: 'Vui lòng kiểm tra và sửa các lỗi trong form' });
+      setStatus({
+        loading: false,
+        success: false,
+        error: 'Vui lòng kiểm tra và sửa các lỗi trong form',
+      });
       return;
     }
 
@@ -192,70 +197,79 @@ export default function ModernContactSection() {
         throw new Error('Có lỗi xảy ra khi gửi form');
       }
     } catch (error) {
-      setStatus({ loading: false, success: false, error: error.message || 'Có lỗi xảy ra. Vui lòng thử lại sau.' });
+      setStatus({
+        loading: false,
+        success: false,
+        error: error.message || 'Có lỗi xảy ra. Vui lòng thử lại sau.',
+      });
       setTimeout(() => setStatus(prev => ({ ...prev, error: null })), 5000);
     }
   };
 
   return (
-    <section className="relative min-h-screen bg-[#020617] text-slate-200 overflow-hidden pt-32 pb-24 font-sans">
+    <section
+      id="contact-section"
+      className="relative bg-slate-50 text-slate-800 overflow-hidden pt-20 pb-24 font-sans border-t border-slate-200"
+    >
       {/* Background Ambience */}
-      <div className="absolute inset-0 z-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[120px] mix-blend-screen translate-x-1/3 -translate-y-1/3" />
-        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-emerald-600/10 rounded-full blur-[120px] mix-blend-screen -translate-x-1/3 translate-y-1/3" />
-        <div className="absolute top-1/2 left-1/2 w-[800px] h-[800px] bg-cyan-600/5 rounded-full blur-[150px] mix-blend-screen -translate-x-1/2 -translate-y-1/2" />
-        
-        {/* Subtle Grid */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:3rem_3rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-20" />
+      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-green-100 rounded-full blur-[100px] opacity-60 translate-x-1/3 -translate-y-1/3" />
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-emerald-100 rounded-full blur-[100px] opacity-60 -translate-x-1/3 translate-y-1/3" />
       </div>
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Header Section */}
-        <div className="text-center mb-16 lg:mb-24">
+        <div className="text-center mb-16 lg:mb-20">
           <motion.div
             initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700 backdrop-blur-sm text-slate-300 font-medium text-sm mb-6 shadow-xl"
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-50 border border-green-200 text-eco-700 font-bold text-sm mb-6 uppercase tracking-wide"
           >
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-eco-500 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-eco-600"></span>
             </span>
-            Hỗ Trợ Nhanh Chóng 24/7
+            Tư vấn & Báo giá
           </motion.div>
-          <motion.h1
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400 tracking-tight mb-6"
+            className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight mb-6"
           >
-            Sẵn Sàng Hỗ Trợ Bạn
-          </motion.h1>
+            Sẵn Sàng Hỗ Trợ Doanh Nghiệp
+          </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto font-light leading-relaxed"
+            className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto font-medium leading-relaxed"
           >
-            Đội ngũ chuyên gia của Bảo Long Scrap luôn sẵn sàng lắng nghe và cung cấp giải pháp tối ưu nhất cho doanh nghiệp của bạn.
+            Đội ngũ chuyên gia của Bảo Long Scrap luôn sẵn sàng lắng nghe và cung cấp giải pháp thu
+            gom, tiêu hủy tối ưu nhất cho bạn.
           </motion.p>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-start">
           {/* Left Column: Contact Cards */}
           <div className="lg:col-span-5 space-y-6">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="mb-10"
+              className="mb-8"
             >
-              <h2 className="text-2xl font-bold text-white mb-4 flex items-center gap-3">
-                <Leaf className="w-6 h-6 text-emerald-400" />
+              <h3 className="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                <Leaf className="w-6 h-6 text-eco-600" />
                 Kết nối với chúng tôi
-              </h2>
-              <p className="text-slate-400 leading-relaxed">
-                Cho dù bạn cần tiêu hủy tài liệu bảo mật, thu gom phế liệu hay có bất kỳ thắc mắc nào về dịch vụ của chúng tôi, đừng ngần ngại liên hệ nhé.
+              </h3>
+              <p className="text-slate-600 leading-relaxed font-medium">
+                Cho dù bạn cần tiêu hủy tài liệu bảo mật, thu gom phế liệu hay có bất kỳ thắc mắc
+                nào về quy trình, đừng ngần ngại liên hệ nhé.
               </p>
             </motion.div>
 
@@ -268,18 +282,22 @@ export default function ModernContactSection() {
                   viewport={{ once: true }}
                   transition={{ delay: info.delay }}
                   whileHover={{ scale: 1.02 }}
-                  className="group relative p-6 rounded-2xl bg-slate-900/50 hover:bg-slate-800/80 border border-slate-800 hover:border-slate-700 transition-all duration-300 overflow-hidden"
+                  className="group relative p-6 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-eco-200 transition-all duration-300 overflow-hidden shadow-sm hover:shadow-md"
                 >
-                  <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${info.gradient} rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
-                  
+                  <div
+                    className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${info.gradient} rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+                  />
+
                   <div className="relative z-10 flex items-start gap-5">
-                    <div className={`flex-shrink-0 w-12 h-12 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center ${info.iconColor} group-hover:scale-110 transition-transform duration-300 shadow-inner`}>
+                    <div
+                      className={`flex-shrink-0 w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center ${info.iconColor} group-hover:scale-110 group-hover:bg-white transition-all duration-300 shadow-sm`}
+                    >
                       {info.icon}
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold text-white mb-1">{info.title}</h3>
-                      <p className="text-slate-300 font-medium mb-1">{info.content}</p>
-                      <p className="text-sm text-slate-500">{info.subContent}</p>
+                      <h4 className="text-lg font-bold text-slate-900 mb-1">{info.title}</h4>
+                      <p className="text-slate-700 font-semibold mb-1">{info.content}</p>
+                      <p className="text-sm text-slate-500 font-medium">{info.subContent}</p>
                     </div>
                   </div>
                 </motion.div>
@@ -292,15 +310,15 @@ export default function ModernContactSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.5 }}
-              className="mt-8 p-6 rounded-2xl bg-gradient-to-r from-blue-900/20 to-emerald-900/20 border border-blue-500/20 relative overflow-hidden"
+              className="mt-8 p-6 rounded-2xl bg-green-50 border border-green-200 relative overflow-hidden"
             >
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-emerald-500 opacity-50" />
               <div className="flex items-center gap-4 mb-3">
-                <ShieldCheck className="w-8 h-8 text-emerald-400" />
-                <h4 className="text-lg font-bold text-white">Cam kết từ Bảo Long</h4>
+                <ShieldCheck className="w-8 h-8 text-eco-600" />
+                <h4 className="text-lg font-bold text-eco-800">Cam kết từ Bảo Long</h4>
               </div>
-              <p className="text-slate-400 text-sm leading-relaxed">
-                Bảo mật tuyệt đối thông tin khách hàng. Hệ thống của chúng tôi đạt chuẩn ISO về quy trình tiêu hủy an toàn.
+              <p className="text-eco-700 text-sm leading-relaxed font-medium">
+                Bảo mật tuyệt đối thông tin khách hàng. Hệ thống của chúng tôi đạt chuẩn ISO 14001
+                về quy trình bảo vệ môi trường.
               </p>
             </motion.div>
           </div>
@@ -308,19 +326,20 @@ export default function ModernContactSection() {
           {/* Right Column: Form */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
             className="lg:col-span-7 relative"
           >
-            <div className="relative p-8 sm:p-10 rounded-[2rem] bg-slate-900/80 backdrop-blur-xl border border-slate-700/50 shadow-2xl">
-              {/* Form glowing effects */}
-              <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/20 rounded-full blur-3xl" />
-              <div className="absolute -bottom-10 -left-10 w-40 h-40 bg-cyan-500/20 rounded-full blur-3xl" />
-
+            <div className="relative p-8 sm:p-10 rounded-3xl bg-white border border-slate-200 shadow-xl">
               <div className="relative z-10">
                 <div className="mb-8">
-                  <h3 className="text-2xl sm:text-3xl font-bold text-white mb-3">Gửi Lời Nhắn</h3>
-                  <p className="text-slate-400">Điền thông tin chi tiết để chúng tôi phục vụ bạn tốt nhất.</p>
+                  <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
+                    Gửi Yêu Cầu Tư Vấn
+                  </h3>
+                  <p className="text-slate-600 font-medium">
+                    Điền thông tin chi tiết để chúng tôi phục vụ bạn tốt nhất.
+                  </p>
                 </div>
 
                 <AnimatePresence mode="wait">
@@ -329,12 +348,14 @@ export default function ModernContactSection() {
                       initial={{ opacity: 0, y: -10, height: 0 }}
                       animate={{ opacity: 1, y: 0, height: 'auto' }}
                       exit={{ opacity: 0, y: -10, height: 0 }}
-                      className="mb-8 p-5 bg-emerald-500/10 border border-emerald-500/30 rounded-2xl flex items-start gap-4 overflow-hidden"
+                      className="mb-8 p-5 bg-green-50 border border-green-200 rounded-2xl flex items-start gap-4 overflow-hidden"
                     >
-                      <CheckCircle2 className="w-6 h-6 text-emerald-400 flex-shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-6 h-6 text-eco-600 flex-shrink-0 mt-0.5" />
                       <div>
-                        <h4 className="text-emerald-400 font-semibold mb-1">Gửi thành công!</h4>
-                        <p className="text-emerald-200/80 text-sm">Cảm ơn bạn. Bộ phận CSKH sẽ liên hệ với bạn trong thời gian sớm nhất.</p>
+                        <h4 className="text-eco-800 font-bold mb-1">Gửi thành công!</h4>
+                        <p className="text-eco-700 text-sm font-medium">
+                          Cảm ơn bạn. Bộ phận CSKH sẽ liên hệ với bạn trong thời gian sớm nhất.
+                        </p>
                       </div>
                     </motion.div>
                   )}
@@ -344,12 +365,12 @@ export default function ModernContactSection() {
                       initial={{ opacity: 0, y: -10, height: 0 }}
                       animate={{ opacity: 1, y: 0, height: 'auto' }}
                       exit={{ opacity: 0, y: -10, height: 0 }}
-                      className="mb-8 p-5 bg-red-500/10 border border-red-500/30 rounded-2xl flex items-start gap-4 overflow-hidden"
+                      className="mb-8 p-5 bg-red-50 border border-red-200 rounded-2xl flex items-start gap-4 overflow-hidden"
                     >
-                      <AlertCircle className="w-6 h-6 text-red-400 flex-shrink-0 mt-0.5" />
+                      <AlertCircle className="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" />
                       <div>
-                        <h4 className="text-red-400 font-semibold mb-1">Đã có lỗi xảy ra</h4>
-                        <p className="text-red-200/80 text-sm">{status.error}</p>
+                        <h4 className="text-red-700 font-bold mb-1">Đã có lỗi xảy ra</h4>
+                        <p className="text-red-600 text-sm font-medium">{status.error}</p>
                       </div>
                     </motion.div>
                   )}
@@ -359,8 +380,11 @@ export default function ModernContactSection() {
                   <div className="grid sm:grid-cols-2 gap-6">
                     {/* Name Field */}
                     <div className="space-y-2">
-                      <label htmlFor={nameId} className="block text-sm font-medium text-slate-300 ml-1">
-                        Họ và tên <span className="text-red-400">*</span>
+                      <label
+                        htmlFor={nameId}
+                        className="block text-sm font-bold text-slate-700 ml-1"
+                      >
+                        Họ và tên <span className="text-red-500">*</span>
                       </label>
                       <div className="relative group">
                         <input
@@ -371,25 +395,29 @@ export default function ModernContactSection() {
                           onChange={handleChange}
                           onBlur={handleBlur}
                           onFocus={() => handleFocus('name')}
-                          className={`w-full px-5 py-4 bg-slate-950/50 border rounded-xl text-white placeholder-slate-600 outline-none transition-all duration-300
-                            ${fieldErrors.name && touchedFields.name
-                              ? 'border-red-500/50 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
-                              : focusedField === 'name'
-                                ? 'border-cyan-500 focus:ring-4 focus:ring-cyan-500/10'
-                                : 'border-slate-800 hover:border-slate-700'
+                          className={`w-full px-5 py-4 bg-slate-50 border rounded-xl text-slate-900 placeholder-slate-400 outline-none transition-all duration-300 font-medium
+                            ${
+                              fieldErrors.name && touchedFields.name
+                                ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
+                                : focusedField === 'name'
+                                  ? 'border-eco-500 focus:ring-4 focus:ring-eco-500/10'
+                                  : 'border-slate-200 hover:border-slate-300'
                             }`}
                           placeholder="Nguyễn Văn A"
                         />
                       </div>
                       {fieldErrors.name && touchedFields.name && (
-                        <p className="text-red-400 text-sm pl-1">{fieldErrors.name}</p>
+                        <p className="text-red-500 text-sm pl-1 font-medium">{fieldErrors.name}</p>
                       )}
                     </div>
 
                     {/* Phone Field */}
                     <div className="space-y-2">
-                      <label htmlFor={phoneId} className="block text-sm font-medium text-slate-300 ml-1">
-                        Số điện thoại <span className="text-red-400">*</span>
+                      <label
+                        htmlFor={phoneId}
+                        className="block text-sm font-bold text-slate-700 ml-1"
+                      >
+                        Số điện thoại <span className="text-red-500">*</span>
                       </label>
                       <div className="relative group">
                         <input
@@ -400,18 +428,19 @@ export default function ModernContactSection() {
                           onChange={handleChange}
                           onBlur={handleBlur}
                           onFocus={() => handleFocus('phone')}
-                          className={`w-full px-5 py-4 bg-slate-950/50 border rounded-xl text-white placeholder-slate-600 outline-none transition-all duration-300
-                            ${fieldErrors.phone && touchedFields.phone
-                              ? 'border-red-500/50 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
-                              : focusedField === 'phone'
-                                ? 'border-cyan-500 focus:ring-4 focus:ring-cyan-500/10'
-                                : 'border-slate-800 hover:border-slate-700'
+                          className={`w-full px-5 py-4 bg-slate-50 border rounded-xl text-slate-900 placeholder-slate-400 outline-none transition-all duration-300 font-medium
+                            ${
+                              fieldErrors.phone && touchedFields.phone
+                                ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
+                                : focusedField === 'phone'
+                                  ? 'border-eco-500 focus:ring-4 focus:ring-eco-500/10'
+                                  : 'border-slate-200 hover:border-slate-300'
                             }`}
                           placeholder="0909 123 456"
                         />
                       </div>
                       {fieldErrors.phone && touchedFields.phone && (
-                        <p className="text-red-400 text-sm pl-1">{fieldErrors.phone}</p>
+                        <p className="text-red-500 text-sm pl-1 font-medium">{fieldErrors.phone}</p>
                       )}
                     </div>
                   </div>
@@ -419,8 +448,11 @@ export default function ModernContactSection() {
                   <div className="grid sm:grid-cols-2 gap-6">
                     {/* Email Field */}
                     <div className="space-y-2">
-                      <label htmlFor={emailId} className="block text-sm font-medium text-slate-300 ml-1">
-                        Địa chỉ Email <span className="text-red-400">*</span>
+                      <label
+                        htmlFor={emailId}
+                        className="block text-sm font-bold text-slate-700 ml-1"
+                      >
+                        Địa chỉ Email <span className="text-red-500">*</span>
                       </label>
                       <div className="relative group">
                         <input
@@ -431,25 +463,29 @@ export default function ModernContactSection() {
                           onChange={handleChange}
                           onBlur={handleBlur}
                           onFocus={() => handleFocus('email')}
-                          className={`w-full px-5 py-4 bg-slate-950/50 border rounded-xl text-white placeholder-slate-600 outline-none transition-all duration-300
-                            ${fieldErrors.email && touchedFields.email
-                              ? 'border-red-500/50 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
-                              : focusedField === 'email'
-                                ? 'border-cyan-500 focus:ring-4 focus:ring-cyan-500/10'
-                                : 'border-slate-800 hover:border-slate-700'
+                          className={`w-full px-5 py-4 bg-slate-50 border rounded-xl text-slate-900 placeholder-slate-400 outline-none transition-all duration-300 font-medium
+                            ${
+                              fieldErrors.email && touchedFields.email
+                                ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
+                                : focusedField === 'email'
+                                  ? 'border-eco-500 focus:ring-4 focus:ring-eco-500/10'
+                                  : 'border-slate-200 hover:border-slate-300'
                             }`}
                           placeholder="example@email.com"
                         />
                       </div>
                       {fieldErrors.email && touchedFields.email && (
-                        <p className="text-red-400 text-sm pl-1">{fieldErrors.email}</p>
+                        <p className="text-red-500 text-sm pl-1 font-medium">{fieldErrors.email}</p>
                       )}
                     </div>
 
                     {/* Service Field */}
                     <div className="space-y-2">
-                      <label htmlFor={serviceId} className="block text-sm font-medium text-slate-300 ml-1">
-                        Dịch vụ <span className="text-red-400">*</span>
+                      <label
+                        htmlFor={serviceId}
+                        className="block text-sm font-bold text-slate-700 ml-1"
+                      >
+                        Dịch vụ quan tâm <span className="text-red-500">*</span>
                       </label>
                       <div className="relative group">
                         <select
@@ -459,33 +495,41 @@ export default function ModernContactSection() {
                           onChange={handleChange}
                           onBlur={handleBlur}
                           onFocus={() => handleFocus('service')}
-                          className={`w-full px-5 py-4 bg-slate-950/50 border rounded-xl text-white outline-none transition-all duration-300 appearance-none cursor-pointer
-                            ${fieldErrors.service && touchedFields.service
-                              ? 'border-red-500/50 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
-                              : focusedField === 'service'
-                                ? 'border-cyan-500 focus:ring-4 focus:ring-cyan-500/10'
-                                : 'border-slate-800 hover:border-slate-700'
-                            } ${!formData.service ? 'text-slate-500' : ''}`}
+                          className={`w-full px-5 py-4 bg-slate-50 border rounded-xl text-slate-900 outline-none transition-all duration-300 appearance-none cursor-pointer font-medium
+                            ${
+                              fieldErrors.service && touchedFields.service
+                                ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
+                                : focusedField === 'service'
+                                  ? 'border-eco-500 focus:ring-4 focus:ring-eco-500/10'
+                                  : 'border-slate-200 hover:border-slate-300'
+                            } ${!formData.service ? 'text-slate-400' : ''}`}
                         >
-                          <option value="" disabled hidden>-- Chọn dịch vụ --</option>
+                          <option value="" disabled hidden>
+                            -- Chọn dịch vụ --
+                          </option>
                           {services.map((service, idx) => (
-                            <option key={idx} value={service} className="bg-slate-900 text-white">
+                            <option key={idx} value={service} className="text-slate-900">
                               {service}
                             </option>
                           ))}
                         </select>
-                        <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none w-5 h-5" />
+                        <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none w-5 h-5" />
                       </div>
                       {fieldErrors.service && touchedFields.service && (
-                        <p className="text-red-400 text-sm pl-1">{fieldErrors.service}</p>
+                        <p className="text-red-500 text-sm pl-1 font-medium">
+                          {fieldErrors.service}
+                        </p>
                       )}
                     </div>
                   </div>
 
                   {/* Message Field */}
                   <div className="space-y-2">
-                    <label htmlFor={messageId} className="block text-sm font-medium text-slate-300 ml-1">
-                      Chi tiết yêu cầu <span className="text-red-400">*</span>
+                    <label
+                      htmlFor={messageId}
+                      className="block text-sm font-bold text-slate-700 ml-1"
+                    >
+                      Chi tiết yêu cầu <span className="text-red-500">*</span>
                     </label>
                     <div className="relative group">
                       <textarea
@@ -496,23 +540,24 @@ export default function ModernContactSection() {
                         onChange={handleChange}
                         onBlur={handleBlur}
                         onFocus={() => handleFocus('message')}
-                        className={`w-full px-5 py-4 bg-slate-950/50 border rounded-xl text-white placeholder-slate-600 outline-none transition-all duration-300 resize-none
-                          ${fieldErrors.message && touchedFields.message
-                            ? 'border-red-500/50 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
-                            : focusedField === 'message'
-                              ? 'border-cyan-500 focus:ring-4 focus:ring-cyan-500/10'
-                              : 'border-slate-800 hover:border-slate-700'
+                        className={`w-full px-5 py-4 bg-slate-50 border rounded-xl text-slate-900 placeholder-slate-400 outline-none transition-all duration-300 resize-none font-medium
+                          ${
+                            fieldErrors.message && touchedFields.message
+                              ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
+                              : focusedField === 'message'
+                                ? 'border-eco-500 focus:ring-4 focus:ring-eco-500/10'
+                                : 'border-slate-200 hover:border-slate-300'
                           }`}
                         placeholder="Hãy mô tả rõ hơn về nhu cầu của bạn (số lượng, địa điểm, loại tài liệu...)"
                       />
                     </div>
                     <div className="flex justify-between items-center px-1">
                       {fieldErrors.message && touchedFields.message ? (
-                        <p className="text-red-400 text-sm">{fieldErrors.message}</p>
+                        <p className="text-red-500 text-sm font-medium">{fieldErrors.message}</p>
                       ) : (
                         <span />
                       )}
-                      <span className="text-xs text-slate-500 font-medium">
+                      <span className="text-xs text-slate-400 font-semibold">
                         {formData.message.length}/500
                       </span>
                     </div>
@@ -523,20 +568,37 @@ export default function ModernContactSection() {
                     <button
                       type="submit"
                       disabled={status.loading}
-                      className={`relative w-full overflow-hidden rounded-xl font-bold text-lg py-4 transition-all duration-300 shadow-xl
-                        ${status.loading
-                          ? 'bg-slate-800 text-slate-500 cursor-not-allowed'
-                          : 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white hover:from-cyan-500 hover:to-blue-500 hover:shadow-cyan-500/25 cursor-pointer transform hover:-translate-y-1'
+                      className={`relative w-full overflow-hidden rounded-xl font-bold text-lg py-4 transition-all duration-300 shadow-lg
+                        ${
+                          status.loading
+                            ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                            : 'bg-eco-orange text-white hover:bg-eco-orangeHover hover:shadow-orange-500/30 cursor-pointer transform hover:-translate-y-1'
                         }`}
                     >
                       <span className="relative z-10 flex items-center justify-center gap-2">
                         {status.loading ? (
                           <>
-                            <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            <svg
+                              className="animate-spin -ml-1 mr-3 h-5 w-5 text-slate-500"
+                              xmlns="http://www.w3.org/2000/svg"
+                              fill="none"
+                              viewBox="0 0 24 24"
+                            >
+                              <circle
+                                className="opacity-25"
+                                cx="12"
+                                cy="12"
+                                r="10"
+                                stroke="currentColor"
+                                strokeWidth="4"
+                              ></circle>
+                              <path
+                                className="opacity-75"
+                                fill="currentColor"
+                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                              ></path>
                             </svg>
-                            Đang gửi yêu cầu...
+                            Đang xử lý...
                           </>
                         ) : (
                           <>
@@ -545,7 +607,7 @@ export default function ModernContactSection() {
                         )}
                       </span>
                     </button>
-                    <p className="text-center text-slate-500 text-sm mt-4">
+                    <p className="text-center text-slate-500 text-sm mt-4 font-medium">
                       Bằng việc gửi form, bạn đồng ý với chính sách bảo mật của chúng tôi.
                     </p>
                   </div>

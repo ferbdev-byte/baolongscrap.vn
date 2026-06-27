@@ -41,11 +41,22 @@ module.exports = {
     },
     extend: {
       colors: {
-        dark: '#1b1b1b',
-        light: '#fff',
-        accent: '#7B00D3',
-        accentDark: '#9333ea',
-        gray: '#747474',
+        dark: '#0F172A',
+        light: '#F8FAFC',
+        accent: '#16A34A',
+        accentDark: '#15803D',
+        gray: '#64748B',
+        eco: {
+          50: '#F0FDF4',
+          100: '#DCFCE7',
+          500: '#22C55E',
+          600: '#16A34A',
+          700: '#15803D',
+          800: '#166534',
+          900: '#14532D',
+          orange: '#F97316',
+          orangeHover: '#EA580C',
+        },
       },
       fontFamily: {
         mr: ['var(--font-mr)'],
@@ -364,26 +375,4 @@ module.exports = {
   ],
   // Optimize build size
   future: { removeDeprecatedGapUtilities: true },
-  // experimental: { optimizeUniversalDefaults: true }, // Commented out to remove warnings
-  safelist: {
-    enabled: process.env.NODE_ENV === 'production',
-    content: ['./src/**/*.{js,ts,jsx,tsx}', './pages/**/*.{js,ts,jsx,tsx}'],
-    options: {
-      safelist: [
-        'dark',
-        /^bg-/,
-        /^text-/,
-        /^border-/,
-        /^hover:/,
-        /^focus:/,
-        /^active:/,
-        /^group-hover:/,
-        /^sm:/,
-        /^md:/,
-        /^lg:/,
-        /^xl:/,
-        /^2xl:/,
-      ],
-    },
-  },
 };

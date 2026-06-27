@@ -61,66 +61,28 @@ export const UltraLazySection = ({
   );
 };
 
-// Progressive Image Loading with blur-to-sharp effect
+import Image from 'next/image';
+
+// Progressive Image Loading using Next.js native Image component for better LCP
 export const ProgressiveImage = ({ src, alt, width, height, className = '', priority = false }) => {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [isInView, setIsInView] = useState(priority);
-  const imgRef = useRef(null);
-
-  useEffect(() => {
-    if (priority) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsInView(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '100px' }
-    );
-
-    if (imgRef.current) {
-      observer.observe(imgRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, [priority]);
-
-  const lowQualitySrc = `${src}?w=${Math.floor(width / 10)}&q=10`;
-  const highQualitySrc = `${src}?w=${width}&q=75`;
+  // Generate a simple blur data URL (gray placeholder)
+  const blurDataURL =
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==';
 
   return (
-    <div ref={imgRef} className={`relative overflow-hidden ${className}`} style={{ width, height }}>
-      {/* Low quality placeholder */}
-      <img
-        src={lowQualitySrc}
-        alt=""
-        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-300 ${
-          isLoaded ? 'opacity-0' : 'opacity-100'
-        } blur-sm scale-110`}
-        aria-hidden="true"
+    <div className={`relative overflow-hidden ${className}`} style={{ width, height }}>
+      <Image
+        src={src}
+        alt={alt || ''}
+        fill={!width || !height}
+        width={width || undefined}
+        height={height || undefined}
+        priority={priority}
+        placeholder="blur"
+        blurDataURL={blurDataURL}
+        className="object-cover"
+        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
       />
-
-      {/* High quality image */}
-      {isInView && (
-        <img
-          src={highQualitySrc}
-          alt={alt}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
-            isLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
-          onLoad={() => setIsLoaded(true)}
-          loading={priority ? 'eager' : 'lazy'}
-        />
-      )}
-
-      {/* Loading indicator */}
-      {!isLoaded && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-100 dark:bg-gray-800">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-        </div>
-      )}
     </div>
   );
 };

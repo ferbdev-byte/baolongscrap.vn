@@ -2,17 +2,17 @@
 import { useState, useEffect, useRef } from 'react';
 import { useInView } from 'framer-motion';
 
+const stats = [
+  { target: 500, label: 'Tan phe lieu tai che', color: '#00E0B8' },
+  { target: 50, label: 'Diem thu gom', color: '#6E56CF' },
+  { target: 1000, label: 'Ho gia dinh tham gia', color: '#22d3ee' },
+  { target: 15, label: 'Nam kinh nghiem', color: '#a78bfa' },
+];
+
 export function ImpactStats() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
   const [counts, setCounts] = useState([0, 0, 0, 0]);
-
-  const stats = [
-    { target: 500, label: 'Tan phe lieu tai che', color: '#00E0B8' },
-    { target: 50, label: 'Diem thu gom', color: '#6E56CF' },
-    { target: 1000, label: 'Ho gia dinh tham gia', color: '#22d3ee' },
-    { target: 15, label: 'Nam kinh nghiem', color: '#a78bfa' },
-  ];
 
   useEffect(() => {
     if (!isInView) return;

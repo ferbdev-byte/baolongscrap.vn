@@ -155,10 +155,12 @@ export const bundleOptimization = {
   },
 };
 
-export default {
+const mobilePerformanceConfig = {
   extractCriticalCSS,
   mobileImageConfig,
   mobilePerformanceMonitor,
   optimizedFontLoading,
   bundleOptimization,
 };
+
+export default mobilePerformanceConfig;

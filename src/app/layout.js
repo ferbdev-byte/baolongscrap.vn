@@ -123,8 +123,6 @@ export default function RootLayout({ children }) {
         <meta name="apple-mobile-web-app-title" content="Bảo Long Scrap" />
 
         {/* Preconnect for critical external origins */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://api.emailjs.com" />
@@ -143,22 +141,7 @@ export default function RootLayout({ children }) {
           fetchPriority="high"
         />
 
-        {/* Font optimization with preconnect */}
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          rel="preload"
-          href="https://fonts.gstatic.com/s/inter/v12/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="https://fonts.gstatic.com/s/manrope/v15/xn7gYHE41ni1AdIRggexSuXd.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
+        {/* Font optimization is handled by next/font/google */}
 
         {/* Resource hints for better mobile performance */}
         <link rel="prefetch" href="/contact" />
@@ -168,13 +151,7 @@ export default function RootLayout({ children }) {
         {/* Critical CSS for faster above-the-fold rendering */}
         <style dangerouslySetInnerHTML={{ __html: criticalCSS }} />
 
-        {/* Mobile-specific critical CSS */}
-        <link
-          rel="preload"
-          href="/styles/critical-mobile.css"
-          as="style"
-          onLoad="this.onload=null;this.rel='stylesheet'"
-        />
+        {/* Mobile-specific critical CSS should be imported in JS */}
 
         {/* Ultra-performance critical styles injection */}
         <style dangerouslySetInnerHTML={{ __html: criticalStyles }} />
@@ -206,8 +183,8 @@ export default function RootLayout({ children }) {
         className={cx(
           inter.variable,
           manrope.variable,
-          'font-mr bg-light dark:bg-dark',
-          'antialiased text-rendering-optimizelegibility',
+          'font-mr bg-slate-50',
+          'antialiased text-rendering-optimizelegibility text-slate-600',
           'min-h-screen flex flex-col'
         )}
         suppressHydrationWarning={true}

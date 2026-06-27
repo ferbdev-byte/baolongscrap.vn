@@ -47,14 +47,7 @@ const ResourcePreloader = ({
       <link rel="dns-prefetch" href="https://vitals.vercel-analytics.com" />
 
       {/* Preload critical CSS if specified */}
-      {criticalCSS && (
-        <link
-          rel="preload"
-          href={criticalCSS}
-          as="style"
-          onLoad="this.onload=null;this.rel='stylesheet'"
-        />
-      )}
+      {criticalCSS && <link href={criticalCSS} rel="stylesheet" />}
     </Head>
   );
 };

@@ -7,7 +7,6 @@ import {
   Briefcase,
   MapPin,
   Clock,
-  CalendarRange,
   ChevronRight,
   Leaf,
   Users,
@@ -96,19 +95,19 @@ const workEnvironment = [
     title: 'Môi trường Xanh',
     description:
       'Cùng chung tay tạo nên những giá trị bền vững và bảo vệ môi trường, mang lại dấu ấn tích cực cho cộng đồng.',
-    icon: <Leaf className="w-8 h-8 text-emerald-400" />,
+    icon: <Leaf className="w-8 h-8 text-eco-600" />,
   },
   {
     title: 'Tôn trọng & Cộng tác',
     description:
       'Văn hóa mở, luôn lắng nghe và khuyến khích mỗi cá nhân đóng góp ý tưởng để đội ngũ cùng tiến lên.',
-    icon: <Users className="w-8 h-8 text-cyan-400" />,
+    icon: <Users className="w-8 h-8 text-blue-600" />,
   },
   {
     title: 'Cơ hội Thăng tiến',
     description:
       'Sự nghiệp gắn liền với sự phát triển mạnh mẽ của công ty, lộ trình thăng tiến minh bạch, công bằng.',
-    icon: <TrendingUp className="w-8 h-8 text-blue-400" />,
+    icon: <TrendingUp className="w-8 h-8 text-orange-500" />,
   },
 ];
 
@@ -154,7 +153,6 @@ export default function CareersPage() {
   const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Hydration friendly ID fallback
   const uniqueId = useId();
   const nameId = `${uniqueId}-name`;
   const emailId = `${uniqueId}-email`;
@@ -172,8 +170,6 @@ export default function CareersPage() {
       ? jobPositions
       : jobPositions.filter(job => job.category === selectedCategory);
 
-  console.log('Filtered Jobs:', filteredJobs);
-
   const handleInputChange = e => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
@@ -189,19 +185,17 @@ export default function CareersPage() {
     setSubmitError('');
 
     try {
-      // Use FormData to support CV file attachment
       const fd = new FormData();
       fd.append('name', formData.name);
       fd.append('email', formData.email);
       fd.append('phone', formData.phone);
       fd.append('position', formData.position);
       if (formData.cv) {
-        fd.append('cv', formData.cv); // Attach the actual CV file
+        fd.append('cv', formData.cv);
       }
 
       const res = await fetch('/api/careers', {
         method: 'POST',
-        // DO NOT set Content-Type header - browser sets it automatically with boundary for FormData
         body: fd,
       });
 
@@ -251,42 +245,27 @@ export default function CareersPage() {
   if (!isMounted) return null;
 
   return (
-    <main className="min-h-screen bg-[#020617] text-white overflow-hidden selection:bg-cyan-500/30">
-      {/* Background Orbs */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-cyan-600/10 blur-[120px] rounded-full"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-emerald-600/10 blur-[120px] rounded-full"></div>
-        <div className="absolute top-[30%] left-[60%] w-[30%] h-[30%] bg-blue-600/10 blur-[120px] rounded-full"></div>
-        {/* Glow grid lines */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_10%,transparent_100%)]"></div>
-      </div>
-
+    <main className="min-h-screen bg-slate-50 text-slate-800 overflow-hidden font-sans">
       {/* Hero Section */}
-      <section className="relative pt-32 lg:pt-48 pb-16 lg:pb-32 px-6 lg:px-8 max-w-7xl mx-auto z-10">
+      <section className="relative pt-32 lg:pt-40 pb-16 lg:pb-24 px-6 lg:px-8 max-w-7xl mx-auto z-10">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-16">
           <div className="flex-1 space-y-8 text-center lg:text-left">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 font-medium text-sm mb-2 shadow-[0_0_20px_rgba(6,182,212,0.1)]"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-eco-100 border border-eco-200 text-eco-700 font-bold text-sm mb-2"
             >
-              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-eco-500 animate-pulse"></span>
               Cơ Hội Nghề Nghiệp
             </motion.div>
 
-            <h1 className="text-5xl md:text-6xl lg:text-[76px] font-extrabold tracking-tight leading-[1.1]">
-              <TypingEffect
-                text="Gia Nhập"
-                speed={50}
-                className="block text-white"
-                showCursor={false}
-              />
+            <h1 className="text-5xl md:text-6xl lg:text-[70px] font-black tracking-tight leading-[1.1] text-slate-900">
+              <TypingEffect text="Gia Nhập" speed={50} className="block" showCursor={false} />
               <TypingEffect
                 text="Bảo Long Scrap"
                 speed={50}
-                className="block mt-2"
+                className="block mt-2 text-eco-700"
                 showCursor={true}
-                textClassName="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-emerald-400 drop-shadow-[0_0_30px_rgba(6,182,212,0.3)]"
               />
             </h1>
 
@@ -294,10 +273,10 @@ export default function CareersPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
-              className="text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto lg:mx-0"
+              className="text-lg text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0"
             >
-              Chúng tôi tìm kiếm những chuyên gia và người đồng hành có chung tầm nhìn về một thế
-              giới xanh, tối ưu hóa tái chế và kiến tạo giá trị bền vững cho tương lai.
+              Chúng tôi tìm kiếm những cá nhân tận tâm, có chung tầm nhìn về một ngành công nghiệp
+              tái chế chuyên nghiệp, an toàn và bảo vệ môi trường.
             </motion.p>
 
             <motion.div
@@ -308,56 +287,41 @@ export default function CareersPage() {
             >
               <a
                 href="#positions"
-                className="group/btn relative overflow-hidden flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold rounded-xl shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:shadow-[0_0_30px_rgba(6,182,212,0.7)] hover:from-cyan-400 hover:to-blue-500 transform hover:-translate-y-1 transition-all duration-300"
+                className="group relative overflow-hidden flex items-center justify-center gap-2 px-8 py-4 bg-eco-600 hover:bg-eco-700 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <span className="relative z-10 flex items-center gap-2">
                   Xem Vị Trí Hiện Tại
-                  <ChevronRight className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" />
+                  <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </span>
-                <div className="absolute inset-0 -translate-x-full group-hover/btn:animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 z-0"></div>
               </a>
               <button
                 onClick={scrollToForm}
-                className="px-8 py-4 bg-slate-800/80 hover:bg-slate-700/80 backdrop-blur-md border border-slate-700 text-white font-bold rounded-xl transition-all duration-300"
+                className="px-8 py-4 bg-white hover:bg-slate-50 border-2 border-slate-200 hover:border-slate-300 text-slate-700 font-bold rounded-xl transition-all duration-300 shadow-sm"
               >
-                Gửi CV Trực Tiếp
+                Nộp Hồ Sơ Trực Tiếp
               </button>
             </motion.div>
           </div>
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
             className="flex-1 relative hidden lg:flex justify-center items-center"
           >
-            {/* Holographic glowing globe effect replacement */}
-            <div className="w-[500px] h-[500px] relative flex items-center justify-center">
-              <div className="absolute inset-0 rounded-full border border-cyan-500/20 animate-[spin_20s_linear_infinite]"></div>
-              <div className="absolute inset-8 rounded-full border border-blue-500/30 border-dashed animate-[spin_30s_linear_infinite_reverse]"></div>
-              <div className="absolute inset-20 rounded-full bg-gradient-to-tr from-cyan-900/40 to-blue-900/40 backdrop-blur-3xl border border-cyan-500/30 flex items-center justify-center shadow-[0_0_80px_rgba(6,182,212,0.2)]">
-                <Leaf className="w-32 h-32 text-cyan-400 drop-shadow-[0_0_20px_rgba(6,182,212,0.8)]" />
-              </div>
-
-              {/* Floating tech nodes */}
-              {[...Array(4)].map((_, i) => (
-                <div
-                  key={i}
-                  className="absolute w-4 h-4 rounded-full bg-cyan-400 shadow-[0_0_15px_rgba(6,182,212,0.8)]"
-                  style={{
-                    top: `${Math.sin((i * Math.PI) / 2) * 50 + 50}%`,
-                    left: `${Math.cos((i * Math.PI) / 2) * 50 + 50}%`,
-                    animation: `pulse ${2 + i}s infinite alternate`,
-                  }}
-                />
-              ))}
+            {/* Clean illustration replacement */}
+            <div className="w-[450px] h-[450px] relative flex items-center justify-center bg-white rounded-[3rem] shadow-xl border border-slate-100 overflow-hidden">
+              <div className="absolute inset-0 bg-eco-50/50"></div>
+              <Leaf className="w-48 h-48 text-eco-500 relative z-10" strokeWidth={1.5} />
+              <div className="absolute top-12 left-12 w-24 h-24 bg-blue-100 rounded-full mix-blend-multiply opacity-70 blur-2xl"></div>
+              <div className="absolute bottom-12 right-12 w-32 h-32 bg-orange-100 rounded-full mix-blend-multiply opacity-70 blur-2xl"></div>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Values / Work Environment (Bento Grid) */}
-      <section className="relative py-24 z-10">
+      {/* Values / Work Environment */}
+      <section className="relative py-20 bg-white border-y border-slate-200 z-10">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -365,16 +329,15 @@ export default function CareersPage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-slate-400 mb-6">
-              Môi Trường Trải Nghiệm
+            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4 tracking-tight">
+              Môi Trường Làm Việc
             </h2>
-            <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-              Sở hữu hệ thống đãi ngộ và văn hoá phát triển đề cao tinh thần tôn trọng, kết nối và
-              không ngừng thăng tiến.
+            <p className="text-slate-600 font-medium text-lg max-w-2xl mx-auto">
+              Đề cao tính thực tế, kỷ luật, an toàn và cơ hội thăng tiến minh bạch cho mọi nhân sự.
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-8">
             {workEnvironment.map((env, idx) => (
               <motion.div
                 key={idx}
@@ -382,20 +345,13 @@ export default function CareersPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                whileHover={{ y: -5, scale: 1.02 }}
-                className="bg-slate-900/50 backdrop-blur-xl border border-slate-800 p-8 rounded-3xl relative overflow-hidden group"
+                className="bg-slate-50 border border-slate-100 p-8 rounded-2xl hover:shadow-lg hover:border-eco-200 transition-all duration-300"
               >
-                {/* Hover Glow */}
-                <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/0 to-cyan-500/0 group-hover:from-cyan-500/5 group-hover:to-transparent transition-all duration-500"></div>
-                <div className="relative z-10 space-y-6">
-                  <div className="w-16 h-16 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center shadow-inner">
-                    {env.icon}
-                  </div>
-                  <h3 className="text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">
-                    {env.title}
-                  </h3>
-                  <p className="text-slate-400 leading-relaxed">{env.description}</p>
+                <div className="w-16 h-16 rounded-xl bg-white border border-slate-100 flex items-center justify-center shadow-sm mb-6">
+                  {env.icon}
                 </div>
+                <h3 className="text-xl font-bold text-slate-900 mb-3">{env.title}</h3>
+                <p className="text-slate-600 font-medium leading-relaxed">{env.description}</p>
               </motion.div>
             ))}
           </div>
@@ -403,66 +359,51 @@ export default function CareersPage() {
       </section>
 
       {/* Recruitment Timeline */}
-      <section className="relative py-24 bg-slate-900 border-y border-slate-800 z-10">
+      <section className="relative py-20 bg-slate-50 z-10">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-20 animate-fade-in-up">
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">Quy Trình Ứng Tuyển</h2>
-            <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-              Đơn giản hóa, tốc độ nhưng vẫn giữ nguyên tính công bằng và chuyên nghiệp.
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4 tracking-tight">
+              Quy Trình Ứng Tuyển
+            </h2>
+            <p className="text-slate-600 font-medium text-lg max-w-2xl mx-auto">
+              Nhanh chóng, rõ ràng và tôn trọng thời gian của ứng viên.
             </p>
           </div>
 
-          <div className="relative mx-auto max-w-5xl">
-            {/* The line */}
-            <div className="hidden md:block absolute top-[50%] left-0 right-0 h-1 bg-slate-800 -translate-y-1/2">
-              <div className="absolute left-0 top-0 bottom-0 bg-gradient-to-r from-cyan-500 to-blue-500 w-[70%] opacity-50 blur-sm"></div>
-            </div>
-
-            <div className="grid md:grid-cols-4 gap-12 relative z-10">
-              {recruitmentProcess.map((proc, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.15 }}
-                  className="flex flex-col items-center text-center group"
-                >
-                  <div className="w-16 h-16 rounded-full bg-[#020617] border-4 border-slate-800 group-hover:border-cyan-500 flex items-center justify-center text-cyan-400 shadow-2xl transition-all duration-300 relative mb-6">
-                    {/* Glow effect on hover */}
-                    <div className="absolute inset-0 rounded-full bg-cyan-400/0 group-hover:bg-cyan-400/20 blur-md transition-all duration-300"></div>
-                    {proc.icon}
-                  </div>
-                  <h4 className="text-xl font-bold text-white mb-3">
-                    Bước {proc.step}: {proc.title}
-                  </h4>
-                  <p className="text-slate-400 text-sm">{proc.description}</p>
-                </motion.div>
-              ))}
-            </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-12 relative z-10">
+            {recruitmentProcess.map((proc, idx) => (
+              <div key={idx} className="flex flex-col items-center text-center group">
+                <div className="w-16 h-16 rounded-2xl bg-white border border-slate-200 group-hover:border-eco-500 group-hover:bg-eco-50 flex items-center justify-center text-slate-600 group-hover:text-eco-600 shadow-sm transition-all duration-300 mb-6">
+                  {proc.icon}
+                </div>
+                <h4 className="text-lg font-bold text-slate-900 mb-2">
+                  Bước {proc.step}: {proc.title}
+                </h4>
+                <p className="text-slate-500 text-sm font-medium">{proc.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Job Openings */}
-      <section id="positions" className="relative py-24 z-10">
+      <section id="positions" className="relative py-20 bg-white border-t border-slate-200 z-10">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">Vị Trí Đang Mở</h2>
-            <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-              Sẵn sàng cống hiến cho hành trình rực rỡ sắp tới.
-            </p>
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4 tracking-tight">
+              Vị Trí Đang Mở
+            </h2>
           </div>
 
-          <div className="filter-buttons flex flex-wrap gap-4 justify-center mb-12">
+          <div className="flex flex-wrap gap-3 justify-center mb-12">
             {categories.map(cat => (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
+                className={`px-6 py-2.5 rounded-full font-bold transition-all duration-300 text-sm ${
                   selectedCategory === cat.id
-                    ? 'bg-cyan-500 text-slate-900 shadow-[0_0_20px_rgba(6,182,212,0.4)]'
-                    : 'bg-slate-800/50 text-slate-400 border border-slate-700 hover:text-white hover:border-slate-600'
+                    ? 'bg-eco-600 text-white shadow-md'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
                 {cat.label}
@@ -470,68 +411,64 @@ export default function CareersPage() {
             ))}
           </div>
 
-          <motion.div layout className="grid gap-6">
+          <motion.div layout className="grid gap-6 max-w-4xl mx-auto">
             <AnimatePresence>
               {filteredJobs.length > 0 ? (
                 filteredJobs.map(job => (
                   <motion.div
                     layout
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.2 }}
                     key={job.id}
-                    className="group bg-slate-900/60 backdrop-blur-xl border border-slate-800 p-6 md:p-8 rounded-2xl hover:border-cyan-500/50 hover:shadow-[0_0_30px_rgba(6,182,212,0.1)] transition-all duration-300 flex flex-col gap-6 cursor-pointer overflow-hidden"
+                    className="group bg-white border border-slate-200 p-6 md:p-8 rounded-2xl hover:border-eco-500 hover:shadow-lg transition-all duration-300 flex flex-col gap-6 cursor-pointer"
                     onClick={() => toggleJD(job.id)}
                   >
-                    <div className="flex flex-col lg:flex-row justify-between gap-6">
+                    <div className="flex flex-col md:flex-row justify-between gap-6">
                       <div className="flex-1">
-                        <div className="flex flex-wrap items-center gap-4 mb-4">
-                          <h3 className="text-2xl font-bold text-white group-hover:text-cyan-400 transition-colors">
+                        <div className="flex flex-wrap items-center gap-3 mb-4">
+                          <h3 className="text-2xl font-black text-slate-900 group-hover:text-eco-700 transition-colors tracking-tight">
                             {job.title}
                           </h3>
                           {job.urgent && (
-                            <span className="px-3 py-1 bg-red-500/10 text-red-400 border border-red-500/20 text-xs font-bold rounded-full uppercase tracking-wider">
+                            <span className="px-3 py-1 bg-orange-100 text-orange-700 text-xs font-bold rounded-full uppercase tracking-wider">
                               Tuyển Gấp
                             </span>
                           )}
                         </div>
 
-                        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 text-sm text-slate-400">
-                          <div className="flex items-center gap-2">
-                            <Briefcase className="w-4 h-4 text-slate-500" />
+                        <div className="flex flex-wrap gap-4 text-sm text-slate-600 font-medium">
+                          <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-md border border-slate-100">
+                            <Briefcase className="w-4 h-4 text-slate-400" />
                             <span>{job.department}</span>
                           </div>
-                          <div className="flex items-center gap-2">
-                            <MapPin className="w-4 h-4 text-slate-500" />
+                          <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-md border border-slate-100">
+                            <MapPin className="w-4 h-4 text-slate-400" />
                             <span>{job.location}</span>
                           </div>
-                          <div className="flex items-center gap-2">
-                            <Clock className="w-4 h-4 text-slate-500" />
+                          <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-md border border-slate-100">
+                            <Clock className="w-4 h-4 text-slate-400" />
                             <span>{job.type}</span>
                           </div>
                         </div>
                       </div>
 
                       <div
-                        className="flex items-center lg:justify-end gap-4 mt-4 lg:mt-0"
+                        className="flex flex-col sm:flex-row items-center gap-3 mt-4 md:mt-0"
                         onClick={e => e.stopPropagation()}
                       >
                         <button
                           onClick={() => toggleJD(job.id)}
-                          className="px-6 py-3 bg-slate-800 text-slate-300 font-bold rounded-xl hover:bg-slate-700 transition-colors duration-300 border border-slate-700 hover:border-slate-600"
+                          className="w-full sm:w-auto px-6 py-2.5 bg-slate-100 text-slate-700 font-bold rounded-xl hover:bg-slate-200 transition-colors duration-300"
                         >
-                          {expandedJobId === job.id ? 'Thu gọn' : 'Xem Chi Tiết'}
+                          {expandedJobId === job.id ? 'Thu gọn' : 'Chi Tiết'}
                         </button>
                         <button
                           onClick={() => scrollToForm(job.title)}
-                          className="px-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold rounded-xl shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:shadow-[0_0_30px_rgba(6,182,212,0.7)] hover:from-cyan-400 hover:to-blue-500 transform hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group/btn"
+                          className="w-full sm:w-auto px-6 py-2.5 bg-eco-600 hover:bg-eco-700 text-white font-bold rounded-xl shadow-md transition-all duration-300 flex items-center justify-center gap-2"
                         >
-                          <span className="relative z-10 flex items-center gap-2">
-                            Ứng Tuyển Ngay
-                            <ChevronRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
-                          </span>
-                          <div className="absolute inset-0 -translate-x-full group-hover/btn:animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12 z-0"></div>
+                          Ứng Tuyển <ChevronRight className="w-4 h-4" />
                         </button>
                       </div>
                     </div>
@@ -544,10 +481,10 @@ export default function CareersPage() {
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.3 }}
-                          className="border-t border-slate-800 pt-6 mt-2"
+                          className="border-t border-slate-100 pt-6 mt-2 overflow-hidden"
                         >
                           <div
-                            className="prose prose-invert max-w-none text-sm md:text-base text-slate-300 leading-relaxed cursor-text"
+                            className="text-sm md:text-base text-slate-600 font-medium leading-relaxed cursor-text"
                             onClick={e => e.stopPropagation()}
                           >
                             {job.description.split('\n').map((line, idx) => {
@@ -558,10 +495,14 @@ export default function CareersPage() {
                                   className={
                                     isBullet
                                       ? 'ml-4 mb-2 flex items-start gap-2'
-                                      : 'font-bold mt-4 mb-2 text-cyan-400'
+                                      : 'font-bold mt-5 mb-3 text-slate-900'
                                   }
                                 >
-                                  {isBullet && <span className="text-cyan-500 mt-1">•</span>}
+                                  {isBullet && (
+                                    <span className="text-eco-500 mt-1.5 text-xl leading-none">
+                                      •
+                                    </span>
+                                  )}
                                   <span>{isBullet ? line.substring(1).trim() : line}</span>
                                 </p>
                               );
@@ -576,10 +517,10 @@ export default function CareersPage() {
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="py-20 text-center bg-slate-900/40 rounded-3xl border border-slate-800"
+                  className="py-16 text-center bg-slate-50 rounded-2xl border border-slate-100"
                 >
-                  <AlertCircle className="w-16 h-16 text-slate-600 mx-auto mb-4" />
-                  <p className="text-slate-400 text-lg">
+                  <AlertCircle className="w-12 h-12 text-slate-400 mx-auto mb-4" />
+                  <p className="text-slate-600 font-medium text-lg">
                     Hiện chưa có vị trí trống ở danh mục này. Vui lòng quay lại sau.
                   </p>
                 </motion.div>
@@ -589,7 +530,7 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* Application Form Drawer / Modal styled inline */}
+      {/* Application Form Drawer */}
       <AnimatePresence>
         {showForm && (
           <motion.section
@@ -597,29 +538,29 @@ export default function CareersPage() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             id="application-form"
-            className="relative py-24 bg-slate-900/80 backdrop-blur-3xl border-t border-slate-800 overflow-hidden z-20"
+            className="relative py-20 bg-slate-50 border-t border-slate-200 overflow-hidden z-20"
           >
-            <div className="max-w-4xl mx-auto px-6 lg:px-8">
-              <div className="text-center mb-12">
-                <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
+            <div className="max-w-3xl mx-auto px-6 lg:px-8">
+              <div className="text-center mb-10">
+                <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4 tracking-tight">
                   Nộp Hồ Sơ Tự Ứng Tuyển
                 </h2>
-                <p className="text-slate-400">
-                  Điền đầy đủ thông tin bên dưới và đính kèm CV (PDF/DOCX).
+                <p className="text-slate-600 font-medium">
+                  Điền đầy đủ thông tin bên dưới và đính kèm CV (PDF/DOC/DOCX).
                 </p>
               </div>
 
               {submitSuccess ? (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="bg-emerald-500/10 border border-emerald-500/20 rounded-3xl p-12 text-center shadow-[0_0_50px_rgba(16,185,129,0.1)]"
+                  className="bg-emerald-50 border border-emerald-200 rounded-2xl p-10 text-center shadow-sm"
                 >
-                  <CheckCircle className="w-20 h-20 text-emerald-400 mx-auto mb-6" />
-                  <h3 className="text-3xl font-bold text-white mb-4">Gửi Hồ Sơ Thành Công!</h3>
-                  <p className="text-slate-400 text-lg">
-                    Cảm ơn bạn đã ứng tuyển vào Bảo Long Scrap. Khối nhân sự sẽ xem xét và phản hồi
-                    trong thời gian sớm nhất qua Email / Hotline.
+                  <CheckCircle className="w-16 h-16 text-emerald-500 mx-auto mb-4" />
+                  <h3 className="text-2xl font-black text-slate-900 mb-3">Gửi Hồ Sơ Thành Công!</h3>
+                  <p className="text-slate-600 font-medium text-lg">
+                    Cảm ơn bạn đã ứng tuyển. Khối nhân sự sẽ xem xét và phản hồi trong thời gian sớm
+                    nhất.
                   </p>
                 </motion.div>
               ) : (
@@ -627,170 +568,132 @@ export default function CareersPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   onSubmit={handleSubmit}
-                  className="space-y-6"
+                  className="bg-white p-8 md:p-10 rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/50"
                 >
-                  <div className="bg-[#020617] p-8 md:p-12 rounded-3xl border border-slate-800 shadow-2xl space-y-8 relative overflow-hidden">
-                    <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 blur-[100px] pointer-events-none"></div>
-
-                    <div className="grid md:grid-cols-2 gap-8 relative z-10">
-                      <div className="space-y-3">
-                        <label htmlFor={nameId} className="text-sm font-semibold text-slate-300">
-                          Họ và tên <span className="text-cyan-400">*</span>
-                        </label>
-                        <input
-                          id={nameId}
-                          name="name"
-                          type="text"
-                          required
-                          value={formData.name}
-                          onChange={handleInputChange}
-                          className="w-full bg-slate-900/50 border border-slate-700 text-white rounded-xl px-5 py-4 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all placeholder:text-slate-600"
-                          placeholder="Vd: Nguyễn Văn A"
-                        />
-                      </div>
-                      <div className="space-y-3">
-                        <label htmlFor={phoneId} className="text-sm font-semibold text-slate-300">
-                          Số điện thoại <span className="text-cyan-400">*</span>
-                        </label>
-                        <input
-                          id={phoneId}
-                          name="phone"
-                          type="tel"
-                          required
-                          value={formData.phone}
-                          onChange={handleInputChange}
-                          className="w-full bg-slate-900/50 border border-slate-700 text-white rounded-xl px-5 py-4 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all placeholder:text-slate-600"
-                          placeholder="Vd: 0987 654 321"
-                        />
-                      </div>
-                      <div className="space-y-3">
-                        <label htmlFor={emailId} className="text-sm font-semibold text-slate-300">
-                          Email liên hệ <span className="text-cyan-400">*</span>
-                        </label>
-                        <input
-                          id={emailId}
-                          name="email"
-                          type="email"
-                          required
-                          value={formData.email}
-                          onChange={handleInputChange}
-                          className="w-full bg-slate-900/50 border border-slate-700 text-white rounded-xl px-5 py-4 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all placeholder:text-slate-600"
-                          placeholder="email@example.com"
-                        />
-                      </div>
-                      <div className="space-y-3">
-                        <label
-                          htmlFor={positionId}
-                          className="text-sm font-semibold text-slate-300"
-                        >
-                          Vị trí ứng tuyển <span className="text-cyan-400">*</span>
-                        </label>
-                        <div className="relative">
-                          <select
-                            id={positionId}
-                            name="position"
-                            required
-                            value={formData.position}
-                            onChange={handleInputChange}
-                            className="w-full bg-slate-900/50 border border-slate-700 text-white rounded-xl px-5 py-4 appearance-none focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all"
-                          >
-                            <option value="" className="bg-slate-900 text-slate-500">
-                              -- Chọn vị trí --
-                            </option>
-                            {jobPositions.map(job => (
-                              <option key={job.id} value={job.title} className="bg-slate-900">
-                                {job.title}
-                              </option>
-                            ))}
-                            <option value="Khác" className="bg-slate-900">
-                              Vị trí khác
-                            </option>
-                          </select>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="space-y-3 relative z-10">
-                      <label htmlFor={cvId} className="text-sm font-semibold text-slate-300">
-                        Đính kèm CV <span className="text-cyan-400">*</span>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <label htmlFor={nameId} className="text-sm font-bold text-slate-700">
+                        Họ và tên <span className="text-red-500">*</span>
                       </label>
-                      <div className="relative w-full border-2 border-dashed border-slate-700 hover:border-cyan-500/50 bg-slate-900/30 rounded-2xl p-8 transition-colors text-center">
-                        <input
-                          id={cvId}
-                          name="cv"
-                          type="file"
-                          required
-                          onChange={handleFileChange}
-                          accept=".pdf,.doc,.docx"
-                          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                        />
-                        <div className="text-slate-400">
-                          <FileText className="w-10 h-10 mx-auto mb-3 text-cyan-500/50" />
-                          <p className="mb-1">
-                            <span className="text-cyan-400 font-semibold">Bấm để chọn</span> hoặc
-                            kéo thả file
-                          </p>
-                          <p className="text-xs text-slate-500">
-                            Hỗ trợ định dạng PDF, DOC, DOCX (Tối đa 5MB)
-                          </p>
-                          {formData.cv && (
-                            <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-cyan-500/10 border border-cyan-500/20 rounded-full text-cyan-300">
-                              <CheckCircle className="w-4 h-4" />
-                              <span className="text-sm font-medium">{formData.cv.name}</span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
+                      <input
+                        id={nameId}
+                        name="name"
+                        type="text"
+                        required
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        className="w-full bg-slate-50 border border-slate-200 text-slate-900 font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-eco-500 focus:ring-1 focus:ring-eco-500 transition-all placeholder:text-slate-400"
+                        placeholder="Vd: Nguyễn Văn A"
+                      />
                     </div>
-
-                    {/* Error message */}
-                    {submitError && (
-                      <div className="flex items-start gap-3 bg-red-500/10 border border-red-500/20 rounded-xl px-5 py-4 text-red-400 text-sm">
-                        <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
-                        <span>{submitError}</span>
-                      </div>
-                    )}
-
-                    <div className="pt-6 border-t border-slate-800 flex flex-col md:flex-row gap-4 relative z-10">
-                      <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="flex-1 flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold rounded-xl transition-all shadow-[0_0_20px_rgba(6,182,212,0.3)] hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] disabled:opacity-60 disabled:cursor-not-allowed"
+                    <div className="space-y-2">
+                      <label htmlFor={phoneId} className="text-sm font-bold text-slate-700">
+                        Số điện thoại <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        id={phoneId}
+                        name="phone"
+                        type="tel"
+                        required
+                        value={formData.phone}
+                        onChange={handleInputChange}
+                        className="w-full bg-slate-50 border border-slate-200 text-slate-900 font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-eco-500 focus:ring-1 focus:ring-eco-500 transition-all placeholder:text-slate-400"
+                        placeholder="Vd: 0987 654 321"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label htmlFor={emailId} className="text-sm font-bold text-slate-700">
+                        Email liên hệ <span className="text-red-500">*</span>
+                      </label>
+                      <input
+                        id={emailId}
+                        name="email"
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        className="w-full bg-slate-50 border border-slate-200 text-slate-900 font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-eco-500 focus:ring-1 focus:ring-eco-500 transition-all placeholder:text-slate-400"
+                        placeholder="email@example.com"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <label htmlFor={positionId} className="text-sm font-bold text-slate-700">
+                        Vị trí ứng tuyển <span className="text-red-500">*</span>
+                      </label>
+                      <select
+                        id={positionId}
+                        name="position"
+                        required
+                        value={formData.position}
+                        onChange={handleInputChange}
+                        className="w-full bg-slate-50 border border-slate-200 text-slate-900 font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-eco-500 focus:ring-1 focus:ring-eco-500 transition-all"
                       >
-                        {isSubmitting ? (
-                          <>
-                            <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
-                              <circle
-                                className="opacity-25"
-                                cx="12"
-                                cy="12"
-                                r="10"
-                                stroke="currentColor"
-                                strokeWidth="4"
-                              />
-                              <path
-                                className="opacity-75"
-                                fill="currentColor"
-                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
-                              />
-                            </svg>
-                            Đang gửi...
-                          </>
-                        ) : (
-                          <>
-                            Nộp Hồ Sơ Ngay <Send className="w-5 h-5 ml-2" />
-                          </>
+                        <option value="">-- Chọn vị trí --</option>
+                        {jobPositions.map(job => (
+                          <option key={job.id} value={job.title}>
+                            {job.title}
+                          </option>
+                        ))}
+                        <option value="Khác">Vị trí khác</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 mt-6">
+                    <label htmlFor={cvId} className="text-sm font-bold text-slate-700">
+                      Đính kèm CV <span className="text-red-500">*</span>
+                    </label>
+                    <div className="relative w-full border-2 border-dashed border-slate-300 hover:border-eco-500 bg-slate-50 rounded-xl p-8 transition-colors text-center">
+                      <input
+                        id={cvId}
+                        name="cv"
+                        type="file"
+                        required
+                        onChange={handleFileChange}
+                        accept=".pdf,.doc,.docx"
+                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                      />
+                      <div className="text-slate-500">
+                        <FileText className="w-10 h-10 mx-auto mb-3 text-slate-300" />
+                        <p className="mb-1 font-medium">
+                          <span className="text-eco-600 font-bold">Bấm để chọn</span> hoặc kéo thả
+                          file
+                        </p>
+                        <p className="text-xs text-slate-400">Hỗ trợ PDF, DOC, DOCX (Tối đa 5MB)</p>
+                        {formData.cv && (
+                          <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-eco-50 border border-eco-200 rounded-full text-eco-700">
+                            <CheckCircle className="w-4 h-4" />
+                            <span className="text-sm font-bold">{formData.cv.name}</span>
+                          </div>
                         )}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setShowForm(false)}
-                        disabled={isSubmitting}
-                        className="px-8 py-4 border border-slate-700 bg-slate-800/50 hover:bg-slate-700/80 text-white font-semibold rounded-xl transition-all disabled:opacity-50"
-                      >
-                        Đóng
-                      </button>
+                      </div>
                     </div>
+                  </div>
+
+                  {submitError && (
+                    <div className="mt-6 flex items-start gap-3 bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-red-600 text-sm font-medium">
+                      <AlertCircle className="w-5 h-5 flex-shrink-0" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
+
+                  <div className="mt-8 flex flex-col sm:flex-row gap-4">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="flex-1 flex items-center justify-center gap-2 px-8 py-3.5 bg-eco-600 hover:bg-eco-700 text-white font-bold rounded-xl transition-all shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                      {isSubmitting ? 'Đang gửi...' : 'Nộp Hồ Sơ'}
+                      {!isSubmitting && <Send className="w-4 h-4 ml-1" />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowForm(false)}
+                      disabled={isSubmitting}
+                      className="px-8 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition-all disabled:opacity-50"
+                    >
+                      Đóng
+                    </button>
                   </div>
                 </motion.form>
               )}

@@ -85,6 +85,7 @@ const OptimizedImage = ({
   if (fill) {
     return (
       <Image
+        alt={alt || ''}
         {...imageProps}
         fill
         sizes={sizes || '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'}
@@ -93,12 +94,13 @@ const OptimizedImage = ({
   }
 
   if (width && height) {
-    return <Image {...imageProps} width={width} height={height} sizes={sizes} />;
+    return <Image alt={alt || ''} {...imageProps} width={width} height={height} sizes={sizes} />;
   }
 
   // Fallback cho trường hợp không có width/height
   return (
     <Image
+      alt={alt || ''}
       {...imageProps}
       width={800}
       height={600}
