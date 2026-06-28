@@ -1,25 +1,105 @@
-import { View, Text, TouchableOpacity } from 'react-native';
+import React from 'react';
+import { View, Text, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { useAuth } from '@/src/providers/AuthProvider';
 import { supabase } from '@/src/lib/supabase';
-import { LogOut } from 'lucide-react-native';
+import { LogOut, User, Settings as SettingsIcon, Shield, Bell, ChevronRight } from 'lucide-react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function SettingsScreen() {
-  const { user } = useAuth();
+  const { session } = useAuth();
+  const insets = useSafeAreaInsets();
+
+  const handleLogout = async () => {
+    Alert.alert('Đăng xuất', 'Bạn có chắc chắn muốn đăng xuất?', [
+      { text: 'Hủy', style: 'cancel' },
+      { 
+        text: 'Đăng xuất', 
+        style: 'destructive',
+        onPress: async () => {
+          const { error } = await supabase.auth.signOut();
+          if (error) console.error('Error signing out:', error);
+        }
+      }
+    ]);
+  };
+
+  const SettingItem = ({ icon, title, subtitle, color, isLast, onPress }) => (
+    <TouchableOpacity 
+      className={`flex-row items-center p-4 bg-white ${!isLast ? 'border-b border-slate-50' : ''}`}
+      onPress={onPress}
+      disabled={!onPress}
+    >
+      <View className={`w-10 h-10 rounded-xl items-center justify-center mr-4 ${color.bg}`}>
+        {icon}
+      </View>
+      <View className="flex-1">
+        <Text className="text-base font-bold text-slate-800">{title}</Text>
+        {subtitle && <Text className="text-sm text-slate-500 mt-0.5">{subtitle}</Text>}
+      </View>
+      <ChevronRight size={20} color="#cbd5e1" />
+    </TouchableOpacity>
+  );
 
   return (
-    <View className="flex-1 bg-slate-50 p-6">
-      <View className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100">
-        <Text className="text-sm font-bold text-slate-500 mb-1">Tài khoản</Text>
-        <Text className="text-lg font-bold text-slate-900 mb-6">{user?.email}</Text>
-
-        <TouchableOpacity
-          onPress={() => supabase.auth.signOut()}
-          className="flex-row items-center justify-center gap-2 bg-red-50 py-3.5 rounded-xl active:bg-red-100 border border-red-100"
+    <View className="flex-1 bg-slate-50">
+      <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
+        <View
+          className="pb-12 px-6 rounded-b-[40px] overflow-hidden shadow-lg shadow-slate-900/20 z-10"
+          style={{ paddingTop: Math.max(insets.top, 40) + 16 }}
         >
-          <LogOut size={20} color="#ef4444" />
-          <Text className="text-red-600 font-bold text-base">Đăng xuất</Text>
-        </TouchableOpacity>
-      </View>
+          <LinearGradient colors={['#64748b', '#334155']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />
+          <Text className="text-white/80 font-bold text-sm tracking-wider uppercase mb-1 relative z-10">Tùy chọn</Text>
+          <Text className="text-white text-3xl font-bold tracking-tight relative z-10">Cài đặt</Text>
+        </View>
+
+        <View className="px-5 pt-6 pb-12">
+          {/* User Profile Card */}
+          <View className="bg-white rounded-3xl p-5 mb-6 border border-slate-100 shadow-sm shadow-slate-200/50 flex-row items-center">
+            <View className="w-16 h-16 rounded-full bg-slate-100 items-center justify-center mr-4">
+              <User size={32} color="#64748b" />
+            </View>
+            <View className="flex-1">
+              <Text className="text-lg font-black text-slate-900 mb-1">Quản trị viên</Text>
+              <Text className="text-sm font-medium text-slate-500">{session?.user?.email}</Text>
+            </View>
+          </View>
+
+          {/* General Settings */}
+          <Text className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3 ml-2">Hệ thống</Text>
+          <View className="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm shadow-slate-200/50 mb-6">
+            <SettingItem 
+              icon={<Bell size={20} color="#f59e0b" />} 
+              title="Thông báo" 
+              subtitle="Tùy chỉnh nhận thông báo"
+              color={{ bg: 'bg-amber-50' }}
+            />
+            <SettingItem 
+              icon={<Shield size={20} color="#10b981" />} 
+              title="Bảo mật" 
+              subtitle="Mật khẩu và xác thực"
+              color={{ bg: 'bg-emerald-50' }}
+              isLast={true}
+            />
+          </View>
+
+          {/* Account Actions */}
+          <Text className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3 ml-2">Tài khoản</Text>
+          <View className="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm shadow-slate-200/50 mb-8">
+            <TouchableOpacity 
+              className="flex-row items-center p-4 bg-white"
+              onPress={handleLogout}
+            >
+              <View className="w-10 h-10 rounded-xl items-center justify-center mr-4 bg-rose-50">
+                <LogOut size={20} color="#e11d48" />
+              </View>
+              <Text className="text-base font-bold text-rose-600 flex-1">Đăng xuất</Text>
+            </TouchableOpacity>
+          </View>
+
+          <Text className="text-center text-xs font-bold text-slate-400">Phiên bản 1.0.0 (Beta)</Text>
+        </View>
+      </ScrollView>
     </View>
   );
 }

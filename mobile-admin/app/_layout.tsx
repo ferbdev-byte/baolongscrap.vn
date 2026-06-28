@@ -58,12 +58,12 @@ function RootLayoutNav() {
   useEffect(() => {
     if (loading) return;
 
-    const inAuthGroup = segments[0] === '(tabs)';
+    const inAuthGroup = segments[0] === '(tabs)' || segments[0] === '(modals)';
 
     if (!user && inAuthGroup) {
       // Redirect to the login page.
       router.replace('/login');
-    } else if (user && !inAuthGroup) {
+    } else if (user && segments[0] === 'login') {
       // Redirect to the tabs page.
       router.replace('/(tabs)');
     }
@@ -75,6 +75,7 @@ function RootLayoutNav() {
         <Stack.Screen name="login" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="(modals)/create-tracking" options={{ presentation: 'modal', headerShown: false }} />
       </Stack>
     </ThemeProvider>
   );

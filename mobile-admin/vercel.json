@@ -1,0 +1,10 @@
+{
+  "cleanUrls": true,
+  "framework": "expo",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/"
+    }
+  ]
+}

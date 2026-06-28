@@ -1,0 +1,274 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import { View, Text, ScrollView, RefreshControl, ActivityIndicator, TouchableOpacity, Alert } from 'react-native';
+import { supabase } from '@/src/lib/supabase';
+import { Wifi, Clock, AlertCircle } from 'lucide-react-native';
+import { useAuth } from '@/src/providers/AuthProvider';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+export default function AttendanceScreen() {
+  const { user } = useAuth();
+  const insets = useSafeAreaInsets();
+  const [currentIP, setCurrentIP] = useState('');
+  const [officeIPs, setOfficeIPs] = useState<string[]>([]);
+  const [isAtOffice, setIsAtOffice] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
+  const [todayLog, setTodayLog] = useState<any>(null);
+  const [currentTime, setCurrentTime] = useState(new Date());
+  const [standardCheckoutTime, setStandardCheckoutTime] = useState('17:30:00');
+
+  // Update clock every second
+  useEffect(() => {
+    const timer = setInterval(() => setCurrentTime(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const formatTimeFull = (d: Date) => {
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+  };
+
+  const formatDateFull = (d: Date) => {
+    const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+    return `${days[d.getDay()]}, ${d.getDate()} tháng ${d.getMonth() + 1}, ${d.getFullYear()}`;
+  };
+
+  const formatTimeShort = (isoStr: string) => {
+    const d = new Date(isoStr);
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+  };
+
+  const fetchData = async () => {
+    try {
+      // 1. Get Public IP
+      const ipRes = await fetch('https://api.ipify.org?format=json');
+      const ipData = await ipRes.json();
+      const ip = ipData.ip;
+      setCurrentIP(ip);
+
+      // 2. Get Office IPs from Supabase
+      const { data: settingsData, error: settingsError } = await supabase
+        .from('company_settings')
+        .select('office_ips, standard_checkout_time')
+        .limit(1)
+        .single();
+      
+      let allowedIPs: string[] = [];
+      if (settingsData) {
+        if (settingsData.office_ips) allowedIPs = settingsData.office_ips;
+        if (settingsData.standard_checkout_time) setStandardCheckoutTime(settingsData.standard_checkout_time);
+        setOfficeIPs(allowedIPs);
+      }
+
+      // Check if current IP is in allowed IPs
+      setIsAtOffice(allowedIPs.includes(ip));
+
+      // 3. Get today's attendance log for user
+      if (user) {
+        const todayStr = new Date().toISOString().split('T')[0];
+        const { data: logData } = await supabase
+          .from('attendance_logs')
+          .select('*')
+          .eq('user_id', user.id)
+          .gte('created_at', `${todayStr}T00:00:00Z`)
+          .lte('created_at', `${todayStr}T23:59:59Z`)
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .single();
+        
+        setTodayLog(logData || null);
+      }
+    } catch (error) {
+      console.error('Error fetching attendance data:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await fetchData();
+    setRefreshing(false);
+  }, []);
+
+  const handleAttendance = async () => {
+    if (!isAtOffice) {
+      Alert.alert('Không hợp lệ', 'Bạn phải kết nối vào WiFi của công ty để có thể chấm công.');
+      return;
+    }
+
+    try {
+      setLoading(true);
+      if (!todayLog) {
+        // Check In
+        const { error } = await supabase.from('attendance_logs').insert([
+          {
+            user_id: user?.id,
+            ip_address: currentIP,
+            device_info: 'Mobile App',
+          }
+        ]);
+        if (error) throw error;
+        Alert.alert('Thành công', 'Đã chấm công (Check-in) thành công!');
+      } else if (!todayLog.check_out_time) {
+        // Check Out
+        const now = new Date();
+        const checkoutISO = now.toISOString();
+        
+        // Tính toán Overtime
+        let otHours = 0;
+        const [stdHour, stdMinute] = standardCheckoutTime.split(':').map(Number);
+        
+        // Tạo Date object của ngày hôm nay với giờ checkout chuẩn
+        const stdCheckoutDate = new Date(now);
+        stdCheckoutDate.setHours(stdHour, stdMinute, 0, 0);
+        
+        // Nếu giờ hiện tại > giờ checkout chuẩn
+        if (now > stdCheckoutDate) {
+           const diffMs = now.getTime() - stdCheckoutDate.getTime();
+           otHours = parseFloat((diffMs / (1000 * 60 * 60)).toFixed(2));
+        }
+
+        const { error } = await supabase
+          .from('attendance_logs')
+          .update({ 
+            check_out_time: checkoutISO,
+            overtime_hours: otHours
+          })
+          .eq('id', todayLog.id);
+        if (error) throw error;
+        Alert.alert('Thành công', `Đã tan làm thành công!${otHours > 0 ? `\n🔥 Ghi nhận tăng ca: ${otHours} giờ.` : ''}`);
+      } else {
+        Alert.alert('Thông báo', 'Bạn đã hoàn tất chấm công cho hôm nay rồi.');
+      }
+      await fetchData();
+    } catch (error) {
+      console.error(error);
+      Alert.alert('Lỗi', 'Không thể lưu dữ liệu chấm công. Vui lòng thử lại.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const renderHeader = () => (
+    <View
+      className="pb-10 px-6 rounded-b-[40px] overflow-hidden shadow-lg shadow-slate-900/30 mb-8 z-10"
+      style={{ paddingTop: insets.top + 20 }}
+    >
+      <LinearGradient colors={['#0f172a', '#020617']} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />
+      <Text className="text-blue-400 font-bold text-xs tracking-widest uppercase mb-2 relative z-10">Attendance</Text>
+      <Text className="text-white text-4xl font-black tracking-tight relative z-10 mb-4">Chấm công</Text>
+    </View>
+  );
+
+  return (
+    <View className="flex-1 bg-[#F8FAFC]">
+      <ScrollView 
+        className="flex-1"
+        showsVerticalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#3b82f6']} tintColor={'#ffffff'} />}
+      >
+        {renderHeader()}
+
+        <View className="px-6 pb-24">
+          {/* Clock Section */}
+          <View className="items-center mb-10">
+            <Text className="text-6xl font-black text-slate-800 tracking-tighter shadow-sm mb-2">
+              {formatTimeFull(currentTime)}
+            </Text>
+            <Text className="text-lg font-bold text-slate-500 uppercase tracking-widest">
+              {formatDateFull(currentTime)}
+            </Text>
+          </View>
+
+          {/* Network Status Card */}
+          <View 
+            className="bg-white rounded-[28px] p-6 border border-slate-100 mb-8 items-center"
+            style={{ shadowColor: '#94a3b8', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 12, elevation: 4 }}
+          >
+            {loading ? (
+              <ActivityIndicator size="large" color="#3b82f6" />
+            ) : (
+              <>
+                <View className={`w-20 h-20 rounded-full items-center justify-center mb-4 ${isAtOffice ? 'bg-emerald-50' : 'bg-rose-50'}`}>
+                  {isAtOffice ? <Wifi size={40} color="#10b981" /> : <AlertCircle size={40} color="#f43f5e" />}
+                </View>
+                
+                <Text className="text-xl font-black text-slate-800 mb-2 text-center">
+                  {isAtOffice ? 'Đã kết nối WiFi Công ty' : 'Chưa kết nối WiFi Công ty'}
+                </Text>
+                
+                <Text className="text-sm font-medium text-slate-500 text-center mb-6">
+                  IP hiện tại của bạn: <Text className="font-bold text-slate-700">{currentIP || 'Đang quét...'}</Text>
+                </Text>
+
+                <TouchableOpacity 
+                  className={`w-full py-5 rounded-[20px] flex-row justify-center items-center gap-3 ${isAtOffice ? (todayLog?.check_out_time ? 'bg-slate-300' : 'bg-emerald-500') : 'bg-slate-200'}`}
+                  style={{ shadowColor: isAtOffice && !todayLog?.check_out_time ? '#10b981' : 'transparent', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8, elevation: isAtOffice ? 4 : 0 }}
+                  disabled={!isAtOffice || (todayLog && todayLog.check_out_time)}
+                  onPress={handleAttendance}
+                >
+                  <Clock size={24} color={isAtOffice && !todayLog?.check_out_time ? "#ffffff" : "#94a3b8"} />
+                  <Text className={`font-black text-xl tracking-wide ${isAtOffice && !todayLog?.check_out_time ? 'text-white' : 'text-slate-400'}`}>
+                    {!todayLog ? 'Chấm công (Check-in)' : (todayLog.check_out_time ? 'Đã hoàn tất' : 'Tan làm (Check-out)')}
+                  </Text>
+                </TouchableOpacity>
+              </>
+            )}
+          </View>
+
+          {/* Today's Log */}
+          {todayLog && (
+            <View>
+              <Text className="text-xl font-black text-slate-800 mb-4 px-1">Lịch sử hôm nay</Text>
+              <View className="bg-white rounded-[24px] p-5 border border-slate-100 shadow-sm">
+                <View className="flex-row items-center justify-between mb-4 border-b border-slate-50 pb-4">
+                  <View className="flex-row items-center gap-3">
+                    <View className="w-10 h-10 rounded-full bg-blue-50 items-center justify-center">
+                      <Clock size={20} color="#3b82f6" />
+                    </View>
+                    <Text className="text-base font-bold text-slate-700">Giờ vào (Check-in)</Text>
+                  </View>
+                  <Text className="text-lg font-black text-slate-900">
+                    {formatTimeShort(todayLog.check_in_time)}
+                  </Text>
+                </View>
+
+                <View className="flex-row items-center justify-between">
+                  <View className="flex-row items-center gap-3">
+                    <View className="w-10 h-10 rounded-full bg-purple-50 items-center justify-center">
+                      <Clock size={20} color="#a855f7" />
+                    </View>
+                    <Text className="text-base font-bold text-slate-700">Giờ ra (Check-out)</Text>
+                  </View>
+                  <Text className={`text-lg font-black ${todayLog.check_out_time ? 'text-slate-900' : 'text-slate-400'}`}>
+                    {todayLog.check_out_time ? formatTimeShort(todayLog.check_out_time) : '--:--'}
+                  </Text>
+                </View>
+
+                {todayLog.overtime_hours > 0 && (
+                  <View className="flex-row items-center justify-between mt-4 border-t border-slate-50 pt-4">
+                    <View className="flex-row items-center gap-3">
+                      <View className="w-10 h-10 rounded-full bg-orange-50 items-center justify-center">
+                        <Clock size={20} color="#f97316" />
+                      </View>
+                      <Text className="text-base font-bold text-orange-600">🔥 Giờ tăng ca</Text>
+                    </View>
+                    <Text className="text-lg font-black text-orange-600">
+                      {todayLog.overtime_hours} giờ
+                    </Text>
+                  </View>
+                )}
+              </View>
+            </View>
+          )}
+
+        </View>
+      </ScrollView>
+    </View>
+  );
+}

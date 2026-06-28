@@ -61,6 +61,18 @@ export async function POST(request) {
 
     console.log('✅ Saved to database! ID:', dbResult[0].id);
 
+    // 2️⃣ SEND EXPO PUSH NOTIFICATION
+    console.log('📲 Sending Expo Push Notification...');
+    const pushTitle = 'Khách hàng mới liên hệ';
+    const pushBody = `${name} vừa gửi yêu cầu: ${service || 'Không rõ dịch vụ'}`;
+    import('@/src/lib/pushNotifications')
+      .then(({ sendExpoPushNotifications }) => {
+        sendExpoPushNotifications(pushTitle, pushBody, { contactId: dbResult[0].id }).catch(err =>
+          console.error('Push Error:', err)
+        );
+      })
+      .catch(err => console.log('Failed to load push module', err));
+
     // 3️⃣ SEND TELEGRAM NOTIFICATION
     console.log('🚀 Sending Telegram notification...');
     await sendContactNotification(

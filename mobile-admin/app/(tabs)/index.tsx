@@ -1,11 +1,18 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, ScrollView, RefreshControl, ActivityIndicator } from 'react-native';
+import { View, Text, ScrollView, RefreshControl, ActivityIndicator, TouchableOpacity, Dimensions } from 'react-native';
 import { supabase } from '@/src/lib/supabase';
-import { Users, Package, Bell, ChevronRight, CheckCircle, Clock } from 'lucide-react-native';
+import { Users, Package, Bell, PlusCircle, FileBarChart, Settings } from 'lucide-react-native';
 import { useAuth } from '@/src/providers/AuthProvider';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
+
+const { width } = Dimensions.get('window');
 
 export default function HomeScreen() {
   const { session } = useAuth();
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
   const [stats, setStats] = useState({ contacts: 0, tracking: 0 });
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -13,7 +20,6 @@ export default function HomeScreen() {
 
   const fetchData = async () => {
     try {
-      // Fetch stats
       const [contactsRes, trackingRes, notifRes] = await Promise.all([
         supabase.from('contacts').select('id', { count: 'exact', head: true }),
         supabase.from('destruction_tracking').select('id', { count: 'exact', head: true }),
@@ -43,86 +49,144 @@ export default function HomeScreen() {
     setRefreshing(false);
   }, []);
 
-  const StatCard = ({ title, count, icon, color, bgColor }) => (
-    <View className={`flex-1 p-4 rounded-2xl ${bgColor} border border-slate-100 shadow-sm`}>
-      <View className="w-10 h-10 rounded-full bg-white items-center justify-center mb-3 shadow-sm shadow-slate-200/50">
-        {icon}
+  const getGreeting = () => {
+    const hour = new Date().getHours();
+    if (hour < 12) return 'Chào buổi sáng ☀️';
+    if (hour < 18) return 'Chào buổi chiều 🌤️';
+    return 'Buổi tối vui vẻ 🌙';
+  };
+
+  const StatCard = ({ title, count, icon, colors, shadowColor }) => (
+    <View className="flex-1 rounded-[28px] overflow-hidden" style={{ shadowColor: shadowColor, shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.3, shadowRadius: 12, elevation: 8, minHeight: 180 }}>
+      <LinearGradient colors={colors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />
+      
+      {/* Background Icon Watermark */}
+      <View className="absolute -right-4 -bottom-4 opacity-20">
+        {React.cloneElement(icon, { size: 100, color: '#ffffff' })}
       </View>
-      <Text className="text-3xl font-bold text-slate-900 mb-1">{count}</Text>
-      <Text className="text-sm font-medium text-slate-600">{title}</Text>
+
+      <View className="p-6 flex-1 justify-between">
+        <View className="w-12 h-12 rounded-2xl bg-white/20 items-center justify-center backdrop-blur-md border border-white/30">
+          {React.cloneElement(icon, { size: 24, color: '#ffffff' })}
+        </View>
+        <View className="mt-4">
+          <Text className="text-5xl font-black text-white tracking-tighter shadow-sm">{count}</Text>
+          <Text className="text-sm font-bold text-white/90 mt-1">{title}</Text>
+        </View>
+      </View>
     </View>
   );
 
   return (
-    <ScrollView 
-      className="flex-1 bg-slate-50"
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#16a34a']} />}
-    >
-      <View className="px-5 pt-6 pb-2 bg-white border-b border-slate-100">
-        <Text className="text-sm font-medium text-slate-500 mb-1">Tổng quan hệ thống</Text>
-        <Text className="text-2xl font-bold text-slate-900">Dashboard</Text>
-      </View>
-
-      {loading ? (
-        <View className="py-20 items-center justify-center">
-          <ActivityIndicator size="large" color="#16a34a" />
+    <View className="flex-1 bg-[#F8FAFC]">
+      <ScrollView 
+        className="flex-1"
+        showsVerticalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={['#16a34a']} tintColor={'#ffffff'} />}
+      >
+        {/* Header Section */}
+        <View
+          className="pb-8 px-6 rounded-b-[40px] overflow-hidden shadow-lg shadow-slate-900/30 z-10"
+          style={{ paddingTop: insets.top + 20 }}
+        >
+          <LinearGradient colors={['#0f172a', '#020617']} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />
+          <Text className="text-emerald-400 font-bold text-xs tracking-widest uppercase mb-2 relative z-10">{getGreeting()}</Text>
+          <Text className="text-white text-4xl font-black tracking-tight relative z-10 mb-2">Dashboard</Text>
         </View>
-      ) : (
-        <View className="p-5">
-          <View className="flex-row gap-4 mb-6">
-            <StatCard 
-              title="Khách liên hệ" 
-              count={stats.contacts} 
-              icon={<Users size={20} color="#16a34a" />} 
-              bgColor="bg-eco-50"
-            />
-            <StatCard 
-              title="Đơn tiêu hủy" 
-              count={stats.tracking} 
-              icon={<Package size={20} color="#0284c7" />} 
-              bgColor="bg-sky-50"
-            />
-          </View>
 
-          <View className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-            <View className="flex-row items-center justify-between mb-4">
-              <View className="flex-row items-center gap-2">
-                <Bell size={18} color="#64748b" />
-                <Text className="text-base font-bold text-slate-800">Hoạt động gần đây</Text>
-              </View>
+        <View className="px-6 pt-6 pb-24">
+          {loading ? (
+            <View className="py-20 items-center justify-center">
+              <ActivityIndicator size="large" color="#16a34a" />
             </View>
-
-            {notifications.length === 0 ? (
-              <View className="py-6 items-center">
-                <Text className="text-slate-400">Chưa có thông báo nào</Text>
+          ) : (
+            <>
+              {/* Stat Cards */}
+              <View className="flex-row gap-4 mb-10 h-[180px]">
+                <StatCard 
+                  title="Khách liên hệ" 
+                  count={stats.contacts} 
+                  icon={<Users />} 
+                  colors={['#10b981', '#059669']}
+                  shadowColor="#059669"
+                />
+                <StatCard 
+                  title="Đơn tiêu hủy" 
+                  count={stats.tracking} 
+                  icon={<Package />} 
+                  colors={['#3b82f6', '#2563eb']}
+                  shadowColor="#2563eb"
+                />
               </View>
-            ) : (
-              notifications.map((notif, index) => {
-                const date = new Date(notif.created_at).toLocaleDateString('vi-VN', {
-                  hour: '2-digit', minute: '2-digit'
-                });
-                const isContact = notif.type === 'contact';
-                
-                return (
-                  <View 
-                    key={notif.id} 
-                    className={`py-3 flex-row items-start ${index !== notifications.length - 1 ? 'border-b border-slate-50' : ''}`}
+
+              {/* Quick Actions */}
+              <View className="mb-10">
+                <Text className="text-xl font-black text-slate-800 mb-4 px-1">Thao tác nhanh</Text>
+                <View className="flex-row gap-4">
+                  <TouchableOpacity 
+                    className="flex-1 bg-white rounded-3xl p-5 border border-slate-100 items-center"
+                    style={{ shadowColor: '#94a3b8', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 8, elevation: 4 }}
+                    onPress={() => router.push('/(modals)/create-tracking')}
                   >
-                    <View className={`w-8 h-8 rounded-full items-center justify-center mt-0.5 mr-3 ${isContact ? 'bg-eco-100' : 'bg-orange-100'}`}>
-                      {isContact ? <Users size={14} color="#16a34a" /> : <Package size={14} color="#ea580c" />}
+                    <View className="w-14 h-14 rounded-full bg-indigo-50 items-center justify-center mb-3">
+                      <PlusCircle size={28} color="#4f46e5" />
                     </View>
-                    <View className="flex-1">
-                      <Text className="text-sm font-bold text-slate-800 mb-0.5">{notif.title}</Text>
-                      <Text className="text-sm text-slate-600 mb-1">{notif.message}</Text>
-                      <Text className="text-xs text-slate-400">{date}</Text>
+                    <Text className="font-bold text-slate-700 text-center">Tạo mã mới</Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity 
+                    className="flex-1 bg-white rounded-3xl p-5 border border-slate-100 items-center"
+                    style={{ shadowColor: '#94a3b8', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 8, elevation: 4 }}
+                    onPress={() => alert('Tính năng Báo cáo đang được phát triển!')}
+                  >
+                    <View className="w-14 h-14 rounded-full bg-orange-50 items-center justify-center mb-3">
+                      <FileBarChart size={28} color="#ea580c" />
                     </View>
-                  </View>
-                );
-              })
-            )}
-          </View>
+                    <Text className="font-bold text-slate-700 text-center">Báo cáo</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+
+              {/* Recent Activity */}
+              <View className="mb-4">
+                <Text className="text-xl font-black text-slate-800 mb-4 px-1">Hoạt động mới</Text>
+                <View className="bg-white rounded-[32px] p-2 border border-slate-100" style={{ shadowColor: '#94a3b8', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 12, elevation: 5 }}>
+                  {notifications.length === 0 ? (
+                    <View className="py-12 items-center">
+                      <View className="w-16 h-16 rounded-full bg-slate-50 items-center justify-center mb-4">
+                        <Bell size={28} color="#cbd5e1" />
+                      </View>
+                      <Text className="text-slate-400 font-medium text-base">Chưa có thông báo nào</Text>
+                    </View>
+                  ) : (
+                    notifications.map((notif, index) => {
+                      const d = new Date(notif.created_at);
+                      const date = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')} ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+                      const isContact = notif.type === 'contact';
+                      
+                      return (
+                        <View 
+                          key={notif.id} 
+                          className={`p-4 flex-row items-center ${index !== notifications.length - 1 ? 'border-b border-slate-50' : ''}`}
+                        >
+                          <View className={`w-12 h-12 rounded-[18px] items-center justify-center mr-4 ${isContact ? 'bg-emerald-50' : 'bg-blue-50'}`}>
+                            {isContact ? <Users size={22} color="#10b981" /> : <Package size={22} color="#3b82f6" />}
+                          </View>
+                          <View className="flex-1 justify-center">
+                            <Text className="text-base font-bold text-slate-800 mb-0.5">{notif.title}</Text>
+                            <Text className="text-sm font-medium text-slate-500 mb-1 leading-5" numberOfLines={2}>{notif.message}</Text>
+                            <Text className="text-xs font-bold text-slate-400">{date}</Text>
+                          </View>
+                        </View>
+                      );
+                    })
+                  )}
+                </View>
+              </View>
+            </>
+          )}
         </View>
-      )}
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
