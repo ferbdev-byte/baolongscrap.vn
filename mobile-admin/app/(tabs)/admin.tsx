@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import * as XLSX from 'xlsx';
-import { Modal } from 'react-native';
+// import { Modal } from 'react-native'; // Đã import ở dòng 2
 import { Calendar, LocaleConfig } from 'react-native-calendars';
 
 // --- BẮT ĐẦU: MEMOIZED COMPONENTS ĐỂ TỐI ƯU HIỆU NĂNG --- //
