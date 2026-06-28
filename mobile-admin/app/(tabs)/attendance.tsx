@@ -267,15 +267,3 @@ export default function AttendanceScreen() {
     </View>
   );
 }
-                    </Text>
-                  </View>
-                )}
-              </View>
-            </View>
-          )}
-
-        </View>
-      </ScrollView>
-    </View>
-  );
-}
