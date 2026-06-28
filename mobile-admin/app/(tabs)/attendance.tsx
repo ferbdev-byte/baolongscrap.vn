@@ -174,7 +174,7 @@ export default function AttendanceScreen() {
 
         <View className="px-6 pb-24">
           <View className="items-center mb-10">
-            <Text className="text-6xl font-black text-slate-800 tracking-tighter mb-2" style={{ textShadowColor: 'rgba(0,0,0,0.1)', textShadowRadius: 2 }}>
+            <Text className="text-6xl font-black text-slate-800 tracking-tighter mb-2">
               {formatTimeFull(currentTime)}
             </Text>
             <Text className="text-lg font-bold text-slate-500 uppercase tracking-widest">
