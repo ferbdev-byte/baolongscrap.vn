@@ -33,6 +33,7 @@ jobs:
 
       - name: Sync Capacitor Android
         run: |
+          mkdir -p out
           npx cap sync android
 
       - name: Build Android APK
