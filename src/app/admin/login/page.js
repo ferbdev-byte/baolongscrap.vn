@@ -3,8 +3,10 @@
 import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createClient } from '@/src/lib/supabase/client';
-import { Lock, Mail, Eye, EyeOff, Shield, AlertCircle } from 'lucide-react';
+import { Lock, Mail, Eye, EyeOff, ShieldCheck, AlertCircle, ArrowLeft, Leaf } from 'lucide-react';
 import { trackEvent } from '@/src/lib/analytics.ts';
+import { motion } from 'framer-motion';
+import Link from 'next/link';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -31,10 +33,7 @@ export default function AdminLoginPage() {
 
       if (authError) throw authError;
 
-      // Track successful login
       trackEvent('admin_login', { status: 'success' });
-
-      // Redirect to admin dashboard
       router.push(redirectTo);
       router.refresh();
     } catch (err) {
@@ -47,139 +46,174 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 flex items-center justify-center p-4 relative overflow-hidden">
-      {/* Animated Background */}
-      <div className="absolute inset-0">
-        <div className="absolute top-20 left-10 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-float animation-delay-300"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-3xl animate-pulse-glow"></div>
+    <div className="min-h-screen bg-slate-50 flex font-jakarta relative overflow-hidden">
+      {/* Background Decorators */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-eco-100 rounded-full blur-[100px] opacity-70"></div>
+        <div className="absolute top-1/2 -left-20 w-[500px] h-[500px] bg-blue-50 rounded-full blur-[100px] opacity-60"></div>
       </div>
 
-      {/* Login Card */}
-      <div className="relative z-10 w-full max-w-md">
-        {/* Logo/Brand Section */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl mb-4 shadow-2xl">
-            <Shield className="w-10 h-10 text-white" />
+      <div className="flex w-full z-10">
+        {/* Left Side: Branding / Visual (Hidden on mobile) */}
+        <div className="hidden lg:flex w-1/2 bg-eco-600 relative overflow-hidden flex-col justify-between p-12">
+          {/* Abstract pattern inside the solid color */}
+          <div
+            className="absolute inset-0 opacity-10"
+            style={{
+              backgroundImage:
+                "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+            }}
+          ></div>
+
+          <div className="relative z-10">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors"
+            >
+              <ArrowLeft className="w-5 h-5" />
+              <span className="font-medium">Quay lại trang chủ</span>
+            </Link>
           </div>
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent mb-2">
-            Admin Dashboard
-          </h1>
-          <p className="text-slate-400">Bảo Long Scrap Management System</p>
-        </div>
 
-        {/* Glass Effect Login Form */}
-        <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-3xl p-8 shadow-2xl">
-          <form onSubmit={handleLogin} className="space-y-6">
-            {/* Error Message */}
-            {error && (
-              <div className="flex items-start gap-3 p-4 bg-red-500/10 border border-red-500/50 rounded-xl animate-fade-in">
-                <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
-                <p className="text-sm text-red-300">{error}</p>
-              </div>
-            )}
-
-            {/* Email Input */}
-            <div className="space-y-2">
-              <label htmlFor="email" className="block text-sm font-medium text-slate-300">
-                Email
-              </label>
-              <div className="relative">
-                <Mail className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400" />
-                <input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  required
-                  className="w-full pl-12 pr-4 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all"
-                  placeholder="admin@baolongscrap.vn"
-                  autoComplete="email"
-                  disabled={loading}
-                />
-              </div>
+          <div className="relative z-10 max-w-md">
+            <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-8 shadow-xl">
+              <Leaf className="w-8 h-8 text-eco-600" />
             </div>
-
-            {/* Password Input */}
-            <div className="space-y-2">
-              <label htmlFor="password" className="block text-sm font-medium text-slate-300">
-                Mật khẩu
-              </label>
-              <div className="relative">
-                <Lock className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400" />
-                <input
-                  id="password"
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
-                  required
-                  className="w-full pl-12 pr-12 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all"
-                  placeholder="••••••••"
-                  autoComplete="current-password"
-                  disabled={loading}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-300 transition-colors"
-                  tabIndex="-1"
-                >
-                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                </button>
-              </div>
-            </div>
-
-            {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-blue-500/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-            >
-              {loading ? (
-                <>
-                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                  <span>Đang đăng nhập...</span>
-                </>
-              ) : (
-                <>
-                  <Shield className="w-5 h-5" />
-                  <span>Đăng nhập</span>
-                </>
-              )}
-            </button>
-
-            {/* Divider */}
-            <div className="relative my-6">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-slate-700/50"></div>
-              </div>
-              <div className="relative flex justify-center text-sm">
-                <span className="px-4 bg-slate-900/50 text-slate-400">hoặc</span>
-              </div>
-            </div>
-
-            {/* Back to Website */}
-            <button
-              type="button"
-              onClick={() => router.push('/')}
-              className="w-full py-3 bg-slate-800/50 hover:bg-slate-700/50 border border-slate-700/50 hover:border-slate-600/50 text-slate-300 font-medium rounded-xl transition-all duration-300"
-            >
-              Quay lại trang chủ
-            </button>
-          </form>
-
-          {/* Security Notice */}
-          <div className="mt-6 pt-6 border-t border-slate-700/50">
-            <p className="text-xs text-center text-slate-500">
-              🔒 Kết nối được mã hóa SSL • Protected by Supabase Auth
+            <h1 className="text-4xl font-black text-white leading-tight mb-6">
+              Hệ thống Quản trị
+              <br />
+              Bảo Long Scrap
+            </h1>
+            <p className="text-eco-50 text-lg leading-relaxed">
+              Quản lý toàn bộ quy trình thu gom, tái chế và cung cấp trải nghiệm số tốt nhất cho
+              khách hàng B2B của bạn.
             </p>
           </div>
+
+          <div className="relative z-10 flex items-center gap-4 text-eco-100 text-sm">
+            <span>© 2025 Bao Long Scrap</span>
+            <span className="w-1 h-1 bg-eco-400 rounded-full"></span>
+            <span>Bảo mật bởi Supabase Auth</span>
+          </div>
         </div>
 
-        {/* Footer */}
-        <p className="text-center text-slate-500 text-sm mt-6">
-          © 2025 Bảo Long Scrap. All rights reserved.
-        </p>
+        {/* Right Side: Login Form */}
+        <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+            className="w-full max-w-md bg-white p-8 sm:p-10 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 relative"
+          >
+            {/* Mobile back link */}
+            <Link
+              href="/"
+              className="lg:hidden flex items-center gap-2 text-slate-500 hover:text-slate-800 mb-8 transition-colors w-max"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span className="text-sm font-medium">Quay lại</span>
+            </Link>
+
+            <div className="mb-8">
+              <h2 className="text-3xl font-black text-slate-900 mb-2">Đăng nhập</h2>
+              <p className="text-slate-500">
+                Vui lòng nhập thông tin để truy cập không gian làm việc.
+              </p>
+            </div>
+
+            <form onSubmit={handleLogin} className="space-y-6">
+              {error && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="flex items-start gap-3 p-4 bg-red-50 border border-red-100 rounded-2xl"
+                >
+                  <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                  <p className="text-sm text-red-700 font-medium">{error}</p>
+                </motion.div>
+              )}
+
+              <div className="space-y-2">
+                <label htmlFor="email" className="block text-sm font-bold text-slate-700">
+                  Email quản trị
+                </label>
+                <div className="relative group">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <Mail className="h-5 w-5 text-slate-400 group-focus-within:text-eco-600 transition-colors" />
+                  </div>
+                  <input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                    required
+                    disabled={loading}
+                    className="block w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-eco-500/20 focus:border-eco-500 transition-all font-medium"
+                    placeholder="admin@baolongscrap.vn"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label htmlFor="password" className="block text-sm font-bold text-slate-700">
+                    Mật khẩu
+                  </label>
+                  {/* Quên mật khẩu placeholder */}
+                  <a
+                    href="#"
+                    className="text-sm font-medium text-eco-600 hover:text-eco-700 transition-colors"
+                  >
+                    Quên mật khẩu?
+                  </a>
+                </div>
+                <div className="relative group">
+                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                    <Lock className="h-5 w-5 text-slate-400 group-focus-within:text-eco-600 transition-colors" />
+                  </div>
+                  <input
+                    id="password"
+                    type={showPassword ? 'text' : 'password'}
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    required
+                    disabled={loading}
+                    className="block w-full pl-11 pr-12 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-eco-500/20 focus:border-eco-500 transition-all font-medium"
+                    placeholder="••••••••"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 transition-colors"
+                  >
+                    {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                  </button>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="relative w-full flex items-center justify-center gap-2 py-4 px-4 border border-transparent rounded-xl text-white font-bold bg-eco-600 hover:bg-eco-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-eco-500 transition-all shadow-[0_8px_20px_rgba(22,163,74,0.25)] hover:shadow-[0_10px_25px_rgba(22,163,74,0.35)] disabled:opacity-70 disabled:cursor-not-allowed group overflow-hidden"
+              >
+                {loading ? (
+                  <>
+                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                    <span>Đang xác thực...</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="relative z-10">Đăng nhập hệ thống</span>
+                    <ShieldCheck className="w-5 h-5 relative z-10 group-hover:scale-110 transition-transform" />
+
+                    {/* Shine effect */}
+                    <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+                  </>
+                )}
+              </button>
+            </form>
+          </motion.div>
+        </div>
       </div>
     </div>
   );

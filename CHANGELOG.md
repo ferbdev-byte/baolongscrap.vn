@@ -1,5 +1,33 @@
 # CHANGELOG - Bảo Long Scrap Website
 
+## [1.4.0] - 2026-06-28
+
+### 📡 API Documentation & Security (OpenAPI 3.1)
+
+#### ✅ API Refactoring & Standardization
+
+Hệ thống API đã được chuẩn hoá, tài liệu hóa và tăng cường bảo mật.
+
+**Features**:
+
+- ✅ Tạo đặc tả OpenAPI 3.1 tại `public/openapi.yaml`
+- ✅ Tích hợp Redocly Swagger UI tại trang `/api-docs`
+- ✅ Chuẩn hoá JSON Response format
+- ✅ Thêm Security Check (API Key) bảo vệ các endpoint quản trị: `/api/admin/comments`, `/api/contacts`
+- ✅ Phòng chống Missing Authentication / BOLA
+
+**Files Created**:
+
+- `public/openapi.yaml`
+- `src/app/api-docs/page.js`
+
+**Files Modified**:
+
+- `src/app/api/admin/comments/route.js`
+- `src/app/api/contacts/route.js`
+
+---
+
 ## [1.3.0] - 2025-10-07
 
 ### 📘 TypeScript Integration

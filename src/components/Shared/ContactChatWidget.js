@@ -1,10 +1,15 @@
 'use client';
 import React, { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { trackPhoneClick, trackEmailClick, trackButtonClick } from '@/src/lib/analytics.ts';
 
 const ContactChatWidget = () => {
   const [showPopup, setShowPopup] = useState(false);
   const [activeTab, setActiveTab] = useState('contact');
+  const pathname = usePathname();
+
+  // Ẩn hoàn toàn widget nếu đang ở trang admin
+  const isAdmin = pathname?.startsWith('/admin');
 
   useEffect(() => {
     // Load Tawk.to script
@@ -39,6 +44,8 @@ const ContactChatWidget = () => {
       trackButtonClick('tawk_chat_opened', { source: 'contact_widget' });
     }
   };
+
+  if (isAdmin) return null;
 
   return (
     <div className="fixed bottom-6 left-6 z-50 hidden md:block font-sans text-slate-800">

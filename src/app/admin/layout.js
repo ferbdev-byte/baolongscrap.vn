@@ -18,6 +18,7 @@ import {
   Bell,
   MessageCircle,
   TrendingUp,
+  Search,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -71,46 +72,6 @@ export default function AdminLayout({ children }) {
     };
   }, [supabase]);
 
-  // Fetch unread messages count
-  useEffect(() => {
-    const fetchUnreadCount = async () => {
-      try {
-        const { data, error } = await supabase
-          .from('contacts')
-          .select('*', { count: 'exact', head: false })
-          .or('status.eq.new,status.eq.unread');
-
-        if (!error && data) {
-          setUnreadCount(data.length);
-        }
-      } catch (error) {
-        console.error('Error fetching unread count:', error);
-      }
-    };
-
-    fetchUnreadCount();
-
-    // Listen for storage events to update count when messages are deleted
-    const handleStorageChange = e => {
-      if (e.key === 'contactsUpdated') {
-        fetchUnreadCount();
-      }
-    };
-
-    window.addEventListener('storage', handleStorageChange);
-
-    // Also listen for custom event within the same tab
-    const handleCustomEvent = () => {
-      fetchUnreadCount();
-    };
-    window.addEventListener('contactsUpdated', handleCustomEvent);
-
-    return () => {
-      window.removeEventListener('storage', handleStorageChange);
-      window.removeEventListener('contactsUpdated', handleCustomEvent);
-    };
-  }, [supabase]);
-
   useEffect(() => {
     const getUser = async () => {
       const {
@@ -161,9 +122,9 @@ export default function AdminLayout({ children }) {
       badge: unreadCount > 0 ? unreadCount.toString() : null,
     },
     {
-      name: 'Analytics',
-      href: '/admin/analytics',
-      icon: BarChart3,
+      name: 'Mã Tra Cứu',
+      href: '/admin/tracking',
+      icon: Search,
       badge: null,
     },
     {
@@ -176,36 +137,35 @@ export default function AdminLayout({ children }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900 flex items-center justify-center">
-        <div className="w-16 h-16 border-4 border-blue-500/30 border-t-blue-500 rounded-full animate-spin"></div>
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="w-16 h-16 border-4 border-eco-500/30 border-t-eco-600 rounded-full animate-spin"></div>
       </div>
     );
   }
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
-      {/* Animated Background */}
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-float"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-float animation-delay-300"></div>
-      </div>
+  // Bỏ qua layout admin (sidebar, topbar) nếu đang ở trang login
+  if (pathname === '/admin/login') {
+    return <>{children}</>;
+  }
 
+  return (
+    <div className="min-h-screen bg-slate-50 font-jakarta text-slate-900">
       {/* Sidebar */}
       <aside
         className={`fixed top-0 left-0 z-40 h-screen transition-transform duration-300 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } lg:translate-x-0`}
+        } lg:translate-x-0 shadow-lg lg:shadow-none`}
       >
-        <div className="h-full w-64 backdrop-blur-xl bg-slate-900/50 border-r border-white/10 flex flex-col">
+        <div className="h-full w-64 bg-white border-r border-slate-200 flex flex-col">
           {/* Logo */}
-          <div className="p-6 border-b border-white/10">
+          <div className="p-6 border-b border-slate-100">
             <Link href="/admin" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+              <div className="w-10 h-10 bg-eco-600 rounded-xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
                 <Shield className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h2 className="font-bold text-white">Admin Panel</h2>
-                <p className="text-xs text-slate-400">Bảo Long Scrap</p>
+                <h2 className="font-bold text-slate-900 tracking-tight">Admin Panel</h2>
+                <p className="text-xs text-slate-500 font-medium">Bảo Long Scrap</p>
               </div>
             </Link>
           </div>
@@ -220,16 +180,18 @@ export default function AdminLayout({ children }) {
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group ${
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group font-medium ${
                     isActive
-                      ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
-                      : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                      ? 'bg-eco-50 text-eco-700 shadow-sm border border-eco-100'
+                      : 'text-slate-600 hover:bg-slate-50 hover:text-eco-600'
                   }`}
                 >
-                  <Icon className="w-5 h-5" />
-                  <span className="flex-1 font-medium">{item.name}</span>
+                  <Icon
+                    className={`w-5 h-5 ${isActive ? 'text-eco-600' : 'text-slate-400 group-hover:text-eco-500'}`}
+                  />
+                  <span className="flex-1">{item.name}</span>
                   {item.badge && (
-                    <span className="px-2 py-0.5 text-xs font-semibold bg-red-500 text-white rounded-full">
+                    <span className="px-2 py-0.5 text-xs font-bold bg-red-500 text-white rounded-full">
                       {item.badge}
                     </span>
                   )}
@@ -239,43 +201,43 @@ export default function AdminLayout({ children }) {
           </nav>
 
           {/* User Profile */}
-          <div className="p-4 border-t border-white/10">
+          <div className="p-4 border-t border-slate-100 bg-slate-50/50">
             <div className="relative">
               <button
                 onClick={() => setProfileMenuOpen(!profileMenuOpen)}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 transition-all duration-200 text-slate-300 group"
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 transition-all duration-200 text-slate-700 group shadow-sm"
               >
-                <div className="w-9 h-9 flex-shrink-0 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
-                  <span className="text-base font-bold text-white">
+                <div className="w-9 h-9 flex-shrink-0 bg-eco-100 text-eco-700 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <span className="text-base font-bold">
                     {user?.email?.charAt(0)?.toUpperCase() || 'A'}
                   </span>
                 </div>
                 <div className="flex-1 text-left min-w-0 overflow-hidden">
-                  <p className="text-sm font-medium text-white truncate leading-tight">
+                  <p className="text-sm font-bold text-slate-900 truncate leading-tight">
                     {user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Admin'}
                   </p>
-                  <p className="text-[11px] text-slate-400 truncate leading-tight mt-0.5">
+                  <p className="text-[11px] text-slate-500 font-medium truncate leading-tight mt-0.5">
                     {user?.email || 'admin@baolongscrap.vn'}
                   </p>
                 </div>
                 <ChevronDown
-                  className={`w-4 h-4 flex-shrink-0 transition-transform ${profileMenuOpen ? 'rotate-180' : ''}`}
+                  className={`w-4 h-4 text-slate-400 flex-shrink-0 transition-transform ${profileMenuOpen ? 'rotate-180' : ''}`}
                 />
               </button>
 
               {/* Profile Dropdown */}
               {profileMenuOpen && (
-                <div className="absolute bottom-full left-0 right-0 mb-2 backdrop-blur-xl bg-slate-900/95 border border-white/10 rounded-xl shadow-2xl overflow-hidden z-50">
+                <div className="absolute bottom-full left-0 right-0 mb-2 bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden z-50">
                   {/* User Info */}
-                  <div className="px-4 py-3 border-b border-white/10">
-                    <p className="text-sm font-medium text-white truncate">
+                  <div className="px-4 py-3 border-b border-slate-100 bg-slate-50">
+                    <p className="text-sm font-bold text-slate-900 truncate">
                       {user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Admin'}
                     </p>
-                    <p className="text-xs text-slate-400 truncate">
+                    <p className="text-xs text-slate-500 font-medium truncate">
                       {user?.email || 'admin@baolongscrap.vn'}
                     </p>
                     <div className="flex items-center gap-2 mt-2">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-green-500/10 border border-green-500/20 text-green-400 text-xs rounded-full">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-green-100 border border-green-200 text-green-700 font-bold text-xs rounded-full">
                         <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
                         Online
                       </span>
@@ -289,7 +251,7 @@ export default function AdminLayout({ children }) {
                         setProfileMenuOpen(false);
                         router.push('/admin/settings');
                       }}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
+                      className="w-full flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-eco-600 transition-colors font-medium"
                     >
                       <Settings className="w-4 h-4" />
                       <span className="text-sm">Cài đặt tài khoản</span>
@@ -299,7 +261,7 @@ export default function AdminLayout({ children }) {
                         setProfileMenuOpen(false);
                         router.push('/admin/settings?tab=profile');
                       }}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
+                      className="w-full flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-eco-600 transition-colors font-medium"
                     >
                       <User className="w-4 h-4" />
                       <span className="text-sm">Thông tin cá nhân</span>
@@ -307,16 +269,16 @@ export default function AdminLayout({ children }) {
                   </div>
 
                   {/* Logout */}
-                  <div className="border-t border-white/10">
+                  <div className="border-t border-slate-100">
                     <button
                       onClick={() => {
                         setProfileMenuOpen(false);
                         handleLogout();
                       }}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-red-400 hover:bg-red-500/10 transition-colors"
+                      className="w-full flex items-center gap-3 px-4 py-2.5 text-red-600 hover:bg-red-50 transition-colors font-bold"
                     >
                       <LogOut className="w-4 h-4" />
-                      <span className="text-sm font-medium">Đăng xuất</span>
+                      <span className="text-sm">Đăng xuất</span>
                     </button>
                   </div>
                 </div>
@@ -329,23 +291,19 @@ export default function AdminLayout({ children }) {
       {/* Main Content */}
       <div className={`transition-all duration-300 ${sidebarOpen ? 'lg:ml-64' : 'ml-0'}`}>
         {/* Top Bar */}
-        <header className="sticky top-0 z-30 backdrop-blur-xl bg-slate-900/50 border-b border-white/10">
+        <header className="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-200 shadow-sm">
           <div className="flex items-center justify-between px-6 py-4">
             {/* Mobile Menu Button */}
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="lg:hidden p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors"
+              className="lg:hidden p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors"
             >
-              {sidebarOpen ? (
-                <X className="w-6 h-6 text-white" />
-              ) : (
-                <Menu className="w-6 h-6 text-white" />
-              )}
+              {sidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
 
             {/* Desktop Breadcrumb */}
             <div className="hidden lg:block">
-              <h1 className="text-2xl font-bold text-white">
+              <h1 className="text-2xl font-black text-slate-900 tracking-tight">
                 {navigation.find(item => item.href === pathname)?.name || 'Dashboard'}
               </h1>
             </div>
@@ -353,16 +311,20 @@ export default function AdminLayout({ children }) {
             {/* Right Actions */}
             <div className="flex items-center gap-4">
               {/* Notifications */}
-              <button className="relative p-2 rounded-lg bg-white/5 hover:bg-white/10 transition-colors">
-                <Bell className="w-5 h-5 text-white" />
-                <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-              </button>
+              <Link
+                href="/admin"
+                className="relative p-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 transition-colors"
+                title="Xem thông báo"
+              >
+                <Bell className="w-5 h-5" />
+                <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 border-2 border-white rounded-full animate-pulse"></span>
+              </Link>
 
               {/* Quick Actions */}
               <Link
                 href="/"
                 target="_blank"
-                className="hidden sm:flex items-center gap-2 px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg transition-colors text-white text-sm"
+                className="hidden sm:flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 rounded-xl transition-colors text-white font-bold text-sm shadow-sm"
               >
                 Xem website
               </Link>

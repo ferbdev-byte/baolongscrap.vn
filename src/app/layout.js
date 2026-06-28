@@ -1,11 +1,15 @@
 import './globals.css';
 import '../styles/mobile-optimization.css';
 import { cx } from '@/src/utils';
-import { Inter, Manrope } from 'next/font/google';
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import AnalyticsProvider from '@/src/components/Analytics/AnalyticsProvider';
-import ContactChatWidget from '@/src/components/Shared/ContactChatWidget';
+import dynamic from 'next/dynamic';
+
+const ContactChatWidget = dynamic(() => import('@/src/components/Shared/ContactChatWidget'), {
+  ssr: false, // Widget chat không cần load trên server
+});
 import Header from '@/src/components/Header';
 import Footer from '../components/Footer';
 import siteMetadata from '../utils/siteMetaData';
@@ -33,14 +37,14 @@ const inter = Inter({
   weight: ['400', '500', '600', '700'], // Only load needed weights
 });
 
-const manrope = Manrope({
-  subsets: ['latin'],
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin', 'vietnamese'],
   display: 'swap',
-  variable: '--font-mr',
+  variable: '--font-jakarta',
   preload: true,
   fallback: ['system-ui', 'arial'],
-  adjustFontFallback: false, // Reduce CLS
-  weight: ['400', '500', '600', '700'], // Only load needed weights
+  adjustFontFallback: false,
+  weight: ['400', '500', '600', '700', '800'],
 });
 
 export const metadata = {
@@ -182,8 +186,8 @@ export default function RootLayout({ children }) {
       <body
         className={cx(
           inter.variable,
-          manrope.variable,
-          'font-mr bg-slate-50',
+          jakarta.variable,
+          'font-jakarta bg-slate-50',
           'antialiased text-rendering-optimizelegibility text-slate-600',
           'min-h-screen flex flex-col'
         )}

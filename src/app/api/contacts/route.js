@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/src/lib/supabase';
+import { withAdminAuth } from '@/src/lib/auth/admin';
 
 // GET all contacts
-export async function GET() {
+export const GET = withAdminAuth(async request => {
   try {
     const { data, error } = await supabaseAdmin
       .from('contacts')
@@ -19,10 +20,10 @@ export async function GET() {
     console.error('Error:', error);
     return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
-}
+});
 
 // DELETE all contacts or specific IDs
-export async function DELETE(request) {
+export const DELETE = withAdminAuth(async request => {
   try {
     const body = await request.json();
     const { ids } = body || {};
@@ -55,4 +56,4 @@ export async function DELETE(request) {
     console.error('Error:', error);
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
   }
-}
+});

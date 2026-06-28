@@ -53,27 +53,27 @@ export default function BlogsManagementPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2">Blog Posts</h1>
-          <p className="text-slate-400">Quản lý tất cả bài viết blog</p>
+          <h1 className="text-3xl font-black text-slate-900 tracking-tight mb-2">Blog Posts</h1>
+          <p className="text-slate-500 font-medium">Quản lý tất cả bài viết blog</p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/admin/blogs/analytics"
-            className="flex items-center gap-2 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-medium rounded-xl border border-slate-700 hover:border-slate-600 transition-all duration-300"
+            className="flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 font-bold rounded-xl border border-slate-200 hover:border-slate-300 transition-colors shadow-sm"
           >
             <BarChart3 className="w-4 h-4" />
             Analytics
           </Link>
           <Link
             href="/admin/blogs/comments"
-            className="flex items-center gap-2 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-medium rounded-xl border border-slate-700 hover:border-slate-600 transition-all duration-300"
+            className="flex items-center gap-2 px-4 py-2.5 bg-white hover:bg-slate-50 text-slate-700 font-bold rounded-xl border border-slate-200 hover:border-slate-300 transition-colors shadow-sm"
           >
             <MessageCircle className="w-4 h-4" />
             Comments
           </Link>
           <Link
             href="/admin/blogs/new"
-            className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-blue-500/50 transition-all duration-300"
+            className="flex items-center gap-2 px-6 py-3 bg-eco-600 hover:bg-eco-700 text-white font-bold rounded-xl shadow-sm transition-colors"
           >
             <Plus className="w-5 h-5" />
             Tạo bài viết mới
@@ -83,45 +83,45 @@ export default function BlogsManagementPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-slate-400 mb-1">Tổng bài viết</p>
-              <p className="text-3xl font-bold text-white">{stats.total}</p>
+              <p className="text-sm font-bold text-slate-500 mb-1">Tổng bài viết</p>
+              <p className="text-3xl font-black text-slate-900 tracking-tight">{stats.total}</p>
             </div>
-            <div className="p-3 rounded-xl bg-blue-500/10">
-              <FileText className="w-6 h-6 text-blue-400" />
+            <div className="p-3 rounded-xl bg-blue-50">
+              <FileText className="w-6 h-6 text-blue-600" />
             </div>
           </div>
         </div>
 
-        <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-slate-400 mb-1">Đã xuất bản</p>
-              <p className="text-3xl font-bold text-white">{stats.published}</p>
+              <p className="text-sm font-bold text-slate-500 mb-1">Đã xuất bản</p>
+              <p className="text-3xl font-black text-slate-900 tracking-tight">{stats.published}</p>
             </div>
-            <div className="p-3 rounded-xl bg-green-500/10">
-              <Eye className="w-6 h-6 text-green-400" />
+            <div className="p-3 rounded-xl bg-green-50">
+              <Eye className="w-6 h-6 text-green-600" />
             </div>
           </div>
         </div>
 
-        <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-slate-400 mb-1">Bản nháp</p>
-              <p className="text-3xl font-bold text-white">{stats.draft}</p>
+              <p className="text-sm font-bold text-slate-500 mb-1">Bản nháp</p>
+              <p className="text-3xl font-black text-slate-900 tracking-tight">{stats.draft}</p>
             </div>
-            <div className="p-3 rounded-xl bg-orange-500/10">
-              <EyeOff className="w-6 h-6 text-orange-400" />
+            <div className="p-3 rounded-xl bg-orange-50">
+              <EyeOff className="w-6 h-6 text-orange-600" />
             </div>
           </div>
         </div>
       </div>
 
       {/* Search & Filter */}
-      <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
         <div className="flex flex-col md:flex-row gap-4">
           {/* Search */}
           <div className="flex-1 relative">
@@ -131,7 +131,7 @@ export default function BlogsManagementPage() {
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Tìm kiếm bài viết..."
-              className="w-full pl-12 pr-4 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all"
+              className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-eco-500/50 focus:border-eco-500/50 transition-all font-medium"
             />
           </div>
 
@@ -141,7 +141,7 @@ export default function BlogsManagementPage() {
             <select
               value={filterStatus}
               onChange={e => setFilterStatus(e.target.value)}
-              className="px-4 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all"
+              className="px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 font-bold focus:outline-none focus:ring-2 focus:ring-eco-500/50 focus:border-eco-500/50 transition-all cursor-pointer"
             >
               <option value="all">Tất cả</option>
               <option value="published">Đã xuất bản</option>
@@ -152,26 +152,16 @@ export default function BlogsManagementPage() {
       </div>
 
       {/* Blog List */}
-      <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl shadow-xl overflow-hidden">
+      <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="border-b border-white/10">
-                <th className="text-left px-6 py-4 text-sm font-semibold text-slate-300">
-                  Tiêu đề
-                </th>
-                <th className="text-left px-6 py-4 text-sm font-semibold text-slate-300">
-                  Tác giả
-                </th>
-                <th className="text-left px-6 py-4 text-sm font-semibold text-slate-300">
-                  Ngày tạo
-                </th>
-                <th className="text-left px-6 py-4 text-sm font-semibold text-slate-300">
-                  Trạng thái
-                </th>
-                <th className="text-left px-6 py-4 text-sm font-semibold text-slate-300">
-                  Thao tác
-                </th>
+              <tr className="border-b border-slate-200 bg-slate-50">
+                <th className="text-left px-6 py-4 text-sm font-bold text-slate-600">Tiêu đề</th>
+                <th className="text-left px-6 py-4 text-sm font-bold text-slate-600">Tác giả</th>
+                <th className="text-left px-6 py-4 text-sm font-bold text-slate-600">Ngày tạo</th>
+                <th className="text-left px-6 py-4 text-sm font-bold text-slate-600">Trạng thái</th>
+                <th className="text-left px-6 py-4 text-sm font-bold text-slate-600">Thao tác</th>
               </tr>
             </thead>
             <tbody>
@@ -179,8 +169,8 @@ export default function BlogsManagementPage() {
                 <tr>
                   <td colSpan="5" className="px-6 py-12 text-center">
                     <div className="flex flex-col items-center gap-3">
-                      <FileText className="w-12 h-12 text-slate-600" />
-                      <p className="text-slate-400">
+                      <FileText className="w-12 h-12 text-slate-300" />
+                      <p className="text-slate-500 font-medium">
                         {searchQuery || filterStatus !== 'all'
                           ? 'Không tìm thấy bài viết nào'
                           : 'Chưa có bài viết nào'}
@@ -192,34 +182,36 @@ export default function BlogsManagementPage() {
                 filteredBlogs.map((blog, index) => (
                   <tr
                     key={blog._id}
-                    className="border-b border-white/5 hover:bg-white/5 transition-colors"
+                    className="border-b border-slate-100 hover:bg-slate-50 transition-colors"
                   >
                     <td className="px-6 py-4">
                       <div>
-                        <p className="font-medium text-white mb-1">{blog.title}</p>
-                        <p className="text-sm text-slate-400 line-clamp-1">{blog.description}</p>
+                        <p className="font-bold text-slate-900 mb-1">{blog.title}</p>
+                        <p className="text-sm font-medium text-slate-500 line-clamp-1">
+                          {blog.description}
+                        </p>
                       </div>
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
-                          <User className="w-4 h-4 text-white" />
+                        <div className="w-8 h-8 rounded-full bg-eco-100 flex items-center justify-center">
+                          <User className="w-4 h-4 text-eco-600" />
                         </div>
-                        <span className="text-sm text-slate-300">{blog.author}</span>
+                        <span className="text-sm font-medium text-slate-700">{blog.author}</span>
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <div className="flex items-center gap-2 text-sm text-slate-400">
-                        <Calendar className="w-4 h-4" />
+                      <div className="flex items-center gap-2 text-sm font-medium text-slate-600">
+                        <Calendar className="w-4 h-4 text-slate-400" />
                         {new Date(blog.publishedAt).toLocaleDateString('vi-VN')}
                       </div>
                     </td>
                     <td className="px-6 py-4">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
                           blog.isPublished
-                            ? 'bg-green-500/10 text-green-400 border border-green-500/20'
-                            : 'bg-orange-500/10 text-orange-400 border border-orange-500/20'
+                            ? 'bg-green-100 text-green-700 border border-green-200'
+                            : 'bg-orange-100 text-orange-700 border border-orange-200'
                         }`}
                       >
                         {blog.isPublished ? (
@@ -240,17 +232,17 @@ export default function BlogsManagementPage() {
                         <Link
                           href={`/blogs/${blog._raw.flattenedPath}`}
                           target="_blank"
-                          className="p-2 hover:bg-blue-500/10 rounded-lg transition-colors group"
+                          className="p-2 hover:bg-blue-50 rounded-lg transition-colors group"
                           title="Xem bài viết"
                         >
-                          <Eye className="w-4 h-4 text-slate-400 group-hover:text-blue-400" />
+                          <Eye className="w-4 h-4 text-slate-400 group-hover:text-blue-600" />
                         </Link>
                         <button
                           onClick={() => alert('Edit functionality coming soon!')}
-                          className="p-2 hover:bg-green-500/10 rounded-lg transition-colors group"
+                          className="p-2 hover:bg-green-50 rounded-lg transition-colors group"
                           title="Chỉnh sửa"
                         >
-                          <Edit className="w-4 h-4 text-slate-400 group-hover:text-green-400" />
+                          <Edit className="w-4 h-4 text-slate-400 group-hover:text-green-600" />
                         </button>
                         <button
                           onClick={() => {
@@ -258,10 +250,10 @@ export default function BlogsManagementPage() {
                               alert('Delete functionality coming soon!');
                             }
                           }}
-                          className="p-2 hover:bg-red-500/10 rounded-lg transition-colors group"
+                          className="p-2 hover:bg-red-50 rounded-lg transition-colors group"
                           title="Xóa"
                         >
-                          <Trash2 className="w-4 h-4 text-slate-400 group-hover:text-red-400" />
+                          <Trash2 className="w-4 h-4 text-slate-400 group-hover:text-red-600" />
                         </button>
                       </div>
                     </td>
@@ -275,7 +267,7 @@ export default function BlogsManagementPage() {
 
       {/* Results Summary */}
       {filteredBlogs.length > 0 && (
-        <div className="text-center text-sm text-slate-400">
+        <div className="text-center text-sm font-medium text-slate-500">
           Hiển thị {filteredBlogs.length} / {blogs.length} bài viết
         </div>
       )}

@@ -59,8 +59,8 @@ module.exports = {
         },
       },
       fontFamily: {
-        mr: ['var(--font-mr)'],
-        in: ['var(--font-in)'],
+        jakarta: ['var(--font-jakarta)', 'sans-serif'],
+        in: ['var(--font-in)', 'sans-serif'],
       },
       // Responsive spacing
       spacing: {

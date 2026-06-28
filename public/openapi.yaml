@@ -1,0 +1,246 @@
+openapi: 3.1.0
+info:
+  title: Baolong Scrap API
+  version: 1.0.0
+  description: API documentation for Baolong Scrap - Kiên Giang waste management website.
+servers:
+  - url: https://baolongscrap.vn
+    description: Production Server
+  - url: http://localhost:3000
+    description: Local Development Server
+
+components:
+  securitySchemes:
+    AdminApiKey:
+      type: apiKey
+      in: header
+      name: x-admin-api-key
+      description: API Key required for admin endpoints
+
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Error message describing what went wrong.
+
+    ContactRequest:
+      type: object
+      required:
+        - name
+        - email
+        - message
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        service:
+          type: string
+        message:
+          type: string
+
+    ContactResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        data:
+          type: object
+          properties:
+            id:
+              type: integer
+            emailId:
+              type: string
+            timestamp:
+              type: string
+
+    CareerRequest:
+      type: object
+      required:
+        - name
+        - email
+        - phone
+        - position
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        position:
+          type: string
+        cv:
+          type: string
+          format: binary
+
+    AdminCommentUpdate:
+      type: object
+      required:
+        - comment_id
+        - is_approved
+      properties:
+        comment_id:
+          type: string
+          format: uuid
+        is_approved:
+          type: boolean
+
+paths:
+  /api/contact:
+    post:
+      summary: Gửi liên hệ mới
+      description: Nhận thông tin liên hệ từ khách hàng và gửi email thông báo, lưu vào Supabase.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContactRequest'
+      responses:
+        '200':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContactResponse'
+        '400':
+          description: Dữ liệu không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Lỗi máy chủ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/careers:
+    post:
+      summary: Nộp hồ sơ ứng tuyển
+      description: Gửi hồ sơ ứng tuyển (hỗ trợ đính kèm CV qua FormData).
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CareerRequest'
+      responses:
+        '200':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  message:
+                    type: string
+        '400':
+          description: Dữ liệu hoặc file CV không hợp lệ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Lỗi máy chủ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/contacts:
+    get:
+      summary: Lấy danh sách liên hệ (Admin)
+      security:
+        - AdminApiKey: []
+      responses:
+        '200':
+          description: Thành công
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+        '500':
+          description: Lỗi máy chủ
+    delete:
+      summary: Xoá liên hệ (Admin)
+      security:
+        - AdminApiKey: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ids:
+                  type: array
+                  items:
+                    type: integer
+      responses:
+        '200':
+          description: Thành công
+        '500':
+          description: Lỗi máy chủ
+
+  /api/admin/comments:
+    get:
+      summary: Lấy danh sách bình luận blog (Admin)
+      security:
+        - AdminApiKey: []
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [all, pending, approved]
+            default: all
+      responses:
+        '200':
+          description: Danh sách bình luận
+    patch:
+      summary: Cập nhật trạng thái bình luận (Duyệt/Từ chối)
+      security:
+        - AdminApiKey: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminCommentUpdate'
+      responses:
+        '200':
+          description: Thành công
+        '400':
+          description: Lỗi dữ liệu
+    delete:
+      summary: Xoá bình luận
+      security:
+        - AdminApiKey: []
+      parameters:
+        - in: query
+          name: comment_id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Thành công
+        '400':
+          description: Lỗi dữ liệu

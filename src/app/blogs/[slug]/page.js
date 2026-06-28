@@ -5,8 +5,12 @@ import siteMetadata from '@/src/utils/siteMetaData';
 import { BlogStructuredData } from '@/src/components/SEO/StructuredData';
 import DynamicSEO from '@/src/components/SEO/DynamicSEO';
 import ScrollProgressIndicator from '@/src/components/UI/ScrollProgressIndicator';
-import CommentSection from '@/src/components/Blog/Analytics/CommentSection';
 import { allBlogs } from '.contentlayer/generated';
+import dynamic from 'next/dynamic';
+
+const CommentSection = dynamic(() => import('@/src/components/Blog/Analytics/CommentSection'), {
+  loading: () => <div className="mt-8 p-6 bg-slate-50 rounded-xl h-64 animate-pulse"></div>,
+});
 import { slug } from 'github-slugger';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';

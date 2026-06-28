@@ -3,10 +3,19 @@ import Head from 'next/head';
 import businessData from '../data/businessData.json';
 import OptimizedImage from '../components/Shared/OptimizedImage';
 import Link from 'next/link';
-import BlogCard from '../components/Blog/BlogCard';
 import { UltraLazySection } from '../components/UltraLazyLoading';
 import ModernHeroSection from '../components/sections/ModernHeroSection';
-import ModernContactSection from '../components/sections/ModernContactSection';
+import dynamic from 'next/dynamic';
+
+const BlogCard = dynamic(() => import('../components/Blog/BlogCard'), {
+  loading: () => <div className="h-[400px] bg-slate-100 rounded-2xl animate-pulse"></div>,
+  ssr: true,
+});
+
+const ModernContactSection = dynamic(() => import('../components/sections/ModernContactSection'), {
+  loading: () => <div className="h-[400px] bg-slate-100 animate-pulse"></div>,
+  ssr: true,
+});
 import {
   Truck,
   Cpu,

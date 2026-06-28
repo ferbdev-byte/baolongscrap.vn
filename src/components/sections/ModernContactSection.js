@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect, useId } from 'react';
+import { useState, useEffect, useId, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   MapPin,
@@ -35,6 +35,19 @@ export default function ModernContactSection() {
   const [touchedFields, setTouchedFields] = useState({});
   const [focusedField, setFocusedField] = useState(null);
   const [isMounted, setIsMounted] = useState(false);
+  const [isServiceDropdownOpen, setIsServiceDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  // Xử lý click ra ngoài để đóng Dropdown
+  useEffect(() => {
+    const handleClickOutside = event => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsServiceDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   useEffect(() => {
     setIsMounted(true);
@@ -47,14 +60,7 @@ export default function ModernContactSection() {
   const serviceId = `${uniqueId}-service`;
   const messageId = `${uniqueId}-message`;
 
-  const services = [
-    'Thu mua sắt thép phế liệu',
-    'Thu mua đồng, nhôm phế liệu',
-    'Thu mua giấy, nhựa tái chế',
-    'Tiêu hủy tài liệu bảo mật',
-    'Xử lý rác thải công nghiệp',
-    'Dịch vụ khác',
-  ];
+  const services = ['Tiêu hủy giấy', 'Xử lý chất thải nguy hại'];
 
   const contactInfo = [
     {
@@ -487,33 +493,71 @@ export default function ModernContactSection() {
                       >
                         Dịch vụ quan tâm <span className="text-red-500">*</span>
                       </label>
-                      <div className="relative group">
-                        <select
-                          id={serviceId}
-                          name="service"
-                          value={formData.service}
-                          onChange={handleChange}
-                          onBlur={handleBlur}
-                          onFocus={() => handleFocus('service')}
-                          className={`w-full px-5 py-4 bg-slate-50 border rounded-xl text-slate-900 outline-none transition-all duration-300 appearance-none cursor-pointer font-medium
+                      <div className="relative group" ref={dropdownRef}>
+                        {/* Custom Dropdown Trigger */}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsServiceDropdownOpen(!isServiceDropdownOpen);
+                            handleFocus('service');
+                            if (!touchedFields.service) {
+                              setTouchedFields(prev => ({ ...prev, service: true }));
+                            }
+                          }}
+                          className={`w-full px-5 py-4 bg-slate-50 border rounded-xl outline-none transition-all duration-300 cursor-pointer font-medium flex justify-between items-center
                             ${
                               fieldErrors.service && touchedFields.service
                                 ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10'
-                                : focusedField === 'service'
-                                  ? 'border-eco-500 focus:ring-4 focus:ring-eco-500/10'
-                                  : 'border-slate-200 hover:border-slate-300'
-                            } ${!formData.service ? 'text-slate-400' : ''}`}
+                                : isServiceDropdownOpen
+                                  ? 'border-eco-500 ring-4 ring-eco-500/10 bg-white'
+                                  : 'border-slate-200 hover:border-slate-300 hover:bg-slate-100/50'
+                            } ${!formData.service ? 'text-slate-400' : 'text-slate-900'}`}
                         >
-                          <option value="" disabled hidden>
-                            -- Chọn dịch vụ --
-                          </option>
-                          {services.map((service, idx) => (
-                            <option key={idx} value={service} className="text-slate-900">
-                              {service}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown className="absolute right-5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none w-5 h-5" />
+                          <span className="truncate">
+                            {formData.service || '-- Chọn dịch vụ --'}
+                          </span>
+                          <ChevronDown
+                            className={`w-5 h-5 text-slate-400 transition-transform duration-300 ${isServiceDropdownOpen ? 'rotate-180 text-eco-500' : ''}`}
+                          />
+                        </button>
+
+                        {/* Custom Dropdown Menu */}
+                        <AnimatePresence>
+                          {isServiceDropdownOpen && (
+                            <motion.div
+                              initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                              transition={{ duration: 0.2, ease: 'easeOut' }}
+                              className="absolute z-50 w-full mt-2 bg-white border border-slate-100 rounded-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] overflow-hidden"
+                            >
+                              <div className="py-2">
+                                {services.map((service, idx) => (
+                                  <button
+                                    key={idx}
+                                    type="button"
+                                    onClick={() => {
+                                      // Trigger onChange behavior
+                                      handleChange({ target: { name: 'service', value: service } });
+                                      setIsServiceDropdownOpen(false);
+                                    }}
+                                    className={`w-full px-5 py-3 text-left transition-colors duration-200 font-medium flex items-center justify-between group
+                                      ${
+                                        formData.service === service
+                                          ? 'bg-eco-50 text-eco-700'
+                                          : 'text-slate-700 hover:bg-slate-50 hover:text-eco-600'
+                                      }`}
+                                  >
+                                    <span>{service}</span>
+                                    {formData.service === service && (
+                                      <CheckCircle2 className="w-5 h-5 text-eco-600 drop-shadow-sm" />
+                                    )}
+                                  </button>
+                                ))}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       </div>
                       {fieldErrors.service && touchedFields.service && (
                         <p className="text-red-500 text-sm pl-1 font-medium">

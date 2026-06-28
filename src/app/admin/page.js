@@ -13,7 +13,12 @@ import {
   Clock,
   CheckCircle,
   AlertCircle,
+  ArrowRight,
+  Plus,
+  MessageSquare,
+  ShieldAlert,
 } from 'lucide-react';
+import Link from 'next/link';
 
 export default function AdminDashboard() {
   const supabase = createClient();
@@ -24,15 +29,18 @@ export default function AdminDashboard() {
     unreadContacts: 0,
   });
   const [loading, setLoading] = useState(true);
+  const [notifications, setNotifications] = useState([]);
 
-  useEffect(() => {
-    fetchStats();
-  }, []);
-
-  const fetchStats = async () => {
+  const fetchStatsAndNotifications = async () => {
     try {
-      // TODO: Replace with real API calls
-      // Simulated data for now
+      // Gọi API lấy notifications
+      const notifRes = await fetch('/api/notifications');
+      if (notifRes.ok) {
+        const data = await notifRes.json();
+        setNotifications(data);
+      }
+
+      // Simulate API fetch cho các thống kê khác
       setStats({
         totalVisitors: 12547,
         totalBlogs: 36,
@@ -40,269 +48,253 @@ export default function AdminDashboard() {
         unreadContacts: 5,
       });
     } catch (error) {
-      console.error('Error fetching stats:', error);
+      console.error('Error fetching dashboard data:', error);
     } finally {
       setLoading(false);
     }
   };
 
+  useEffect(() => {
+    fetchStatsAndNotifications();
+
+    const channel = supabase
+      .channel('admin_dashboard_realtime')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'admin_notifications' },
+        () => {
+          fetchStatsAndNotifications();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [supabase]);
+
+  const handleDismissNotification = async id => {
+    try {
+      const res = await fetch('/api/notifications', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id }),
+      });
+      if (res.ok) {
+        setNotifications(prev => prev.map(n => (n.id === id ? { ...n, is_read: true } : n)));
+      }
+    } catch (error) {
+      console.error('Lỗi khi xử lý thông báo:', error);
+    }
+  };
+
+  const unreadNotifs = notifications.filter(n => !n.is_read);
+  const readNotifs = notifications.filter(n => n.is_read).slice(0, 5); // Hiển thị 5 hoạt động gần nhất
+
   const statCards = [
     {
-      title: 'Tổng lượt truy cập',
+      title: 'Lượt truy cập',
       value: stats.totalVisitors.toLocaleString(),
       change: '+12.5%',
       trend: 'up',
       icon: Users,
-      color: 'from-blue-500 to-cyan-500',
-      bgColor: 'bg-blue-500/10',
     },
     {
-      title: 'Bài viết Blog',
-      value: stats.totalBlogs,
-      change: '+3',
-      trend: 'up',
-      icon: FileText,
-      color: 'from-purple-500 to-pink-500',
-      bgColor: 'bg-purple-500/10',
-    },
-    {
-      title: 'Tin nhắn',
-      value: stats.totalContacts,
-      change: `${stats.unreadContacts} mới`,
+      title: 'Tin nhắn chưa đọc',
+      value: unreadNotifs.filter(n => n.type === 'contact').length,
+      change: 'Cần xử lý',
       trend: 'neutral',
       icon: Mail,
-      color: 'from-green-500 to-emerald-500',
-      bgColor: 'bg-green-500/10',
+      isAlert: true,
     },
     {
-      title: 'Tỷ lệ chuyển đổi',
-      value: '3.2%',
-      change: '+0.5%',
+      title: 'Yêu cầu tiêu hủy',
+      value: unreadNotifs.filter(n => n.type === 'destruction').length,
+      change: 'Đang chờ',
+      trend: 'neutral',
+      icon: ShieldAlert,
+      isAlert: true,
+    },
+    {
+      title: 'Tổng bài viết',
+      value: stats.totalBlogs,
+      change: '+3 bài',
       trend: 'up',
-      icon: TrendingUp,
-      color: 'from-orange-500 to-yellow-500',
-      bgColor: 'bg-orange-500/10',
-    },
-  ];
-
-  const recentActivities = [
-    {
-      type: 'contact',
-      title: 'Tin nhắn mới từ Nguyễn Văn A',
-      time: '5 phút trước',
-      status: 'unread',
-    },
-    {
-      type: 'blog',
-      title: 'Bài viết "Quy trình tiêu hủy tài liệu" được xuất bản',
-      time: '2 giờ trước',
-      status: 'success',
-    },
-    {
-      type: 'contact',
-      title: 'Tin nhắn mới từ Trần Thị B',
-      time: '3 giờ trước',
-      status: 'unread',
-    },
-    {
-      type: 'analytics',
-      title: 'Lượng truy cập tăng 15%',
-      time: 'Hôm qua',
-      status: 'info',
-    },
-  ];
-
-  const quickActions = [
-    {
-      title: 'Tạo bài viết mới',
-      description: 'Viết và xuất bản blog post',
-      href: '/admin/blogs/new',
       icon: FileText,
-      color: 'from-blue-600 to-purple-600',
-    },
-    {
-      title: 'Xem tin nhắn',
-      description: 'Quản lý contact messages',
-      href: '/admin/contacts',
-      icon: Mail,
-      color: 'from-green-600 to-emerald-600',
-    },
-    {
-      title: 'Xem Analytics',
-      description: 'Phân tích dữ liệu website',
-      href: '/admin/analytics',
-      icon: BarChart3,
-      color: 'from-purple-600 to-pink-600',
     },
   ];
 
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="w-16 h-16 border-4 border-blue-500/30 border-t-blue-500 rounded-full animate-spin"></div>
+        <div className="w-10 h-10 border-2 border-eco-200 border-t-eco-600 rounded-full animate-spin"></div>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6">
-      {/* Welcome Header */}
-      <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-2xl">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-3xl font-bold text-white mb-2">Chào mừng trở lại! 👋</h2>
-            <p className="text-slate-400">
-              Đây là tổng quan về hoạt động của website Bảo Long Scrap
-            </p>
-          </div>
-          <div className="hidden md:block">
-            <div className="text-right">
-              <p className="text-sm text-slate-400">Hôm nay</p>
-              <p className="text-2xl font-bold text-white">
-                {new Date().toLocaleDateString('vi-VN', {
-                  weekday: 'long',
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                })}
-              </p>
-            </div>
-          </div>
+    <div className="max-w-6xl mx-auto space-y-8 animate-fade-in">
+      {/* Header & Quick Actions */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-2xl font-black text-slate-900 tracking-tight">Tổng quan hệ thống</h2>
+          <p className="text-sm text-slate-500 font-medium mt-1">
+            Hôm nay,{' '}
+            {new Date().toLocaleDateString('vi-VN', {
+              weekday: 'long',
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            })}
+          </p>
+        </div>
+        <div className="flex items-center gap-3">
+          <Link
+            href="/admin/blogs/new"
+            className="flex items-center gap-2 px-4 py-2 bg-eco-600 hover:bg-eco-700 text-white font-bold rounded-xl transition-all shadow-sm shadow-eco-200"
+          >
+            <Plus className="w-5 h-5" />
+            Viết bài mới
+          </Link>
         </div>
       </div>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {/* Stats Grid - Minimalist */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {statCards.map((card, index) => {
           const Icon = card.icon;
-          const TrendIcon = card.trend === 'up' ? TrendingUp : TrendingDown;
-
           return (
             <div
               key={index}
-              className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 animate-fade-in"
-              style={{ animationDelay: `${index * 100}ms` }}
+              className={`bg-white border rounded-xl p-5 shadow-sm transition-all duration-200 hover:shadow-md ${
+                card.isAlert ? 'border-orange-200' : 'border-slate-200'
+              }`}
             >
-              {/* Icon */}
-              <div className="flex items-center justify-between mb-4">
-                <div className={`p-3 rounded-xl ${card.bgColor}`}>
-                  <Icon
-                    className={`w-6 h-6 bg-gradient-to-r ${card.color} bg-clip-text text-transparent`}
-                  />
+              <div className="flex justify-between items-start mb-2">
+                <p className="text-sm font-bold text-slate-500">{card.title}</p>
+                <div
+                  className={`p-2 rounded-lg ${card.isAlert ? 'bg-orange-50 text-orange-600' : 'bg-slate-50 text-slate-400'}`}
+                >
+                  <Icon className="w-4 h-4" />
                 </div>
-                {card.trend !== 'neutral' && (
-                  <TrendIcon
-                    className={`w-5 h-5 ${card.trend === 'up' ? 'text-green-400' : 'text-red-400'}`}
-                  />
-                )}
               </div>
-
-              {/* Stats */}
-              <div>
-                <p className="text-sm text-slate-400 mb-1">{card.title}</p>
-                <p className="text-3xl font-bold text-white mb-2">{card.value}</p>
-                <p
-                  className={`text-sm font-medium ${
-                    card.trend === 'up'
-                      ? 'text-green-400'
-                      : card.trend === 'down'
-                        ? 'text-red-400'
-                        : 'text-blue-400'
+              <div className="flex items-end justify-between">
+                <p className="text-3xl font-black text-slate-900 tracking-tighter">{card.value}</p>
+                <span
+                  className={`text-xs font-bold px-2 py-1 rounded-md ${
+                    card.isAlert
+                      ? 'bg-orange-100 text-orange-700'
+                      : card.trend === 'up'
+                        ? 'bg-green-50 text-green-700'
+                        : 'bg-slate-100 text-slate-600'
                   }`}
                 >
                   {card.change}
-                </p>
+                </span>
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* Quick Actions & Recent Activities Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Quick Actions */}
-        <div className="lg:col-span-1 backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
-          <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-blue-400" />
-            Thao tác nhanh
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        {/* Command Center - Left Column */}
+        <div className="lg:col-span-2 space-y-4">
+          <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider">
+            Cần xử lý ngay
           </h3>
-          <div className="space-y-3">
-            {quickActions.map((action, index) => {
-              const Icon = action.icon;
-              return (
-                <a
-                  key={index}
-                  href={action.href}
-                  className="block p-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all duration-300 group"
+          <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+            <div className="divide-y divide-slate-100">
+              {unreadNotifs.map(notif => (
+                <div
+                  key={notif.id}
+                  className="p-4 hover:bg-slate-50 transition-colors flex items-center gap-4"
                 >
-                  <div className="flex items-start gap-3">
-                    <div className={`p-2 rounded-lg bg-gradient-to-r ${action.color}`}>
-                      <Icon className="w-5 h-5 text-white" />
-                    </div>
-                    <div className="flex-1">
-                      <p className="font-semibold text-white group-hover:text-blue-400 transition-colors">
-                        {action.title}
-                      </p>
-                      <p className="text-sm text-slate-400">{action.description}</p>
+                  <div
+                    className={`p-2 rounded-full flex-shrink-0 ${notif.type === 'contact' ? 'bg-blue-50 text-blue-600' : 'bg-red-50 text-red-600'}`}
+                  >
+                    {notif.type === 'contact' ? (
+                      <Mail className="w-5 h-5" />
+                    ) : (
+                      <ShieldAlert className="w-5 h-5" />
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-bold text-slate-900 truncate">{notif.title}</p>
+                    <div className="flex items-center gap-2 mt-1">
+                      <span className="text-sm text-slate-600 font-medium">{notif.message}</span>
+                      <span className="text-slate-300">•</span>
+                      <span className="text-xs text-slate-500">
+                        {new Date(notif.created_at).toLocaleString('vi-VN')}
+                      </span>
                     </div>
                   </div>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Recent Activities */}
-        <div className="lg:col-span-2 backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
-          <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-            <Clock className="w-5 h-5 text-purple-400" />
-            Hoạt động gần đây
-          </h3>
-          <div className="space-y-3">
-            {recentActivities.map((activity, index) => {
-              const getStatusIcon = () => {
-                switch (activity.status) {
-                  case 'unread':
-                    return <AlertCircle className="w-5 h-5 text-yellow-400" />;
-                  case 'success':
-                    return <CheckCircle className="w-5 h-5 text-green-400" />;
-                  case 'info':
-                    return <Eye className="w-5 h-5 text-blue-400" />;
-                  default:
-                    return <Clock className="w-5 h-5 text-slate-400" />;
-                }
-              };
-
-              return (
-                <div
-                  key={index}
-                  className="flex items-start gap-4 p-4 rounded-xl bg-white/5 hover:bg-white/10 transition-all duration-200 border border-white/5"
-                >
-                  <div className="flex-shrink-0 mt-1">{getStatusIcon()}</div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-white truncate">{activity.title}</p>
-                    <p className="text-xs text-slate-400 mt-1">{activity.time}</p>
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <Link
+                      href={notif.type === 'contact' ? '/admin/contacts' : '/admin/tracking'}
+                      className="px-3 py-1.5 text-sm font-bold text-eco-600 hover:bg-eco-50 rounded-lg transition-colors"
+                    >
+                      Xem
+                    </Link>
+                    <button
+                      onClick={() => handleDismissNotification(notif.id)}
+                      className="px-3 py-1.5 text-sm font-bold text-slate-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                    >
+                      Đã xử lý
+                    </button>
                   </div>
                 </div>
-              );
-            })}
+              ))}
+              {unreadNotifs.length === 0 && (
+                <div className="p-8 text-center text-slate-500 font-medium">
+                  Không có công việc nào cần xử lý lúc này.
+                </div>
+              )}
+            </div>
+            <div className="bg-slate-50 p-3 text-center border-t border-slate-100">
+              <Link
+                href="/admin/contacts"
+                className="text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1"
+              >
+                Xem toàn bộ Hộp thư <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </div>
-
-          {/* View All Button */}
-          <button className="w-full mt-4 py-3 px-4 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 rounded-xl text-white font-medium transition-all duration-300">
-            Xem tất cả hoạt động →
-          </button>
         </div>
-      </div>
 
-      {/* Charts Section - Placeholder */}
-      <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
-        <h3 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-          <BarChart3 className="w-5 h-5 text-green-400" />
-          Biểu đồ Analytics
-        </h3>
-        <div className="h-64 flex items-center justify-center bg-white/5 rounded-xl border border-white/10">
-          <p className="text-slate-400">Biểu đồ sẽ được hiển thị ở đây (Chart.js integration)</p>
+        {/* Recent Activities - Right Column */}
+        <div className="space-y-4">
+          <h3 className="text-sm font-bold text-slate-500 uppercase tracking-wider">
+            Hoạt động gần đây
+          </h3>
+          <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-5">
+            <div className="space-y-6">
+              {readNotifs.map((activity, index) => (
+                <div key={activity.id} className="flex gap-4 relative">
+                  {/* Timeline line */}
+                  {index !== readNotifs.length - 1 && (
+                    <div className="absolute left-3 top-8 bottom-[-24px] w-px bg-slate-200"></div>
+                  )}
+                  <div className="relative z-10 flex-shrink-0">
+                    <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center">
+                      <CheckCircle className="w-3 h-3 text-green-600" />
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-slate-900 leading-snug">
+                      Đã xử lý: {activity.title}
+                    </p>
+                    <p className="text-xs text-slate-500 mt-1">
+                      {new Date(activity.created_at).toLocaleString('vi-VN')}
+                    </p>
+                  </div>
+                </div>
+              ))}
+              {readNotifs.length === 0 && (
+                <p className="text-sm text-slate-500 text-center">Chưa có hoạt động nào.</p>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </div>

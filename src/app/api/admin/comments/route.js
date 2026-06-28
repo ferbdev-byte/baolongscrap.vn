@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
+import { createClient as createSupabaseClient } from '@supabase/supabase-js';
+import { withAdminAuth } from '@/src/lib/auth/admin';
 
 // Use service role to bypass RLS
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
@@ -7,7 +8,7 @@ const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 
 const supabaseAdmin =
   supabaseUrl && supabaseServiceKey
-    ? createClient(supabaseUrl, supabaseServiceKey, {
+    ? createSupabaseClient(supabaseUrl, supabaseServiceKey, {
         auth: {
           autoRefreshToken: false,
           persistSession: false,
@@ -22,7 +23,7 @@ const supabaseAdmin =
  * Query params:
  * - status: 'all' | 'pending' | 'approved'
  */
-export async function GET(request) {
+export const GET = withAdminAuth(async request => {
   try {
     const { searchParams } = new URL(request.url);
     const status = searchParams.get('status') || 'all';
@@ -57,7 +58,7 @@ export async function GET(request) {
       { status: 500 }
     );
   }
-}
+});
 
 /**
  * PATCH /api/admin/comments
@@ -68,7 +69,7 @@ export async function GET(request) {
  *   is_approved: boolean
  * }
  */
-export async function PATCH(request) {
+export const PATCH = withAdminAuth(async request => {
   try {
     const body = await request.json();
     const { comment_id, is_approved } = body;
@@ -106,7 +107,7 @@ export async function PATCH(request) {
       { status: 500 }
     );
   }
-}
+});
 
 /**
  * DELETE /api/admin/comments
@@ -115,7 +116,7 @@ export async function PATCH(request) {
  * Query params:
  * - comment_id: string
  */
-export async function DELETE(request) {
+export const DELETE = withAdminAuth(async request => {
   try {
     const { searchParams } = new URL(request.url);
     const comment_id = searchParams.get('comment_id');
@@ -148,4 +149,4 @@ export async function DELETE(request) {
       { status: 500 }
     );
   }
-}
+});

@@ -156,17 +156,17 @@ export default function SettingsPage() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold text-white mb-2">Cài đặt</h1>
-        <p className="text-slate-400">Quản lý tài khoản và tùy chỉnh hệ thống</p>
+        <h1 className="text-3xl font-black text-slate-900 tracking-tight mb-2">Cài đặt</h1>
+        <p className="text-slate-500 font-medium">Quản lý tài khoản và tùy chỉnh hệ thống</p>
       </div>
 
       {/* Message Alert */}
       {message.text && (
         <div
-          className={`backdrop-blur-xl border rounded-xl p-4 flex items-start gap-3 ${
+          className={`border rounded-xl p-4 flex items-start gap-3 ${
             message.type === 'success'
-              ? 'bg-green-500/10 border-green-500/20 text-green-400'
-              : 'bg-red-500/10 border-red-500/20 text-red-400'
+              ? 'bg-green-50 border-green-200 text-green-700'
+              : 'bg-red-50 border-red-200 text-red-700'
           }`}
         >
           {message.type === 'success' ? (
@@ -181,17 +181,17 @@ export default function SettingsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Tabs Sidebar */}
         <div className="lg:col-span-1">
-          <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-2 shadow-xl space-y-1">
+          <div className="bg-white border border-slate-200 rounded-2xl p-2 shadow-sm space-y-1">
             {tabs.map(tab => {
               const Icon = tab.icon;
               return (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 font-bold ${
                     activeTab === tab.id
-                      ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white shadow-lg'
-                      : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                      ? 'bg-eco-600 text-white shadow-md'
+                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                   }`}
                 >
                   <Icon className="w-5 h-5" />
@@ -204,36 +204,38 @@ export default function SettingsPage() {
 
         {/* Content */}
         <div className="lg:col-span-3">
-          <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
             {/* Profile Tab */}
             {activeTab === 'profile' && (
               <div>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 rounded-xl bg-blue-500/10">
-                    <User className="w-6 h-6 text-blue-400" />
+                  <div className="p-3 rounded-xl bg-blue-50">
+                    <User className="w-6 h-6 text-blue-600" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-white">Thông tin cá nhân</h2>
-                    <p className="text-sm text-slate-400">Cập nhật thông tin tài khoản của bạn</p>
+                    <h2 className="text-xl font-bold text-slate-900">Thông tin cá nhân</h2>
+                    <p className="text-sm font-medium text-slate-500">
+                      Cập nhật thông tin tài khoản của bạn
+                    </p>
                   </div>
                 </div>
 
                 <form onSubmit={handleProfileUpdate} className="space-y-6">
                   {/* Avatar */}
                   <div className="flex items-center gap-6">
-                    <div className="w-20 h-20 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center shadow-lg">
-                      <span className="text-3xl font-bold text-white">
+                    <div className="w-20 h-20 bg-eco-100 rounded-full flex items-center justify-center shadow-sm">
+                      <span className="text-3xl font-black text-eco-600">
                         {user?.email?.charAt(0)?.toUpperCase() || 'A'}
                       </span>
                     </div>
                     <div>
-                      <p className="text-white font-medium mb-1">Avatar</p>
-                      <p className="text-sm text-slate-400 mb-2">
+                      <p className="text-slate-900 font-bold mb-1">Avatar</p>
+                      <p className="text-sm font-medium text-slate-500 mb-2">
                         Ảnh đại diện được tạo từ chữ cái đầu tiên
                       </p>
                       <button
                         type="button"
-                        className="text-sm text-blue-400 hover:text-blue-300 transition-colors"
+                        className="text-sm font-bold text-eco-600 hover:text-eco-700 transition-colors"
                       >
                         Đổi ảnh đại diện
                       </button>
@@ -242,43 +244,43 @@ export default function SettingsPage() {
 
                   {/* Full Name */}
                   <div>
-                    <label className="block text-sm font-medium text-slate-300 mb-2">
-                      Họ và tên
-                    </label>
+                    <label className="block text-sm font-bold text-slate-700 mb-2">Họ và tên</label>
                     <input
                       type="text"
                       value={profileForm.fullName}
                       onChange={e => setProfileForm({ ...profileForm, fullName: e.target.value })}
-                      className="w-full px-4 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-eco-500/50 font-medium transition-all"
                       placeholder="Nhập họ và tên"
                     />
                   </div>
 
                   {/* Email */}
                   <div>
-                    <label className="block text-sm font-medium text-slate-300 mb-2">Email</label>
+                    <label className="block text-sm font-bold text-slate-700 mb-2">Email</label>
                     <div className="relative">
                       <Mail className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400" />
                       <input
                         type="email"
                         value={profileForm.email}
                         disabled
-                        className="w-full pl-12 pr-4 py-3 bg-slate-800/30 border border-slate-700/30 rounded-xl text-slate-400 cursor-not-allowed"
+                        className="w-full pl-12 pr-4 py-3 bg-slate-100 border border-slate-200 rounded-xl text-slate-500 font-medium cursor-not-allowed"
                       />
                     </div>
-                    <p className="text-xs text-slate-500 mt-1">Email không thể thay đổi</p>
+                    <p className="text-xs font-medium text-slate-500 mt-1">
+                      Email không thể thay đổi
+                    </p>
                   </div>
 
                   {/* Phone */}
                   <div>
-                    <label className="block text-sm font-medium text-slate-300 mb-2">
+                    <label className="block text-sm font-bold text-slate-700 mb-2">
                       Số điện thoại
                     </label>
                     <input
                       type="tel"
                       value={profileForm.phone}
                       onChange={e => setProfileForm({ ...profileForm, phone: e.target.value })}
-                      className="w-full px-4 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-eco-500/50 font-medium transition-all"
                       placeholder="Nhập số điện thoại"
                     />
                   </div>
@@ -288,7 +290,7 @@ export default function SettingsPage() {
                     <button
                       type="submit"
                       disabled={saving}
-                      className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium rounded-xl transition-all duration-300 disabled:opacity-50"
+                      className="flex items-center gap-2 px-6 py-3 bg-eco-600 hover:bg-eco-700 text-white font-bold rounded-xl transition-all duration-300 disabled:opacity-50"
                     >
                       {saving ? (
                         <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
@@ -306,19 +308,21 @@ export default function SettingsPage() {
             {activeTab === 'security' && (
               <div>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 rounded-xl bg-green-500/10">
-                    <Lock className="w-6 h-6 text-green-400" />
+                  <div className="p-3 rounded-xl bg-green-50">
+                    <Lock className="w-6 h-6 text-green-600" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-white">Bảo mật</h2>
-                    <p className="text-sm text-slate-400">Quản lý mật khẩu và bảo mật tài khoản</p>
+                    <h2 className="text-xl font-bold text-slate-900">Bảo mật</h2>
+                    <p className="text-sm font-medium text-slate-500">
+                      Quản lý mật khẩu và bảo mật tài khoản
+                    </p>
                   </div>
                 </div>
 
                 <form onSubmit={handlePasswordChange} className="space-y-6">
                   {/* Current Password */}
                   <div>
-                    <label className="block text-sm font-medium text-slate-300 mb-2">
+                    <label className="block text-sm font-bold text-slate-700 mb-2">
                       Mật khẩu hiện tại
                     </label>
                     <div className="relative">
@@ -329,7 +333,7 @@ export default function SettingsPage() {
                         onChange={e =>
                           setPasswordForm({ ...passwordForm, currentPassword: e.target.value })
                         }
-                        className="w-full pl-12 pr-12 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+                        className="w-full pl-12 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-eco-500/50 font-medium transition-all"
                         placeholder="Nhập mật khẩu hiện tại"
                       />
                       <button
@@ -337,7 +341,7 @@ export default function SettingsPage() {
                         onClick={() =>
                           setShowPasswords({ ...showPasswords, current: !showPasswords.current })
                         }
-                        className="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-white transition-colors"
+                        className="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
                       >
                         {showPasswords.current ? (
                           <EyeOff className="w-5 h-5" />
@@ -350,7 +354,7 @@ export default function SettingsPage() {
 
                   {/* New Password */}
                   <div>
-                    <label className="block text-sm font-medium text-slate-300 mb-2">
+                    <label className="block text-sm font-bold text-slate-700 mb-2">
                       Mật khẩu mới
                     </label>
                     <div className="relative">
@@ -361,7 +365,7 @@ export default function SettingsPage() {
                         onChange={e =>
                           setPasswordForm({ ...passwordForm, newPassword: e.target.value })
                         }
-                        className="w-full pl-12 pr-12 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+                        className="w-full pl-12 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-eco-500/50 font-medium transition-all"
                         placeholder="Nhập mật khẩu mới"
                       />
                       <button
@@ -369,7 +373,7 @@ export default function SettingsPage() {
                         onClick={() =>
                           setShowPasswords({ ...showPasswords, new: !showPasswords.new })
                         }
-                        className="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-white transition-colors"
+                        className="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
                       >
                         {showPasswords.new ? (
                           <EyeOff className="w-5 h-5" />
@@ -378,12 +382,14 @@ export default function SettingsPage() {
                         )}
                       </button>
                     </div>
-                    <p className="text-xs text-slate-500 mt-1">Mật khẩu phải có ít nhất 8 ký tự</p>
+                    <p className="text-xs font-medium text-slate-500 mt-1">
+                      Mật khẩu phải có ít nhất 8 ký tự
+                    </p>
                   </div>
 
                   {/* Confirm Password */}
                   <div>
-                    <label className="block text-sm font-medium text-slate-300 mb-2">
+                    <label className="block text-sm font-bold text-slate-700 mb-2">
                       Xác nhận mật khẩu mới
                     </label>
                     <div className="relative">
@@ -394,7 +400,7 @@ export default function SettingsPage() {
                         onChange={e =>
                           setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })
                         }
-                        className="w-full pl-12 pr-12 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all"
+                        className="w-full pl-12 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-eco-500/50 font-medium transition-all"
                         placeholder="Nhập lại mật khẩu mới"
                       />
                       <button
@@ -402,7 +408,7 @@ export default function SettingsPage() {
                         onClick={() =>
                           setShowPasswords({ ...showPasswords, confirm: !showPasswords.confirm })
                         }
-                        className="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-white transition-colors"
+                        className="absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
                       >
                         {showPasswords.confirm ? (
                           <EyeOff className="w-5 h-5" />
@@ -418,7 +424,7 @@ export default function SettingsPage() {
                     <button
                       type="submit"
                       disabled={saving}
-                      className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-medium rounded-xl transition-all duration-300 disabled:opacity-50"
+                      className="flex items-center gap-2 px-6 py-3 bg-eco-600 hover:bg-eco-700 text-white font-bold rounded-xl transition-all duration-300 disabled:opacity-50"
                     >
                       {saving ? (
                         <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
@@ -436,19 +442,19 @@ export default function SettingsPage() {
             {activeTab === 'notifications' && (
               <div>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 rounded-xl bg-yellow-500/10">
-                    <Bell className="w-6 h-6 text-yellow-400" />
+                  <div className="p-3 rounded-xl bg-yellow-50">
+                    <Bell className="w-6 h-6 text-yellow-600" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-white">Thông báo</h2>
-                    <p className="text-sm text-slate-400">
+                    <h2 className="text-xl font-bold text-slate-900">Thông báo</h2>
+                    <p className="text-sm font-medium text-slate-500">
                       Tùy chỉnh các loại thông báo bạn muốn nhận
                     </p>
                   </div>
                 </div>
 
                 <div className="space-y-4">
-                  <p className="text-slate-400 text-center py-12">
+                  <p className="text-slate-500 font-medium text-center py-12">
                     Tính năng đang được phát triển...
                   </p>
                 </div>
@@ -459,17 +465,19 @@ export default function SettingsPage() {
             {activeTab === 'appearance' && (
               <div>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 rounded-xl bg-purple-500/10">
-                    <Palette className="w-6 h-6 text-purple-400" />
+                  <div className="p-3 rounded-xl bg-purple-50">
+                    <Palette className="w-6 h-6 text-purple-600" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-white">Giao diện</h2>
-                    <p className="text-sm text-slate-400">Tùy chỉnh giao diện admin panel</p>
+                    <h2 className="text-xl font-bold text-slate-900">Giao diện</h2>
+                    <p className="text-sm font-medium text-slate-500">
+                      Tùy chỉnh giao diện admin panel
+                    </p>
                   </div>
                 </div>
 
                 <div className="space-y-4">
-                  <p className="text-slate-400 text-center py-12">
+                  <p className="text-slate-500 font-medium text-center py-12">
                     Tính năng đang được phát triển...
                   </p>
                 </div>

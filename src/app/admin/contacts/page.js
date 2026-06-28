@@ -62,7 +62,20 @@ export default function ContactMessagesPage() {
 
   useEffect(() => {
     fetchMessages();
-  }, [fetchMessages]);
+
+    const channel = supabase
+      .channel('contacts_realtime')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'contacts' }, () => {
+        fetchMessages();
+        // Cập nhật số đếm badge trên sidebar
+        window.dispatchEvent(new Event('contactsUpdated'));
+      })
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [fetchMessages, supabase]);
 
   const filteredMessages = messages.filter(msg => {
     const matchesSearch =
@@ -85,13 +98,13 @@ export default function ContactMessagesPage() {
   const getStatusColor = status => {
     switch (status) {
       case 'unread':
-        return 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20';
+        return 'bg-yellow-100 text-yellow-700 border-yellow-200';
       case 'read':
-        return 'bg-blue-500/10 text-blue-400 border-blue-500/20';
+        return 'bg-blue-100 text-blue-700 border-blue-200';
       case 'replied':
-        return 'bg-green-500/10 text-green-400 border-green-500/20';
+        return 'bg-green-100 text-green-700 border-green-200';
       default:
-        return 'bg-slate-500/10 text-slate-400 border-slate-500/20';
+        return 'bg-slate-100 text-slate-700 border-slate-200';
     }
   };
 
@@ -105,6 +118,32 @@ export default function ContactMessagesPage() {
         return 'Đã trả lời';
       default:
         return status;
+    }
+  };
+
+  const handleDeleteMessage = async (id, e) => {
+    e.stopPropagation();
+    if (!window.confirm('Bạn có chắc chắn muốn xóa tin nhắn này?')) return;
+
+    try {
+      const response = await fetch('/api/contacts', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ ids: [id] }),
+      });
+
+      if (!response.ok) {
+        alert('Có lỗi xảy ra khi xóa tin nhắn!');
+      } else {
+        // Cập nhật local state ngay lập tức để UI phản hồi nhanh
+        setMessages(prev => prev.filter(msg => msg.id !== id));
+        window.dispatchEvent(new Event('contactsUpdated'));
+      }
+    } catch (error) {
+      console.error('Error deleting message:', error);
+      alert('Có lỗi xảy ra!');
     }
   };
 
@@ -165,28 +204,30 @@ export default function ContactMessagesPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-white mb-2">Contact Messages</h1>
-          <p className="text-slate-400">Quản lý tin nhắn từ khách hàng</p>
+          <h1 className="text-3xl font-black text-slate-900 tracking-tight mb-2">
+            Contact Messages
+          </h1>
+          <p className="text-slate-500 font-medium">Quản lý tin nhắn từ khách hàng</p>
         </div>
         <div className="flex items-center gap-3">
           <button
             onClick={handleRefresh}
             disabled={loading}
-            className="flex items-center gap-2 px-6 py-3 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 hover:border-blue-500/40 text-blue-400 hover:text-blue-300 font-medium rounded-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 px-6 py-3 bg-blue-50 hover:bg-blue-100 border border-blue-200 hover:border-blue-300 text-blue-700 hover:text-blue-800 font-bold rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <RefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
           </button>
           <button
             onClick={handleClearAllMessages}
-            className="flex items-center gap-2 px-6 py-3 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 hover:border-red-500/40 text-red-400 hover:text-red-300 font-medium rounded-xl transition-all duration-300"
+            className="flex items-center gap-2 px-6 py-3 bg-red-50 hover:bg-red-100 border border-red-200 hover:border-red-300 text-red-700 hover:text-red-800 font-bold rounded-xl transition-colors"
           >
             <Trash2 className="w-5 h-5" />
             Clear All
           </button>
           <button
             onClick={() => alert('Export functionality coming soon!')}
-            className="flex items-center gap-2 px-6 py-3 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white font-medium rounded-xl transition-all duration-300"
+            className="flex items-center gap-2 px-6 py-3 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-700 font-bold rounded-xl transition-colors shadow-sm"
           >
             <Download className="w-5 h-5" />
             Export CSV
@@ -196,57 +237,57 @@ export default function ContactMessagesPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-slate-400 mb-1">Tổng tin nhắn</p>
-              <p className="text-3xl font-bold text-white">{stats.total}</p>
+              <p className="text-sm font-bold text-slate-500 mb-1">Tổng tin nhắn</p>
+              <p className="text-3xl font-black text-slate-900 tracking-tight">{stats.total}</p>
             </div>
-            <div className="p-3 rounded-xl bg-blue-500/10">
-              <Mail className="w-6 h-6 text-blue-400" />
+            <div className="p-3 rounded-xl bg-blue-50">
+              <Mail className="w-6 h-6 text-blue-600" />
             </div>
           </div>
         </div>
 
-        <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-slate-400 mb-1">Chưa đọc</p>
-              <p className="text-3xl font-bold text-white">{stats.unread}</p>
+              <p className="text-sm font-bold text-slate-500 mb-1">Chưa đọc</p>
+              <p className="text-3xl font-black text-slate-900 tracking-tight">{stats.unread}</p>
             </div>
-            <div className="p-3 rounded-xl bg-yellow-500/10">
-              <MessageSquare className="w-6 h-6 text-yellow-400" />
+            <div className="p-3 rounded-xl bg-yellow-50">
+              <MessageSquare className="w-6 h-6 text-yellow-600" />
             </div>
           </div>
         </div>
 
-        <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-slate-400 mb-1">Đã đọc</p>
-              <p className="text-3xl font-bold text-white">{stats.read}</p>
+              <p className="text-sm font-bold text-slate-500 mb-1">Đã đọc</p>
+              <p className="text-3xl font-black text-slate-900 tracking-tight">{stats.read}</p>
             </div>
-            <div className="p-3 rounded-xl bg-blue-500/10">
-              <Eye className="w-6 h-6 text-blue-400" />
+            <div className="p-3 rounded-xl bg-blue-50">
+              <Eye className="w-6 h-6 text-blue-600" />
             </div>
           </div>
         </div>
 
-        <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-slate-400 mb-1">Đã trả lời</p>
-              <p className="text-3xl font-bold text-white">{stats.replied}</p>
+              <p className="text-sm font-bold text-slate-500 mb-1">Đã trả lời</p>
+              <p className="text-3xl font-black text-slate-900 tracking-tight">{stats.replied}</p>
             </div>
-            <div className="p-3 rounded-xl bg-green-500/10">
-              <Check className="w-6 h-6 text-green-400" />
+            <div className="p-3 rounded-xl bg-green-50">
+              <Check className="w-6 h-6 text-green-600" />
             </div>
           </div>
         </div>
       </div>
 
       {/* Search & Filter */}
-      <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl p-6 shadow-xl">
+      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
         <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1 relative">
             <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-slate-400" />
@@ -255,7 +296,7 @@ export default function ContactMessagesPage() {
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Tìm kiếm theo tên, email, chủ đề..."
-              className="w-full pl-12 pr-4 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all"
+              className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-eco-500/50 focus:border-eco-500/50 transition-all font-medium"
             />
           </div>
 
@@ -264,7 +305,7 @@ export default function ContactMessagesPage() {
             <select
               value={filterStatus}
               onChange={e => setFilterStatus(e.target.value)}
-              className="px-4 py-3 bg-slate-800/50 border border-slate-700/50 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all"
+              className="px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 font-bold focus:outline-none focus:ring-2 focus:ring-eco-500/50 focus:border-eco-500/50 transition-all cursor-pointer"
             >
               <option value="all">Tất cả</option>
               <option value="unread">Chưa đọc</option>
@@ -276,33 +317,33 @@ export default function ContactMessagesPage() {
       </div>
 
       {/* Messages List */}
-      <div className="backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl shadow-xl overflow-hidden">
+      <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <div className="w-12 h-12 border-4 border-blue-500/30 border-t-blue-500 rounded-full animate-spin"></div>
+            <div className="w-12 h-12 border-4 border-eco-200 border-t-eco-600 rounded-full animate-spin"></div>
           </div>
         ) : filteredMessages.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12">
-            <Mail className="w-16 h-16 text-slate-600 mb-4" />
-            <p className="text-slate-400">
+            <Mail className="w-16 h-16 text-slate-300 mb-4" />
+            <p className="text-slate-500 font-medium">
               {searchQuery || filterStatus !== 'all'
                 ? 'Không tìm thấy tin nhắn nào'
                 : 'Chưa có tin nhắn nào'}
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-slate-100">
             {filteredMessages.map(message => (
               <div
                 key={message.id}
-                className="p-6 hover:bg-white/5 transition-colors cursor-pointer"
+                className="p-6 hover:bg-slate-50 transition-colors cursor-pointer"
                 onClick={() => setSelectedMessage(message)}
               >
                 <div className="flex items-start gap-4">
                   {/* Avatar */}
                   <div className="flex-shrink-0">
-                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
-                      <User className="w-6 h-6 text-white" />
+                    <div className="w-12 h-12 rounded-full bg-eco-100 flex items-center justify-center">
+                      <User className="w-6 h-6 text-eco-600" />
                     </div>
                   </div>
 
@@ -310,20 +351,22 @@ export default function ContactMessagesPage() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-4 mb-2">
                       <div>
-                        <h3 className="font-semibold text-white mb-1">{message.name}</h3>
-                        <p className="text-sm text-slate-400">{message.email}</p>
+                        <h3 className="font-bold text-slate-900 mb-1">{message.name}</h3>
+                        <p className="text-sm font-medium text-slate-500">{message.email}</p>
                       </div>
                       <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ${getStatusColor(message.status)}`}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border ${getStatusColor(message.status)}`}
                       >
                         {getStatusText(message.status)}
                       </span>
                     </div>
 
-                    <h4 className="font-medium text-white mb-2">{message.subject}</h4>
-                    <p className="text-sm text-slate-300 line-clamp-2 mb-3">{message.message}</p>
+                    <h4 className="font-bold text-slate-700 mb-2">{message.subject}</h4>
+                    <p className="text-sm font-medium text-slate-600 line-clamp-2 mb-3">
+                      {message.message}
+                    </p>
 
-                    <div className="flex items-center gap-6 text-xs text-slate-500">
+                    <div className="flex items-center gap-6 text-xs font-bold text-slate-400">
                       <div className="flex items-center gap-1.5">
                         <Phone className="w-4 h-4" />
                         {message.phone}
@@ -342,22 +385,17 @@ export default function ContactMessagesPage() {
                         e.stopPropagation();
                         alert('Reply functionality coming soon!');
                       }}
-                      className="p-2 hover:bg-blue-500/10 rounded-lg transition-colors group"
+                      className="p-2 hover:bg-blue-50 rounded-lg transition-colors group"
                       title="Trả lời"
                     >
-                      <Reply className="w-4 h-4 text-slate-400 group-hover:text-blue-400" />
+                      <Reply className="w-4 h-4 text-slate-400 group-hover:text-blue-600" />
                     </button>
                     <button
-                      onClick={e => {
-                        e.stopPropagation();
-                        if (confirm('Bạn có chắc chắn muốn xóa tin nhắn này?')) {
-                          alert('Delete functionality coming soon!');
-                        }
-                      }}
-                      className="p-2 hover:bg-red-500/10 rounded-lg transition-colors group"
+                      onClick={e => handleDeleteMessage(message.id, e)}
+                      className="p-2 hover:bg-red-50 rounded-lg transition-colors group"
                       title="Xóa"
                     >
-                      <Trash2 className="w-4 h-4 text-slate-400 group-hover:text-red-400" />
+                      <Trash2 className="w-4 h-4 text-slate-400 group-hover:text-red-600" />
                     </button>
                   </div>
                 </div>
@@ -369,7 +407,7 @@ export default function ContactMessagesPage() {
 
       {/* Results Summary */}
       {filteredMessages.length > 0 && (
-        <div className="text-center text-sm text-slate-400">
+        <div className="text-center text-sm font-medium text-slate-500">
           Hiển thị {filteredMessages.length} / {messages.length} tin nhắn
         </div>
       )}
