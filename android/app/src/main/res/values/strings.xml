@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Bảo Long Scrap</string>
+    <string name="title_activity_main">Bảo Long Scrap</string>
+    <string name="package_name">vn.baolongscrap.app</string>
+    <string name="custom_url_scheme">vn.baolongscrap.app</string>
+</resources>
