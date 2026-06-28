@@ -18,36 +18,42 @@ export default function AttendanceScreen() {
   const [currentTime, setCurrentTime] = useState(new Date());
   const [standardCheckoutTime, setStandardCheckoutTime] = useState('17:30:00');
 
-  // Update clock every second
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
 
   const formatTimeFull = (d: Date) => {
+    if (!d || isNaN(d.getTime())) return '--:--:--';
     return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
   };
 
   const formatDateFull = (d: Date) => {
+    if (!d || isNaN(d.getTime())) return '--';
     const days = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
     return `${days[d.getDay()]}, ${d.getDate()} tháng ${d.getMonth() + 1}, ${d.getFullYear()}`;
   };
 
-  const formatTimeShort = (isoStr: string) => {
+  const formatTimeShort = (isoStr: string | null | undefined) => {
+    if (!isoStr) return '--:--';
     const d = new Date(isoStr);
+    if (isNaN(d.getTime())) return '--:--';
     return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
   };
 
   const fetchData = async () => {
     try {
-      // 1. Get Public IP
-      const ipRes = await fetch('https://api.ipify.org?format=json');
-      const ipData = await ipRes.json();
-      const ip = ipData.ip;
-      setCurrentIP(ip);
+      let ip = '';
+      try {
+        const ipRes = await fetch('https://api.ipify.org?format=json');
+        const ipData = await ipRes.json();
+        ip = ipData.ip || '';
+        setCurrentIP(ip);
+      } catch (err) {
+        console.warn('IP fetch error', err);
+      }
 
-      // 2. Get Office IPs from Supabase
-      const { data: settingsData, error: settingsError } = await supabase
+      const { data: settingsData } = await supabase
         .from('company_settings')
         .select('office_ips, standard_checkout_time')
         .limit(1)
@@ -60,11 +66,9 @@ export default function AttendanceScreen() {
         setOfficeIPs(allowedIPs);
       }
 
-      // Check if current IP is in allowed IPs
-      setIsAtOffice(allowedIPs.includes(ip));
+      setIsAtOffice(ip ? allowedIPs.includes(ip) : false);
 
-      // 3. Get today's attendance log for user
-      if (user) {
+      if (user && user.id) {
         const todayStr = new Date().toISOString().split('T')[0];
         const { data: logData } = await supabase
           .from('attendance_logs')
@@ -79,7 +83,7 @@ export default function AttendanceScreen() {
         setTodayLog(logData || null);
       }
     } catch (error) {
-      console.error('Error fetching attendance data:', error);
+      console.log('Error fetching attendance data:', error);
     } finally {
       setLoading(false);
     }
@@ -104,7 +108,6 @@ export default function AttendanceScreen() {
     try {
       setLoading(true);
       if (!todayLog) {
-        // Check In
         const { error } = await supabase.from('attendance_logs').insert([
           {
             user_id: user?.id,
@@ -115,19 +118,15 @@ export default function AttendanceScreen() {
         if (error) throw error;
         Alert.alert('Thành công', 'Đã chấm công (Check-in) thành công!');
       } else if (!todayLog.check_out_time) {
-        // Check Out
         const now = new Date();
         const checkoutISO = now.toISOString();
         
-        // Tính toán Overtime
         let otHours = 0;
         const [stdHour, stdMinute] = standardCheckoutTime.split(':').map(Number);
         
-        // Tạo Date object của ngày hôm nay với giờ checkout chuẩn
         const stdCheckoutDate = new Date(now);
-        stdCheckoutDate.setHours(stdHour, stdMinute, 0, 0);
+        stdCheckoutDate.setHours(stdHour || 17, stdMinute || 30, 0, 0);
         
-        // Nếu giờ hiện tại > giờ checkout chuẩn
         if (now > stdCheckoutDate) {
            const diffMs = now.getTime() - stdCheckoutDate.getTime();
            otHours = parseFloat((diffMs / (1000 * 60 * 60)).toFixed(2));
@@ -147,7 +146,6 @@ export default function AttendanceScreen() {
       }
       await fetchData();
     } catch (error) {
-      console.error(error);
       Alert.alert('Lỗi', 'Không thể lưu dữ liệu chấm công. Vui lòng thử lại.');
     } finally {
       setLoading(false);
@@ -156,8 +154,8 @@ export default function AttendanceScreen() {
 
   const renderHeader = () => (
     <View
-      className="pb-10 px-6 rounded-b-[40px] overflow-hidden shadow-lg shadow-slate-900/30 mb-8 z-10"
-      style={{ paddingTop: insets.top + 20 }}
+      className="pb-10 px-6 rounded-b-[40px] overflow-hidden shadow-lg mb-8 z-10"
+      style={{ paddingTop: (insets?.top || 0) + 20, shadowColor: '#0f172a', shadowOpacity: 0.3 }}
     >
       <LinearGradient colors={['#0f172a', '#020617']} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} />
       <Text className="text-blue-400 font-bold text-xs tracking-widest uppercase mb-2 relative z-10">Attendance</Text>
@@ -175,9 +173,8 @@ export default function AttendanceScreen() {
         {renderHeader()}
 
         <View className="px-6 pb-24">
-          {/* Clock Section */}
           <View className="items-center mb-10">
-            <Text className="text-6xl font-black text-slate-800 tracking-tighter shadow-sm mb-2">
+            <Text className="text-6xl font-black text-slate-800 tracking-tighter mb-2" style={{ textShadowColor: 'rgba(0,0,0,0.1)', textShadowRadius: 2 }}>
               {formatTimeFull(currentTime)}
             </Text>
             <Text className="text-lg font-bold text-slate-500 uppercase tracking-widest">
@@ -185,15 +182,14 @@ export default function AttendanceScreen() {
             </Text>
           </View>
 
-          {/* Network Status Card */}
           <View 
             className="bg-white rounded-[28px] p-6 border border-slate-100 mb-8 items-center"
-            style={{ shadowColor: '#94a3b8', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 12, elevation: 4 }}
+            style={{ elevation: 4, shadowColor: '#94a3b8', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.1, shadowRadius: 12 }}
           >
             {loading ? (
               <ActivityIndicator size="large" color="#3b82f6" />
             ) : (
-              <>
+              <View className="w-full items-center">
                 <View className={`w-20 h-20 rounded-full items-center justify-center mb-4 ${isAtOffice ? 'bg-emerald-50' : 'bg-rose-50'}`}>
                   {isAtOffice ? <Wifi size={40} color="#10b981" /> : <AlertCircle size={40} color="#f43f5e" />}
                 </View>
@@ -208,7 +204,7 @@ export default function AttendanceScreen() {
 
                 <TouchableOpacity 
                   className={`w-full py-5 rounded-[20px] flex-row justify-center items-center gap-3 ${isAtOffice ? (todayLog?.check_out_time ? 'bg-slate-300' : 'bg-emerald-500') : 'bg-slate-200'}`}
-                  style={{ shadowColor: isAtOffice && !todayLog?.check_out_time ? '#10b981' : 'transparent', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8, elevation: isAtOffice ? 4 : 0 }}
+                  style={{ elevation: isAtOffice ? 4 : 0, shadowColor: isAtOffice && !todayLog?.check_out_time ? '#10b981' : 'transparent', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8 }}
                   disabled={!isAtOffice || (todayLog && todayLog.check_out_time)}
                   onPress={handleAttendance}
                 >
@@ -217,15 +213,14 @@ export default function AttendanceScreen() {
                     {!todayLog ? 'Chấm công (Check-in)' : (todayLog.check_out_time ? 'Đã hoàn tất' : 'Tan làm (Check-out)')}
                   </Text>
                 </TouchableOpacity>
-              </>
+              </View>
             )}
           </View>
 
-          {/* Today's Log */}
-          {todayLog && (
+          {todayLog ? (
             <View>
               <Text className="text-xl font-black text-slate-800 mb-4 px-1">Lịch sử hôm nay</Text>
-              <View className="bg-white rounded-[24px] p-5 border border-slate-100 shadow-sm">
+              <View className="bg-white rounded-[24px] p-5 border border-slate-100" style={{ elevation: 2, shadowColor: '#94a3b8', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.1, shadowRadius: 8 }}>
                 <View className="flex-row items-center justify-between mb-4 border-b border-slate-50 pb-4">
                   <View className="flex-row items-center gap-3">
                     <View className="w-10 h-10 rounded-full bg-blue-50 items-center justify-center">
@@ -250,7 +245,7 @@ export default function AttendanceScreen() {
                   </Text>
                 </View>
 
-                {todayLog.overtime_hours > 0 && (
+                {Number(todayLog.overtime_hours) > 0 ? (
                   <View className="flex-row items-center justify-between mt-4 border-t border-slate-50 pt-4">
                     <View className="flex-row items-center gap-3">
                       <View className="w-10 h-10 rounded-full bg-orange-50 items-center justify-center">
@@ -260,6 +255,18 @@ export default function AttendanceScreen() {
                     </View>
                     <Text className="text-lg font-black text-orange-600">
                       {todayLog.overtime_hours} giờ
+                    </Text>
+                  </View>
+                ) : null}
+              </View>
+            </View>
+          ) : null}
+
+        </View>
+      </ScrollView>
+    </View>
+  );
+}
                     </Text>
                   </View>
                 )}
