@@ -1,29 +1,32 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/src/lib/supabase';
-import { withAdminAuth } from '@/src/lib/auth/admin';
+import { withRoleAuth } from '@/src/lib/auth/admin';
 
 // GET all contacts
-export const GET = withAdminAuth(async request => {
-  try {
-    const { data, error } = await supabaseAdmin
-      .from('contacts')
-      .select('*')
-      .order('created_at', { ascending: false });
+export const GET = withRoleAuth(
+  async request => {
+    try {
+      const { data, error } = await supabaseAdmin
+        .from('contacts')
+        .select('*')
+        .order('created_at', { ascending: false });
 
-    if (error) {
-      console.error('Error fetching contacts:', error);
-      return NextResponse.json({ error: 'Failed to fetch contacts' }, { status: 500 });
+      if (error) {
+        console.error('Error fetching contacts:', error);
+        return NextResponse.json({ error: 'Failed to fetch contacts' }, { status: 500 });
+      }
+
+      return NextResponse.json({ data }, { status: 200 });
+    } catch (error) {
+      console.error('Error:', error);
+      return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
-
-    return NextResponse.json({ data }, { status: 200 });
-  } catch (error) {
-    console.error('Error:', error);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
-  }
-});
+  },
+  ['admin', 'employee']
+);
 
 // DELETE all contacts or specific IDs
-export const DELETE = withAdminAuth(async request => {
+export const DELETE = withRoleAuth(async request => {
   try {
     const body = await request.json();
     const { ids } = body || {};

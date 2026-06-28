@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/src/lib/supabase';
-import { requireAdmin } from '@/src/lib/auth/admin';
+import { requireRole } from '@/src/lib/auth/admin';
 
 export async function GET() {
   try {
-    const authError = await requireAdmin();
-    if (authError) return authError;
+    const authResult = await requireRole(['admin', 'employee']);
+    if (!authResult.authorized)
+      return NextResponse.json({ error: authResult.error }, { status: 403 });
 
     const { data, error } = await supabaseAdmin
       .from('admin_notifications')
@@ -24,8 +25,9 @@ export async function GET() {
 
 export async function PATCH(request) {
   try {
-    const authError = await requireAdmin();
-    if (authError) return authError;
+    const authResult = await requireRole(['admin', 'employee']);
+    if (!authResult.authorized)
+      return NextResponse.json({ error: authResult.error }, { status: 403 });
 
     const body = await request.json();
     const { id } = body;

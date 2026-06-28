@@ -3,48 +3,46 @@ name: Build Android APK
 on:
   push:
     branches:
-      - master
-      - main
+    branches: [ "main" ]
   workflow_dispatch:
 
 jobs:
-  build-android:
-    name: Build Capacitor Android App
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Source Code
-        uses: actions/checkout@v4
+    - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'npm'
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        cache: 'npm'
 
-      - name: Install Dependencies
-        run: npm ci
+    - name: Install dependencies
+      run: npm install
+      working-directory: ./mobile-admin
 
-      - name: Setup Java JDK
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'zulu'
-          java-version: '21'
+    - name: Setup Java
+      uses: actions/setup-java@v3
+      with:
+        distribution: 'zulu'
+        java-version: '17'
 
-      - name: Sync Capacitor Android
-        run: |
-          mkdir -p out
-          npx cap sync android
+    - name: Setup Android SDK
+      uses: android-actions/setup-android@v3
 
-      - name: Build Android APK
-        working-directory: ./android
-        run: |
-          sed -i 's/\r$//' gradlew
-          chmod +x ./gradlew
-          ./gradlew assembleDebug
+    - name: Expo Prebuild
+      run: npx expo prebuild -p android --clean
+      working-directory: ./mobile-admin
 
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: app-debug.apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+    - name: Build Debug APK
+      run: ./gradlew assembleDebug
+      working-directory: ./mobile-admin/android
+
+    - name: Upload APK
+      uses: actions/upload-artifact@v4
+      with:
+        name: app-debug
+        path: mobile-admin/android/app/build/outputs/apk/debug/app-debug.apk
+        retention-days: 7

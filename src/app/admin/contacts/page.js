@@ -27,6 +27,26 @@ export default function ContactMessagesPage() {
   const [filterStatus, setFilterStatus] = useState('all');
   const [loading, setLoading] = useState(true);
   const [selectedMessage, setSelectedMessage] = useState(null);
+  const [userRole, setUserRole] = useState('employee');
+
+  useEffect(() => {
+    const fetchRole = async () => {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (session?.user) {
+        const { data } = await supabase
+          .from('user_roles')
+          .select('role')
+          .eq('user_id', session.user.id)
+          .single();
+        if (data) {
+          setUserRole(data.role);
+        }
+      }
+    };
+    fetchRole();
+  }, [supabase]);
 
   const fetchMessages = useCallback(async () => {
     try {
@@ -218,13 +238,15 @@ export default function ContactMessagesPage() {
             <RefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />
             Refresh
           </button>
-          <button
-            onClick={handleClearAllMessages}
-            className="flex items-center gap-2 px-6 py-3 bg-red-50 hover:bg-red-100 border border-red-200 hover:border-red-300 text-red-700 hover:text-red-800 font-bold rounded-xl transition-colors"
-          >
-            <Trash2 className="w-5 h-5" />
-            Clear All
-          </button>
+          {userRole === 'admin' && (
+            <button
+              onClick={handleClearAllMessages}
+              className="flex items-center gap-2 px-6 py-3 bg-red-50 hover:bg-red-100 border border-red-200 hover:border-red-300 text-red-700 hover:text-red-800 font-bold rounded-xl transition-colors"
+            >
+              <Trash2 className="w-5 h-5" />
+              Clear All
+            </button>
+          )}
           <button
             onClick={() => alert('Export functionality coming soon!')}
             className="flex items-center gap-2 px-6 py-3 bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-700 font-bold rounded-xl transition-colors shadow-sm"
@@ -390,13 +412,15 @@ export default function ContactMessagesPage() {
                     >
                       <Reply className="w-4 h-4 text-slate-400 group-hover:text-blue-600" />
                     </button>
-                    <button
-                      onClick={e => handleDeleteMessage(message.id, e)}
-                      className="p-2 hover:bg-red-50 rounded-lg transition-colors group"
-                      title="Xóa"
-                    >
-                      <Trash2 className="w-4 h-4 text-slate-400 group-hover:text-red-600" />
-                    </button>
+                    {userRole === 'admin' && (
+                      <button
+                        onClick={e => handleDeleteMessage(message.id, e)}
+                        className="p-2 hover:bg-red-50 rounded-lg transition-colors group"
+                        title="Xóa"
+                      >
+                        <Trash2 className="w-4 h-4 text-slate-400 group-hover:text-red-600" />
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { supabase, supabaseAdmin } from '@/src/lib/supabase';
-import { requireAdmin } from '@/src/lib/auth/admin';
+import { requireRole } from '@/src/lib/auth/admin';
 
 // Khách hàng tra cứu bằng tracking_code
 export async function GET(request) {
@@ -38,9 +38,10 @@ export async function GET(request) {
 // Admin tạo mã tracking mới
 export async function POST(request) {
   try {
-    // Chỉ Admin mới được tạo
-    const authError = await requireAdmin();
-    if (authError) return authError;
+    // Admin hoặc Employee mới được tạo
+    const authResult = await requireRole(['admin', 'employee']);
+    if (!authResult.authorized)
+      return NextResponse.json({ error: authResult.error }, { status: 403 });
 
     const body = await request.json();
     const { tracking_code, client_name, service_type } = body;

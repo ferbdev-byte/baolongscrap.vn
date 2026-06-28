@@ -24,6 +24,26 @@ export default function CommentsManagementPage() {
   const [filter, setFilter] = useState('pending'); // 'all', 'approved', 'pending'
   const [searchQuery, setSearchQuery] = useState('');
   const [refreshing, setRefreshing] = useState(false);
+  const [userRole, setUserRole] = useState('employee');
+
+  useEffect(() => {
+    const fetchRole = async () => {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (session?.user) {
+        const { data } = await supabase
+          .from('user_roles')
+          .select('role')
+          .eq('user_id', session.user.id)
+          .single();
+        if (data) {
+          setUserRole(data.role);
+        }
+      }
+    };
+    fetchRole();
+  }, [supabase]);
 
   // Fetch comments when filter changes
   useEffect(() => {
@@ -345,18 +365,20 @@ export default function CommentsManagementPage() {
                         Ẩn
                       </button>
                     )}
-                    <button
-                      onClick={() => handleDelete(comment.id, comment)}
-                      className="flex items-center gap-1 px-3 py-1.5 bg-red-600 hover:bg-red-500 text-white rounded-lg text-sm font-medium transition-colors"
-                      title={
-                        comment.is_approved
-                          ? 'Xóa vĩnh viễn bình luận đã duyệt'
-                          : 'Xóa bình luận chờ duyệt'
-                      }
-                    >
-                      <Trash2 className="w-4 h-4" />
-                      Xóa
-                    </button>
+                    {userRole === 'admin' && (
+                      <button
+                        onClick={() => handleDelete(comment.id, comment)}
+                        className="flex items-center gap-1 px-3 py-1.5 bg-red-600 hover:bg-red-500 text-white rounded-lg text-sm font-medium transition-colors"
+                        title={
+                          comment.is_approved
+                            ? 'Xóa vĩnh viễn bình luận đã duyệt'
+                            : 'Xóa bình luận chờ duyệt'
+                        }
+                      >
+                        <Trash2 className="w-4 h-4" />
+                        Xóa
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>

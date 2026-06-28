@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient as createSupabaseClient } from '@supabase/supabase-js';
-import { withAdminAuth } from '@/src/lib/auth/admin';
+import { withRoleAuth } from '@/src/lib/auth/admin';
 
 // Use service role to bypass RLS
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
@@ -23,42 +23,45 @@ const supabaseAdmin =
  * Query params:
  * - status: 'all' | 'pending' | 'approved'
  */
-export const GET = withAdminAuth(async request => {
-  try {
-    const { searchParams } = new URL(request.url);
-    const status = searchParams.get('status') || 'all';
+export const GET = withRoleAuth(
+  async request => {
+    try {
+      const { searchParams } = new URL(request.url);
+      const status = searchParams.get('status') || 'all';
 
-    let query = supabaseAdmin
-      .from('blog_comments')
-      .select('*')
-      .order('created_at', { ascending: false });
+      let query = supabaseAdmin
+        .from('blog_comments')
+        .select('*')
+        .order('created_at', { ascending: false });
 
-    if (status === 'approved') {
-      query = query.eq('is_approved', true);
-    } else if (status === 'pending') {
-      query = query.eq('is_approved', false);
+      if (status === 'approved') {
+        query = query.eq('is_approved', true);
+      } else if (status === 'pending') {
+        query = query.eq('is_approved', false);
+      }
+
+      const { data, error } = await query;
+
+      if (error) throw error;
+
+      return NextResponse.json({
+        success: true,
+        comments: data || [],
+        total: data?.length || 0,
+      });
+    } catch (error) {
+      console.error('Error fetching admin comments:', error);
+      return NextResponse.json(
+        {
+          success: false,
+          error: error.message || 'Failed to fetch comments',
+        },
+        { status: 500 }
+      );
     }
-
-    const { data, error } = await query;
-
-    if (error) throw error;
-
-    return NextResponse.json({
-      success: true,
-      comments: data || [],
-      total: data?.length || 0,
-    });
-  } catch (error) {
-    console.error('Error fetching admin comments:', error);
-    return NextResponse.json(
-      {
-        success: false,
-        error: error.message || 'Failed to fetch comments',
-      },
-      { status: 500 }
-    );
-  }
-});
+  },
+  ['admin', 'employee']
+);
 
 /**
  * PATCH /api/admin/comments
@@ -69,45 +72,48 @@ export const GET = withAdminAuth(async request => {
  *   is_approved: boolean
  * }
  */
-export const PATCH = withAdminAuth(async request => {
-  try {
-    const body = await request.json();
-    const { comment_id, is_approved } = body;
+export const PATCH = withRoleAuth(
+  async request => {
+    try {
+      const body = await request.json();
+      const { comment_id, is_approved } = body;
 
-    if (!comment_id || typeof is_approved !== 'boolean') {
+      if (!comment_id || typeof is_approved !== 'boolean') {
+        return NextResponse.json(
+          {
+            success: false,
+            error: 'comment_id and is_approved are required',
+          },
+          { status: 400 }
+        );
+      }
+
+      const { data, error } = await supabaseAdmin
+        .from('blog_comments')
+        .update({ is_approved })
+        .eq('id', comment_id)
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      return NextResponse.json({
+        success: true,
+        comment: data,
+      });
+    } catch (error) {
+      console.error('Error updating comment:', error);
       return NextResponse.json(
         {
           success: false,
-          error: 'comment_id and is_approved are required',
+          error: error.message || 'Failed to update comment',
         },
-        { status: 400 }
+        { status: 500 }
       );
     }
-
-    const { data, error } = await supabaseAdmin
-      .from('blog_comments')
-      .update({ is_approved })
-      .eq('id', comment_id)
-      .select()
-      .single();
-
-    if (error) throw error;
-
-    return NextResponse.json({
-      success: true,
-      comment: data,
-    });
-  } catch (error) {
-    console.error('Error updating comment:', error);
-    return NextResponse.json(
-      {
-        success: false,
-        error: error.message || 'Failed to update comment',
-      },
-      { status: 500 }
-    );
-  }
-});
+  },
+  ['admin', 'employee']
+);
 
 /**
  * DELETE /api/admin/comments
@@ -116,7 +122,7 @@ export const PATCH = withAdminAuth(async request => {
  * Query params:
  * - comment_id: string
  */
-export const DELETE = withAdminAuth(async request => {
+export const DELETE = withRoleAuth(async request => {
   try {
     const { searchParams } = new URL(request.url);
     const comment_id = searchParams.get('comment_id');

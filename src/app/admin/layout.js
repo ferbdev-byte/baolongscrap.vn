@@ -14,6 +14,7 @@ import {
   X,
   ChevronDown,
   User,
+  Users,
   Shield,
   Bell,
   MessageCircle,
@@ -77,7 +78,21 @@ export default function AdminLayout({ children }) {
       const {
         data: { session },
       } = await supabase.auth.getSession();
-      setUser(session?.user || null);
+
+      let currentUser = session?.user || null;
+
+      if (currentUser) {
+        // Fetch user role
+        const { data: roleData } = await supabase
+          .from('user_roles')
+          .select('role')
+          .eq('user_id', currentUser.id)
+          .single();
+
+        currentUser = { ...currentUser, role: roleData?.role || 'employee' };
+      }
+
+      setUser(currentUser);
       setLoading(false);
     };
 
@@ -96,44 +111,62 @@ export default function AdminLayout({ children }) {
       href: '/admin',
       icon: LayoutDashboard,
       badge: null,
+      roles: ['admin', 'employee'],
     },
     {
       name: 'Blog Posts',
       href: '/admin/blogs',
       icon: FileText,
       badge: null,
+      roles: ['admin', 'employee'],
     },
     {
       name: 'Blog Analytics',
       href: '/admin/blogs/analytics',
       icon: TrendingUp,
       badge: null,
+      roles: ['admin'], // Chỉ admin xem thống kê
     },
     {
       name: 'Blog Comments',
       href: '/admin/blogs/comments',
       icon: MessageCircle,
       badge: pendingCommentsCount > 0 ? pendingCommentsCount.toString() : null,
+      roles: ['admin', 'employee'],
     },
     {
       name: 'Contact Messages',
       href: '/admin/contacts',
       icon: Mail,
       badge: unreadCount > 0 ? unreadCount.toString() : null,
+      roles: ['admin', 'employee'],
     },
     {
       name: 'Mã Tra Cứu',
       href: '/admin/tracking',
       icon: Search,
       badge: null,
+      roles: ['admin', 'employee'],
+    },
+    {
+      name: 'Quản lý Tài khoản',
+      href: '/admin/users',
+      icon: Users,
+      badge: null,
+      roles: ['admin'], // Chỉ admin được quản lý nhân viên
     },
     {
       name: 'Settings',
       href: '/admin/settings',
       icon: Settings,
       badge: null,
+      roles: ['admin'], // Chỉ admin được đổi cài đặt hệ thống
     },
   ];
+
+  const filteredNavigation = navigation.filter(
+    item => !item.roles || (user && item.roles.includes(user.role))
+  );
 
   if (loading) {
     return (
@@ -172,7 +205,7 @@ export default function AdminLayout({ children }) {
 
           {/* Navigation */}
           <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
-            {navigation.map(item => {
+            {filteredNavigation.map(item => {
               const isActive = pathname === item.href;
               const Icon = item.icon;
 

@@ -1,12 +1,13 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/src/lib/supabase';
-import { requireAdmin } from '@/src/lib/auth/admin';
+import { requireRole } from '@/src/lib/auth/admin';
 
 // Admin cập nhật tracking (trạng thái, video, certificate)
 export async function PATCH(request, { params }) {
   try {
-    const authError = await requireAdmin();
-    if (authError) return authError;
+    const authResult = await requireRole(['admin', 'employee']);
+    if (!authResult.authorized)
+      return NextResponse.json({ error: authResult.error }, { status: 403 });
 
     const { id } = params;
     const body = await request.json();
@@ -39,8 +40,9 @@ export async function PATCH(request, { params }) {
 // Admin xóa tracking
 export async function DELETE(request, { params }) {
   try {
-    const authError = await requireAdmin();
-    if (authError) return authError;
+    const authResult = await requireRole(['admin']);
+    if (!authResult.authorized)
+      return NextResponse.json({ error: authResult.error }, { status: 403 });
 
     const { id } = params;
 
