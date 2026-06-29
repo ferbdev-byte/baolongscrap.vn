@@ -76,7 +76,7 @@ export default function TrackingScreen() {
     }
   };
 
-  const renderItem = ({ item }) => {
+  const renderItem = useCallback(({ item }) => {
     const config = getStatusConfig(item.status);
     const d = new Date(item.created_at);
     const date = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
@@ -147,9 +147,9 @@ export default function TrackingScreen() {
         </View>
       </View>
     );
-  };
+  }, [updateStatus, trackings]);
 
-  const renderHeader = () => (
+  const renderHeader = useCallback(() => (
     <View className="mb-8 z-10">
       {/* Header Dark Mode */}
       <View
@@ -178,7 +178,7 @@ export default function TrackingScreen() {
         </View>
       </View>
     </View>
-  );
+  ), [insets.top, searchQuery]);
 
   return (
     <View className="flex-1 bg-slate-50">

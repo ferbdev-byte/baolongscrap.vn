@@ -25,6 +25,7 @@ export default function TabLayout() {
         options={{
           title: 'Tra cứu',
           tabBarIcon: ({ color }) => <Search size={24} color={color} />,
+          href: userRole === 'admin' ? '/tracking' : null,
         }}
       />
       <Tabs.Screen
@@ -32,6 +33,7 @@ export default function TabLayout() {
         options={{
           title: 'Liên hệ',
           tabBarIcon: ({ color }) => <Mail size={24} color={color} />,
+          href: userRole === 'admin' ? '/contacts' : null,
         }}
       />
       <Tabs.Screen

@@ -147,26 +147,33 @@ export default function AdminScreen() {
     return `${hours}:${minutes}`;
   };
 
-  const uniqueDates = Array.from(new Set(logs.map(log => getLocalDateString(log.check_in_time)).filter(Boolean)))
-    .sort((a, b) => new Date(b).getTime() - new Date(a).getTime());
+  const uniqueDates = React.useMemo(() => {
+    return Array.from(new Set(logs.map(log => getLocalDateString(log.check_in_time)).filter(Boolean)))
+      .sort((a, b) => new Date(b).getTime() - new Date(a).getTime());
+  }, [logs]);
 
-  const markedDates: any = {};
-  uniqueDates.forEach(date => {
-    markedDates[date] = { marked: true, dotColor: '#4f46e5' };
-  });
-  if (selectedDate) {
-    if (markedDates[selectedDate]) {
-      markedDates[selectedDate] = { ...markedDates[selectedDate], selected: true, selectedColor: '#4f46e5' };
-    } else {
-      markedDates[selectedDate] = { selected: true, selectedColor: '#4f46e5' };
+  const markedDates = React.useMemo(() => {
+    const marks: any = {};
+    uniqueDates.forEach(date => {
+      marks[date] = { marked: true, dotColor: '#4f46e5' };
+    });
+    if (selectedDate) {
+      if (marks[selectedDate]) {
+        marks[selectedDate] = { ...marks[selectedDate], selected: true, selectedColor: '#4f46e5' };
+      } else {
+        marks[selectedDate] = { selected: true, selectedColor: '#4f46e5' };
+      }
     }
-  }
+    return marks;
+  }, [uniqueDates, selectedDate]);
 
-  const filteredLogs = logs.filter(log => {
-    const matchesDate = selectedDate ? getLocalDateString(log.check_in_time) === selectedDate : true;
-    const matchesSearch = searchQuery ? log.user_email.toLowerCase().includes(searchQuery.toLowerCase()) : true;
-    return matchesDate && matchesSearch;
-  });
+  const filteredLogs = React.useMemo(() => {
+    return logs.filter(log => {
+      const matchesDate = selectedDate ? getLocalDateString(log.check_in_time) === selectedDate : true;
+      const matchesSearch = searchQuery ? log.user_email.toLowerCase().includes(searchQuery.toLowerCase()) : true;
+      return matchesDate && matchesSearch;
+    });
+  }, [logs, selectedDate, searchQuery]);
 
   const fetchData = async () => {
     try {

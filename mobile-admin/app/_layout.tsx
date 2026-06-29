@@ -76,7 +76,6 @@ function RootLayoutNav() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="history" options={{ headerShown: false, presentation: 'modal' }} />
         <Stack.Screen name="change-password" options={{ headerShown: false, presentation: 'modal' }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
         <Stack.Screen name="(modals)/create-tracking" options={{ presentation: 'modal', headerShown: false }} />
       </Stack>
     </ThemeProvider>

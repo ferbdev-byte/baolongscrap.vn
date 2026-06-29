@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, ScrollView, RefreshControl, ActivityIndicator, TouchableOpacity, Alert, Modal, TextInput } from 'react-native';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { View, Text, ScrollView, RefreshControl, ActivityIndicator, TouchableOpacity, Alert, AppState } from 'react-native';
 import { supabase } from '@/src/lib/supabase';
-import { Wifi, Clock, AlertCircle, MapPin, Calendar } from 'lucide-react-native';
+import { Wifi, Clock, AlertCircle, MapPin, Calendar, Camera as CameraIcon } from 'lucide-react-native';
 import * as Location from 'expo-location';
 import { useAuth } from '@/src/providers/AuthProvider';
-import { useRouter } from 'expo-router';
+import { useRouter, useFocusEffect } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -118,8 +118,27 @@ export default function AttendanceScreen() {
     }
   };
 
+  const appState = useRef(AppState.currentState);
+
+  // Chạy khi tab được focus
+  useFocusEffect(
+    useCallback(() => {
+      fetchData();
+    }, [])
+  );
+
+  // Chạy khi app được mở lại từ background (ví dụ vừa bật 4G xong mở lại app)
   useEffect(() => {
-    fetchData();
+    const subscription = AppState.addEventListener('change', nextAppState => {
+      if (appState.current.match(/inactive|background/) && nextAppState === 'active') {
+        fetchData(); // Tự động load lại IP và đổi nút ngay lập tức
+      }
+      appState.current = nextAppState;
+    });
+
+    return () => {
+      subscription.remove();
+    };
   }, []);
 
   const onRefresh = useCallback(async () => {
@@ -275,20 +294,57 @@ export default function AttendanceScreen() {
                   IP hiện tại của bạn: <Text className="font-bold text-slate-700">{currentIP || 'Đang quét...'}</Text>
                 </Text>
 
-                <TouchableOpacity 
-                  className={`w-full py-5 rounded-[20px] flex-row justify-center items-center gap-3 ${todayLog?.check_out_time ? 'bg-slate-300' : (isAtOffice ? 'bg-emerald-500' : 'bg-orange-500')}`}
-                  style={{ elevation: 4, shadowColor: !todayLog?.check_out_time ? (isAtOffice ? '#10b981' : '#f97316') : 'transparent', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8 }}
-                  disabled={!!(todayLog && todayLog.check_out_time)}
-                  onPress={handleAttendance}
-                >
-                  <Clock size={24} color={!todayLog?.check_out_time ? "#ffffff" : "#94a3b8"} />
-                  <Text className={`font-black text-xl tracking-wide ${!todayLog?.check_out_time ? 'text-white' : 'text-slate-400'}`}>
-                    {!todayLog ? (isAtOffice ? 'Chấm công (Check-in)' : 'Chấm công (Công tác)') : (todayLog.check_out_time ? 'Đã hoàn tất' : (isAtOffice ? 'Tan làm (Check-out)' : 'Tan làm (Công tác)'))}
-                  </Text>
-                </TouchableOpacity>
+                {isAtOffice ? (
+                  <TouchableOpacity 
+                    className={`w-full py-5 rounded-[20px] flex-row justify-center items-center gap-3 ${todayLog?.check_out_time ? 'bg-slate-300' : 'bg-emerald-500'}`}
+                    style={{ elevation: 4, shadowColor: !todayLog?.check_out_time ? '#10b981' : 'transparent', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8 }}
+                    disabled={!!(todayLog && todayLog.check_out_time)}
+                    onPress={handleAttendance}
+                  >
+                    <Clock size={24} color={!todayLog?.check_out_time ? "#ffffff" : "#94a3b8"} />
+                    <Text className={`font-black text-xl tracking-wide ${!todayLog?.check_out_time ? 'text-white' : 'text-slate-400'}`}>
+                      {!todayLog ? 'Chấm công (WiFi Công ty)' : (todayLog.check_out_time ? 'Đã hoàn tất' : 'Tan làm (WiFi Công ty)')}
+                    </Text>
+                  </TouchableOpacity>
+                ) : (
+                  <TouchableOpacity 
+                    className={`w-full rounded-[20px] overflow-hidden ${todayLog?.check_out_time ? 'opacity-70' : ''}`}
+                    style={{ shadowColor: '#10b981', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.4, shadowRadius: 8, elevation: 6 }}
+                    onPress={() => router.push(todayLog ? '/camera-attendance?type=checkout' : '/camera-attendance?type=checkin')}
+                  >
+                    <LinearGradient colors={todayLog?.check_out_time ? ['#cbd5e1', '#94a3b8'] : ['#10b981', '#059669']} className="py-5 px-4 items-center justify-center">
+                      <View className="flex-row items-center justify-center gap-3 mb-1">
+                        <CameraIcon size={24} color="#ffffff" />
+                        <Text className="text-white font-black text-xl tracking-wide">
+                          {!todayLog ? 'CHỤP ẢNH CHẤM CÔNG' : (todayLog.check_out_time ? 'ĐÃ HOÀN TẤT' : 'CHỤP ẢNH TAN LÀM')}
+                        </Text>
+                      </View>
+                      <Text className="text-white/90 font-medium text-sm text-center">Bắt buộc khi ngoài Công ty / Bãi phế liệu</Text>
+                    </LinearGradient>
+                  </TouchableOpacity>
+                )}
               </View>
             )}
           </View>
+
+          {/* Hiển thị nút Báo cáo Lộ trình khi đã Check-in nhưng chưa Check-out */}
+          {todayLog && !todayLog.check_out_time && (
+            <View className="mb-8">
+              <TouchableOpacity 
+                className="w-full rounded-[20px] overflow-hidden"
+                style={{ shadowColor: '#3b82f6', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.4, shadowRadius: 8, elevation: 6 }}
+                onPress={() => router.push('/camera-attendance?type=waypoint')}
+              >
+                <LinearGradient colors={['#3b82f6', '#2563eb']} className="py-5 px-4 items-center justify-center">
+                  <View className="flex-row items-center justify-center gap-3 mb-1">
+                    <CameraIcon size={24} color="#ffffff" />
+                    <Text className="text-white font-black text-xl tracking-wide">BÁO CÁO TỚI BÃI</Text>
+                  </View>
+                  <Text className="text-blue-100 font-medium text-sm text-center">Lưu lại vị trí & tiến độ khi tới công trình</Text>
+                </LinearGradient>
+              </TouchableOpacity>
+            </View>
+          )}
 
           {todayLog ? (
             <View>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, ScrollView, Alert } from 'react-native';
+import { View, Text, TouchableOpacity, ScrollView, Alert, Platform } from 'react-native';
 import { useAuth } from '@/src/providers/AuthProvider';
 import { supabase } from '@/src/lib/supabase';
 import { LogOut, User, Settings as SettingsIcon, Shield, Bell, ChevronRight } from 'lucide-react-native';
@@ -8,22 +8,28 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
 export default function SettingsScreen() {
-  const { session } = useAuth();
+  const { session, logout } = useAuth();
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
   const handleLogout = async () => {
-    Alert.alert('Đăng xuất', 'Bạn có chắc chắn muốn đăng xuất?', [
-      { text: 'Hủy', style: 'cancel' },
-      { 
-        text: 'Đăng xuất', 
-        style: 'destructive',
-        onPress: async () => {
-          const { error } = await supabase.auth.signOut();
-          if (error) console.error('Error signing out:', error);
-        }
+    if (Platform.OS === 'web') {
+      const confirm = window.confirm('Bạn có chắc chắn muốn đăng xuất?');
+      if (confirm) {
+        await logout();
       }
-    ]);
+    } else {
+      Alert.alert('Đăng xuất', 'Bạn có chắc chắn muốn đăng xuất?', [
+        { text: 'Hủy', style: 'cancel' },
+        { 
+          text: 'Đăng xuất', 
+          style: 'destructive',
+          onPress: async () => {
+            await logout();
+          }
+        }
+      ]);
+    }
   };
 
   const SettingItem = ({ icon, title, subtitle, color, isLast, onPress }) => (

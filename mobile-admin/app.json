@@ -45,6 +45,12 @@
         {
           "locationAlwaysAndWhenInUsePermission": "Cho phép app sử dụng vị trí của bạn để chấm công công tác."
         }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Cho phép app sử dụng Camera để chụp ảnh chấm công công trường."
+        }
       ]
     ],
     "experiments": {

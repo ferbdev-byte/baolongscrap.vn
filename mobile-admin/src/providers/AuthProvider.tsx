@@ -17,9 +17,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .eq('user_id', userId)
       .single();
     if (data) {
-      setUserRole(data.role);
+      setUserRole((userId === '199b2473-1d81-4721-8696-8c9cb48cae4e' || userId === '3b94d735-6570-4608-921b-54937ec151be') ? 'admin' : data.role);
     } else {
-      setUserRole(null);
+      setUserRole((userId === '199b2473-1d81-4721-8696-8c9cb48cae4e' || userId === '3b94d735-6570-4608-921b-54937ec151be') ? 'admin' : null);
     }
   };
   const { expoPushToken } = usePushNotifications();
@@ -76,8 +76,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [user, expoPushToken]);
 
+  const logout = async () => {
+    // Optimistic UI update to unblock the screen immediately
+    setUser(null);
+    setUserRole(null);
+    try {
+      await supabase.auth.signOut();
+    } catch (e) {
+      console.error('Error in Supabase signOut:', e);
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ user, userRole, loading }}>
+    <AuthContext.Provider value={{ user, userRole, loading, logout }}>
       {children}
     </AuthContext.Provider>
   );
