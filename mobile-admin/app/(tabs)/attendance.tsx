@@ -244,7 +244,7 @@ export default function AttendanceScreen() {
                 <TouchableOpacity 
                   className={`w-full py-5 rounded-[20px] flex-row justify-center items-center gap-3 ${todayLog?.check_out_time ? 'bg-slate-300' : (isAtOffice ? 'bg-emerald-500' : 'bg-orange-500')}`}
                   style={{ elevation: 4, shadowColor: !todayLog?.check_out_time ? (isAtOffice ? '#10b981' : '#f97316') : 'transparent', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8 }}
-                  disabled={todayLog && todayLog.check_out_time}
+                  disabled={!!(todayLog && todayLog.check_out_time)}
                   onPress={handleAttendance}
                 >
                   <Clock size={24} color={!todayLog?.check_out_time ? "#ffffff" : "#94a3b8"} />
