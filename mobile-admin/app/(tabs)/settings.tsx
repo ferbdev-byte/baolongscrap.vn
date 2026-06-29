@@ -81,7 +81,7 @@ export default function SettingsScreen() {
               subtitle="Mật khẩu và xác thực"
               color={{ bg: 'bg-emerald-50' }}
               isLast={true}
-              onPress={() => Alert.alert('Sắp ra mắt', 'Tính năng đổi mật khẩu đang được phát triển và sẽ có mặt trong bản cập nhật tới.')}
+              onPress={() => router.push('/change-password')}
             />
           </View>
 

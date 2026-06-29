@@ -336,7 +336,14 @@ export default function AttendanceScreen() {
             </View>
           ) : null}
 
-
+          {/* Nút Xem Lịch sử */}
+          <TouchableOpacity 
+            className="mt-6 flex-row items-center justify-center p-4 bg-white rounded-2xl border border-slate-200"
+            onPress={() => router.push('/history')}
+          >
+            <Calendar size={20} color="#475569" className="mr-2" />
+            <Text className="text-base font-bold text-slate-600">Xem lịch sử cá nhân</Text>
+          </TouchableOpacity>
 
         </View>
       </ScrollView>
