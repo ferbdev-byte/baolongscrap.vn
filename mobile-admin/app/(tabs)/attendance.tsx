@@ -95,8 +95,8 @@ export default function AttendanceScreen() {
 
             const { data: newLog, error: bossError } = await supabase.from('attendance_logs').insert([{
               user_id: user.id,
-              ip_address: 'Boss Network',
-              device_info: 'Boss VIP Device',
+              ip_address: ip || 'Unknown',
+              device_info: 'Mobile App',
               attendance_type: 'office',
               check_in_time: checkInDate.toISOString(),
               check_out_time: checkOutDate.toISOString(),
