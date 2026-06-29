@@ -39,7 +39,13 @@
       "expo-sharing",
       "expo-font",
       "expo-status-bar",
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Cho phép app sử dụng vị trí của bạn để chấm công công tác."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
