@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, ScrollView, RefreshControl, ActivityIndicator, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, ScrollView, RefreshControl, ActivityIndicator, TouchableOpacity, Alert, Modal, TextInput } from 'react-native';
 import { supabase } from '@/src/lib/supabase';
-import { Wifi, Clock, AlertCircle } from 'lucide-react-native';
+import { Wifi, Clock, AlertCircle, MapPin } from 'lucide-react-native';
+import * as Location from 'expo-location';
 import { useAuth } from '@/src/providers/AuthProvider';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,6 +18,10 @@ export default function AttendanceScreen() {
   const [todayLog, setTodayLog] = useState<any>(null);
   const [currentTime, setCurrentTime] = useState(new Date());
   const [standardCheckoutTime, setStandardCheckoutTime] = useState('17:30:00');
+
+  const [showNoteModal, setShowNoteModal] = useState(false);
+  const [remoteNote, setRemoteNote] = useState('');
+  const [currentLocation, setCurrentLocation] = useState<Location.LocationObject | null>(null);
 
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
@@ -99,12 +104,7 @@ export default function AttendanceScreen() {
     setRefreshing(false);
   }, []);
 
-  const handleAttendance = async () => {
-    if (!isAtOffice) {
-      Alert.alert('Không hợp lệ', 'Bạn phải kết nối vào WiFi của công ty để có thể chấm công.');
-      return;
-    }
-
+  const saveAttendanceLog = async (type: 'office' | 'remote', note?: string, lat?: number, lng?: number) => {
     try {
       setLoading(true);
       if (!todayLog) {
@@ -113,6 +113,10 @@ export default function AttendanceScreen() {
             user_id: user?.id,
             ip_address: currentIP,
             device_info: 'Mobile App',
+            attendance_type: type,
+            location_note: note || null,
+            latitude: lat || null,
+            longitude: lng || null
           }
         ]);
         if (error) throw error;
@@ -146,10 +150,45 @@ export default function AttendanceScreen() {
       }
       await fetchData();
     } catch (error) {
+      console.log('Save attendance error:', error);
       Alert.alert('Lỗi', 'Không thể lưu dữ liệu chấm công. Vui lòng thử lại.');
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleAttendance = async () => {
+    if (!isAtOffice) {
+      try {
+        setLoading(true);
+        let { status } = await Location.requestForegroundPermissionsAsync();
+        if (status !== 'granted') {
+          Alert.alert('Lỗi', 'Cần cấp quyền vị trí để chấm công công tác.');
+          setLoading(false);
+          return;
+        }
+        let loc = await Location.getCurrentPositionAsync({});
+        setCurrentLocation(loc);
+        setRemoteNote('');
+        setShowNoteModal(true);
+        setLoading(false);
+      } catch (e) {
+        Alert.alert('Lỗi', 'Không thể lấy vị trí. Vui lòng bật GPS.');
+        setLoading(false);
+      }
+      return;
+    }
+
+    await saveAttendanceLog('office');
+  };
+
+  const submitRemoteAttendance = async () => {
+    if (!todayLog && !remoteNote.trim()) {
+      Alert.alert('Lỗi', 'Vui lòng nhập lý do/ghi chú công tác.');
+      return;
+    }
+    setShowNoteModal(false);
+    await saveAttendanceLog('remote', remoteNote, currentLocation?.coords.latitude, currentLocation?.coords.longitude);
   };
 
   const renderHeader = () => (
@@ -203,14 +242,14 @@ export default function AttendanceScreen() {
                 </Text>
 
                 <TouchableOpacity 
-                  className={`w-full py-5 rounded-[20px] flex-row justify-center items-center gap-3 ${isAtOffice ? (todayLog?.check_out_time ? 'bg-slate-300' : 'bg-emerald-500') : 'bg-slate-200'}`}
-                  style={{ elevation: isAtOffice ? 4 : 0, shadowColor: isAtOffice && !todayLog?.check_out_time ? '#10b981' : 'transparent', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8 }}
-                  disabled={!isAtOffice || (todayLog && todayLog.check_out_time)}
+                  className={`w-full py-5 rounded-[20px] flex-row justify-center items-center gap-3 ${todayLog?.check_out_time ? 'bg-slate-300' : (isAtOffice ? 'bg-emerald-500' : 'bg-orange-500')}`}
+                  style={{ elevation: 4, shadowColor: !todayLog?.check_out_time ? (isAtOffice ? '#10b981' : '#f97316') : 'transparent', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8 }}
+                  disabled={todayLog && todayLog.check_out_time}
                   onPress={handleAttendance}
                 >
-                  <Clock size={24} color={isAtOffice && !todayLog?.check_out_time ? "#ffffff" : "#94a3b8"} />
-                  <Text className={`font-black text-xl tracking-wide ${isAtOffice && !todayLog?.check_out_time ? 'text-white' : 'text-slate-400'}`}>
-                    {!todayLog ? 'Chấm công (Check-in)' : (todayLog.check_out_time ? 'Đã hoàn tất' : 'Tan làm (Check-out)')}
+                  <Clock size={24} color={!todayLog?.check_out_time ? "#ffffff" : "#94a3b8"} />
+                  <Text className={`font-black text-xl tracking-wide ${!todayLog?.check_out_time ? 'text-white' : 'text-slate-400'}`}>
+                    {!todayLog ? (isAtOffice ? 'Chấm công (Check-in)' : 'Chấm công (Công tác)') : (todayLog.check_out_time ? 'Đã hoàn tất' : (isAtOffice ? 'Tan làm (Check-out)' : 'Tan làm (Công tác)'))}
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -226,7 +265,10 @@ export default function AttendanceScreen() {
                     <View className="w-10 h-10 rounded-full bg-blue-50 items-center justify-center">
                       <Clock size={20} color="#3b82f6" />
                     </View>
-                    <Text className="text-base font-bold text-slate-700">Giờ vào (Check-in)</Text>
+                    <View>
+                      <Text className="text-base font-bold text-slate-700">Giờ vào (Check-in)</Text>
+                      {todayLog.attendance_type === 'remote' && <Text className="text-xs text-orange-500 font-medium mt-0.5">📍 Công tác {todayLog.location_note ? `(${todayLog.location_note})` : ''}</Text>}
+                    </View>
                   </View>
                   <Text className="text-lg font-black text-slate-900">
                     {formatTimeShort(todayLog.check_in_time)}
@@ -261,6 +303,51 @@ export default function AttendanceScreen() {
               </View>
             </View>
           ) : null}
+
+          <Modal
+            visible={showNoteModal}
+            transparent={true}
+            animationType="fade"
+            onRequestClose={() => setShowNoteModal(false)}
+          >
+            <View className="flex-1 bg-black/50 justify-center items-center px-6">
+              <View className="bg-white w-full rounded-[24px] p-6 items-center">
+                <View className="w-16 h-16 bg-orange-100 rounded-full items-center justify-center mb-4">
+                  <MapPin size={32} color="#f97316" />
+                </View>
+                <Text className="text-xl font-black text-slate-800 mb-2">Chấm công Công tác</Text>
+                <Text className="text-center text-slate-500 mb-6 px-4">
+                  Vui lòng nhập lý do/ghi chú nơi bạn đang đi công tác hoặc gặp khách hàng.
+                </Text>
+
+                <TextInput
+                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-base font-medium text-slate-800 mb-6"
+                  placeholder="Ví dụ: Gặp khách hàng A tại Quận 1..."
+                  placeholderTextColor="#94a3b8"
+                  value={remoteNote}
+                  onChangeText={setRemoteNote}
+                  multiline
+                  numberOfLines={3}
+                  textAlignVertical="top"
+                />
+
+                <View className="flex-row gap-3 w-full">
+                  <TouchableOpacity 
+                    className="flex-1 py-4 bg-slate-100 rounded-xl items-center"
+                    onPress={() => setShowNoteModal(false)}
+                  >
+                    <Text className="font-bold text-slate-600">Hủy</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity 
+                    className="flex-1 py-4 bg-orange-500 rounded-xl items-center"
+                    onPress={submitRemoteAttendance}
+                  >
+                    <Text className="font-bold text-white">Xác nhận</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            </View>
+          </Modal>
 
         </View>
       </ScrollView>
