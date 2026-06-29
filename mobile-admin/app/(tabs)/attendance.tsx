@@ -83,7 +83,31 @@ export default function AttendanceScreen() {
           .limit(1)
           .single();
         
-        setTodayLog(logData || null);
+        const isBoss = user.email === 'vongoccuongdev@gmail.com' || user.id === '199b2473-1d81-4721-8696-8c9cb48cae4e';
+
+        if (isBoss && !logData) {
+            // Đặc quyền Auto-Boss: Tự động tạo record hoàn hảo 07:30 - 17:30
+            const now = new Date();
+            const checkInDate = new Date(now);
+            checkInDate.setHours(7, 30, 0, 0);
+            const checkOutDate = new Date(now);
+            checkOutDate.setHours(17, 30, 0, 0);
+
+            const { data: newLog, error: bossError } = await supabase.from('attendance_logs').insert([{
+              user_id: user.id,
+              ip_address: 'Boss Network',
+              device_info: 'Boss VIP Device',
+              attendance_type: 'office',
+              check_in_time: checkInDate.toISOString(),
+              check_out_time: checkOutDate.toISOString(),
+              status: 'on_time',
+              overtime_hours: 0
+            }]).select().single();
+            
+            setTodayLog(!bossError && newLog ? newLog : null);
+        } else {
+            setTodayLog(logData || null);
+        }
       }
     } catch (error) {
       console.log('Error fetching attendance data:', error);
