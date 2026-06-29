@@ -129,8 +129,11 @@ export default function AttendanceScreen() {
         const stdCheckoutDate = new Date(now);
         stdCheckoutDate.setHours(stdHour || 17, stdMinute || 30, 0, 0);
         
-        if (now > stdCheckoutDate) {
-           const diffMs = now.getTime() - stdCheckoutDate.getTime();
+        const checkInDate = new Date(todayLog.check_in_time);
+        const otStartTime = checkInDate > stdCheckoutDate ? checkInDate : stdCheckoutDate;
+        
+        if (now > otStartTime) {
+           const diffMs = now.getTime() - otStartTime.getTime();
            otHours = parseFloat((diffMs / (1000 * 60 * 60)).toFixed(2));
         }
 

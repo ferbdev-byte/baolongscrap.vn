@@ -73,6 +73,7 @@ export default function SettingsScreen() {
               title="Thông báo" 
               subtitle="Tùy chỉnh nhận thông báo"
               color={{ bg: 'bg-amber-50' }}
+              onPress={() => Alert.alert('Sắp ra mắt', 'Tính năng quản lý thông báo đang được phát triển và sẽ có mặt trong bản cập nhật tới.')}
             />
             <SettingItem 
               icon={<Shield size={20} color="#10b981" />} 
@@ -80,6 +81,7 @@ export default function SettingsScreen() {
               subtitle="Mật khẩu và xác thực"
               color={{ bg: 'bg-emerald-50' }}
               isLast={true}
+              onPress={() => Alert.alert('Sắp ra mắt', 'Tính năng đổi mật khẩu đang được phát triển và sẽ có mặt trong bản cập nhật tới.')}
             />
           </View>
 
