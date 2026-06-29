@@ -5,10 +5,12 @@ import { supabase } from '@/src/lib/supabase';
 import { LogOut, User, Settings as SettingsIcon, Shield, Bell, ChevronRight } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useRouter } from 'expo-router';
 
 export default function SettingsScreen() {
   const { session } = useAuth();
   const insets = useSafeAreaInsets();
+  const router = useRouter();
 
   const handleLogout = async () => {
     Alert.alert('Đăng xuất', 'Bạn có chắc chắn muốn đăng xuất?', [

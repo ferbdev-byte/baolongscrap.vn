@@ -1,15 +1,17 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, ScrollView, RefreshControl, ActivityIndicator, TouchableOpacity, Alert, Modal, TextInput } from 'react-native';
 import { supabase } from '@/src/lib/supabase';
-import { Wifi, Clock, AlertCircle, MapPin } from 'lucide-react-native';
+import { Wifi, Clock, AlertCircle, MapPin, Calendar } from 'lucide-react-native';
 import * as Location from 'expo-location';
 import { useAuth } from '@/src/providers/AuthProvider';
+import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function AttendanceScreen() {
   const { user } = useAuth();
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const [currentIP, setCurrentIP] = useState('');
   const [officeIPs, setOfficeIPs] = useState<string[]>([]);
   const [isAtOffice, setIsAtOffice] = useState(false);
