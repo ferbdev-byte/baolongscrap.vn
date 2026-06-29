@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, memo } from 'react';
-import { View, Text, FlatList, RefreshControl, ActivityIndicator, TouchableOpacity, Alert, Switch, Platform, Modal } from 'react-native';
+import { View, Text, FlatList, RefreshControl, ActivityIndicator, TouchableOpacity, Alert, Switch, Platform, Modal, TextInput } from 'react-native';
 import { supabase } from '@/src/lib/supabase';
 import { Download, Users, Briefcase, FileText, UserCog, ShieldCheck, User } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -21,11 +21,14 @@ const AttendanceLogItem = memo(({ log, formatDisplayDate, formatDisplayTime }: {
     </View>
     
     <View className="flex-row justify-between">
-      <View>
+      <View className="flex-1 pr-4">
         <Text className="text-xs font-bold text-slate-400 uppercase">Giờ vào</Text>
         <Text className="font-black text-slate-700 text-base">
           {formatDisplayTime(log.check_in_time)}
         </Text>
+        {log.attendance_type === 'remote' && log.location_note ? (
+          <Text className="text-xs text-orange-500 font-medium mt-1">📍 {log.location_note}</Text>
+        ) : null}
       </View>
       <View className="items-end">
         <Text className="text-xs font-bold text-slate-400 uppercase">Giờ ra</Text>
@@ -78,6 +81,13 @@ LocaleConfig.locales['vi'] = {
 };
 LocaleConfig.defaultLocale = 'vi';
 
+const getLocalDateStr = (date: Date) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
 export default function AdminScreen() {
   const insets = useSafeAreaInsets();
   const [activeTab, setActiveTab] = useState<'attendance' | 'users'>('attendance');
@@ -86,7 +96,8 @@ export default function AdminScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [logs, setLogs] = useState<any[]>([]);
   const [users, setUsers] = useState<any[]>([]);
-  const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [selectedDate, setSelectedDate] = useState<string | null>(getLocalDateStr(new Date()));
+  const [searchQuery, setSearchQuery] = useState('');
   const [isCalendarVisible, setIsCalendarVisible] = useState(false);
 
   const getLocalDateString = (isoString: string) => {
@@ -130,9 +141,11 @@ export default function AdminScreen() {
     }
   }
 
-  const filteredLogs = selectedDate 
-    ? logs.filter(log => getLocalDateString(log.check_in_time) === selectedDate)
-    : logs;
+  const filteredLogs = logs.filter(log => {
+    const matchesDate = selectedDate ? getLocalDateString(log.check_in_time) === selectedDate : true;
+    const matchesSearch = searchQuery ? log.user_email.toLowerCase().includes(searchQuery.toLowerCase()) : true;
+    return matchesDate && matchesSearch;
+  });
 
   const fetchData = async () => {
     try {
@@ -284,7 +297,7 @@ export default function AdminScreen() {
         ) : activeTab === 'attendance' ? (
           <>
             {/* Calendar Strip */}
-            <View className="mb-6 flex-row items-center justify-between">
+            <View className="mb-4 flex-row items-center justify-between">
               <TouchableOpacity
                 onPress={() => setIsCalendarVisible(true)}
                 className="bg-white border border-slate-200 px-5 py-3 rounded-full flex-row items-center flex-1 mr-3 shadow-sm"
@@ -302,6 +315,17 @@ export default function AdminScreen() {
                   <Text className="font-bold text-slate-500">Bỏ lọc</Text>
                 </TouchableOpacity>
               )}
+            </View>
+
+            {/* Search Bar */}
+            <View className="mb-6">
+              <TextInput
+                className="bg-white border border-slate-200 rounded-2xl px-5 py-3 text-base text-slate-800 shadow-sm"
+                placeholder="Tìm kiếm theo email nhân viên..."
+                placeholderTextColor="#94a3b8"
+                value={searchQuery}
+                onChangeText={setSearchQuery}
+              />
             </View>
 
             {/* Stats Card */}
