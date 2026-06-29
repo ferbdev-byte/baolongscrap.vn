@@ -11,7 +11,10 @@ import * as XLSX from 'xlsx';
 import { Calendar, LocaleConfig } from 'react-native-calendars';
 
 // --- BẮT ĐẦU: MEMOIZED COMPONENTS ĐỂ TỐI ƯU HIỆU NĂNG --- //
-const AttendanceLogItem = memo(({ log, formatDisplayDate, formatDisplayTime }: { log: any, formatDisplayDate: any, formatDisplayTime: any }) => (
+const AttendanceLogItem = memo(({ log, formatDisplayDate, formatDisplayTime }: { log: any, formatDisplayDate: any, formatDisplayTime: any }) => {
+  const lateMinutes = getLateMinutes(log.check_in_time);
+  
+  return (
   <View className="bg-white rounded-[20px] p-5 mb-4 border border-slate-100 shadow-sm mx-6">
     <View className="flex-row justify-between items-center mb-3">
       <Text className="font-bold text-slate-800 text-base" numberOfLines={1}>{log.user_email}</Text>
@@ -23,9 +26,14 @@ const AttendanceLogItem = memo(({ log, formatDisplayDate, formatDisplayTime }: {
     <View className="flex-row justify-between">
       <View className="flex-1 pr-4">
         <Text className="text-xs font-bold text-slate-400 uppercase">Giờ vào</Text>
-        <Text className="font-black text-slate-700 text-base">
-          {formatDisplayTime(log.check_in_time)}
-        </Text>
+        <View className="flex-row items-center">
+          <Text className="font-black text-slate-700 text-base">
+            {formatDisplayTime(log.check_in_time)}
+          </Text>
+          {lateMinutes > 0 && (
+            <Text className="text-[10px] text-red-500 font-bold ml-2 bg-red-50 px-1.5 py-0.5 rounded overflow-hidden">Trễ {lateMinutes}p</Text>
+          )}
+        </View>
         {log.attendance_type === 'remote' && log.location_note ? (
           <Text className="text-xs text-orange-500 font-medium mt-1">📍 {log.location_note}</Text>
         ) : null}
@@ -45,7 +53,8 @@ const AttendanceLogItem = memo(({ log, formatDisplayDate, formatDisplayTime }: {
       </View>
     )}
   </View>
-));
+  );
+});
 
 const UserItem = memo(({ user, handleToggleRole }: { user: any, handleToggleRole: any }) => (
   <View className="bg-white rounded-[20px] p-5 mb-4 border border-slate-100 shadow-sm flex-row items-center justify-between mx-6">
@@ -86,6 +95,18 @@ const getLocalDateStr = (date: Date) => {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
   return `${year}-${month}-${day}`;
+};
+
+const getLateMinutes = (checkInIso: string) => {
+  if (!checkInIso) return 0;
+  const checkIn = new Date(checkInIso);
+  const stdCheckin = new Date(checkIn);
+  stdCheckin.setHours(7, 30, 0, 0);
+  
+  if (checkIn > stdCheckin) {
+    return Math.floor((checkIn.getTime() - stdCheckin.getTime()) / 60000);
+  }
+  return 0;
 };
 
 export default function AdminScreen() {
