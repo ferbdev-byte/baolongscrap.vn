@@ -19,9 +19,7 @@ export default function AttendanceScreen() {
   const [currentTime, setCurrentTime] = useState(new Date());
   const [standardCheckoutTime, setStandardCheckoutTime] = useState('17:30:00');
 
-  const [showNoteModal, setShowNoteModal] = useState(false);
-  const [remoteNote, setRemoteNote] = useState('');
-  const [currentLocation, setCurrentLocation] = useState<Location.LocationObject | null>(null);
+
 
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
@@ -168,10 +166,26 @@ export default function AttendanceScreen() {
           return;
         }
         let loc = await Location.getCurrentPositionAsync({});
-        setCurrentLocation(loc);
-        setRemoteNote('');
-        setShowNoteModal(true);
-        setLoading(false);
+        
+        let addressStr = '';
+        try {
+          const geocode = await Location.reverseGeocodeAsync({
+            latitude: loc.coords.latitude,
+            longitude: loc.coords.longitude
+          });
+          if (geocode && geocode.length > 0) {
+            const g = geocode[0];
+            const parts = [g.streetNumber, g.street, g.subregion || g.district, g.city || g.region].filter(Boolean);
+            addressStr = parts.length > 0 ? parts.join(', ') : `Tọa độ: ${loc.coords.latitude.toFixed(4)}, ${loc.coords.longitude.toFixed(4)}`;
+          } else {
+             addressStr = `Tọa độ: ${loc.coords.latitude.toFixed(4)}, ${loc.coords.longitude.toFixed(4)}`;
+          }
+        } catch (geoErr) {
+           console.log('Geocode error:', geoErr);
+           addressStr = `Tọa độ: ${loc.coords.latitude.toFixed(4)}, ${loc.coords.longitude.toFixed(4)}`;
+        }
+
+        await saveAttendanceLog('remote', addressStr, loc.coords.latitude, loc.coords.longitude);
       } catch (e) {
         Alert.alert('Lỗi', 'Không thể lấy vị trí. Vui lòng bật GPS.');
         setLoading(false);
@@ -180,15 +194,6 @@ export default function AttendanceScreen() {
     }
 
     await saveAttendanceLog('office');
-  };
-
-  const submitRemoteAttendance = async () => {
-    if (!todayLog && !remoteNote.trim()) {
-      Alert.alert('Lỗi', 'Vui lòng nhập lý do/ghi chú công tác.');
-      return;
-    }
-    setShowNoteModal(false);
-    await saveAttendanceLog('remote', remoteNote, currentLocation?.coords.latitude, currentLocation?.coords.longitude);
   };
 
   const renderHeader = () => (
@@ -304,50 +309,7 @@ export default function AttendanceScreen() {
             </View>
           ) : null}
 
-          <Modal
-            visible={showNoteModal}
-            transparent={true}
-            animationType="fade"
-            onRequestClose={() => setShowNoteModal(false)}
-          >
-            <View className="flex-1 bg-black/50 justify-center items-center px-6">
-              <View className="bg-white w-full rounded-[24px] p-6 items-center">
-                <View className="w-16 h-16 bg-orange-100 rounded-full items-center justify-center mb-4">
-                  <MapPin size={32} color="#f97316" />
-                </View>
-                <Text className="text-xl font-black text-slate-800 mb-2">Chấm công Công tác</Text>
-                <Text className="text-center text-slate-500 mb-6 px-4">
-                  Vui lòng nhập lý do/ghi chú nơi bạn đang đi công tác hoặc gặp khách hàng.
-                </Text>
 
-                <TextInput
-                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-base font-medium text-slate-800 mb-6"
-                  placeholder="Ví dụ: Gặp khách hàng A tại Quận 1..."
-                  placeholderTextColor="#94a3b8"
-                  value={remoteNote}
-                  onChangeText={setRemoteNote}
-                  multiline
-                  numberOfLines={3}
-                  textAlignVertical="top"
-                />
-
-                <View className="flex-row gap-3 w-full">
-                  <TouchableOpacity 
-                    className="flex-1 py-4 bg-slate-100 rounded-xl items-center"
-                    onPress={() => setShowNoteModal(false)}
-                  >
-                    <Text className="font-bold text-slate-600">Hủy</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity 
-                    className="flex-1 py-4 bg-orange-500 rounded-xl items-center"
-                    onPress={submitRemoteAttendance}
-                  >
-                    <Text className="font-bold text-white">Xác nhận</Text>
-                  </TouchableOpacity>
-                </View>
-              </View>
-            </View>
-          </Modal>
 
         </View>
       </ScrollView>
