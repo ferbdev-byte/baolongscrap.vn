@@ -20,6 +20,7 @@ import {
   MessageCircle,
   TrendingUp,
   Search,
+  Activity,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -89,7 +90,10 @@ export default function AdminLayout({ children }) {
           .eq('user_id', currentUser.id)
           .single();
 
-        currentUser = { ...currentUser, role: roleData?.role || 'employee' };
+        currentUser = { 
+          ...currentUser, 
+          role: roleData?.role || (currentUser.email === 'admin@baolongscrap.vn' ? 'admin' : 'employee') 
+        };
       }
 
       setUser(currentUser);
@@ -147,6 +151,13 @@ export default function AdminLayout({ children }) {
       icon: Search,
       badge: null,
       roles: ['admin', 'employee'],
+    },
+    {
+      name: 'Chấm Công',
+      href: '/admin/attendance',
+      icon: Activity,
+      badge: null,
+      roles: ['admin'], 
     },
     {
       name: 'Quản lý Tài khoản',

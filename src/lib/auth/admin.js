@@ -40,9 +40,12 @@ export function withRoleAuth(handler, allowedRoles = ['admin']) {
 
               if (roleData && !roleError) {
                 userRole = roleData.role;
-                if (allowedRoles.includes(userRole)) {
-                  isAuthorized = true;
-                }
+              } else if (session.user.email === 'admin@baolongscrap.vn') {
+                userRole = 'admin';
+              }
+              
+              if (allowedRoles.includes(userRole)) {
+                isAuthorized = true;
               }
             }
           }
@@ -100,9 +103,11 @@ export async function requireRole(allowedRoles = ['admin']) {
           .eq('user_id', session.user.id)
           .single();
 
-        if (roleData && allowedRoles.includes(roleData.role)) {
+        let currentRole = roleData?.role || (session.user.email === 'admin@baolongscrap.vn' ? 'admin' : null);
+
+        if (currentRole && allowedRoles.includes(currentRole)) {
           isAuthorized = true;
-          userRole = roleData.role;
+          userRole = currentRole;
         }
       }
     }

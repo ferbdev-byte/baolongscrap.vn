@@ -13,6 +13,9 @@
     },
     "preview": {
       "distribution": "internal",
+      "env": {
+        "EAS_BUILD_NPM_INSTALL": "1"
+      },
       "android": {
         "buildType": "apk"
       }

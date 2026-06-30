@@ -2,11 +2,21 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, FlatList } from 'react-native';
 import { supabase } from '@/src/lib/supabase';
 import { useAuth } from '@/src/providers/AuthProvider';
-import { ChevronLeft, Calendar, Clock, AlertCircle } from 'lucide-react-native';
+import { ChevronLeft, Calendar as CalendarIcon, Clock, AlertCircle } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
+import { Calendar, LocaleConfig } from 'react-native-calendars';
+
+LocaleConfig.locales['vi'] = {
+  monthNames: ['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'],
+  monthNamesShort: ['Th1','Th2','Th3','Th4','Th5','Th6','Th7','Th8','Th9','Th10','Th11','Th12'],
+  dayNames: ['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'],
+  dayNamesShort: ['CN','T2','T3','T4','T5','T6','T7'],
+  today: 'Hôm nay'
+};
+LocaleConfig.defaultLocale = 'vi';
 
 export default function HistoryScreen() {
   const { user } = useAuth();
@@ -135,16 +145,38 @@ export default function HistoryScreen() {
     );
   }, []);
 
+  const markedDates = React.useMemo(() => {
+    const marked: any = {};
+    logs.forEach(log => {
+      if (log.created_at) {
+        const dateStr = log.created_at.split('T')[0];
+        marked[dateStr] = {
+          customStyles: {
+            container: {
+              backgroundColor: '#16a34a',
+              borderRadius: 8,
+            },
+            text: {
+              color: '#ffffff',
+              fontWeight: 'bold'
+            }
+          }
+        };
+      }
+    });
+    return marked;
+  }, [logs]);
+
   const ListHeaderComponent = useCallback(() => (
     <View>
-      <View className="bg-white rounded-2xl p-5 mb-6 border border-slate-100 shadow-sm shadow-slate-200/50">
+      <View className="bg-white rounded-2xl p-5 mb-4 border border-slate-100 shadow-sm shadow-slate-200/50">
         <Text className="text-base font-bold text-slate-800 mb-4">
-          Tháng {format(new Date(), 'MM/yyyy')}
+          Tổng kết Tháng {format(new Date(), 'MM/yyyy')}
         </Text>
         <View className="flex-row justify-between">
           <View className="flex-1 bg-eco-50 rounded-xl p-4 mr-2">
             <View className="flex-row items-center mb-2">
-              <Calendar size={18} color="#16a34a" />
+              <CalendarIcon size={18} color="#16a34a" />
               <Text className="text-xs font-bold text-eco-700 ml-1.5">NGÀY CÔNG</Text>
             </View>
             <Text className="text-2xl font-black text-eco-700">{stats.totalDays}</Text>
@@ -158,9 +190,25 @@ export default function HistoryScreen() {
           </View>
         </View>
       </View>
+
+      <View className="bg-white rounded-2xl overflow-hidden mb-6 border border-slate-100 shadow-sm shadow-slate-200/50 p-2">
+        <Calendar
+          markingType={'custom'}
+          markedDates={markedDates}
+          theme={{
+            todayTextColor: '#3b82f6',
+            arrowColor: '#16a34a',
+            monthTextColor: '#0f172a',
+            textMonthFontWeight: 'bold',
+            textDayFontWeight: '600',
+            textDayHeaderFontWeight: 'bold',
+          }}
+        />
+      </View>
+
       <Text className="text-sm font-bold text-slate-500 uppercase tracking-wider mb-3 ml-1">Chi tiết từng ngày</Text>
     </View>
-  ), [stats]);
+  ), [stats, markedDates]);
 
   return (
     <View className="flex-1 bg-slate-50" style={{ paddingTop: insets.top }}>

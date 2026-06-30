@@ -395,13 +395,23 @@ export default function AttendanceScreen() {
           ) : null}
 
           {/* Nút Xem Lịch sử */}
-          <TouchableOpacity 
-            className="mt-6 flex-row items-center justify-center p-4 bg-white rounded-2xl border border-slate-200"
-            onPress={() => router.push('/history')}
-          >
-            <Calendar size={20} color="#475569" className="mr-2" />
-            <Text className="text-base font-bold text-slate-600">Xem lịch sử cá nhân</Text>
-          </TouchableOpacity>
+          <View className="flex-row gap-3 mt-6">
+            <TouchableOpacity 
+              className="flex-1 flex-row items-center justify-center p-4 bg-white rounded-2xl border border-slate-200"
+              onPress={() => router.push('/history')}
+            >
+              <Calendar size={20} color="#475569" className="mr-2" />
+              <Text className="text-base font-bold text-slate-600">Lịch sử</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity 
+              className="flex-1 flex-row items-center justify-center p-4 bg-white rounded-2xl border border-rose-200"
+              onPress={() => router.push('/leave')}
+            >
+              <AlertCircle size={20} color="#e11d48" className="mr-2" />
+              <Text className="text-base font-bold text-rose-600">Xin nghỉ phép</Text>
+            </TouchableOpacity>
+          </View>
 
         </View>
       </ScrollView>

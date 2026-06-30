@@ -18,12 +18,12 @@ import {
   Target,
   Zap,
 } from 'lucide-react';
-import {
-  VisitorsLineChart,
-  PageViewsBarChart,
-  TrafficSourcesChart,
-  DevicesChart,
-} from '@/src/components/admin/Charts';
+import dynamic from 'next/dynamic';
+
+const VisitorsLineChart = dynamic(() => import('@/src/components/admin/Charts').then(mod => mod.VisitorsLineChart), { ssr: false });
+const PageViewsBarChart = dynamic(() => import('@/src/components/admin/Charts').then(mod => mod.PageViewsBarChart), { ssr: false });
+const TrafficSourcesChart = dynamic(() => import('@/src/components/admin/Charts').then(mod => mod.TrafficSourcesChart), { ssr: false });
+const DevicesChart = dynamic(() => import('@/src/components/admin/Charts').then(mod => mod.DevicesChart), { ssr: false });
 
 export default function AnalyticsPage() {
   const supabase = createClient();
