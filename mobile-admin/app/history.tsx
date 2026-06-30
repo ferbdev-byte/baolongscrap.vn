@@ -82,7 +82,7 @@ export default function HistoryScreen() {
     }
   };
 
-  const renderItem = useCallback(({ item: log }) => {
+  const renderItem = useCallback(({ item: log }: { item: any }) => {
     let lateText = null;
     if (log.check_in_time) {
       const checkInDate = new Date(log.check_in_time);

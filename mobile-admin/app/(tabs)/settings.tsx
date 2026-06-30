@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
 export default function SettingsScreen() {
-  const { session, logout } = useAuth();
+  const { user, logout } = useAuth();
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
@@ -32,7 +32,7 @@ export default function SettingsScreen() {
     }
   };
 
-  const SettingItem = ({ icon, title, subtitle, color, isLast, onPress }) => (
+  const SettingItem = ({ icon, title, subtitle, color, isLast, onPress }: { icon: any, title: any, subtitle: any, color: any, isLast?: any, onPress?: any }) => (
     <TouchableOpacity 
       className={`flex-row items-center p-4 bg-white ${!isLast ? 'border-b border-slate-50' : ''}`}
       onPress={onPress}
@@ -69,7 +69,7 @@ export default function SettingsScreen() {
             </View>
             <View className="flex-1">
               <Text className="text-lg font-black text-slate-900 mb-1">Quản trị viên</Text>
-              <Text className="text-sm font-medium text-slate-500">{session?.user?.email}</Text>
+              <Text className="text-sm font-medium text-slate-500">{user?.email}</Text>
             </View>
           </View>
 

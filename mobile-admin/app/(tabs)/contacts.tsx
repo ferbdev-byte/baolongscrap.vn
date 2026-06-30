@@ -6,7 +6,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function ContactsScreen() {
-  const [contacts, setContacts] = useState([]);
+  const [contacts, setContacts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const insets = useSafeAreaInsets();
@@ -37,7 +37,7 @@ export default function ContactsScreen() {
     setRefreshing(false);
   }, []);
 
-  const markAsRead = async (id, currentStatus) => {
+  const markAsRead = async (id: string, currentStatus: string) => {
     if (currentStatus !== 'new') return;
     
     try {
@@ -56,17 +56,17 @@ export default function ContactsScreen() {
     }
   };
 
-  const getInitials = (name) => {
+  const getInitials = (name: string) => {
     return name ? name.charAt(0).toUpperCase() : '?';
   };
 
-  const getAvatarColor = (name) => {
+  const getAvatarColor = (name: string) => {
     const colors = ['bg-indigo-500', 'bg-rose-500', 'bg-amber-500', 'bg-emerald-500', 'bg-cyan-500', 'bg-violet-500'];
     const index = name ? name.charCodeAt(0) % colors.length : 0;
     return colors[index];
   };
 
-  const renderItem = ({ item }) => {
+  const renderItem = ({ item }: { item: any }) => {
     const isNew = item.status === 'new';
     const date = new Date(item.created_at);
     const timeString = `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;

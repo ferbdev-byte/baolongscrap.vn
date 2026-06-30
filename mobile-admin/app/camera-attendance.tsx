@@ -19,7 +19,7 @@ export default function CameraAttendanceScreen() {
   const router = useRouter();
   const { type } = useLocalSearchParams<{ type: 'checkin' | 'checkout' | 'waypoint' }>();
   const insets = useSafeAreaInsets();
-  const { session } = useAuth();
+  const { user } = useAuth();
 
   useEffect(() => {
     (async () => {
@@ -72,18 +72,18 @@ export default function CameraAttendanceScreen() {
       setStatusText('Đang lưu dữ liệu lên máy chủ...');
       
       // Upload photo
-      const userId = session?.user?.id;
+      const userId = user?.id;
       if (!userId) throw new Error('Không tìm thấy thông tin người dùng');
 
       const fileName = `${userId}_${new Date().getTime()}.jpg`;
       
-      // Convert URI to Blob
-      const response = await fetch(photo.uri);
-      const blob = await response.blob();
+      // Convert base64 to ArrayBuffer
+      const { decode } = require('base64-arraybuffer');
+      const arrayBuffer = decode(photo.base64);
 
       const { data: uploadData, error: uploadError } = await supabase.storage
         .from('attendance_proofs')
-        .upload(fileName, blob, {
+        .upload(fileName, arrayBuffer, {
           contentType: 'image/jpeg'
         });
 
@@ -186,7 +186,7 @@ export default function CameraAttendanceScreen() {
         </View>
       ) : (
         <CameraView 
-          style={StyleSheet.absoluteFillObject} 
+          style={StyleSheet.absoluteFill} 
           facing="back"
           ref={cameraRef}
         >

@@ -8,7 +8,7 @@ import { useRouter } from 'expo-router';
 
 export default function TrackingScreen() {
   const router = useRouter();
-  const [trackings, setTrackings] = useState([]);
+  const [trackings, setTrackings] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -40,7 +40,7 @@ export default function TrackingScreen() {
     setRefreshing(false);
   }, []);
 
-  const updateStatus = async (id, currentStatus) => {
+  const updateStatus = async (id: string, currentStatus: string) => {
     const nextStatus = currentStatus === 'received' ? 'processing' : (currentStatus === 'processing' ? 'completed' : currentStatus);
     if (nextStatus === currentStatus) return;
 
@@ -58,12 +58,12 @@ export default function TrackingScreen() {
     }
   };
 
-  const filteredTrackings = trackings.filter(t => 
+  const filteredTrackings = trackings.filter((t: any) => 
     t.tracking_code?.toLowerCase().includes(searchQuery.toLowerCase()) || 
     t.client_name?.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const getStatusConfig = (status) => {
+  const getStatusConfig = (status: string) => {
     switch (status) {
       case 'received':
         return { label: 'Đã nhận yêu cầu', bg: 'bg-blue-50', text: 'text-blue-700', icon: <Clock size={16} color="#1d4ed8" />, btnText: 'Bắt đầu xử lý', btnColor: 'bg-blue-600' };
@@ -76,7 +76,7 @@ export default function TrackingScreen() {
     }
   };
 
-  const renderItem = useCallback(({ item }) => {
+  const renderItem = useCallback(({ item }: { item: any }) => {
     const config = getStatusConfig(item.status);
     const d = new Date(item.created_at);
     const date = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
