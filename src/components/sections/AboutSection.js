@@ -317,9 +317,9 @@ const AboutSection = () => {
               className="text-lg md:text-xl text-slate-300 leading-relaxed"
             >
               <span className="text-cyan-400 font-semibold">Bảo Long Scrap</span> là đơn vị tiên
-              phong trong lĩnh vực thu mua phế liệu và tiêu hủy tài liệu tại Kiên Giang. Chúng tôi
-              cam kết mang đến dịch vụ chuyên nghiệp, an toàn và thân thiện với môi trường, góp phần
-              xây dựng một tương lai bền vững cho thế hệ mai sau.
+              phong trong lĩnh vực thu mua phế liệu và tiêu hủy tài liệu tại An Giang. Chúng tôi cam
+              kết mang đến dịch vụ chuyên nghiệp, an toàn và thân thiện với môi trường, góp phần xây
+              dựng một tương lai bền vững cho thế hệ mai sau.
             </motion.p>
 
             {/* Tags with Enhanced Stagger Animation */}

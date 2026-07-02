@@ -1,4 +1,4 @@
-import { allBlogs } from '.contentlayer/generated';
+import { getAllBlogs } from '../../utils/getBlogs';
 import FeaturedPosts from '../../components/Home/FeaturedPosts';
 import RecentPosts from '../../components/Home/RecentPosts';
 
@@ -8,7 +8,13 @@ export const metadata = {
     'Cập nhật những thông tin mới nhất về thị trường phế liệu, môi trường và các kiến thức hữu ích trong lĩnh vực tái chế và bảo vệ môi trường.',
 };
 
-export default function BlogPage() {
+export const revalidate = 0; // Disable cache so new posts show up immediately
+
+export default async function BlogPage() {
+  const allBlogs = await getAllBlogs();
+  // Lọc chỉ lấy bài đã publish
+  const publishedBlogs = allBlogs.filter(b => b.isPublished);
+
   return (
     <main className="min-h-screen bg-slate-50">
       {/* Blog Hero Section */}
@@ -29,7 +35,7 @@ export default function BlogPage() {
             <div className="flex flex-wrap items-center justify-center gap-6 text-sm font-bold text-slate-700">
               <span className="flex items-center gap-2 px-4 py-2 bg-slate-50 rounded-lg border border-slate-100">
                 <span className="w-2.5 h-2.5 bg-blue-500 rounded-full"></span>
-                <span>{allBlogs.length} bài viết</span>
+                <span>{publishedBlogs.length} bài viết</span>
               </span>
               <span className="flex items-center gap-2 px-4 py-2 bg-slate-50 rounded-lg border border-slate-100">
                 <span className="w-2.5 h-2.5 bg-eco-500 rounded-full"></span>
@@ -45,10 +51,10 @@ export default function BlogPage() {
       </section>
 
       {/* Featured Posts */}
-      <FeaturedPosts blogs={allBlogs} />
+      <FeaturedPosts blogs={publishedBlogs} />
 
       {/* Recent Posts */}
-      <RecentPosts blogs={allBlogs} />
+      <RecentPosts blogs={publishedBlogs} />
     </main>
   );
 }

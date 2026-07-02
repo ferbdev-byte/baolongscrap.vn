@@ -1,12 +1,13 @@
-import { allBlogs } from '@/.contentlayer/generated';
 import BlogLayoutThree from '@/src/components/Blog/BlogLayoutThree';
 import Categories from '@/src/components/Blog/Categories';
 import GithubSlugger, { slug } from 'github-slugger';
 import { notFound } from 'next/navigation';
+import { getAllBlogs } from '@/src/utils/getBlogs';
 
 const slugger = new GithubSlugger();
 
 export async function generateStaticParams() {
+  const allBlogs = await getAllBlogs();
   const categories = [];
   const paths = [{ slug: 'all' }];
 
@@ -25,27 +26,38 @@ export async function generateStaticParams() {
   return paths;
 }
 
+export const revalidate = 0; // Disable cache
+export const dynamicParams = true;
+
 export async function generateMetadata({ params }) {
+  const currentSlug = decodeURIComponent(params.slug);
+  const allBlogs = await getAllBlogs();
   return {
-    title: `${params.slug.replaceAll('-', ' ')} Blogs`,
-    description: `Learn more about ${params.slug === 'all' ? 'web development' : params.slug} through our collection of expert blogs and tutorials`,
+    title: `${currentSlug.replaceAll('-', ' ')} Blogs`,
+    description: `Learn more about ${currentSlug === 'all' ? 'web development' : currentSlug} through our collection of expert blogs and tutorials`,
   };
 }
 
-const CategoryPage = ({ params }) => {
+const CategoryPage = async ({ params }) => {
+  const currentSlug = decodeURIComponent(params.slug);
+  const allBlogs = await getAllBlogs();
+
   // Tạo danh sách danh mục
   const allCategories = ['all'];
   allBlogs.forEach(blog => {
-    blog.tags.forEach(tag => {
-      const slugified = slug(tag);
-      if (!allCategories.includes(slugified)) {
-        allCategories.push(slugified);
-      }
-    });
+    if (blog.isPublished && blog.tags) {
+      blog.tags.forEach(tag => {
+        const slugified = slug(tag);
+        // Bỏ qua tag "all" bị trùng
+        if (slugified !== 'all' && !allCategories.includes(slugified)) {
+          allCategories.push(slugified);
+        }
+      });
+    }
   });
 
-  // Kiểm tra xem params.slug có hợp lệ không
-  if (!allCategories.includes(params.slug)) {
+  // Kiểm tra xem slug có hợp lệ không (đã decode)
+  if (!allCategories.includes(currentSlug)) {
     notFound(); // Trả về trang 404 nếu danh mục không tồn tại
   }
 
@@ -54,10 +66,9 @@ const CategoryPage = ({ params }) => {
 
   // Lọc blog theo danh mục
   const blogs = allBlogs.filter(blog => {
-    if (params.slug === 'all') {
-      return true;
-    }
-    return blog.tags.some(tag => slug(tag) === params.slug);
+    if (!blog.isPublished) return false;
+    if (currentSlug === 'all') return true;
+    return blog.tags.some(tag => slug(tag) === currentSlug);
   });
 
   return (
@@ -66,27 +77,34 @@ const CategoryPage = ({ params }) => {
       <div className="px-5 sm:px-10 md:px-24 sxl:px-32 flex flex-col">
         <div className="relative">
           <h1 className="mt-6 font-bold text-3xl md:text-5xl lg:text-6xl bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
-            #{params.slug === 'all' ? 'Tất cả bài viết' : params.slug.replace(/-/g, ' ')}
+            #{currentSlug === 'all' ? 'Tất cả bài viết' : currentSlug.replace(/-/g, ' ')}
           </h1>
           <div className="absolute -top-2 -left-2 w-16 h-16 bg-gradient-to-br from-cyan-400/20 to-blue-500/20 rounded-full blur-xl"></div>
         </div>
         <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-2xl">
           Khám phá những bài viết chất lượng về{' '}
-          {params.slug === 'all' ? 'tất cả chủ đề' : params.slug.replace(/-/g, ' ')} được tuyển chọn
+          {currentSlug === 'all' ? 'tất cả chủ đề' : currentSlug.replace(/-/g, ' ')} được tuyển chọn
           kỹ lưỡng
         </p>
       </div>
 
-      {/* Modern categories section */}
-      <Categories categories={allCategories} currentSlug={params.slug} />
+      {/* Main Content Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 md:gap-12 mt-8 sm:mt-12 md:mt-16 px-5 sm:px-10 md:px-24 sxl:px-32 mb-24">
+        {/* Left Sidebar for Categories */}
+        <div className="lg:col-span-1">
+          <Categories categories={allCategories} currentSlug={currentSlug} />
+        </div>
 
-      {/* Blog grid with improved spacing */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mt-8 sm:mt-12 md:mt-16 px-5 sm:px-10 md:px-24 sxl:px-32">
-        {blogs.map((blog, index) => (
-          <article key={index} className="relative">
-            <BlogLayoutThree blog={blog} />
-          </article>
-        ))}
+        {/* Right Content for Blog Grid */}
+        <div className="lg:col-span-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
+            {blogs.map((blog, index) => (
+              <article key={index} className="relative h-full">
+                <BlogLayoutThree blog={blog} />
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
     </article>
   );

@@ -55,9 +55,9 @@ export function ServiceAreasSection() {
     'Trung tam Y te Vinh Thuan',
     'Trung tam Y te Tan Hiep',
     'Trung tam Y te An Minh',
-    'Benh vien Da khoa Kien Giang',
-    'Truong THPT Chuyen Kien Giang',
-    'Truong Dai hoc Kien Giang',
+    'Benh vien Da khoa An Giang',
+    'Truong THPT Chuyen An Giang',
+    'Truong Dai hoc An Giang',
     'UBND Thanh pho Rach Gia',
   ];
 

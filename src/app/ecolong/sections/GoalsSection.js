@@ -9,7 +9,7 @@ export function GoalsSection() {
   const goals = [
     {
       title: 'Tai sinh toi da',
-      description: 'Tai sinh toi da luong phe lieu thu gom tai tinh Kien Giang',
+      description: 'Tai sinh toi da luong phe lieu thu gom tai tinh An Giang',
     },
     {
       title: 'Chuoi khep kin',

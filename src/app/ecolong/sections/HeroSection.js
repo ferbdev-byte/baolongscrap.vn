@@ -51,7 +51,7 @@ export function HeroSection({ isMounted }) {
 
             <p className="text-lg md:text-xl text-slate-300 leading-relaxed max-w-xl">
               Tai sinh phe lieu - Xanh hoa tuong lai. Xay dung chuoi thu gom va tai che khep kin,
-              gop phan bao ve moi truong va phat trien ben vung tai Kien Giang.
+              gop phan bao ve moi truong va phat trien ben vung tai An Giang.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">

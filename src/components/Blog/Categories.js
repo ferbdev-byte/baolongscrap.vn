@@ -3,34 +3,29 @@ import Category from './Category';
 import { slug } from 'github-slugger';
 
 const Categories = ({ categories, currentSlug }) => {
-  return (
-    <div className="px-6 py-8">
-      <div className="mx-auto max-w-7xl">
-        {/* Header với tương phản cao */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-white mb-4">Danh Mục Bài Viết</h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mx-auto rounded-full"></div>
-          <p className="text-gray-300 mt-6 text-lg max-w-2xl mx-auto">
-            Khám phá các chủ đề về tái chế và bảo vệ môi trường
-          </p>
-        </div>
+  // Loại bỏ 'all' ra khỏi map để không bị lặp với nút 'Tất Cả'
+  const filterCategories = categories.filter(cat => cat !== 'all');
 
-        {/* Container categories với độ tương phản cao */}
-        <div className="bg-slate-800/80 backdrop-blur-md rounded-2xl p-8 border border-slate-600 shadow-2xl">
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Category link="/categories/all" name="Tất Cả" active={!currentSlug} />
-            {categories.map(cat => (
-              <Category
-                key={cat}
-                link={`/categories/${slug(cat)}`}
-                name={cat}
-                active={currentSlug === slug(cat)}
-              />
-            ))}
-          </div>
-        </div>
+  return (
+    <aside className="sticky top-24 w-full">
+      <div className="mb-4 px-4">
+        <h3 className="text-xs font-black text-slate-400 dark:text-slate-500 uppercase tracking-widest">
+          Chủ Đề Quan Tâm
+        </h3>
       </div>
-    </div>
+
+      <nav className="flex flex-col gap-1">
+        <Category link="/categories/all" name="Tất Cả" active={currentSlug === 'all'} />
+        {filterCategories.map(cat => (
+          <Category
+            key={cat}
+            link={`/categories/${slug(cat)}`}
+            name={cat.replace(/-/g, ' ')}
+            active={currentSlug === slug(cat)}
+          />
+        ))}
+      </nav>
+    </aside>
   );
 };
 

@@ -21,7 +21,7 @@ export function ContactSection() {
           <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-slate-700/50 rounded-2xl p-8">
             <h3 className="text-2xl font-semibold text-white mb-6">Thong tin lien he</h3>
             <div className="space-y-4 text-slate-300">
-              <p>A17-36A duong so 02, khu Nam An Hoa, phuong An Hoa, TP. Rach Gia</p>
+              <p>A17-36A Khu Nam An Hoa, Rach Gia, An Giang</p>
               <p>info@baolongscrap.vn</p>
               <p>(+84) 876 789 252</p>
             </div>

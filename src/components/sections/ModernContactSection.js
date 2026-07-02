@@ -65,9 +65,9 @@ export default function ModernContactSection() {
   const contactInfo = [
     {
       icon: <Building2 className="w-6 h-6" />,
-      title: 'Địa chỉ văn phòng',
-      content: 'A17-36A đường số 02, KDC Nam An Hòa',
-      subContent: 'Phường An Hòa, TP. Rạch Giá, Tỉnh Kiên Giang',
+      title: 'Địa chỉ thu mua',
+      content: 'A17-36A Khu Nam An Hòa',
+      subContent: 'Phường Rạch Giá, Tỉnh An Giang',
       color: 'blue',
       gradient: 'from-blue-500/10 to-indigo-500/10',
       iconColor: 'text-blue-600',

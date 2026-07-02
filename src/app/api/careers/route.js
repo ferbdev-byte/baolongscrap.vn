@@ -35,7 +35,7 @@ function getCareerEmailTemplate({ name, email, phone, position, hasCV }) {
       <div class="container">
         <div class="header">
           <h1>📋 Hồ Sơ Ứng Tuyển Mới</h1>
-          <p>Bảo Long Scrap - Kiên Giang</p>
+          <p>Bảo Long Scrap - An Giang</p>
           <span class="badge">🔔 Cần Xem Xét</span>
         </div>
 

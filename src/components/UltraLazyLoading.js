@@ -78,8 +78,7 @@ export const ProgressiveImage = ({ src, alt, width, height, className = '', prio
         width={width || undefined}
         height={height || undefined}
         priority={priority}
-        placeholder="blur"
-        blurDataURL={blurDataURL}
+        {...(blurDataURL ? { placeholder: 'blur', blurDataURL } : {})}
         className="object-cover"
         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
       />

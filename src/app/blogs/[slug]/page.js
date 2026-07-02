@@ -5,7 +5,7 @@ import siteMetadata from '@/src/utils/siteMetaData';
 import { BlogStructuredData } from '@/src/components/SEO/StructuredData';
 import DynamicSEO from '@/src/components/SEO/DynamicSEO';
 import ScrollProgressIndicator from '@/src/components/UI/ScrollProgressIndicator';
-import { allBlogs } from '.contentlayer/generated';
+import { getAllBlogs } from '@/src/utils/getBlogs';
 import dynamic from 'next/dynamic';
 
 const CommentSection = dynamic(() => import('@/src/components/Blog/Analytics/CommentSection'), {
@@ -16,10 +16,15 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 
 export async function generateStaticParams() {
+  const allBlogs = await getAllBlogs();
   return allBlogs.map(blog => ({ slug: blog._raw.flattenedPath }));
 }
 
+export const revalidate = 0; // Disable cache so new posts can be resolved
+export const dynamicParams = true;
+
 export async function generateMetadata({ params }) {
+  const allBlogs = await getAllBlogs();
   const blog = allBlogs.find(blog => blog._raw.flattenedPath === params.slug);
   if (!blog) {
     return;
@@ -65,7 +70,8 @@ export async function generateMetadata({ params }) {
   };
 }
 
-export default function BlogPage({ params }) {
+export default async function BlogPage({ params }) {
+  const allBlogs = await getAllBlogs();
   const blog = allBlogs.find(blog => blog._raw.flattenedPath === params.slug);
 
   if (!blog) {
@@ -123,33 +129,47 @@ export default function BlogPage({ params }) {
       <BlogStructuredData blog={blog} />
 
       <article>
-        <div className="mb-8 text-center relative w-full h-[70vh] bg-dark">
-          <div className="w-full z-10 flex flex-col items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-            <Tag
-              name={blog.tags[0]}
-              link={`/categories/${slug(blog.tags[0])}`}
-              className="px-6 text-sm py-2"
-            />
-            <h1 className="inline-block mt-6 font-semibold capitalize text-light text-2xl md:text-3xl lg:text-5xl !leading-normal relative w-5/6">
-              {blog.title}
-            </h1>
-          </div>
-          <div className="absolute top-0 left-0 right-0 bottom-0 h-full bg-dark/60 dark:bg-dark/40" />
-          <Image
-            src={blog.image.filePath.replace('../public', '')}
-            placeholder="blur"
-            blurDataURL={blog.image.blurhashDataUrl}
-            alt={blog.title}
-            width={blog.image.width}
-            height={blog.image.height}
-            className="aspect-square w-full h-full object-cover object-center"
-            priority
-            sizes="100vw"
-          />
-        </div>
-        <BlogDetails blog={blog} slug={params.slug} />
+        <div className="max-w-7xl mx-auto px-5 md:px-10 mt-12 md:mt-20 mb-16 md:mb-24">
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 items-center">
+            {/* Left Column: Information */}
+            <div className="lg:col-span-6 flex flex-col justify-center order-2 lg:order-1">
+              <div className="mb-6 inline-block">
+                <Tag
+                  name={blog.tags[0]}
+                  link={`/categories/${slug(blog.tags[0])}`}
+                  className="px-4 text-xs md:text-sm font-bold uppercase tracking-wider py-1.5"
+                />
+              </div>
+              <h1 className="font-black capitalize text-slate-900 dark:text-white text-3xl md:text-4xl lg:text-5xl leading-tight md:leading-tight mb-6">
+                {blog.title}
+              </h1>
 
-        <div className="grid grid-cols-12  gap-y-8 lg:gap-8 sxl:gap-16 mt-8 px-5 md:px-10">
+              <p className="text-lg text-slate-600 dark:text-slate-300 mb-2 font-medium">
+                {blog.description}
+              </p>
+
+              <BlogDetails blog={blog} slug={params.slug} />
+            </div>
+
+            {/* Right Column: Cover Image */}
+            <div className="lg:col-span-6 relative w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl group order-1 lg:order-2 border border-slate-100 dark:border-slate-800">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent z-10 pointer-events-none" />
+              <Image
+                src={blog.image.filePath.replace('../public', '')}
+                {...(blog.image.blurhashDataUrl
+                  ? { placeholder: 'blur', blurDataURL: blog.image.blurhashDataUrl }
+                  : {})}
+                alt={blog.title}
+                fill
+                className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+              />
+            </div>
+          </section>
+        </div>
+
+        <div className="grid grid-cols-12 gap-y-8 lg:gap-8 sxl:gap-16 mt-8 px-5 md:px-10 max-w-7xl mx-auto">
           <div className="col-span-12  lg:col-span-4">
             <details
               className="border-[1px] border-solid border-dark dark:border-light text-dark dark:text-light rounded-lg p-4 sticky top-6 max-h-[80vh] overflow-hidden overflow-y-auto"

@@ -1,7 +1,9 @@
-import { allBlogs } from '.contentlayer/generated';
+import RSS from 'rss';
+import { getAllBlogs } from '@/src/utils/getBlogs';
 import siteMetadata from '@/src/utils/siteMetaData';
 
-export default function Feed() {
+export async function GET() {
+  const allBlogs = await getAllBlogs();
   const publishedBlogs = allBlogs
     .filter(blog => blog.isPublished)
     .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));

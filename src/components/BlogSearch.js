@@ -1,24 +1,40 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import LoadingSpinner from '@/src/components/Loading/LoadingSpinner';
-
-// Defensive import: .contentlayer/generated may not exist on first run
-let allBlogs = [];
-try {
-  const contentlayer = require('@/.contentlayer/generated');
-  allBlogs = contentlayer.allBlogs || [];
-} catch {
-  // Contentlayer not generated yet — search will return empty results
-  allBlogs = [];
-}
+import { supabase } from '@/src/lib/supabase';
 
 export default function BlogSearch() {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [allBlogs, setAllBlogs] = useState([]);
   const searchRef = useRef(null);
   const searchTimeoutRef = useRef(null);
+
+  useEffect(() => {
+    // Fetch all blogs for searching when component mounts
+    const fetchBlogs = async () => {
+      try {
+        const { data, error } = await supabase
+          .from('blogs')
+          .select('title, slug, description, tags')
+          .eq('is_published', true);
+        if (!error && data) {
+          setAllBlogs(
+            data.map(b => ({
+              ...b,
+              _id: b.slug,
+              url: `/blogs/${b.slug}`,
+            }))
+          );
+        }
+      } catch (err) {
+        console.error('Error fetching blogs for search:', err);
+      }
+    };
+    fetchBlogs();
+  }, []);
 
   // Search function with debounce and loading state
   const performSearch = searchQuery => {
@@ -34,7 +50,7 @@ export default function BlogSearch() {
     setTimeout(() => {
       const filtered = allBlogs
         .filter(blog => {
-          const titleMatch = blog.title.toLowerCase().includes(searchQuery.toLowerCase());
+          const titleMatch = blog.title?.toLowerCase().includes(searchQuery.toLowerCase());
           const descMatch = blog.description?.toLowerCase().includes(searchQuery.toLowerCase());
           const tagsMatch = blog.tags?.some(tag =>
             tag.toLowerCase().includes(searchQuery.toLowerCase())
@@ -64,7 +80,7 @@ export default function BlogSearch() {
         clearTimeout(searchTimeoutRef.current);
       }
     };
-  }, [query]);
+  }, [query, allBlogs]);
 
   // Close search when clicking outside
   useEffect(() => {

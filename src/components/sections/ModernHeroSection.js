@@ -25,7 +25,7 @@ const ModernHeroSection = () => {
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-50 border border-green-200 rounded-full">
               <span className="w-2.5 h-2.5 bg-eco-500 rounded-full animate-pulse"></span>
               <span className="text-sm text-eco-700 font-bold uppercase tracking-wide">
-                Uy tín #1 tại Kiên Giang
+                Uy tín #1 tại An Giang
               </span>
             </div>
 

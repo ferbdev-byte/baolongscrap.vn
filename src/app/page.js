@@ -1,4 +1,4 @@
-import { allBlogs } from '.contentlayer/generated';
+import { getAllBlogs } from '../utils/getBlogs';
 import Head from 'next/head';
 import businessData from '../data/businessData.json';
 import OptimizedImage from '../components/Shared/OptimizedImage';
@@ -16,6 +16,7 @@ const ModernContactSection = dynamic(() => import('../components/sections/Modern
   loading: () => <div className="h-[400px] bg-slate-100 animate-pulse"></div>,
   ssr: true,
 });
+
 import {
   Truck,
   Cpu,
@@ -33,7 +34,10 @@ import {
   Zap,
 } from 'lucide-react';
 
-export default function Home() {
+export const revalidate = 0; // Disable cache so new posts show up immediately
+
+export default async function Home() {
+  const allBlogs = await getAllBlogs();
   const latestBlogs = [...allBlogs]
     .sort((a, b) =>
       new Date(b.publishedAt || b.date || 0) < new Date(a.publishedAt || a.date || 0) ? -1 : 1
@@ -63,7 +67,7 @@ export default function Home() {
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
               {[
-                { name: 'BV ĐA KHOA KIÊN GIANG', logo: '/blogs/dakhoalogo.png' },
+                { name: 'BV ĐA KHOA AN GIANG', logo: '/blogs/dakhoalogo.png' },
                 { name: 'MM MEGA MARKET', logo: '/blogs/logo-mm-mega-mart-compressed.png' },
                 { name: 'BIA SÀI GÒN KG', logo: '/blogs/biasaigonkiengianglogo.png' },
                 { name: 'BV Y HỌC CỔ TRUYỀN', logo: '/blogs/benhvienyhoccotruyen.png' },

@@ -111,7 +111,7 @@ export default function ModernFooter() {
                   Địa Chỉ
                 </span>
                 <span className="text-slate-700 font-medium leading-relaxed">
-                  A17-36A khu Nam An Hòa, Rạch Giá, Kiên Giang
+                  A17-36A Khu Nam An Hòa, Rạch Giá, An Giang
                 </span>
               </li>
               <li className="flex flex-col gap-1">

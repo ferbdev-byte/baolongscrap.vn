@@ -5,6 +5,9 @@ import { useEffect } from 'react';
 import 'react-native-reanimated';
 import '../global.css';
 
+// Khởi tạo Background Task
+import '@/src/lib/backgroundLocation';
+
 import { useColorScheme } from '@/components/useColorScheme';
 
 export {

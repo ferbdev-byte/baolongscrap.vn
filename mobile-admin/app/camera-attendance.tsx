@@ -7,6 +7,8 @@ import { supabase } from '@/src/lib/supabase';
 import { useAuth } from '@/src/providers/AuthProvider';
 import { Camera as CameraIcon, X, CheckCircle2, MapPin } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { LOCATION_TRACKING_TASK } from '@/src/lib/backgroundLocation';
 
 export default function CameraAttendanceScreen() {
   const [cameraPermission, requestCameraPermission] = useCameraPermissions();
@@ -19,7 +21,7 @@ export default function CameraAttendanceScreen() {
   const router = useRouter();
   const { type } = useLocalSearchParams<{ type: 'checkin' | 'checkout' | 'waypoint' }>();
   const insets = useSafeAreaInsets();
-  const { user } = useAuth();
+  const { user, userRole } = useAuth();
 
   useEffect(() => {
     (async () => {
@@ -145,6 +147,26 @@ export default function CameraAttendanceScreen() {
             })
             .eq('id', todayLog.id);
           if (dbError) throw dbError;
+
+          // Kết thúc chuyến đi
+          const activeTripStr = await AsyncStorage.getItem('@active_trip');
+          if (activeTripStr) {
+            const activeTrip = JSON.parse(activeTripStr);
+            await supabase
+              .from('trips')
+              .update({ status: 'completed' })
+              .eq('id', activeTrip.id);
+            
+            await AsyncStorage.removeItem('@active_trip');
+            await AsyncStorage.removeItem('@last_location');
+            await AsyncStorage.removeItem('@total_km');
+            
+            // Dừng background tracking
+            const hasStarted = await Location.hasStartedLocationUpdatesAsync(LOCATION_TRACKING_TASK);
+            if (hasStarted) {
+              await Location.stopLocationUpdatesAsync(LOCATION_TRACKING_TASK);
+            }
+          }
         } else {
           // Check-in (Insert new log)
           const { error: dbError } = await supabase
@@ -159,6 +181,40 @@ export default function CameraAttendanceScreen() {
               location_note: 'Chấm công công trình (Check-in)'
             });
           if (dbError) throw dbError;
+
+          // Bắt đầu chuyến đi mới (Chỉ dành cho Tài xế)
+          if (userRole === 'driver') {
+            const { data: tripData, error: tripError } = await supabase
+              .from('trips')
+              .insert({
+                driver_id: userId,
+                status: 'in_progress',
+                start_location_id: null,
+                end_location_id: null,
+                vehicle_id: null
+              })
+              .select()
+              .single();
+            
+            if (!tripError && tripData) {
+              await AsyncStorage.setItem('@active_trip', JSON.stringify(tripData));
+              
+              // Yêu cầu quyền Background Location
+              const { status } = await Location.requestBackgroundPermissionsAsync();
+              if (status === 'granted') {
+                await Location.startLocationUpdatesAsync(LOCATION_TRACKING_TASK, {
+                  accuracy: Location.Accuracy.Balanced,
+                  timeInterval: 10000,
+                  distanceInterval: 50, // Cập nhật mỗi 50 mét
+                  showsBackgroundLocationIndicator: true,
+                  foregroundService: {
+                    notificationTitle: "Đang theo dõi vị trí",
+                    notificationBody: "Ứng dụng đang gửi vị trí của bạn về máy chủ."
+                  }
+                });
+              }
+            }
+          }
         }
       }
 

@@ -81,9 +81,9 @@ export const POST = withRoleAuth(
         );
       }
 
-      if (role !== 'admin' && role !== 'employee') {
+      if (role !== 'admin' && role !== 'employee' && role !== 'driver') {
         return NextResponse.json(
-          { success: false, error: 'Role must be admin or employee' },
+          { success: false, error: 'Role must be admin, employee, or driver' },
           { status: 400 }
         );
       }
@@ -122,6 +122,89 @@ export const POST = withRoleAuth(
       console.error('Error creating user:', error);
       return NextResponse.json(
         { success: false, error: error.message || 'Failed to create user' },
+        { status: 500 }
+      );
+    }
+  },
+  ['admin']
+);
+
+// DELETE user (admin only)
+export const DELETE = withRoleAuth(
+  async request => {
+    try {
+      if (!supabaseAdmin) {
+        throw new Error('Supabase Admin client not initialized');
+      }
+
+      const body = await request.json();
+      const { id } = body;
+
+      if (!id) {
+        return NextResponse.json({ success: false, error: 'User ID is required' }, { status: 400 });
+      }
+
+      // First delete from user_roles (optional if cascade is on, but safe to do)
+      await supabaseAdmin.from('user_roles').delete().eq('user_id', id);
+
+      // Then delete from auth.users
+      const { error: deleteError } = await supabaseAdmin.auth.admin.deleteUser(id);
+
+      if (deleteError) {
+        throw deleteError;
+      }
+
+      return NextResponse.json({ success: true, message: 'User deleted successfully' });
+    } catch (error) {
+      console.error('Error deleting user:', error);
+      return NextResponse.json(
+        { success: false, error: error.message || 'Failed to delete user' },
+        { status: 500 }
+      );
+    }
+  },
+  ['admin']
+);
+
+// PATCH update user role (admin only)
+export const PATCH = withRoleAuth(
+  async request => {
+    try {
+      if (!supabaseAdmin) {
+        throw new Error('Supabase Admin client not initialized');
+      }
+
+      const body = await request.json();
+      const { id, role } = body;
+
+      if (!id || !role) {
+        return NextResponse.json(
+          { success: false, error: 'User ID and role are required' },
+          { status: 400 }
+        );
+      }
+
+      if (role !== 'admin' && role !== 'employee' && role !== 'driver') {
+        return NextResponse.json(
+          { success: false, error: 'Role must be admin, employee, or driver' },
+          { status: 400 }
+        );
+      }
+
+      // Update role in user_roles table
+      const { error: roleError } = await supabaseAdmin
+        .from('user_roles')
+        .upsert({ user_id: id, role }, { onConflict: 'user_id' });
+
+      if (roleError) {
+        throw roleError;
+      }
+
+      return NextResponse.json({ success: true, message: 'User role updated successfully' });
+    } catch (error) {
+      console.error('Error updating user role:', error);
+      return NextResponse.json(
+        { success: false, error: error.message || 'Failed to update user role' },
         { status: 500 }
       );
     }

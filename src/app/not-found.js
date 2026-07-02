@@ -1,11 +1,9 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { allBlogs } from '@/.contentlayer/generated';
 import BlogCard from '@/src/components/Blog/BlogCard';
 
 export default function NotFound() {
-  // Get some featured blogs for suggestions
-  const featuredBlogs = allBlogs.sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 3);
+  const featuredBlogs = []; // Temporarily disabled
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900">

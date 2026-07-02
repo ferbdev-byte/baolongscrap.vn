@@ -61,7 +61,7 @@ export const DynamicBlogLayoutTwo = dynamic(() => import('../Blog/BlogLayoutTwo'
   ssr: true,
 });
 
-export const DynamicMdxContent = dynamic(() => import('../Blog/MdxContent'), {
+export const DynamicMdxContent = dynamic(() => import('../Blog/RenderMdx'), {
   loading: () => (
     <div className="prose max-w-none">
       <div className="bg-gray-200 dark:bg-gray-700 h-6 rounded animate-pulse mb-4"></div>

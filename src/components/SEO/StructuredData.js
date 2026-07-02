@@ -56,11 +56,11 @@ const OrganizationStructuredData = () => {
     alternateName: ['Công ty TNHH Bao Long Scrap', 'Bảo Long Scrap'],
     url: 'https://baolongscrap.vn',
     logo: 'https://baolongscrap.vn/logo.png',
-    description: 'Dịch vụ tiêu hủy tài liệu, thu mua phế liệu chuyên nghiệp tại Kiên Giang',
+    description: 'Dịch vụ tiêu hủy tài liệu, thu mua phế liệu chuyên nghiệp tại An Giang',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Rạch Giá',
-      addressRegion: 'Kiên Giang',
+      addressRegion: 'An Giang',
       addressCountry: 'VN',
     },
     contactPoint: {
@@ -72,7 +72,7 @@ const OrganizationStructuredData = () => {
     sameAs: ['https://www.facebook.com/baolongscrap'],
     serviceArea: {
       '@type': 'Place',
-      name: 'Kiên Giang, Việt Nam',
+      name: 'An Giang, Việt Nam',
     },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -115,7 +115,7 @@ const WebsiteStructuredData = () => {
     name: 'Bao Long Scrap',
     alternateName: 'Công ty TNHH Bao Long Scrap',
     url: 'https://baolongscrap.vn',
-    description: 'Dịch vụ tiêu hủy tài liệu và thu mua phế liệu chuyên nghiệp tại Kiên Giang',
+    description: 'Dịch vụ tiêu hủy tài liệu và thu mua phế liệu chuyên nghiệp tại An Giang',
     publisher: {
       '@type': 'Organization',
       name: 'Bao Long Scrap',

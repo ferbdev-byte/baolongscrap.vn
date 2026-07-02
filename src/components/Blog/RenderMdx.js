@@ -1,11 +1,10 @@
-'use client';
-import React, { useMemo } from 'react';
-import { useMDXComponent } from 'next-contentlayer/hooks';
-import Image from 'next/image';
+import React from 'react';
+import { MDXRemote } from 'next-mdx-remote/rsc';
+import MdxImage from './MdxImage';
 
 // Định nghĩa các component tùy chỉnh cho MDX
 const mdxComponents = {
-  Image,
+  Image: MdxImage,
 };
 
 // Định nghĩa biến chứa className để tái sử dụng và dễ bảo trì
@@ -18,13 +17,9 @@ const CONTENT_CLASSES = [
 ].join(' ');
 
 const RenderMdx = ({ blog }) => {
-  // Sử dụng hooks trước bất kỳ conditional return nào
-  // để tuân thủ rules of hooks
-  const bodyCode = blog?.body?.code || '';
-  const MDXContent = useMDXComponent(bodyCode);
+  const content = blog?.content || blog?.body?.raw || '';
 
-  // Kiểm tra an toàn nếu thiếu dữ liệu
-  if (!blog || !blog.body || !blog.body.code) {
+  if (!content) {
     return <div>Lỗi: Thiếu dữ liệu bài blog để render</div>;
   }
 
@@ -32,7 +27,7 @@ const RenderMdx = ({ blog }) => {
     // Container chính chứa nội dung MDX của bài blog
     <div className={CONTENT_CLASSES}>
       {/* Render nội dung MDX với các component tùy chỉnh */}
-      <MDXContent components={mdxComponents} />
+      <MDXRemote source={content} components={mdxComponents} />
     </div>
   );
 };

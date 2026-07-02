@@ -1,7 +1,8 @@
-import { allBlogs } from '.contentlayer/generated';
+import { getAllBlogs } from './utils/getBlogs';
 import siteMetadata from '@/src/utils/siteMetaData';
 
-export default function sitemap() {
+export default async function sitemap() {
+  const allBlogs = await getAllBlogs();
   const blogUrls = allBlogs
     .filter(blog => blog.isPublished)
     .map(blog => ({

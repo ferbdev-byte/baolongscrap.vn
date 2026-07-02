@@ -29,21 +29,21 @@ export default function BlogsClient({ initialBlogs }) {
   // Filter blogs based on search and status
   const filteredBlogs = blogs.filter(blog => {
     const matchesSearch =
-      blog.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      blog.description.toLowerCase().includes(searchQuery.toLowerCase());
+      blog.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (blog.description || '').toLowerCase().includes(searchQuery.toLowerCase());
 
     const matchesStatus =
       filterStatus === 'all' ||
-      (filterStatus === 'published' && blog.isPublished) ||
-      (filterStatus === 'draft' && !blog.isPublished);
+      (filterStatus === 'published' && blog.is_published) ||
+      (filterStatus === 'draft' && !blog.is_published);
 
     return matchesSearch && matchesStatus;
   });
 
   const stats = {
     total: blogs.length,
-    published: blogs.filter(b => b.isPublished).length,
-    draft: blogs.filter(b => !b.isPublished).length,
+    published: blogs.filter(b => b.is_published).length,
+    draft: blogs.filter(b => !b.is_published).length,
   };
 
   return (
@@ -70,7 +70,7 @@ export default function BlogsClient({ initialBlogs }) {
             Comments
           </Link>
           <Link
-            href="/admin/blogs/new"
+            href="/admin/blogs/create"
             className="flex items-center gap-2 px-6 py-3 bg-eco-600 hover:bg-eco-700 text-white font-bold rounded-xl shadow-sm transition-colors"
           >
             <Plus className="w-5 h-5" />
@@ -179,7 +179,7 @@ export default function BlogsClient({ initialBlogs }) {
               ) : (
                 filteredBlogs.map((blog, index) => (
                   <tr
-                    key={blog._id}
+                    key={blog.id}
                     className="border-b border-slate-100 hover:bg-slate-50 transition-colors"
                   >
                     <td className="px-6 py-4">
@@ -201,18 +201,20 @@ export default function BlogsClient({ initialBlogs }) {
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2 text-sm font-medium text-slate-600">
                         <Calendar className="w-4 h-4 text-slate-400" />
-                        {new Date(blog.publishedAt).toLocaleDateString('vi-VN')}
+                        {blog.published_at
+                          ? new Date(blog.published_at).toLocaleDateString('vi-VN')
+                          : 'N/A'}
                       </div>
                     </td>
                     <td className="px-6 py-4">
                       <span
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
-                          blog.isPublished
-                            ? 'bg-green-100 text-green-700 border border-green-200'
-                            : 'bg-orange-100 text-orange-700 border border-orange-200'
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold ${
+                          blog.is_published
+                            ? 'bg-green-50 text-green-700 border border-green-200/60 shadow-sm'
+                            : 'bg-orange-50 text-orange-700 border border-orange-200/60 shadow-sm'
                         }`}
                       >
-                        {blog.isPublished ? (
+                        {blog.is_published ? (
                           <>
                             <Eye className="w-3 h-3" />
                             Đã xuất bản
@@ -228,19 +230,21 @@ export default function BlogsClient({ initialBlogs }) {
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
                         <Link
-                          href={`/blogs/${blog._raw.flattenedPath}`}
+                          href={`/blogs/${blog.slug}`}
                           target="_blank"
-                          className="p-2 hover:bg-blue-50 rounded-lg transition-colors group"
+                          className="flex items-center gap-1.5 px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg transition-colors font-semibold text-sm"
                           title="Xem bài viết"
                         >
-                          <Eye className="w-4 h-4 text-slate-400 group-hover:text-blue-600" />
+                          <Eye className="w-4 h-4" />
+                          <span>Xem</span>
                         </Link>
                         <button
                           onClick={() => alert('Edit functionality coming soon!')}
-                          className="p-2 hover:bg-green-50 rounded-lg transition-colors group"
+                          className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors font-semibold text-sm"
                           title="Chỉnh sửa"
                         >
-                          <Edit className="w-4 h-4 text-slate-400 group-hover:text-green-600" />
+                          <Edit className="w-4 h-4" />
+                          <span>Sửa</span>
                         </button>
                         <button
                           onClick={() => {
@@ -248,10 +252,11 @@ export default function BlogsClient({ initialBlogs }) {
                               alert('Delete functionality coming soon!');
                             }
                           }}
-                          className="p-2 hover:bg-red-50 rounded-lg transition-colors group"
+                          className="flex items-center gap-1.5 px-3 py-2 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition-colors font-semibold text-sm"
                           title="Xóa"
                         >
-                          <Trash2 className="w-4 h-4 text-slate-400 group-hover:text-red-600" />
+                          <Trash2 className="w-4 h-4" />
+                          <span>Xóa</span>
                         </button>
                       </div>
                     </td>

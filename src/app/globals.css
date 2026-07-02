@@ -336,3 +336,31 @@
   background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
   background-size: 200px 100%;
 }
+
+/* Make SimpleMDE always clearly visible */
+.editor-toolbar {
+  opacity: 1 !important;
+  border: 2px solid #e2e8f0 !important;
+  border-bottom: none !important;
+  border-top-left-radius: 0.5rem !important;
+  border-top-right-radius: 0.5rem !important;
+  background-color: #f8fafc !important;
+}
+.editor-toolbar::before,
+.editor-toolbar::after {
+  display: none !important;
+}
+.CodeMirror {
+  border: 2px solid #e2e8f0 !important;
+  border-top: 1px solid #e2e8f0 !important;
+  border-bottom-left-radius: 0.5rem !important;
+  border-bottom-right-radius: 0.5rem !important;
+  min-height: 400px;
+}
+.CodeMirror-focused {
+  border-color: #3b82f6 !important;
+  outline: none !important;
+}
+.editor-toolbar.fullscreen {
+  z-index: 1000 !important;
+}

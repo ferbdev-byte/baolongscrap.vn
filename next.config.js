@@ -1,6 +1,5 @@
 /** @type {import('next').NextConfig} */
 
-const { withContentlayer } = require('next-contentlayer');
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true',
 });
@@ -16,7 +15,7 @@ const nextConfig = {
     dirs: ['src', 'scripts'],
   },
 
-  transpilePackages: ['next-contentlayer'],
+  transpilePackages: [],
   swcMinify: true,
   compress: true,
   poweredByHeader: false,
@@ -170,7 +169,7 @@ const nextConfig = {
   },
 };
 
-module.exports = withBundleAnalyzer(withContentlayer(nextConfig));
+module.exports = withBundleAnalyzer(nextConfig);
 
 // Injected content via Sentry wizard below
 

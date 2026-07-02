@@ -2,7 +2,18 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { createClient } from '@/src/lib/supabase/client';
-import { Users, Search, Plus, Trash2, RefreshCw, ShieldAlert, UserCheck, X } from 'lucide-react';
+import {
+  Users,
+  Search,
+  Plus,
+  Trash2,
+  RefreshCw,
+  ShieldAlert,
+  UserCheck,
+  X,
+  Truck,
+  Edit,
+} from 'lucide-react';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
 
@@ -22,6 +33,21 @@ export default function AdminUsersPage() {
     role: 'employee',
   });
   const [errorMsg, setErrorMsg] = useState('');
+
+  // Delete modal states
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [userToDelete, setUserToDelete] = useState(null);
+  const [deleteErrorMsg, setDeleteErrorMsg] = useState('');
+
+  // Edit role modal states
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [userToEdit, setUserToEdit] = useState(null);
+  const [editRole, setEditRole] = useState('employee');
+  const [editErrorMsg, setEditErrorMsg] = useState('');
+
+  const [successMsg, setSuccessMsg] = useState('');
 
   const fetchUsers = useCallback(async () => {
     try {
@@ -56,6 +82,7 @@ export default function AdminUsersPage() {
 
   const handleRefresh = () => {
     fetchUsers();
+    setSuccessMsg('');
   };
 
   const handleCreateUser = async e => {
@@ -75,10 +102,13 @@ export default function AdminUsersPage() {
       const data = await response.json();
 
       if (data.success) {
-        alert('Tạo người dùng thành công!');
+        setSuccessMsg('Tạo người dùng thành công!');
         setIsModalOpen(false);
         setFormData({ email: '', password: '', full_name: '', role: 'employee' });
         fetchUsers();
+
+        // Tự động ẩn thông báo sau 3 giây
+        setTimeout(() => setSuccessMsg(''), 3000);
       } else {
         setErrorMsg(data.error || 'Đã có lỗi xảy ra');
       }
@@ -89,17 +119,87 @@ export default function AdminUsersPage() {
     }
   };
 
-  const handleDeleteUser = async (id, email) => {
-    // Ideally we would add a DELETE method to the API, but for MVP we skip or alert
-    alert(
-      'Tính năng xóa người dùng đang được phát triển.\nVui lòng xóa trực tiếp trên Supabase Dashboard.'
-    );
+  const handleDeleteUser = (id, email) => {
+    setUserToDelete({ id, email });
+    setDeleteErrorMsg('');
+    setIsDeleteModalOpen(true);
+  };
+
+  const handleEditUser = u => {
+    setUserToEdit(u);
+    setEditRole(u.role);
+    setEditErrorMsg('');
+    setIsEditModalOpen(true);
+  };
+
+  const confirmEditUser = async e => {
+    e.preventDefault();
+    if (!userToEdit) return;
+    setIsEditing(true);
+    setEditErrorMsg('');
+
+    try {
+      const response = await fetch('/api/admin/users', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ id: userToEdit.id, role: editRole }),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setSuccessMsg('Cập nhật quyền thành công!');
+        setIsEditModalOpen(false);
+        setUserToEdit(null);
+        fetchUsers();
+
+        setTimeout(() => setSuccessMsg(''), 3000);
+      } else {
+        setEditErrorMsg(data.error || 'Đã có lỗi xảy ra');
+      }
+    } catch (error) {
+      setEditErrorMsg('Lỗi kết nối');
+    } finally {
+      setIsEditing(false);
+    }
+  };
+
+  const confirmDeleteUser = async () => {
+    if (!userToDelete) return;
+    setIsDeleting(true);
+    setDeleteErrorMsg('');
+
+    try {
+      const response = await fetch('/api/admin/users', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ id: userToDelete.id }),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        setIsDeleteModalOpen(false);
+        setUserToDelete(null);
+        fetchUsers();
+      } else {
+        setDeleteErrorMsg(data.error || 'Đã có lỗi xảy ra');
+      }
+    } catch (error) {
+      setDeleteErrorMsg('Lỗi kết nối');
+    } finally {
+      setIsDeleting(false);
+    }
   };
 
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-2">
         <div>
           <h1 className="text-3xl font-black text-slate-900 tracking-tight mb-2">
             Quản lý Tài khoản
@@ -116,14 +216,24 @@ export default function AdminUsersPage() {
             Làm mới
           </button>
           <button
-            onClick={() => setIsModalOpen(true)}
-            className="flex items-center gap-2 px-6 py-2.5 bg-eco-600 hover:bg-eco-700 text-white font-bold rounded-xl transition-colors shadow-sm"
+            onClick={() => {
+              setIsModalOpen(true);
+              setSuccessMsg('');
+            }}
+            className="flex items-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
           >
-            <Plus className="w-5 h-5" />
-            Tạo tài khoản mới
+            <Plus size={18} />
+            Tạo tài khoản
           </button>
         </div>
       </div>
+
+      {successMsg && (
+        <div className="mb-4 p-4 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-lg flex items-center gap-2 animate-fade-in-down">
+          <UserCheck size={20} />
+          <span>{successMsg}</span>
+        </div>
+      )}
 
       {/* Search */}
       <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
@@ -185,6 +295,11 @@ export default function AdminUsersPage() {
                           <ShieldAlert className="w-3.5 h-3.5" />
                           Admin
                         </span>
+                      ) : u.role === 'driver' ? (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border bg-emerald-100 text-emerald-700 border-emerald-200">
+                          <Truck className="w-3.5 h-3.5" />
+                          Tài xế
+                        </span>
                       ) : (
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold border bg-blue-100 text-blue-700 border-blue-200">
                           <UserCheck className="w-3.5 h-3.5" />
@@ -198,6 +313,13 @@ export default function AdminUsersPage() {
                         : 'Chưa từng đăng nhập'}
                     </td>
                     <td className="px-6 py-4 text-right">
+                      <button
+                        onClick={() => handleEditUser(u)}
+                        className="p-2 hover:bg-blue-50 rounded-lg transition-colors group inline-flex mr-2"
+                        title="Đổi quyền"
+                      >
+                        <Edit className="w-4 h-4 text-slate-400 group-hover:text-blue-600" />
+                      </button>
                       <button
                         onClick={() => handleDeleteUser(u.id, u.email)}
                         className="p-2 hover:bg-red-50 rounded-lg transition-colors group inline-flex"
@@ -277,6 +399,7 @@ export default function AdminUsersPage() {
                     className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:ring-2 focus:ring-eco-500/50 font-medium"
                   >
                     <option value="employee">Nhân viên (Employee)</option>
+                    <option value="driver">Tài xế (Driver)</option>
                     <option value="admin">Quản trị viên (Admin)</option>
                   </select>
                 </div>
@@ -296,6 +419,118 @@ export default function AdminUsersPage() {
                   >
                     {isSubmitting ? <span className="animate-spin mr-2">⟳</span> : null}
                     {isSubmitting ? 'Đang tạo...' : 'Tạo tài khoản'}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {isDeleteModalOpen && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden relative">
+            <button
+              onClick={() => setIsDeleteModalOpen(false)}
+              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="p-6">
+              <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mb-4">
+                <ShieldAlert className="w-6 h-6 text-red-600" />
+              </div>
+              <h2 className="text-2xl font-bold text-slate-900 mb-2">Xác nhận xóa tài khoản</h2>
+              <p className="text-sm text-slate-500 font-medium mb-6">
+                Bạn có chắc chắn muốn xóa tài khoản{' '}
+                <span className="font-bold text-slate-700">{userToDelete?.email}</span>? Hành động
+                này không thể hoàn tác và tài khoản này sẽ bị mất quyền truy cập vào hệ thống.
+              </p>
+
+              {deleteErrorMsg && (
+                <div className="p-3 mb-6 text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl font-medium">
+                  {deleteErrorMsg}
+                </div>
+              )}
+
+              <div className="flex gap-3">
+                <button
+                  type="button"
+                  onClick={() => setIsDeleteModalOpen(false)}
+                  className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition-colors"
+                >
+                  Hủy
+                </button>
+                <button
+                  type="button"
+                  onClick={confirmDeleteUser}
+                  disabled={isDeleting}
+                  className="flex-1 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl transition-colors disabled:opacity-50 flex items-center justify-center"
+                >
+                  {isDeleting ? <span className="animate-spin mr-2">⟳</span> : null}
+                  {isDeleting ? 'Đang xóa...' : 'Xóa tài khoản'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Edit Role Modal */}
+      {isEditModalOpen && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden relative">
+            <button
+              onClick={() => setIsEditModalOpen(false)}
+              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="p-6">
+              <h2 className="text-2xl font-bold text-slate-900 mb-2">Đổi quyền truy cập</h2>
+              <p className="text-sm text-slate-500 font-medium mb-6">
+                Chỉnh sửa quyền hạn cho{' '}
+                <span className="font-bold text-slate-700">{userToEdit?.email}</span>
+              </p>
+
+              {editErrorMsg && (
+                <div className="p-3 mb-4 text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl font-medium">
+                  {editErrorMsg}
+                </div>
+              )}
+
+              <form onSubmit={confirmEditUser} className="space-y-4">
+                <div>
+                  <label className="block text-sm font-bold text-slate-700 mb-1">Vai trò</label>
+                  <select
+                    value={editRole}
+                    onChange={e => setEditRole(e.target.value)}
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 focus:ring-2 focus:ring-eco-500/50 font-medium"
+                  >
+                    <option value="employee">Nhân viên (Employee)</option>
+                    <option value="driver">Tài xế (Driver)</option>
+                    <option value="admin">Quản trị viên (Admin)</option>
+                  </select>
+                </div>
+
+                <div className="pt-4 flex gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setIsEditModalOpen(false)}
+                    className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition-colors"
+                  >
+                    Hủy
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isEditing}
+                    className="flex-1 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-colors disabled:opacity-50 flex items-center justify-center"
+                  >
+                    {isEditing ? <span className="animate-spin mr-2">⟳</span> : null}
+                    {isEditing ? 'Đang cập nhật...' : 'Cập nhật'}
                   </button>
                 </div>
               </form>

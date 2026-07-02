@@ -21,6 +21,7 @@ import {
   TrendingUp,
   Search,
   Activity,
+  MapPin,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -90,9 +91,11 @@ export default function AdminLayout({ children }) {
           .eq('user_id', currentUser.id)
           .single();
 
-        currentUser = { 
-          ...currentUser, 
-          role: roleData?.role || (currentUser.email === 'admin@baolongscrap.vn' ? 'admin' : 'employee') 
+        currentUser = {
+          ...currentUser,
+          role:
+            roleData?.role ||
+            (currentUser.email === 'admin@baolongscrap.vn' ? 'admin' : 'employee'),
         };
       }
 
@@ -146,6 +149,13 @@ export default function AdminLayout({ children }) {
       roles: ['admin', 'employee'],
     },
     {
+      name: 'Bảng Giá Nội Bộ',
+      href: '/admin/prices',
+      icon: Activity,
+      badge: null,
+      roles: ['admin', 'employee'],
+    },
+    {
       name: 'Mã Tra Cứu',
       href: '/admin/tracking',
       icon: Search,
@@ -153,11 +163,18 @@ export default function AdminLayout({ children }) {
       roles: ['admin', 'employee'],
     },
     {
+      name: 'Theo Dõi Tài Xế',
+      href: '/admin/driver-tracking',
+      icon: MapPin,
+      badge: null,
+      roles: ['admin'],
+    },
+    {
       name: 'Chấm Công',
       href: '/admin/attendance',
       icon: Activity,
       badge: null,
-      roles: ['admin'], 
+      roles: ['admin'],
     },
     {
       name: 'Quản lý Tài khoản',

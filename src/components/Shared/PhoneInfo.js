@@ -215,7 +215,7 @@ const PhoneInfo = () => {
                   Địa chỉ
                 </p>
                 <p className="text-xs font-medium text-slate-300 leading-tight">
-                  A17-36A đường số 02, khu Nam An Hòa, phường Rạch Giá, tỉnh An Giang.
+                  A17-36A Khu Nam An Hòa, Rạch Giá, An Giang.
                 </p>
               </div>
             </div>

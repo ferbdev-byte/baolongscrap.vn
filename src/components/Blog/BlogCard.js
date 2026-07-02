@@ -7,7 +7,7 @@ const BlogCard = ({ blog, index }) => {
       href={blog.url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`block bg-white/90 dark:bg-slate-800/90 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-lg backdrop-blur-sm animate-fade-scale delay-${(index + 1) * 200} card-interactive hover-glow focus-ring group transition-all duration-300`}
+      className={`flex flex-col h-full bg-white/90 dark:bg-slate-800/90 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-lg backdrop-blur-sm animate-fade-scale delay-${(index + 1) * 200} card-interactive hover-glow focus-ring group transition-all duration-300`}
     >
       <div className="mb-4">
         <span className="inline-block px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-sm rounded-full font-medium transition-colors duration-200 group-hover:bg-blue-200 dark:group-hover:bg-blue-800/70">

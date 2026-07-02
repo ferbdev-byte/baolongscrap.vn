@@ -4,7 +4,7 @@
 ![React](https://img.shields.io/badge/React-18.2.0-blue?style=flat-square)
 ![Tailwind](https://img.shields.io/badge/Tailwind-3.3.3-38B2AC?style=flat-square)
 
-**Professional waste management services in Kiên Giang, Vietnam**
+**Professional waste management services in An Giang, Vietnam**
 
 🌐 **Live:** [baolongscrap.vn](https://baolongscrap.vn)
 
@@ -152,7 +152,7 @@ public/                 # Static assets + sitemap
 
 ## � Contact
 
-**Bảo Long Scrap - Kiên Giang, Vietnam**
+**Bảo Long Scrap - An Giang, Vietnam**
 
 - 🌐 Website: [baolongscrap.vn](https://baolongscrap.vn)
 - 📧 Email: baolongscrap@gmail.com

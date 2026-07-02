@@ -3,10 +3,10 @@ import { memo } from 'react';
 
 const PartnersSection = memo(() => {
   const partners = [
-    { name: 'BỆNH VIỆN ĐA KHOA KIÊN GIANG', logo: '🏥' },
+    { name: 'BỆNH VIỆN ĐA KHOA AN GIANG', logo: '🏥' },
     { name: 'MEGA MARKET', logo: '🛒' },
     { name: 'BIA SÀI GÒN', logo: '🍺' },
-    { name: 'Y DƯỢC CỔ TRUYỀN KIÊN GIANG', logo: '💊' },
+    { name: 'Y DƯỢC CỔ TRUYỀN AN GIANG', logo: '💊' },
   ];
 
   return (
