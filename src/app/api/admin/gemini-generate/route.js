@@ -1,32 +1,50 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
+/**
+ * Safely parse JSON from Gemini response.
+ * Gemini sometimes wraps JSON in ```json ... ``` markdown blocks even when
+ * responseMimeType is set. Strip those fences before parsing.
+ */
+function safeParseJSON(text) {
+  let cleaned = text.trim();
+
+  // Strip ```json ... ``` or ``` ... ``` code fences
+  const fenceMatch = cleaned.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/);
+  if (fenceMatch) {
+    cleaned = fenceMatch[1].trim();
+  }
+
+  return JSON.parse(cleaned);
+}
+
 export async function POST(req) {
+  // --- Guard: API key must be present ---
+  if (!process.env.GEMINI_API_KEY) {
+    console.error('[gemini-generate] GEMINI_API_KEY is not set');
+    return NextResponse.json(
+      {
+        success: false,
+        error:
+          'Hệ thống chưa được cấu hình GEMINI_API_KEY. Vui lòng kiểm tra biến môi trường trên Vercel (Settings → Environment Variables) và redeploy.',
+      },
+      { status: 500 }
+    );
+  }
+
   try {
-    if (!process.env.GEMINI_API_KEY) {
-      return NextResponse.json(
-        {
-          success: false,
-          error:
-            'Hệ thống chưa được cấu hình GEMINI_API_KEY trong biến môi trường (.env.local). Vui lòng liên hệ Admin.',
-        },
-        { status: 500 }
-      );
-    }
+    const body = await req.json();
+    const { topic } = body;
 
-    const { topic } = await req.json();
-
-    if (!topic) {
+    if (!topic?.trim()) {
       return NextResponse.json(
         { success: false, error: 'Vui lòng cung cấp chủ đề bài viết.' },
         { status: 400 }
       );
     }
 
-    // Khởi tạo bên trong request handler để đảm bảo luôn lấy được env mới nhất (đặc biệt khi dev Next.js)
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
-    // Sử dụng model gemini-2.5-flash
     const model = genAI.getGenerativeModel({
       model: 'gemini-2.5-flash',
       generationConfig: {
@@ -58,7 +76,7 @@ export async function POST(req) {
          https://image.pollinations.ai/prompt/[TỪ_KHÓA_TIẾNG_ANH]?width=1200&height=630&nologo=true
          (Ví dụ nếu chủ đề là thu mua đồng: https://image.pollinations.ai/prompt/copper%20scrap%20recycling?width=1200&height=630&nologo=true)
 
-      5. TRẢ VỀ ĐÚNG ĐỊNH DẠNG JSON sau (Đảm bảo escape các ký tự đặc biệt trong JSON):
+      5. TRẢ VỀ ĐÚNG ĐỊNH DẠNG JSON sau (KHÔNG bọc trong markdown code fence, chỉ trả raw JSON thuần túy):
       {
         "title": "Tiêu đề bài viết hấp dẫn, chứa từ khóa chính, giật tít, tối đa 65 ký tự",
         "description": "Đoạn meta description chuẩn SEO, tóm tắt ý chính, kích thích click, chứa từ khóa, tối đa 150 ký tự",
@@ -72,18 +90,35 @@ export async function POST(req) {
     const response = await result.response;
     const text = response.text();
 
-    // Parse kết quả trả về từ dạng chuỗi sang Object
-    const data = JSON.parse(text);
+    // Safely parse — handles both raw JSON and markdown-wrapped JSON
+    let data;
+    try {
+      data = safeParseJSON(text);
+    } catch (parseErr) {
+      console.error('[gemini-generate] JSON parse failed. Raw text:', text.slice(0, 500));
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'AI trả về định dạng không hợp lệ. Vui lòng thử lại.',
+        },
+        { status: 500 }
+      );
+    }
 
-    return NextResponse.json({
-      success: true,
-      data: data,
-    });
+    return NextResponse.json({ success: true, data });
   } catch (error) {
-    console.error('Gemini Generate Error:', error);
-    return NextResponse.json(
-      { success: false, error: error.message || 'Đã xảy ra lỗi khi giao tiếp với AI.' },
-      { status: 500 }
-    );
+    console.error('[gemini-generate] Error:', error);
+
+    // Provide user-friendly messages for common Gemini API errors
+    let userMessage = 'Đã xảy ra lỗi khi giao tiếp với AI. Vui lòng thử lại.';
+    if (error.message?.includes('API_KEY_INVALID') || error.message?.includes('401')) {
+      userMessage = 'GEMINI_API_KEY không hợp lệ. Vui lòng kiểm tra lại API Key trên Vercel.';
+    } else if (error.message?.includes('quota') || error.message?.includes('429')) {
+      userMessage = 'Đã vượt quá giới hạn API Gemini. Vui lòng thử lại sau ít phút.';
+    } else if (error.message?.includes('503') || error.message?.includes('overloaded')) {
+      userMessage = 'Gemini AI đang quá tải. Vui lòng thử lại sau.';
+    }
+
+    return NextResponse.json({ success: false, error: userMessage }, { status: 500 });
   }
 }
