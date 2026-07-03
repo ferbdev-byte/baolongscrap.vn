@@ -1,4 +1,3 @@
-import RSS from 'rss';
 import { getAllBlogs } from '@/src/utils/getBlogs';
 import siteMetadata from '@/src/utils/siteMetaData';
 

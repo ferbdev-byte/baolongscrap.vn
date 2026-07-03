@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 
 export default function SettingsScreen() {
-  const { user, logout } = useAuth();
+  const { user, userRole, logout } = useAuth();
   const insets = useSafeAreaInsets();
   const router = useRouter();
 
@@ -68,7 +68,9 @@ export default function SettingsScreen() {
               <User size={32} color="#64748b" />
             </View>
             <View className="flex-1">
-              <Text className="text-lg font-black text-slate-900 mb-1">Quản trị viên</Text>
+              <Text className="text-lg font-black text-slate-900 mb-1">
+                {userRole === 'admin' ? 'Quản trị viên' : 'Nhân viên'}
+              </Text>
               <Text className="text-sm font-medium text-slate-500">{user?.email}</Text>
             </View>
           </View>

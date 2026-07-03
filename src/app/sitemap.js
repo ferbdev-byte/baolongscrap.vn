@@ -1,4 +1,4 @@
-import { getAllBlogs } from './utils/getBlogs';
+import { getAllBlogs } from '@/src/utils/getBlogs';
 import siteMetadata from '@/src/utils/siteMetaData';
 
 export default async function sitemap() {
