@@ -3,9 +3,9 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
-import AIGeneratorModal from '@/src/components/Admin/AIGeneratorModal';
+import AIGeneratorModal from '@/src/components/admin/AIGeneratorModal';
 
-const NotionEditor = dynamic(() => import('@/src/components/Admin/NotionEditor'), {
+const NotionEditor = dynamic(() => import('@/src/components/admin/NotionEditor'), {
   ssr: false,
   loading: () => (
     <div className="h-64 bg-gray-50 rounded-lg animate-pulse border border-gray-200 flex items-center justify-center">

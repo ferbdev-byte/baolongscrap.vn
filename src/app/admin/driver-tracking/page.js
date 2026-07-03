@@ -6,7 +6,7 @@ import { Truck, Search, Activity, User, MapPin } from 'lucide-react';
 import { createClient } from '@/src/lib/supabase/client';
 
 // Dynamically import Leaflet Map to avoid SSR window is not defined error
-const LiveTrackingMap = dynamic(() => import('@/src/components/Admin/LiveTrackingMap'), {
+const LiveTrackingMap = dynamic(() => import('@/src/components/admin/LiveTrackingMap'), {
   ssr: false,
   loading: () => (
     <div className="h-[600px] w-full flex items-center justify-center bg-slate-100 rounded-xl animate-pulse z-0">
