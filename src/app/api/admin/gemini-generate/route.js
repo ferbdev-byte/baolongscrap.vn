@@ -120,10 +120,13 @@ export async function POST(req) {
       userMessage = 'GEMINI_API_KEY không hợp lệ. Vui lòng kiểm tra lại API Key trên Vercel.';
     } else if (error.message?.includes('quota') || error.message?.includes('429')) {
       userMessage = 'Đã vượt quá giới hạn API Gemini. Vui lòng thử lại sau ít phút.';
-    } else if (error.message?.includes('503') || error.message?.includes('overloaded')) {
-      userMessage = 'Gemini AI đang quá tải. Vui lòng thử lại sau.';
+    } else if (error.message?.includes('503') || error.message?.includes('overloaded') || error.message?.includes('504')) {
+      userMessage = 'Gemini AI đang quá tải (hoặc Timeout). Vui lòng thử lại sau.';
     }
 
-    return NextResponse.json({ success: false, error: userMessage }, { status: 500 });
+    // Tạm thời hiển thị cả raw error để debug
+    const finalError = \`\${userMessage} (Chi tiết: \${error.message})\`;
+
+    return NextResponse.json({ success: false, error: finalError }, { status: 500 });
   }
 }

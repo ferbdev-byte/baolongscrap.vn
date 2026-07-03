@@ -188,34 +188,15 @@ export default function HomeScreen() {
                 </>
               ) : (
                 <View className="items-center justify-center mt-10">
-                  <View className="w-24 h-24 bg-blue-50 rounded-full items-center justify-center mb-6">
-                    <Users size={48} color="#3b82f6" />
+                  <View className="w-24 h-24 bg-emerald-50 rounded-full items-center justify-center mb-6">
+                    <Users size={48} color="#10b981" />
                   </View>
                   <Text className="text-xl font-black text-slate-800 text-center mb-2">Xin chào nhân viên!</Text>
-                  <Text className="text-base text-slate-500 text-center px-4">
-                    Vui lòng chọn mục Chấm công bên dưới để bắt đầu ngày làm việc của bạn.
+                  <Text className="text-base text-slate-500 text-center px-4 leading-6">
+                    Nhấn vào tab{' '}
+                    <Text className="font-bold text-slate-700">Chấm công</Text>
+                    {' '}bên dưới để bắt đầu ngày làm việc của bạn.
                   </Text>
-                  
-                  <TouchableOpacity 
-                    className="mt-8 bg-emerald-500 w-full rounded-3xl overflow-hidden"
-                    style={{ shadowColor: '#10b981', shadowOffset: { width: 0, height: 8 }, shadowOpacity: 0.4, shadowRadius: 16, elevation: 8 }}
-                    onPress={() => router.push('/camera-attendance')}
-                  >
-                    <LinearGradient colors={['#10b981', '#059669']} className="p-8 items-center justify-center relative">
-                      <View className="absolute right-[-20] top-[-20] opacity-20">
-                        <CameraIcon size={120} color="#ffffff" />
-                      </View>
-                      <View className="w-20 h-20 bg-white rounded-full items-center justify-center mb-4 shadow-lg">
-                        <CameraIcon size={40} color="#10b981" />
-                      </View>
-                      <Text className="text-white font-black text-2xl mb-1 text-center">CHỤP ẢNH</Text>
-                      <Text className="text-white font-black text-2xl mb-2 text-center">CHẤM CÔNG</Text>
-                      <View className="bg-emerald-800/30 px-4 py-2 rounded-full mt-2 flex-row items-center">
-                        <MapPin size={16} color="#ffffff" />
-                        <Text className="text-white font-medium text-sm ml-2">Đã kèm GPS</Text>
-                      </View>
-                    </LinearGradient>
-                  </TouchableOpacity>
                 </View>
               )}
             </>

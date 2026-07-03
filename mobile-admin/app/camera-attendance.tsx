@@ -1,27 +1,55 @@
+/**
+ * camera-attendance.tsx
+ * Camera screen for check-in, check-out, and waypoint reporting.
+ * Implements Offline-First pattern: saves locally first, uploads in background.
+ */
 import React, { useState, useRef, useEffect } from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator, Alert, StyleSheet, Dimensions } from 'react-native';
+import {
+  View, Text, TouchableOpacity, ActivityIndicator, StyleSheet,
+} from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as Location from 'expo-location';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { supabase } from '@/src/lib/supabase';
 import { useAuth } from '@/src/providers/AuthProvider';
-import { Camera as CameraIcon, X, CheckCircle2, MapPin } from 'lucide-react-native';
+import { Camera as CameraIcon, X, CheckCircle2, Navigation } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { LOCATION_TRACKING_TASK } from '@/src/lib/backgroundLocation';
+import {
+  flushOfflineQueue,
+  startSmartTracking, stopSmartTracking,
+  startHeartbeat, stopHeartbeat,
+  setupAppStateListener, teardownAppStateListener,
+} from '@/src/lib/backgroundLocation';
+import { enqueueAttendance, flushAttendanceQueue } from '@/src/lib/attendanceQueue';
+
+// AsyncStorage keys (must match backgroundLocation.ts)
+const STORAGE_KEYS = {
+  ACTIVE_TRIP: '@active_trip',
+  LAST_LOCATION: '@last_location',
+  TOTAL_KM: '@total_km',
+  OFFLINE_QUEUE: '@location_offline_queue',
+  LAST_UPDATE_TIME: '@last_update_time',
+};
 
 export default function CameraAttendanceScreen() {
   const [cameraPermission, requestCameraPermission] = useCameraPermissions();
   const [locationPermission, requestLocationPermission] = Location.useForegroundPermissions();
   const [loading, setLoading] = useState(false);
-  const [statusText, setStatusText] = useState('Đang chuẩn bị...');
-  const [photoUri, setPhotoUri] = useState<string | null>(null);
-  
+  const [statusText, setStatusText] = useState('Sẵn sàng chụp...');
+  const [done, setDone] = useState(false);
+
   const cameraRef = useRef<any>(null);
   const router = useRouter();
-  const { type } = useLocalSearchParams<{ type: 'checkin' | 'checkout' | 'waypoint' }>();
   const insets = useSafeAreaInsets();
   const { user, userRole } = useAuth();
+
+  // Params from attendance.tsx (with geofence context)
+  const { type, attendance_type, location_label } = useLocalSearchParams<{
+    type: 'checkin' | 'checkout' | 'waypoint';
+    attendance_type?: 'office' | 'remote';
+    location_label?: string;
+  }>();
 
   useEffect(() => {
     (async () => {
@@ -30,6 +58,7 @@ export default function CameraAttendanceScreen() {
     })();
   }, []);
 
+  // ─── Permission guards ──────────────────────────────────────────
   if (!cameraPermission || !locationPermission) {
     return <View className="flex-1 bg-black" />;
   }
@@ -38,9 +67,9 @@ export default function CameraAttendanceScreen() {
     return (
       <View className="flex-1 bg-black items-center justify-center p-6">
         <Text className="text-white text-center text-lg mb-6">
-          App cần quyền sử dụng Camera và Vị trí để báo cáo công trình.
+          App cần quyền Camera và Vị trí để chấm công.
         </Text>
-        <TouchableOpacity 
+        <TouchableOpacity
           className="bg-emerald-500 py-4 px-8 rounded-full"
           onPress={async () => {
             await requestCameraPermission();
@@ -53,230 +82,193 @@ export default function CameraAttendanceScreen() {
     );
   }
 
+  // ─── Capture Handler (Offline-First) ───────────────────────────
   const handleCapture = async () => {
-    if (!cameraRef.current) return;
-    
+    if (!cameraRef.current || done) return;
+
     try {
       setLoading(true);
       setStatusText('Đang chụp ảnh...');
-      
-      const photo = await cameraRef.current.takePictureAsync({ 
-        quality: 0.3, // Nén ảnh để upload nhanh
-        base64: true 
+
+      // STEP 1: Take photo (save to local file, no base64 needed)
+      const photo = await cameraRef.current.takePictureAsync({
+        quality: 0.4,
+        base64: false,
+        skipProcessing: true,
       });
-      setPhotoUri(photo.uri);
 
       setStatusText('Đang lấy vị trí GPS...');
-      const location = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced
-      });
 
-      setStatusText('Đang lưu dữ liệu lên máy chủ...');
-      
-      // Upload photo
+      // STEP 2: Get GPS coords
+      const location = await Location.getCurrentPositionAsync({
+        accuracy: Location.Accuracy.Balanced,
+      });
+      const { latitude, longitude } = location.coords;
+
       const userId = user?.id;
       if (!userId) throw new Error('Không tìm thấy thông tin người dùng');
 
-      const fileName = `${userId}_${new Date().getTime()}.jpg`;
-      
-      // Convert base64 to ArrayBuffer
-      const { decode } = require('base64-arraybuffer');
-      const arrayBuffer = decode(photo.base64);
+      const attendanceTypeVal = (attendance_type as 'office' | 'remote') ?? 'remote';
 
-      const { data: uploadData, error: uploadError } = await supabase.storage
-        .from('attendance_proofs')
-        .upload(fileName, arrayBuffer, {
-          contentType: 'image/jpeg'
-        });
+      // STEP 3: Save to LOCAL queue FIRST (offline-first — no data loss)
+      setStatusText('Đang lưu cục bộ...');
+      await enqueueAttendance({
+        userId,
+        type: type as 'checkin' | 'checkout' | 'waypoint',
+        attendanceType: attendanceTypeVal,
+        latitude,
+        longitude,
+        locationNote: type === 'waypoint' ? 'Báo cáo lộ trình / Tới công trình' : (location_label ?? null),
+        photoLocalUri: photo.uri,
+        timestamp: new Date().toISOString(),
+      });
 
-      if (uploadError) throw uploadError;
+      // STEP 4: Show SUCCESS immediately (don't wait for network)
+      setDone(true);
+      setStatusText('✅ Đã lưu! Đang tải lên...');
 
-      const { data: publicUrlData } = supabase.storage
-        .from('attendance_proofs')
-        .getPublicUrl(fileName);
+      // STEP 5: Driver-specific trip management
+      if (type === 'checkin' && userRole === 'driver') {
+        const { data: tripData, error: tripError } = await supabase
+          .from('trips')
+          .insert({ driver_id: userId, status: 'in_progress' })
+          .select()
+          .single();
 
-      if (type === 'waypoint') {
-        // Lưu vào location_waypoints
-        const { error: dbError } = await supabase
-          .from('location_waypoints')
-          .insert({
-            user_id: userId,
-            latitude: location.coords.latitude,
-            longitude: location.coords.longitude,
-            photo_url: publicUrlData.publicUrl,
-            location_note: 'Báo cáo lộ trình / Tới công trình'
-          });
-        if (dbError) throw dbError;
-      } else {
-        // Lấy log hôm nay
-        const todayStr = new Date().toISOString().split('T')[0];
-        const { data: todayLog } = await supabase
-          .from('attendance_logs')
-          .select('*')
-          .eq('user_id', userId)
-          .gte('created_at', `${todayStr}T00:00:00Z`)
-          .lte('created_at', `${todayStr}T23:59:59Z`)
-          .order('created_at', { ascending: false })
-          .limit(1)
-          .maybeSingle();
-
-        if (type === 'checkout' && todayLog) {
-          // Tính OT (nếu cần) và update check_out_time, check_out_photo_url
-          const now = new Date();
-          const checkoutISO = now.toISOString();
-          let otHours = 0;
-          
-          // Giả định chuẩn 17:30
-          const stdCheckoutDate = new Date(now);
-          stdCheckoutDate.setHours(17, 30, 0, 0);
-          
-          const checkInDate = new Date(todayLog.check_in_time || todayLog.created_at);
-          const otStartTime = checkInDate > stdCheckoutDate ? checkInDate : stdCheckoutDate;
-          
-          if (now > otStartTime) {
-             const diffMs = now.getTime() - otStartTime.getTime();
-             otHours = parseFloat((diffMs / (1000 * 60 * 60)).toFixed(2));
+        if (!tripError && tripData) {
+          await AsyncStorage.setItem(STORAGE_KEYS.ACTIVE_TRIP, JSON.stringify(tripData));
+          const started = await startSmartTracking();
+          if (started) {
+            startHeartbeat();
+            setupAppStateListener();
           }
+        }
 
-          const { error: dbError } = await supabase
-            .from('attendance_logs')
-            .update({
-              check_out_time: checkoutISO,
-              check_out_photo_url: publicUrlData.publicUrl,
-              overtime_hours: otHours
-            })
-            .eq('id', todayLog.id);
-          if (dbError) throw dbError;
+      } else if (type === 'checkout' && userRole === 'driver') {
+        await flushOfflineQueue(); // Push GPS points first
 
-          // Kết thúc chuyến đi
-          const activeTripStr = await AsyncStorage.getItem('@active_trip');
-          if (activeTripStr) {
-            const activeTrip = JSON.parse(activeTripStr);
-            await supabase
-              .from('trips')
-              .update({ status: 'completed' })
-              .eq('id', activeTrip.id);
-            
-            await AsyncStorage.removeItem('@active_trip');
-            await AsyncStorage.removeItem('@last_location');
-            await AsyncStorage.removeItem('@total_km');
-            
-            // Dừng background tracking
-            const hasStarted = await Location.hasStartedLocationUpdatesAsync(LOCATION_TRACKING_TASK);
-            if (hasStarted) {
-              await Location.stopLocationUpdatesAsync(LOCATION_TRACKING_TASK);
-            }
-          }
-        } else {
-          // Check-in (Insert new log)
-          const { error: dbError } = await supabase
-            .from('attendance_logs')
-            .insert({
-              user_id: userId,
-              attendance_type: 'remote',
-              latitude: location.coords.latitude,
-              longitude: location.coords.longitude,
-              photo_url: publicUrlData.publicUrl,
-              status: 'present',
-              location_note: 'Chấm công công trình (Check-in)'
-            });
-          if (dbError) throw dbError;
+        const tripStr = await AsyncStorage.getItem(STORAGE_KEYS.ACTIVE_TRIP);
+        if (tripStr) {
+          const trip = JSON.parse(tripStr);
+          await supabase
+            .from('trips')
+            .update({ status: 'completed', ended_at: new Date().toISOString() })
+            .eq('id', trip.id);
 
-          // Bắt đầu chuyến đi mới (Chỉ dành cho Tài xế)
-          if (userRole === 'driver') {
-            const { data: tripData, error: tripError } = await supabase
-              .from('trips')
-              .insert({
-                driver_id: userId,
-                status: 'in_progress',
-                start_location_id: null,
-                end_location_id: null,
-                vehicle_id: null
-              })
-              .select()
-              .single();
-            
-            if (!tripError && tripData) {
-              await AsyncStorage.setItem('@active_trip', JSON.stringify(tripData));
-              
-              // Yêu cầu quyền Background Location
-              const { status } = await Location.requestBackgroundPermissionsAsync();
-              if (status === 'granted') {
-                await Location.startLocationUpdatesAsync(LOCATION_TRACKING_TASK, {
-                  accuracy: Location.Accuracy.Balanced,
-                  timeInterval: 10000,
-                  distanceInterval: 50, // Cập nhật mỗi 50 mét
-                  showsBackgroundLocationIndicator: true,
-                  foregroundService: {
-                    notificationTitle: "Đang theo dõi vị trí",
-                    notificationBody: "Ứng dụng đang gửi vị trí của bạn về máy chủ."
-                  }
-                });
-              }
-            }
-          }
+          await AsyncStorage.multiRemove([
+            STORAGE_KEYS.ACTIVE_TRIP, STORAGE_KEYS.LAST_LOCATION,
+            STORAGE_KEYS.TOTAL_KM, STORAGE_KEYS.OFFLINE_QUEUE, STORAGE_KEYS.LAST_UPDATE_TIME,
+          ]);
+
+          await stopSmartTracking();
+          stopHeartbeat();
+          teardownAppStateListener();
         }
       }
 
-      setStatusText('Hoàn tất!');
-      Alert.alert('Thành công', type === 'waypoint' ? 'Đã báo cáo lộ trình thành công!' : 'Đã chấm công công trình thành công!', [
-        { text: 'OK', onPress: () => router.back() }
-      ]);
+      // STEP 6: Upload in background (fire-and-forget)
+      flushAttendanceQueue().catch(err => {
+        console.warn('[Camera] Background sync error:', err);
+      });
 
-    } catch (error: any) {
-      console.error(error);
-      Alert.alert('Lỗi', 'Không thể chấm công: ' + error.message);
-      setPhotoUri(null);
+      // STEP 7: Return after showing success for 1.2s
+      setTimeout(() => router.back(), 1200);
+
+    } catch (err: any) {
+      console.error('[Camera] Error:', err);
+      setStatusText('Đã xảy ra lỗi');
+      setDone(false);
+      // Still go back — data is queued locally
+      setTimeout(() => router.back(), 1500);
     } finally {
-      // setLoading(false) sẽ được xử lý khi thoát ra, hoặc nếu lỗi
-      if (!photoUri) setLoading(false);
+      setLoading(false);
     }
   };
 
+  // ─── Derived UI values ─────────────────────────────────────────
+  const actionLabel =
+    type === 'waypoint' ? 'BÁO CÁO TỚI BÃI' :
+    type === 'checkout' ? 'CHỤP ẢNH TAN CA' :
+    'CHỤP ẢNH VÀO CA';
+
+  const actionColor = type === 'checkout' ? '#3b82f6' : '#10b981';
+  const atCompany = location_label?.includes('Tại') ?? false;
+
   return (
     <View className="flex-1 bg-black">
-      {photoUri ? (
-        <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color="#10b981" />
-          <Text className="text-white font-bold mt-4 text-lg">{statusText}</Text>
-        </View>
-      ) : (
-        <CameraView 
-          style={StyleSheet.absoluteFill} 
-          facing="back"
-          ref={cameraRef}
-        >
-          <View className="flex-1 justify-between" style={{ paddingTop: insets.top, paddingBottom: insets.bottom + 40 }}>
-            <View className="flex-row justify-between px-4 pt-2">
-              <TouchableOpacity 
-                className="w-12 h-12 bg-black/40 rounded-full items-center justify-center"
-                onPress={() => router.back()}
-              >
-                <X color="white" size={24} />
-              </TouchableOpacity>
-              <View className="bg-black/40 px-4 py-2 rounded-full flex-row items-center">
-                <MapPin color="#10b981" size={16} />
-                <Text className="text-white font-bold ml-2">GPS Đang bật</Text>
-              </View>
-            </View>
 
-            <View className="items-center pb-8">
-              <TouchableOpacity 
-                className="w-24 h-24 bg-white/30 rounded-full items-center justify-center border-4 border-white"
-                onPress={handleCapture}
-                disabled={loading}
-              >
-                <View className="w-20 h-20 bg-white rounded-full items-center justify-center shadow-lg">
-                  <CameraIcon color="#10b981" size={36} />
-                </View>
-              </TouchableOpacity>
-              <Text className="text-white font-bold mt-6 text-lg bg-black/50 px-6 py-2 rounded-full overflow-hidden">
-                CHẠM ĐỂ CHẤM CÔNG
+      {/* ── Processing / Done overlay ─────────────────────────── */}
+      {(loading || done) && (
+        <View className="absolute inset-0 bg-black/90 z-50 items-center justify-center gap-5">
+          {done
+            ? <CheckCircle2 color="#10b981" size={72} />
+            : <ActivityIndicator size="large" color="#10b981" />
+          }
+          <Text className="text-white font-bold text-2xl text-center px-8">{statusText}</Text>
+          {done && (
+            <Text className="text-slate-400 text-sm text-center px-12">
+              Dữ liệu đã lưu offline. Hệ thống sẽ tự đồng bộ khi có mạng.
+            </Text>
+          )}
+        </View>
+      )}
+
+      {/* ── Camera ───────────────────────────────────────────── */}
+      <CameraView
+        style={StyleSheet.absoluteFill}
+        facing="front"
+        ref={cameraRef}
+      >
+        <View
+          className="flex-1 justify-between"
+          style={{ paddingTop: insets.top + 8, paddingBottom: insets.bottom + 48 }}
+        >
+          {/* Top bar */}
+          <View className="flex-row justify-between items-center px-5">
+            <TouchableOpacity
+              className="w-12 h-12 bg-black/50 rounded-full items-center justify-center"
+              onPress={() => router.back()}
+            >
+              <X color="white" size={22} />
+            </TouchableOpacity>
+
+            {/* Location pill */}
+            <View className="bg-black/50 px-4 py-2 rounded-full flex-row items-center gap-2">
+              <Navigation size={13} color={atCompany ? '#10b981' : '#f59e0b'} />
+              <Text className="text-white text-xs font-semibold">
+                {location_label ?? 'Đang xác định vị trí...'}
               </Text>
             </View>
           </View>
-        </CameraView>
-      )}
+
+          {/* Action label */}
+          <View className="items-center">
+            <View className="bg-black/60 px-8 py-3 rounded-full">
+              <Text className="text-white font-black text-base tracking-widest">{actionLabel}</Text>
+            </View>
+          </View>
+
+          {/* Capture button */}
+          <View className="items-center">
+            <TouchableOpacity
+              className="w-24 h-24 rounded-full items-center justify-center border-4 border-white"
+              style={{ backgroundColor: `${actionColor}50` }}
+              onPress={handleCapture}
+              disabled={loading || done}
+            >
+              <View
+                className="w-20 h-20 rounded-full items-center justify-center"
+                style={{ backgroundColor: actionColor }}
+              >
+                <CameraIcon color="#fff" size={36} />
+              </View>
+            </TouchableOpacity>
+            <Text className="text-white/60 text-xs font-medium mt-4 tracking-widest">
+              CHẠM ĐỂ CHỤP ẢNH
+            </Text>
+          </View>
+        </View>
+      </CameraView>
     </View>
   );
 }

@@ -14,7 +14,7 @@ import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { createClient } from '@/src/lib/supabase/client';
 
-// Fix for default marker icons in Leaflet with Webpack/Next.js
+// Fix Leaflet default icon in Next.js
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
@@ -22,83 +22,167 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
 });
 
-// Company coordinates
+// Truck icon (animated pulse for active driver)
+const createTruckIcon = (isMoving = false) =>
+  L.divIcon({
+    className: '',
+    html: `
+      <div style="
+        position: relative;
+        width: 44px; height: 44px;
+        display: flex; align-items: center; justify-content: center;
+      ">
+        ${isMoving ? `
+          <div style="
+            position: absolute; inset: 0;
+            background: #10b981; border-radius: 50%; opacity: 0.25;
+            animation: ping 1.5s cubic-bezier(0,0,0.2,1) infinite;
+          "></div>
+        ` : ''}
+        <div style="
+          width: 36px; height: 36px; border-radius: 50%;
+          background: ${isMoving ? '#10b981' : '#64748b'};
+          display: flex; align-items: center; justify-content: center;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+          font-size: 18px;
+        ">🚛</div>
+      </div>
+      <style>
+        @keyframes ping {
+          75%, 100% { transform: scale(2); opacity: 0; }
+        }
+      </style>
+    `,
+    iconSize: [44, 44],
+    iconAnchor: [22, 22],
+    popupAnchor: [0, -24],
+  });
+
+// Company HQ marker
+const companyIcon = L.divIcon({
+  className: '',
+  html: `
+    <div style="
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #1e40af; border: 3px solid white;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      font-size: 18px;
+    ">🏭</div>
+  `,
+  iconSize: [40, 40],
+  iconAnchor: [20, 20],
+  popupAnchor: [0, -22],
+});
+
+// Company coordinates (Bao Long Scrap HQ)
 const COMPANY_COORD = [9.9787181, 105.1032723];
+const GEOFENCE_RADIUS_M = 300; // 300m geofence
+
+// Color palette for multiple drivers
+const DRIVER_COLORS = ['#e11d48', '#7c3aed', '#0891b2', '#ea580c', '#059669'];
 
 export default function LiveTrackingMap() {
   const [trips, setTrips] = useState([]);
-  const [locations, setLocations] = useState({}); // { tripId: [{lat, lng}, ...] }
+  // { tripId: { points: [[lat,lng]], latestSpeed: 0, isMoving: false, driverEmail: '' } }
+  const [tripData, setTripData] = useState({});
   const supabase = createClient();
   const mapRef = useRef();
 
   useEffect(() => {
-    // 1. Fetch active trips
     const fetchActiveTrips = async () => {
-      const { data, error } = await supabase
+      const { data: tripsData, error } = await supabase
         .from('trips')
-        .select(
-          `
-          id,
-          driver_id,
-          started_at,
-          status
-        `
-        )
+        .select('id, driver_id, started_at, status, total_km')
         .eq('status', 'in_progress');
 
-      if (!error && data) {
-        setTrips(data);
-        // Fetch existing locations for these trips
-        data.forEach(trip => {
+      if (!error && tripsData) {
+        setTrips(tripsData);
+
+        // Fetch locations for each active trip
+        for (const trip of tripsData) {
           fetchTripLocations(trip.id);
-        });
+        }
       }
     };
 
-    const fetchTripLocations = async tripId => {
+    const fetchTripLocations = async (tripId) => {
       const { data, error } = await supabase
         .from('driver_locations')
-        .select('latitude, longitude, recorded_at')
+        .select('latitude, longitude, speed_kmh, is_moving, recorded_at')
         .eq('trip_id', tripId)
         .order('recorded_at', { ascending: true });
 
-      if (!error && data) {
-        setLocations(prev => ({
+      if (!error && data && data.length > 0) {
+        const latest = data[data.length - 1];
+        setTripData(prev => ({
           ...prev,
-          [tripId]: data.map(d => [d.latitude, d.longitude]),
+          [tripId]: {
+            points: data.map(d => [d.latitude, d.longitude]),
+            latestSpeed: latest.speed_kmh ?? 0,
+            isMoving: latest.is_moving ?? false,
+            lastSeen: latest.recorded_at,
+          },
         }));
       }
     };
 
     fetchActiveTrips();
 
-    // 2. Subscribe to new locations via Realtime
-    const channel = supabase
-      .channel('public:driver_locations')
+    // Real-time: subscribe to new location inserts
+    const locChannel = supabase
+      .channel('live:driver_locations')
       .on(
         'postgres_changes',
-        {
-          event: 'INSERT',
-          schema: 'public',
-          table: 'driver_locations',
-        },
-        payload => {
+        { event: 'INSERT', schema: 'public', table: 'driver_locations' },
+        (payload) => {
           const newLoc = payload.new;
-          setLocations(prev => {
-            const existingLocs = prev[newLoc.trip_id] || [];
+          setTripData(prev => {
+            const existing = prev[newLoc.trip_id] || { points: [], latestSpeed: 0, isMoving: false, lastSeen: null };
             return {
               ...prev,
-              [newLoc.trip_id]: [...existingLocs, [newLoc.latitude, newLoc.longitude]],
+              [newLoc.trip_id]: {
+                points: [...existing.points, [newLoc.latitude, newLoc.longitude]],
+                latestSpeed: newLoc.speed_kmh ?? existing.latestSpeed,
+                isMoving: newLoc.is_moving ?? existing.isMoving,
+                lastSeen: newLoc.recorded_at,
+              },
             };
           });
         }
       )
       .subscribe();
 
+    // Real-time: subscribe to trip status changes (completed → remove from map)
+    const tripChannel = supabase
+      .channel('live:trips')
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'trips' },
+        (payload) => {
+          if (payload.new.status === 'completed') {
+            setTrips(prev => prev.filter(t => t.id !== payload.new.id));
+            setTripData(prev => {
+              const updated = { ...prev };
+              delete updated[payload.new.id];
+              return updated;
+            });
+          }
+        }
+      )
+      .subscribe();
+
     return () => {
-      supabase.removeChannel(channel);
+      supabase.removeChannel(locChannel);
+      supabase.removeChannel(tripChannel);
     };
   }, []);
+
+  const formatLastSeen = (iso) => {
+    if (!iso) return 'N/A';
+    const d = new Date(iso);
+    return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  };
 
   return (
     <div
@@ -107,41 +191,83 @@ export default function LiveTrackingMap() {
     >
       <MapContainer
         center={COMPANY_COORD}
-        zoom={14}
+        zoom={13}
         style={{ height: '100%', width: '100%', zIndex: 0 }}
         ref={mapRef}
       >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
-        {/* Company Marker & Geofence Circle */}
-        <Marker position={COMPANY_COORD}>
-          <Popup>Bảo Long Scrap (Điểm gốc)</Popup>
+        {/* Company HQ Marker + Geofence */}
+        <Marker position={COMPANY_COORD} icon={companyIcon}>
+          <Popup>
+            <strong>🏭 Bảo Long Scrap</strong>
+            <br />Khu vực kho chính (300m)
+          </Popup>
         </Marker>
         <Circle
           center={COMPANY_COORD}
-          pathOptions={{ color: 'blue', fillColor: 'blue', fillOpacity: 0.1 }}
-          radius={200} // 200m
+          pathOptions={{ color: '#1e40af', fillColor: '#3b82f6', fillOpacity: 0.08, dashArray: '6 4' }}
+          radius={GEOFENCE_RADIUS_M}
         />
 
-        {/* Render Drivers and their paths */}
-        {trips.map(trip => {
-          const tripLocs = locations[trip.id] || [];
-          if (tripLocs.length === 0) return null;
+        {/* Active Drivers */}
+        {trips.map((trip, idx) => {
+          const data = tripData[trip.id];
+          if (!data || data.points.length === 0) return null;
 
-          const currentLocation = tripLocs[tripLocs.length - 1];
+          const color = DRIVER_COLORS[idx % DRIVER_COLORS.length];
+          const currentPos = data.points[data.points.length - 1];
+          const totalKm = parseFloat(trip.total_km || 0).toFixed(1);
 
           return (
             <FeatureGroup key={trip.id}>
-              {/* Path Polyline */}
-              <Polyline positions={tripLocs} pathOptions={{ color: 'red', weight: 3 }} />
-              {/* Current Location Marker */}
-              <Marker position={currentLocation}>
+              {/* Route Polyline */}
+              {data.points.length > 1 && (
+                <Polyline
+                  positions={data.points}
+                  pathOptions={{ color, weight: 3, opacity: 0.8, dashArray: data.isMoving ? undefined : '8 6' }}
+                />
+              )}
+
+              {/* Current Driver Marker */}
+              <Marker position={currentPos} icon={createTruckIcon(data.isMoving)}>
                 <Popup>
-                  Xe đang di chuyển (Tài xế ID: {trip.driver_id.substring(0, 8)})<br />
-                  Bắt đầu: {new Date(trip.started_at).toLocaleTimeString('vi-VN')}
+                  <div style={{ minWidth: 180 }}>
+                    <div style={{ fontWeight: 700, marginBottom: 6, fontSize: 14 }}>
+                      🚛 Xe #{idx + 1}
+                    </div>
+                    <table style={{ width: '100%', fontSize: 12, borderCollapse: 'collapse' }}>
+                      <tbody>
+                        <tr>
+                          <td style={{ color: '#64748b', paddingBottom: 3 }}>Trạng thái</td>
+                          <td style={{ fontWeight: 600, color: data.isMoving ? '#10b981' : '#64748b' }}>
+                            {data.isMoving ? '🟢 Đang chạy' : '⚪ Đứng yên'}
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style={{ color: '#64748b', paddingBottom: 3 }}>Tốc độ</td>
+                          <td style={{ fontWeight: 600 }}>{data.latestSpeed.toFixed(1)} km/h</td>
+                        </tr>
+                        <tr>
+                          <td style={{ color: '#64748b', paddingBottom: 3 }}>Km đã đi</td>
+                          <td style={{ fontWeight: 600 }}>{totalKm} km</td>
+                        </tr>
+                        <tr>
+                          <td style={{ color: '#64748b', paddingBottom: 3 }}>Cập nhật</td>
+                          <td style={{ fontWeight: 600 }}>{formatLastSeen(data.lastSeen)}</td>
+                        </tr>
+                        <tr>
+                          <td style={{ color: '#64748b' }}>Bắt đầu</td>
+                          <td style={{ fontWeight: 600 }}>
+                            {new Date(trip.started_at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
                 </Popup>
               </Marker>
             </FeatureGroup>
