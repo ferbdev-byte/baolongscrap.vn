@@ -1,3 +1,4 @@
+import 'react-native-url-polyfill/auto'; // Fix: new URL() crash on Android - MUST be first
 import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
