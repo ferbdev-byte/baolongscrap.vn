@@ -6,8 +6,12 @@ import { useEffect } from 'react';
 import 'react-native-reanimated';
 import '../global.css';
 
-// Khởi tạo Background Task
-import '@/src/lib/backgroundLocation';
+// Khởi tạo Background Task (safe: wrapped to avoid crash in Expo Go)
+try {
+  require('@/src/lib/backgroundLocation');
+} catch (e) {
+  console.warn('[Layout] backgroundLocation init skipped:', e);
+}
 
 import { useColorScheme } from '@/components/useColorScheme';
 

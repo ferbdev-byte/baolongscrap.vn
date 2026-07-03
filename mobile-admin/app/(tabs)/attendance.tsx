@@ -73,7 +73,34 @@ export default function AttendanceScreen() {
           .order('created_at', { ascending: false })
           .limit(1)
           .maybeSingle();
-        setTodayLog(logData ?? null);
+          
+        let optimisticLog = logData ?? null;
+
+        // Check local queue for optimistic UI (if data hasn't synced to Supabase yet)
+        const { getQueue } = require('@/src/lib/attendanceQueue');
+        const queue = await getQueue();
+        const pendingToday = queue.filter((q: any) => 
+          !q.synced && q.userId === user.id && q.timestamp.startsWith(todayStr)
+        );
+
+        if (pendingToday.length > 0) {
+          const checkin = pendingToday.find((q: any) => q.type === 'checkin');
+          const checkout = pendingToday.find((q: any) => q.type === 'checkout');
+          
+          if (!optimisticLog && checkin) {
+             optimisticLog = {
+               created_at: checkin.timestamp,
+               check_in_time: checkin.timestamp,
+               attendance_type: checkin.attendanceType,
+               location_note: checkin.locationNote,
+             };
+          }
+          if (optimisticLog && checkout) {
+             optimisticLog.check_out_time = checkout.timestamp;
+          }
+        }
+        
+        setTodayLog(optimisticLog);
       }
 
       // Pending offline count
@@ -249,24 +276,24 @@ export default function AttendanceScreen() {
                     <LinearGradient
                       colors={!todayLog ? ['#10b981', '#059669'] : ['#3b82f6', '#2563eb']}
                       start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
-                      className="p-7 items-center"
+                      style={{ paddingVertical: 28, paddingHorizontal: 24, alignItems: 'center', overflow: 'hidden' }}
                     >
                       {/* Background camera icon */}
-                      <View className="absolute right-4 top-4 opacity-10">
+                      <View style={{ position: 'absolute', right: 16, top: 16, opacity: 0.1 }}>
                         <CameraIcon size={80} color="#fff" />
                       </View>
 
-                      <View className={`w-16 h-16 rounded-full items-center justify-center mb-3 ${!todayLog ? 'bg-white/20' : 'bg-white/20'}`}>
+                      <View style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: 'rgba(255,255,255,0.2)', alignItems: 'center', justifyContent: 'center', marginBottom: 12 }}>
                         <CameraIcon size={32} color="#fff" />
                       </View>
-                      <Text className="text-white font-black text-2xl mb-1">
+                      <Text style={{ color: '#fff', fontWeight: '900', fontSize: 22, marginBottom: 4 }}>
                         {!todayLog ? 'CHỤP ẢNH VÀO CA' : 'CHỤP ẢNH TAN CA'}
                       </Text>
 
                       {/* Location context */}
-                      <View className="flex-row items-center gap-1.5 mt-2 bg-black/10 px-3 py-1.5 rounded-full">
+                      <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8, backgroundColor: 'rgba(0,0,0,0.1)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 99 }}>
                         <Navigation size={12} color="#fff" />
-                        <Text className="text-white/90 text-xs font-semibold">
+                        <Text style={{ color: 'rgba(255,255,255,0.9)', fontSize: 12, fontWeight: '600', marginLeft: 6 }}>
                           {geofence
                             ? `${atCompany ? 'Tại công ty' : 'Ngoài công ty'} · ${geofence.distanceMeters < 9999 ? `${geofence.distanceMeters}m từ kho` : 'GPS chờ...'}`
                             : 'GPS đang khởi động...'}
@@ -278,18 +305,18 @@ export default function AttendanceScreen() {
                   {/* Waypoint: chỉ khi đã check-in */}
                   {isCheckedIn && (
                     <TouchableOpacity
-                      className="rounded-[20px] overflow-hidden"
-                      style={{ elevation: 4, shadowColor: '#f59e0b', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8 }}
+                      style={{ borderRadius: 20, overflow: 'hidden', elevation: 4, shadowColor: '#f59e0b', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.3, shadowRadius: 8 }}
                       onPress={() => goToCamera('waypoint')}
                     >
                       <LinearGradient
                         colors={['#f59e0b', '#d97706']}
-                        className="py-5 px-6 flex-row items-center justify-center gap-3"
+                        start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
+                        style={{ paddingVertical: 20, paddingHorizontal: 24, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}
                       >
                         <Navigation size={22} color="#fff" />
-                        <View>
-                          <Text className="text-white font-black text-base">BÁO CÁO TỚI BÃI</Text>
-                          <Text className="text-amber-100 text-xs font-medium">Chụp ảnh + ghi điểm dừng</Text>
+                        <View style={{ marginLeft: 12 }}>
+                          <Text style={{ color: '#fff', fontWeight: '900', fontSize: 16 }}>BÁO CÁO TỚI BÃI</Text>
+                          <Text style={{ color: 'rgba(255,251,235,0.9)', fontSize: 12, fontWeight: '500', marginTop: 2 }}>Chụp ảnh + ghi điểm dừng</Text>
                         </View>
                       </LinearGradient>
                     </TouchableOpacity>

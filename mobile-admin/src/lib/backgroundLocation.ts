@@ -75,6 +75,12 @@ export const flushOfflineQueue = async (): Promise<void> => {
 
 export const startSmartTracking = async (): Promise<boolean> => {
   try {
+    const fg = await Location.requestForegroundPermissionsAsync();
+    if (fg.status !== 'granted') {
+      console.warn('[Tracking] Foreground permission denied.');
+      return false;
+    }
+
     const { status } = await Location.requestBackgroundPermissionsAsync();
     if (status !== 'granted') {
       console.warn('[Tracking] Background permission denied.');

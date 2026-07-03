@@ -31,7 +31,6 @@ const StatCard = React.memo(({ title, count, icon, colors, shadowColor }: { titl
 ));
 
 export default function HomeScreen() {
-  const { session, userRole } = useAuth();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const [stats, setStats] = useState({ contacts: 0, tracking: 0 });
@@ -39,7 +38,19 @@ export default function HomeScreen() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
-  const fetchData = async () => {
+  const fetchData = async (userId: string | undefined) => {
+    if (!userId) {
+      setLoading(false);
+      return;
+    }
+
+    // Timeout fallback — prevents infinite spinner if Supabase hangs
+    const controller = new AbortController();
+    const timeout = setTimeout(() => {
+      controller.abort();
+      setLoading(false);
+    }, 10000); // 10s max wait
+
     try {
       const [contactsRes, trackingRes, notifRes] = await Promise.all([
         supabase.from('contacts').select('id', { count: 'exact', head: true }),
@@ -56,19 +67,25 @@ export default function HomeScreen() {
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
     } finally {
+      clearTimeout(timeout);
       setLoading(false);
     }
   };
 
+  const { user, userRole, loading: authLoading } = useAuth();
+
   useEffect(() => {
-    fetchData();
-  }, []);
+    // Only fetch after auth is resolved
+    if (!authLoading) {
+      fetchData(user?.id);
+    }
+  }, [authLoading, user?.id]);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
-    await fetchData();
+    await fetchData(user?.id);
     setRefreshing(false);
-  }, []);
+  }, [user?.id]);
 
   const getGreeting = () => {
     const hour = new Date().getHours();

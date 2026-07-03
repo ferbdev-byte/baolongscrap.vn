@@ -75,11 +75,11 @@
         "projectId": "ff9f485b-3079-4ae0-bc8d-77d9b51b3ec7"
       }
     },
-    "runtimeVersion": {
-      "policy": "sdkVersion"
-    },
+    "runtimeVersion": "1.0.0",
     "updates": {
-      "url": "https://u.expo.dev/ff9f485b-3079-4ae0-bc8d-77d9b51b3ec7"
+      "url": "https://u.expo.dev/ff9f485b-3079-4ae0-bc8d-77d9b51b3ec7",
+      "enabled": false,
+      "fallbackToCacheTimeout": 0
     }
   }
 }

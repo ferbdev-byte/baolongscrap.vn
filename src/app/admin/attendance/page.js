@@ -28,7 +28,12 @@ export default function AttendanceAdminPage() {
   // Default: from 1st of current month to today (or end of month)
   const today = new Date();
   const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
-  const formatDateString = date => date.toISOString().split('T')[0];
+  const formatDateString = date => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
 
   const [startDate, setStartDate] = useState(formatDateString(firstDay));
   const [endDate, setEndDate] = useState(formatDateString(today));

@@ -5,7 +5,7 @@
  */
 import React, { useState, useRef, useEffect } from 'react';
 import {
-  View, Text, TouchableOpacity, ActivityIndicator, StyleSheet,
+  View, Text, TouchableOpacity, ActivityIndicator, StyleSheet, Alert,
 } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import * as Location from 'expo-location';
@@ -128,12 +128,17 @@ export default function CameraAttendanceScreen() {
       setStatusText('✅ Đã lưu! Đang tải lên...');
 
       // STEP 5: Driver-specific trip management
-      if (type === 'checkin' && userRole === 'driver') {
+      const isDriverRole = userRole?.toLowerCase() === 'driver' || userRole?.toLowerCase() === 'tài xế';
+      if (type === 'checkin' && isDriverRole) {
         const { data: tripData, error: tripError } = await supabase
           .from('trips')
           .insert({ driver_id: userId, status: 'in_progress' })
           .select()
           .single();
+
+        if (tripError) {
+           console.error('[Camera] Trip insert error:', tripError);
+        }
 
         if (!tripError && tripData) {
           await AsyncStorage.setItem(STORAGE_KEYS.ACTIVE_TRIP, JSON.stringify(tripData));
@@ -141,10 +146,15 @@ export default function CameraAttendanceScreen() {
           if (started) {
             startHeartbeat();
             setupAppStateListener();
+          } else {
+            Alert.alert(
+              'Lỗi định vị',
+              "Không thể bắt đầu theo dõi vị trí. Vui lòng vào Cài đặt → Cấp quyền Vị trí → chọn 'Luôn luôn' (Always)."
+            );
           }
         }
 
-      } else if (type === 'checkout' && userRole === 'driver') {
+      } else if (type === 'checkout' && isDriverRole) {
         await flushOfflineQueue(); // Push GPS points first
 
         const tripStr = await AsyncStorage.getItem(STORAGE_KEYS.ACTIVE_TRIP);
