@@ -8,6 +8,7 @@ const rateLimit = new Map();
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
 const MAX_REQUESTS_PER_WINDOW = 10; // max requests per window
 const CONTACT_FORM_MAX_REQUESTS = 3; // stricter for contact form
+const AI_GENERATE_MAX_REQUESTS = 5; // AI generation (expensive, but allow reasonable use)
 
 /**
  * Combined middleware for rate limiting AND admin protection
@@ -101,7 +102,9 @@ export async function middleware(request) {
     // Get rate limit config based on endpoint
     const limit = pathname.includes('/contact')
       ? CONTACT_FORM_MAX_REQUESTS
-      : MAX_REQUESTS_PER_WINDOW;
+      : pathname.includes('/gemini-generate')
+        ? AI_GENERATE_MAX_REQUESTS
+        : MAX_REQUESTS_PER_WINDOW;
 
     // Get user's request history
     const userKey = `${ip}:${pathname}`;

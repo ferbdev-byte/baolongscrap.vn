@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
+// Extend Vercel serverless function timeout to 60s (default is 10s on Hobby plan)
+// Gemini generating 800+ word articles can take 30-60 seconds
+export const maxDuration = 60;
+
+
 /**
  * Safely parse JSON from Gemini response.
  * Gemini sometimes wraps JSON in ```json ... ``` markdown blocks even when
