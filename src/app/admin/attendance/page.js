@@ -44,6 +44,7 @@ export default function AttendanceAdminPage() {
     fetchLogs();
     fetchLeaves();
     fetchWaypoints();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [startDate, endDate]);
 
   const fetchLogs = async () => {
@@ -694,6 +695,7 @@ export default function AttendanceAdminPage() {
             >
               <X className="w-6 h-6" />
             </button>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={selectedImage}
               alt="Minh chứng chấm công"

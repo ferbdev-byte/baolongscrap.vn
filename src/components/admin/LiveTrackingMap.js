@@ -182,6 +182,7 @@ export default function LiveTrackingMap({ users = [] }) {
       supabase.removeChannel(locChannel);
       supabase.removeChannel(tripChannel);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const formatLastSeen = iso => {

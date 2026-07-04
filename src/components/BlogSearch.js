@@ -80,6 +80,7 @@ export default function BlogSearch() {
         clearTimeout(searchTimeoutRef.current);
       }
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [query, allBlogs]);
 
   // Close search when clicking outside
