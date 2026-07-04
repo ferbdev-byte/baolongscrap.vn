@@ -1,11 +1,18 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '../../../lib/supabase';
 import { sendContactNotification } from '@/src/lib/telegram';
+import xss from 'xss';
 
 export async function POST(request) {
   try {
     const body = await request.json();
-    const { name, email, phone, service, message } = body;
+
+    // Sanitize all inputs to prevent XSS (Defense in Depth)
+    const name = xss(body.name || '');
+    const email = xss(body.email || '');
+    const phone = xss(body.phone || '');
+    const service = xss(body.service || '');
+    const message = xss(body.message || '');
 
     // Validation
     if (!name || !email || !message) {
