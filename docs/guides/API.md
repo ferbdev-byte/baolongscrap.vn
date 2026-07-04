@@ -1,352 +1,70 @@
-# API Documentation
-
-API documentation for Bảo Long Scrap website.
+# 🔌 Core API Reference (Bao Long Scrap)
 
 **Base URL**: `https://baolongscrap.vn/api`  
-**Version**: 1.0.0  
-**Format**: JSON
+**Internal Status**: Supabase is the primary backend. API routes (`src/app/api/*`) are used as middleware, webhooks, or admin endpoints.
+
+> [!NOTE]  
+> Hầu hết các thao tác lấy dữ liệu phía Client hiện tại đều gọi trực tiếp qua `supabase-js`. Tuy nhiên, một số API đặc thù được cấu hình thông qua Route Handlers của Next.js để bảo mật server-side.
 
 ---
 
-## 📋 Table of Contents
+## 📋 Endpoints Overview
 
-- [Authentication](#authentication)
-- [Rate Limiting](#rate-limiting)
-- [Endpoints](#endpoints)
-  - [Contact Form](#post-apicontact)
-  - [Newsletter](#post-apinewsletter)
-  - [Quote Request](#post-apiquote)
-- [Error Handling](#error-handling)
-- [Status Codes](#status-codes)
+### 1. 📝 Blog System
 
----
+Hệ thống API hỗ trợ tương tác và tracking cho Blogs.
 
-## 🔐 Authentication
+| Endpoint                               | Method                           | Description                                              |
+| -------------------------------------- | -------------------------------- | -------------------------------------------------------- |
+| `/api/blogs/[slug]/view`               | `GET`, `POST`                    | Đọc và ghi nhận số lượt xem (views) của một bài viết.    |
+| `/api/blogs/[slug]/like`               | `GET`, `POST`                    | Lấy số lượt thích hoặc Toggle trạng thái thích bài viết. |
+| `/api/blogs/[slug]/analytics`          | `GET`, `PUT`                     | Xử lý analytics chuyên sâu cho blog.                     |
+| `/api/blogs/[slug]/comments`           | `GET`, `POST`, `PATCH`, `DELETE` | CRUD bình luận của bài viết.                             |
+| `/api/blogs/[slug]/comments/[id]/like` | `GET`, `POST`                    | Toggle lượt thích của bình luận cụ thể.                  |
 
-Most endpoints are **public** and don't require authentication. Internal endpoints use API keys.
+### 2. 🛡️ Admin System (Secured)
 
-### API Key (Internal Use)
+Các API yêu cầu xác thực qua Supabase Session/JWT. Phục vụ Dashboard Quản trị.
 
-```http
-Authorization: Bearer YOUR_API_KEY
-```
+| Endpoint                     | Method                         | Description                                                                 |
+| ---------------------------- | ------------------------------ | --------------------------------------------------------------------------- |
+| `/api/admin/dashboard-stats` | `GET`                          | Lấy các chỉ số thống kê tổng quan (Thống kê số lượng, Analytics).           |
+| `/api/admin/waypoints`       | `GET`                          | Lấy lịch trình/vị trí tracking của xe.                                      |
+| `/api/admin/attendance`      | `GET`                          | Quản lý bảng chấm công nhân sự.                                             |
+| `/api/admin/leaves`          | `GET`, `POST`                  | Quản lý lịch nghỉ phép.                                                     |
+| `/api/admin/prices`          | `GET`, `POST`, `PUT`, `DELETE` | Quản lý bảng giá thu mua.                                                   |
+| `/api/admin/ai-brief`        | `GET`                          | Tổng hợp báo cáo nhanh sử dụng AI.                                          |
+| `/api/admin/gemini-generate` | `POST`                         | Cổng tương tác với Gemini AI để tạo content (ví dụ: tạo metadata, tóm tắt). |
 
----
+### 3. 📡 Integrations & System
 
-## 🚦 Rate Limiting
+Các API giao tiếp với ứng dụng bên thứ 3 (Telegram, Notifications, v.v.)
 
-All API routes are rate-limited to prevent abuse.
+| Endpoint                  | Method         | Description                                             |
+| ------------------------- | -------------- | ------------------------------------------------------- |
+| `/api/telegram/webhook`   | `POST`         | Nhận webhook từ Telegram Bot để xử lý tin nhắn tự động. |
+| `/api/notifications`      | `GET`, `PATCH` | Đọc và cập nhật trạng thái thông báo hệ thống.          |
+| `/api/notifications/send` | `POST`         | Gửi push notification.                                  |
 
-### Limits
+### 4. 📞 Public Resources & Forms
 
-| Endpoint          | Requests | Window   |
-| ----------------- | -------- | -------- |
-| `/api/contact`    | 3        | 1 minute |
-| `/api/newsletter` | 5        | 1 minute |
-| `/api/quote`      | 3        | 1 minute |
-| Other endpoints   | 10       | 1 minute |
-
-### Rate Limit Headers
-
-```http
-X-RateLimit-Limit: 10
-X-RateLimit-Remaining: 7
-X-RateLimit-Reset: 1696612345
-```
-
-### Rate Limit Exceeded
-
-```json
-{
-  "error": "Too Many Requests",
-  "message": "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau.",
-  "retryAfter": 60
-}
-```
+| Endpoint              | Method            | Description                                                |
+| --------------------- | ----------------- | ---------------------------------------------------------- |
+| `/api/contact`        | `POST`            | Gửi Form liên hệ từ khách hàng (Email, SĐT, Nội dung).     |
+| `/api/careers`        | `POST`            | Nhận hồ sơ tuyển dụng.                                     |
+| `/api/prices`         | `GET`             | Fetch bảng giá thu mua phế liệu (Public).                  |
+| `/api/tracking`       | `GET`, `POST`     | Lấy và tạo phiên theo dõi tài xế (Public-facing tracking). |
+| `/api/tracking/[id]`  | `PATCH`, `DELETE` | Cập nhật và xóa phiên theo dõi.                            |
+| `/api/tracking/admin` | `GET`             | Quản lý các phiên theo dõi cho admin.                      |
 
 ---
 
-## 📬 Endpoints
+## 🔒 Security & Rate Limiting
 
-### POST /api/contact
-
-Submit a contact form inquiry.
-
-#### Request
-
-```http
-POST /api/contact
-Content-Type: application/json
-```
-
-```json
-{
-  "name": "Nguyễn Văn A",
-  "email": "nguyen.vana@example.com",
-  "phone": "0987654321",
-  "subject": "Yêu cầu báo giá",
-  "message": "Tôi cần tư vấn về dịch vụ tiêu hủy tài liệu cho công ty."
-}
-```
-
-#### Validation Rules
-
-| Field     | Type   | Required | Rules                     |
-| --------- | ------ | -------- | ------------------------- |
-| `name`    | string | Yes      | 2-100 chars, letters only |
-| `email`   | string | Yes      | Valid email format        |
-| `phone`   | string | No       | Vietnamese phone format   |
-| `subject` | string | Yes      | 5-200 chars               |
-| `message` | string | Yes      | 10-2000 chars             |
-
-#### Response (Success)
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
-
-```json
-{
-  "success": true,
-  "message": "Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong thời gian sớm nhất.",
-  "data": {
-    "id": "abc123",
-    "timestamp": "2025-10-06T10:30:00Z"
-  }
-}
-```
-
-#### Response (Validation Error)
-
-```http
-HTTP/1.1 400 Bad Request
-Content-Type: application/json
-```
-
-```json
-{
-  "success": false,
-  "error": "Validation Error",
-  "errors": {
-    "email": "Email không hợp lệ",
-    "message": "Nội dung phải có ít nhất 10 ký tự"
-  }
-}
-```
-
-#### Response (Rate Limited)
-
-```http
-HTTP/1.1 429 Too Many Requests
-Content-Type: application/json
-Retry-After: 60
-```
-
-```json
-{
-  "error": "Too Many Requests",
-  "message": "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau.",
-  "retryAfter": 60
-}
-```
-
-#### Example (cURL)
-
-```bash
-curl -X POST https://baolongscrap.vn/api/contact \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "Nguyễn Văn A",
-    "email": "nguyen.vana@example.com",
-    "phone": "0987654321",
-    "subject": "Yêu cầu báo giá",
-    "message": "Tôi cần tư vấn về dịch vụ tiêu hủy tài liệu."
-  }'
-```
-
-#### Example (JavaScript)
-
-```javascript
-const response = await fetch('https://baolongscrap.vn/api/contact', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify({
-    name: 'Nguyễn Văn A',
-    email: 'nguyen.vana@example.com',
-    phone: '0987654321',
-    subject: 'Yêu cầu báo giá',
-    message: 'Tôi cần tư vấn về dịch vụ tiêu hủy tài liệu.',
-  }),
-});
-
-const data = await response.json();
-```
+- **Authentication**: Các API dạng `/api/admin/*` kiểm tra Session của Supabase Auth (Cookie `sb-access-token`). Nếu không có Role Admin, trả về `401 Unauthorized` hoặc `403 Forbidden`.
+- **CORS**: Route API tuân thủ cấu hình Next.js App Router mặc định.
+- **Data Fetching**: Ưu tiên sử dụng Server Components (App Router) cho các dữ liệu ít thay đổi. API Route dùng cho Client Components cần mutate data hoặc lấy realtime data.
 
 ---
 
-### POST /api/newsletter
-
-Subscribe to newsletter.
-
-#### Request
-
-```http
-POST /api/newsletter
-Content-Type: application/json
-```
-
-```json
-{
-  "email": "nguyen.vana@example.com"
-}
-```
-
-#### Response (Success)
-
-```json
-{
-  "success": true,
-  "message": "Đăng ký nhận tin thành công!"
-}
-```
-
-#### Response (Already Subscribed)
-
-```http
-HTTP/1.1 409 Conflict
-```
-
-```json
-{
-  "success": false,
-  "error": "Email đã được đăng ký trước đó."
-}
-```
-
----
-
-### POST /api/quote
-
-Request a price quote.
-
-#### Request
-
-```json
-{
-  "name": "Nguyễn Văn A",
-  "email": "nguyen.vana@example.com",
-  "phone": "0987654321",
-  "company": "Công ty ABC",
-  "serviceType": "document-destruction",
-  "quantity": "500kg",
-  "message": "Yêu cầu báo giá tiêu hủy tài liệu"
-}
-```
-
-#### Service Types
-
-- `document-destruction` - Tiêu hủy tài liệu
-- `electronic-waste` - Thu mua phế liệu điện tử
-- `metal-scrap` - Thu mua phế liệu kim loại
-- `agricultural-waste` - Thu mua phụ phẩm nông nghiệp
-- `other` - Khác
-
-#### Response (Success)
-
-```json
-{
-  "success": true,
-  "message": "Yêu cầu báo giá đã được gửi. Chúng tôi sẽ liên hệ trong 24h.",
-  "data": {
-    "quoteId": "QT-2025-001",
-    "estimatedResponse": "2025-10-07T10:30:00Z"
-  }
-}
-```
-
----
-
-## ⚠️ Error Handling
-
-### Error Response Format
-
-```json
-{
-  "success": false,
-  "error": "Error Type",
-  "message": "Human-readable error message",
-  "errors": {
-    "field": "Field-specific error"
-  }
-}
-```
-
-### Common Error Types
-
-| Error Type            | Description           |
-| --------------------- | --------------------- |
-| `Validation Error`    | Invalid input data    |
-| `Rate Limit Exceeded` | Too many requests     |
-| `Server Error`        | Internal server error |
-| `Not Found`           | Endpoint not found    |
-| `Method Not Allowed`  | Invalid HTTP method   |
-
----
-
-## 📊 Status Codes
-
-| Code | Status                | Description              |
-| ---- | --------------------- | ------------------------ |
-| 200  | OK                    | Request successful       |
-| 201  | Created               | Resource created         |
-| 400  | Bad Request           | Invalid input            |
-| 401  | Unauthorized          | Authentication required  |
-| 403  | Forbidden             | Insufficient permissions |
-| 404  | Not Found             | Endpoint not found       |
-| 405  | Method Not Allowed    | Invalid HTTP method      |
-| 409  | Conflict              | Resource already exists  |
-| 429  | Too Many Requests     | Rate limit exceeded      |
-| 500  | Internal Server Error | Server error             |
-| 503  | Service Unavailable   | Service temporarily down |
-
----
-
-## 🔍 Testing
-
-### Postman Collection
-
-Download our [Postman Collection](./postman_collection.json) for easy API testing.
-
-### Test Environment
-
-```
-Base URL (Dev): http://localhost:3000/api
-Base URL (Prod): https://baolongscrap.vn/api
-```
-
----
-
-## 📞 Support
-
-**API Issues**: api@baolongscrap.vn  
-**Documentation**: docs@baolongscrap.vn  
-**General**: info@baolongscrap.vn
-
----
-
-## 📝 Changelog
-
-### Version 1.0.0 (2025-10-06)
-
-- Initial API release
-- Contact form endpoint
-- Newsletter subscription endpoint
-- Quote request endpoint
-- Rate limiting implementation
-
----
-
-**Last Updated**: October 6, 2025
+> _Tài liệu được khởi tạo tự động dựa trên Source Code hiện hành_
