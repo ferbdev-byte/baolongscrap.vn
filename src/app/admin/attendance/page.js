@@ -22,6 +22,7 @@ export default function AttendanceAdminPage() {
   const [activeTab, setActiveTab] = useState('attendance'); // 'attendance' | 'leaves'
   const [logs, setLogs] = useState([]);
   const [leaves, setLeaves] = useState([]);
+  const [waypoints, setWaypoints] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -42,6 +43,7 @@ export default function AttendanceAdminPage() {
   useEffect(() => {
     fetchLogs();
     fetchLeaves();
+    fetchWaypoints();
   }, [startDate, endDate]);
 
   const fetchLogs = async () => {
@@ -76,6 +78,22 @@ export default function AttendanceAdminPage() {
       }
     } catch (error) {
       console.error('Failed to fetch leaves:', error);
+    }
+  };
+
+  const fetchWaypoints = async () => {
+    try {
+      const url = new URL('/api/admin/waypoints', window.location.origin);
+      if (startDate) url.searchParams.append('startDate', startDate);
+      if (endDate) url.searchParams.append('endDate', endDate);
+
+      const res = await fetch(url);
+      if (res.ok) {
+        const result = await res.json();
+        setWaypoints(result || []);
+      }
+    } catch (error) {
+      console.error('Failed to fetch waypoints:', error);
     }
   };
 
@@ -117,6 +135,13 @@ export default function AttendanceAdminPage() {
     const searchStr = searchQuery.toLowerCase();
     const nameMatch = leave.user_name?.toLowerCase().includes(searchStr);
     const emailMatch = leave.user_email?.toLowerCase().includes(searchStr);
+    return nameMatch || emailMatch;
+  });
+
+  const filteredWaypoints = waypoints.filter(wp => {
+    const searchStr = searchQuery.toLowerCase();
+    const nameMatch = wp.profiles?.full_name?.toLowerCase().includes(searchStr);
+    const emailMatch = wp.profiles?.email?.toLowerCase().includes(searchStr);
     return nameMatch || emailMatch;
   });
 
@@ -338,6 +363,17 @@ export default function AttendanceAdminPage() {
             </span>
           )}
         </button>
+        <button
+          onClick={() => setActiveTab('waypoints')}
+          className={`flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${
+            activeTab === 'waypoints'
+              ? 'bg-white text-eco-600 shadow-sm ring-1 ring-slate-200/50'
+              : 'text-slate-500 hover:text-slate-700 hover:bg-slate-200/50'
+          }`}
+        >
+          <MapPin className="w-4 h-4" />
+          Báo cáo điểm dừng
+        </button>
       </div>
 
       {/* Filters */}
@@ -483,6 +519,84 @@ export default function AttendanceAdminPage() {
                         </tr>
                       ))}
                     </React.Fragment>
+                  ))}
+                </tbody>
+              </table>
+            )
+          ) : activeTab === 'waypoints' ? (
+            filteredWaypoints.length === 0 ? (
+              <div className="p-10 flex flex-col items-center justify-center text-slate-400">
+                <MapPin className="w-10 h-10 mb-2 opacity-50" />
+                <p>Không có báo cáo điểm dừng nào trong khoảng thời gian này.</p>
+              </div>
+            ) : (
+              <table className="w-full text-left text-sm text-slate-600">
+                <thead className="bg-slate-50 border-b border-slate-200 text-slate-900 font-semibold">
+                  <tr>
+                    <th className="px-6 py-4">Nhân viên</th>
+                    <th className="px-6 py-4">Thời gian</th>
+                    <th className="px-6 py-4">Ghi chú</th>
+                    <th className="px-6 py-4">Vị trí GPS</th>
+                    <th className="px-6 py-4 text-center">Ảnh đính kèm</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {filteredWaypoints.map(wp => (
+                    <tr key={wp.id} className="hover:bg-slate-50 transition-colors">
+                      <td className="px-6 py-4">
+                        <div className="flex items-center gap-3">
+                          <div className="w-9 h-9 rounded-full bg-eco-100 flex items-center justify-center flex-shrink-0">
+                            <User className="w-4 h-4 text-eco-600" />
+                          </div>
+                          <div>
+                            <p className="font-semibold text-slate-900">
+                              {wp.profiles?.full_name || 'Không rõ'}
+                            </p>
+                            <p className="text-xs text-slate-500">{wp.profiles?.email}</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-6 py-4 font-medium text-slate-900">
+                        {new Date(wp.created_at).toLocaleString('vi-VN', {
+                          day: '2-digit',
+                          month: '2-digit',
+                          year: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </td>
+                      <td className="px-6 py-4 italic text-slate-600">
+                        &quot;{wp.location_note || 'Báo cáo lộ trình'}&quot;
+                      </td>
+                      <td className="px-6 py-4">
+                        {wp.latitude && wp.longitude ? (
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${wp.latitude},${wp.longitude}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 hover:underline font-medium text-sm transition-colors"
+                          >
+                            <MapPin className="w-4 h-4" />
+                            Bản đồ
+                          </a>
+                        ) : (
+                          <span className="text-slate-400 text-sm">-</span>
+                        )}
+                      </td>
+                      <td className="px-6 py-4 text-center">
+                        {wp.photo_url ? (
+                          <button
+                            onClick={() => setSelectedImage(getPublicUrl(wp.photo_url))}
+                            className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors"
+                            title="Xem ảnh"
+                          >
+                            <ImageIcon className="w-5 h-5" />
+                          </button>
+                        ) : (
+                          <span className="text-slate-300">-</span>
+                        )}
+                      </td>
+                    </tr>
                   ))}
                 </tbody>
               </table>

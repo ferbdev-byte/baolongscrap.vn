@@ -161,6 +161,18 @@ export default function CameraAttendanceScreen() {
 
           if (!tripError && tripData) {
             await AsyncStorage.setItem(STORAGE_KEYS.ACTIVE_TRIP, JSON.stringify(tripData));
+            
+            // Push the very first location point to DB immediately so the Web map shows the car instantly
+            const { error: firstPointErr } = await supabase.from('driver_locations').insert({
+              trip_id: tripData.id,
+              latitude,
+              longitude,
+              speed_kmh: 0,
+              is_moving: false,
+              recorded_at: new Date().toISOString()
+            });
+            if (firstPointErr) console.warn('First point insert error', firstPointErr);
+
             const started = await startSmartTracking();
             if (started) {
               startHeartbeat();

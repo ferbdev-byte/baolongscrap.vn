@@ -22,23 +22,23 @@ const KEYS = {
 };
 
 // ─── Smart Interval thresholds ────────────────────────────────────
-const SPEED_THRESHOLD_KMH = 5;         // above this = "moving"
-const MOVING_MIN_INTERVAL_MS = 15000;  // 15s when moving
-const IDLE_MIN_INTERVAL_MS = 60000;    // 60s when idle
+const SPEED_THRESHOLD_KMH = 3;         // above this = "moving"
+const MOVING_MIN_INTERVAL_MS = 5000;   // 5s when moving (highly real-time)
+const IDLE_MIN_INTERVAL_MS = 30000;    // 30s when idle
 
 // ─── Shared Task Config ───────────────────────────────────────────
 const TRACKING_CONFIG: Location.LocationTaskOptions = {
-  accuracy: Location.Accuracy.Balanced,
-  timeInterval: 15000,
-  distanceInterval: 30,
+  accuracy: Location.Accuracy.High, // Use High for GPS accuracy
+  timeInterval: 5000,               // 5 seconds
+  distanceInterval: 5,              // 5 meters
   showsBackgroundLocationIndicator: true,
   foregroundService: {
     notificationTitle: '🚛 BaoLong Scrap — Đang ghi lộ trình',
     notificationBody: 'Vị trí của bạn đang được cập nhật tự động.',
     notificationColor: '#10b981',
   },
-  deferredUpdatesInterval: 90000,
-  deferredUpdatesDistance: 100,
+  deferredUpdatesInterval: 5000,
+  deferredUpdatesDistance: 5,
 };
 
 // ─── Offline Queue ────────────────────────────────────────────────
@@ -83,14 +83,17 @@ export const startSmartTracking = async (): Promise<boolean> => {
 
     const { status } = await Location.requestBackgroundPermissionsAsync();
     if (status !== 'granted') {
-      console.warn('[Tracking] Background permission denied.');
-      return false;
+      console.warn('[Tracking] Background permission denied. Falling back to foreground only.');
+      // Don't return false here, we can still use foreground tracking!
+    } else {
+      const running = await Location.hasStartedLocationUpdatesAsync(LOCATION_TRACKING_TASK).catch(() => false);
+      if (!running) {
+        await Location.startLocationUpdatesAsync(LOCATION_TRACKING_TASK, TRACKING_CONFIG).catch(e => console.warn('startLocationUpdatesAsync failed', e));
+      }
     }
-    const running = await Location.hasStartedLocationUpdatesAsync(LOCATION_TRACKING_TASK).catch(() => false);
-    if (!running) {
-      await Location.startLocationUpdatesAsync(LOCATION_TRACKING_TASK, TRACKING_CONFIG);
-      console.log('[Tracking] Started.');
-    }
+    
+    await startForegroundWatcher();
+    console.log('[Tracking] Started (Background & Foreground).');
     return true;
   } catch (err) {
     console.error('[Tracking] Start error:', err);
@@ -103,8 +106,9 @@ export const stopSmartTracking = async (): Promise<void> => {
     const running = await Location.hasStartedLocationUpdatesAsync(LOCATION_TRACKING_TASK).catch(() => false);
     if (running) {
       await Location.stopLocationUpdatesAsync(LOCATION_TRACKING_TASK);
-      console.log('[Tracking] Stopped.');
     }
+    stopForegroundWatcher();
+    console.log('[Tracking] Stopped (Background & Foreground).');
   } catch (err) {
     console.warn('[Tracking] Stop error:', err);
   }
@@ -159,28 +163,48 @@ export const teardownAppStateListener = (): void => {
   _appStateListener = null;
 };
 
-// ─── Background Task Definition ───────────────────────────────────
+// ─── Foreground Watcher (Fallback for Expo Go / Active App) ─────
 
-TaskManager.defineTask(LOCATION_TRACKING_TASK, async ({ data, error }) => {
-  if (error) { console.error('[Tracking] Task error:', error); return; }
-  if (!data) return;
+let foregroundSub: Location.LocationSubscription | null = null;
 
-  const { locations } = data as { locations: Location.LocationObject[] };
-  if (!locations?.length) return;
+export const startForegroundWatcher = async () => {
+  if (foregroundSub) return;
+  try {
+    foregroundSub = await Location.watchPositionAsync(
+      {
+        accuracy: Location.Accuracy.High,
+        timeInterval: 5000,
+        distanceInterval: 5,
+      },
+      (location) => {
+        processLocationUpdate(location).catch(e => console.warn('Foreground process error:', e));
+      }
+    );
+    console.log('[Tracking] Foreground watcher started.');
+  } catch (err) {
+    console.warn('[Tracking] Foreground watcher error:', err);
+  }
+};
 
-  const { latitude, longitude, speed, accuracy } = locations[0].coords;
+export const stopForegroundWatcher = () => {
+  if (foregroundSub) {
+    foregroundSub.remove();
+    foregroundSub = null;
+    console.log('[Tracking] Foreground watcher stopped.');
+  }
+};
+
+export const processLocationUpdate = async (location: Location.LocationObject) => {
+  const { latitude, longitude, speed, accuracy } = location.coords;
 
   try {
-    // 1. Guard — no active trip → stop task
     const tripStr = await AsyncStorage.getItem(KEYS.ACTIVE_TRIP);
     if (!tripStr) {
-      const running = await Location.hasStartedLocationUpdatesAsync(LOCATION_TRACKING_TASK).catch(() => false);
-      if (running) await Location.stopLocationUpdatesAsync(LOCATION_TRACKING_TASK);
+      stopForegroundWatcher();
       return;
     }
     const { id: tripId } = JSON.parse(tripStr);
 
-    // 2. Smart throttle
     const speedKmh = (speed ?? 0) * 3.6;
     const isMoving = speedKmh > SPEED_THRESHOLD_KMH;
     const minInterval = isMoving ? MOVING_MIN_INTERVAL_MS : IDLE_MIN_INTERVAL_MS;
@@ -190,7 +214,6 @@ TaskManager.defineTask(LOCATION_TRACKING_TASK, async ({ data, error }) => {
     if (now - (lastStr ? parseInt(lastStr) : 0) < minInterval) return;
     await AsyncStorage.setItem(KEYS.LAST_UPDATE_TIME, now.toString());
 
-    // 3. Build record
     const record = {
       trip_id: tripId,
       latitude,
@@ -201,7 +224,6 @@ TaskManager.defineTask(LOCATION_TRACKING_TASK, async ({ data, error }) => {
       recorded_at: new Date().toISOString(),
     };
 
-    // 4. Push to Supabase or queue offline
     try {
       await flushOfflineQueue();
       const { error: insertErr } = await supabase.from('driver_locations').insert(record);
@@ -210,7 +232,6 @@ TaskManager.defineTask(LOCATION_TRACKING_TASK, async ({ data, error }) => {
       await queueLocationOffline(record);
     }
 
-    // 5. KM accumulation
     const lastLocStr = await AsyncStorage.getItem(KEYS.LAST_LOCATION);
     if (lastLocStr) {
       const lastLoc = JSON.parse(lastLocStr);
@@ -232,8 +253,20 @@ TaskManager.defineTask(LOCATION_TRACKING_TASK, async ({ data, error }) => {
     } else {
       await AsyncStorage.setItem(KEYS.LAST_LOCATION, JSON.stringify({ latitude, longitude }));
     }
-
   } catch (err) {
-    console.error('[Tracking] Unexpected error:', err);
+    console.error('[Tracking] Process error:', err);
   }
+};
+
+// ─── Background Task Definition ───────────────────────────────────
+
+TaskManager.defineTask(LOCATION_TRACKING_TASK, async ({ data, error }) => {
+  if (error) { console.error('[Tracking] Task error:', error); return; }
+  if (!data) return;
+
+  const { locations } = data as { locations: Location.LocationObject[] };
+  if (!locations?.length) return;
+
+  await processLocationUpdate(locations[0]);
 });
+
