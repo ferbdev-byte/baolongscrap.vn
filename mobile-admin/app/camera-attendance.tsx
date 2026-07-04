@@ -45,10 +45,11 @@ export default function CameraAttendanceScreen() {
   const { user, userRole } = useAuth();
 
   // Params from attendance.tsx (with geofence context)
-  const { type, attendance_type, location_label } = useLocalSearchParams<{
+  const { type, attendance_type, location_label, userRole: searchParamsRole } = useLocalSearchParams<{
     type: 'checkin' | 'checkout' | 'waypoint';
     attendance_type?: 'office' | 'remote';
     location_label?: string;
+    userRole?: string;
   }>();
 
   useEffect(() => {
@@ -99,10 +100,16 @@ export default function CameraAttendanceScreen() {
 
       setStatusText('Đang lấy vị trí GPS...');
 
-      // STEP 2: Get GPS coords
-      const location = await Location.getCurrentPositionAsync({
-        accuracy: Location.Accuracy.Balanced,
+      // STEP 2: Get GPS coords (Use cached location first to prevent 30s delay)
+      let location = await Location.getLastKnownPositionAsync({
+        maxAge: 30000, // Accept up to 30 seconds old
       });
+      
+      if (!location) {
+        location = await Location.getCurrentPositionAsync({
+          accuracy: Location.Accuracy.Balanced,
+        });
+      }
       const { latitude, longitude } = location.coords;
 
       const userId = user?.id;
@@ -128,32 +135,44 @@ export default function CameraAttendanceScreen() {
       setStatusText('✅ Đã lưu! Đang tải lên...');
 
       // STEP 5: Driver-specific trip management
-      const isDriverRole = userRole?.toLowerCase() === 'driver' || userRole?.toLowerCase() === 'tài xế';
-      if (type === 'checkin' && isDriverRole) {
-        const { data: tripData, error: tripError } = await supabase
-          .from('trips')
-          .insert({ driver_id: userId, status: 'in_progress' })
-          .select()
-          .single();
+      // Get the freshest role directly from DB to prevent any caching issues
+      let activeRole = searchParamsRole || userRole;
+      try {
+        const { data: roleData } = await supabase.from('user_roles').select('role').eq('user_id', userId).single();
+        if (roleData) activeRole = roleData.role;
+      } catch(e) {}
+      
+      const isDriverRole = activeRole?.toLowerCase() === 'driver' || activeRole?.toLowerCase() === 'tài xế';
+      
+      if ((type === 'checkin' || type === 'waypoint') && isDriverRole) {
+        const activeTripStr = await AsyncStorage.getItem(STORAGE_KEYS.ACTIVE_TRIP);
+        
+        if (!activeTripStr) {
+          const { data: tripData, error: tripError } = await supabase
+            .from('trips')
+            .insert({ driver_id: userId, status: 'in_progress' })
+            .select()
+            .single();
 
-        if (tripError) {
-           console.error('[Camera] Trip insert error:', tripError);
-        }
+          if (tripError) {
+             console.error('[Camera] Trip insert error:', tripError);
+             Alert.alert('Lỗi tạo chuyến đi', JSON.stringify(tripError));
+          }
 
-        if (!tripError && tripData) {
-          await AsyncStorage.setItem(STORAGE_KEYS.ACTIVE_TRIP, JSON.stringify(tripData));
-          const started = await startSmartTracking();
-          if (started) {
-            startHeartbeat();
-            setupAppStateListener();
-          } else {
-            Alert.alert(
-              'Lỗi định vị',
-              "Không thể bắt đầu theo dõi vị trí. Vui lòng vào Cài đặt → Cấp quyền Vị trí → chọn 'Luôn luôn' (Always)."
-            );
+          if (!tripError && tripData) {
+            await AsyncStorage.setItem(STORAGE_KEYS.ACTIVE_TRIP, JSON.stringify(tripData));
+            const started = await startSmartTracking();
+            if (started) {
+              startHeartbeat();
+              setupAppStateListener();
+            } else {
+              Alert.alert(
+                'Lỗi định vị',
+                "Không thể bắt đầu theo dõi vị trí. Vui lòng vào Cài đặt → Cấp quyền Vị trí → chọn 'Luôn luôn' (Always)."
+              );
+            }
           }
         }
-
       } else if (type === 'checkout' && isDriverRole) {
         await flushOfflineQueue(); // Push GPS points first
 

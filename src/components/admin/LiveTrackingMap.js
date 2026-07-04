@@ -10,6 +10,7 @@ import {
   Circle,
   FeatureGroup,
 } from 'react-leaflet';
+import ReactLeafletDriftMarker from 'react-leaflet-drift-marker';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { createClient } from '@/src/lib/supabase/client';
@@ -32,13 +33,17 @@ const createTruckIcon = (isMoving = false) =>
         width: 44px; height: 44px;
         display: flex; align-items: center; justify-content: center;
       ">
-        ${isMoving ? `
+        ${
+          isMoving
+            ? `
           <div style="
             position: absolute; inset: 0;
             background: #10b981; border-radius: 50%; opacity: 0.25;
             animation: ping 1.5s cubic-bezier(0,0,0.2,1) infinite;
           "></div>
-        ` : ''}
+        `
+            : ''
+        }
         <div style="
           width: 36px; height: 36px; border-radius: 50%;
           background: ${isMoving ? '#10b981' : '#64748b'};
@@ -82,7 +87,7 @@ const GEOFENCE_RADIUS_M = 300; // 300m geofence
 // Color palette for multiple drivers
 const DRIVER_COLORS = ['#e11d48', '#7c3aed', '#0891b2', '#ea580c', '#059669'];
 
-export default function LiveTrackingMap() {
+export default function LiveTrackingMap({ users = [] }) {
   const [trips, setTrips] = useState([]);
   // { tripId: { points: [[lat,lng]], latestSpeed: 0, isMoving: false, driverEmail: '' } }
   const [tripData, setTripData] = useState({});
@@ -106,7 +111,7 @@ export default function LiveTrackingMap() {
       }
     };
 
-    const fetchTripLocations = async (tripId) => {
+    const fetchTripLocations = async tripId => {
       const { data, error } = await supabase
         .from('driver_locations')
         .select('latitude, longitude, speed_kmh, is_moving, recorded_at')
@@ -135,10 +140,15 @@ export default function LiveTrackingMap() {
       .on(
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'driver_locations' },
-        (payload) => {
+        payload => {
           const newLoc = payload.new;
           setTripData(prev => {
-            const existing = prev[newLoc.trip_id] || { points: [], latestSpeed: 0, isMoving: false, lastSeen: null };
+            const existing = prev[newLoc.trip_id] || {
+              points: [],
+              latestSpeed: 0,
+              isMoving: false,
+              lastSeen: null,
+            };
             return {
               ...prev,
               [newLoc.trip_id]: {
@@ -156,20 +166,16 @@ export default function LiveTrackingMap() {
     // Real-time: subscribe to trip status changes (completed → remove from map)
     const tripChannel = supabase
       .channel('live:trips')
-      .on(
-        'postgres_changes',
-        { event: 'UPDATE', schema: 'public', table: 'trips' },
-        (payload) => {
-          if (payload.new.status === 'completed') {
-            setTrips(prev => prev.filter(t => t.id !== payload.new.id));
-            setTripData(prev => {
-              const updated = { ...prev };
-              delete updated[payload.new.id];
-              return updated;
-            });
-          }
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'trips' }, payload => {
+        if (payload.new.status === 'completed') {
+          setTrips(prev => prev.filter(t => t.id !== payload.new.id));
+          setTripData(prev => {
+            const updated = { ...prev };
+            delete updated[payload.new.id];
+            return updated;
+          });
         }
-      )
+      })
       .subscribe();
 
     return () => {
@@ -178,7 +184,7 @@ export default function LiveTrackingMap() {
     };
   }, []);
 
-  const formatLastSeen = (iso) => {
+  const formatLastSeen = iso => {
     if (!iso) return 'N/A';
     const d = new Date(iso);
     return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -204,12 +210,18 @@ export default function LiveTrackingMap() {
         <Marker position={COMPANY_COORD} icon={companyIcon}>
           <Popup>
             <strong>🏭 Bảo Long Scrap</strong>
-            <br />Khu vực kho chính (300m)
+            <br />
+            Khu vực kho chính (300m)
           </Popup>
         </Marker>
         <Circle
           center={COMPANY_COORD}
-          pathOptions={{ color: '#1e40af', fillColor: '#3b82f6', fillOpacity: 0.08, dashArray: '6 4' }}
+          pathOptions={{
+            color: '#1e40af',
+            fillColor: '#3b82f6',
+            fillOpacity: 0.08,
+            dashArray: '6 4',
+          }}
           radius={GEOFENCE_RADIUS_M}
         />
 
@@ -222,28 +234,47 @@ export default function LiveTrackingMap() {
           const currentPos = data.points[data.points.length - 1];
           const totalKm = parseFloat(trip.total_km || 0).toFixed(1);
 
+          const driverUser = users.find(u => u.id === trip.driver_id);
+          const driverName = driverUser
+            ? driverUser.full_name || driverUser.email.split('@')[0]
+            : `Xe #${idx + 1}`;
+
           return (
             <FeatureGroup key={trip.id}>
               {/* Route Polyline */}
               {data.points.length > 1 && (
                 <Polyline
                   positions={data.points}
-                  pathOptions={{ color, weight: 3, opacity: 0.8, dashArray: data.isMoving ? undefined : '8 6' }}
+                  pathOptions={{
+                    color,
+                    weight: 3,
+                    opacity: 0.8,
+                    dashArray: data.isMoving ? undefined : '8 6',
+                  }}
                 />
               )}
 
               {/* Current Driver Marker */}
-              <Marker position={currentPos} icon={createTruckIcon(data.isMoving)}>
+              <ReactLeafletDriftMarker
+                position={currentPos}
+                duration={3000}
+                icon={createTruckIcon(data.isMoving)}
+              >
                 <Popup>
                   <div style={{ minWidth: 180 }}>
                     <div style={{ fontWeight: 700, marginBottom: 6, fontSize: 14 }}>
-                      🚛 Xe #{idx + 1}
+                      🚛 {driverName}
                     </div>
                     <table style={{ width: '100%', fontSize: 12, borderCollapse: 'collapse' }}>
                       <tbody>
                         <tr>
                           <td style={{ color: '#64748b', paddingBottom: 3 }}>Trạng thái</td>
-                          <td style={{ fontWeight: 600, color: data.isMoving ? '#10b981' : '#64748b' }}>
+                          <td
+                            style={{
+                              fontWeight: 600,
+                              color: data.isMoving ? '#10b981' : '#64748b',
+                            }}
+                          >
                             {data.isMoving ? '🟢 Đang chạy' : '⚪ Đứng yên'}
                           </td>
                         </tr>
@@ -262,14 +293,17 @@ export default function LiveTrackingMap() {
                         <tr>
                           <td style={{ color: '#64748b' }}>Bắt đầu</td>
                           <td style={{ fontWeight: 600 }}>
-                            {new Date(trip.started_at).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}
+                            {new Date(trip.started_at).toLocaleTimeString('vi-VN', {
+                              hour: '2-digit',
+                              minute: '2-digit',
+                            })}
                           </td>
                         </tr>
                       </tbody>
                     </table>
                   </div>
                 </Popup>
-              </Marker>
+              </ReactLeafletDriftMarker>
             </FeatureGroup>
           );
         })}

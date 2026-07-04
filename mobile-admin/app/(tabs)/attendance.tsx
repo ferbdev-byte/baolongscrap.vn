@@ -156,6 +156,19 @@ export default function AttendanceScreen() {
     router.push(`/camera-attendance?${params.toString()}`);
   };
 
+  const showSyncError = async () => {
+    try {
+      const { getQueue } = require('@/src/lib/attendanceQueue');
+      const queue = await getQueue();
+      const pending = queue.filter((q: any) => !q.synced);
+      if (pending.length > 0 && pending[0].error) {
+        Alert.alert('Chi tiết lỗi đồng bộ', pending[0].error);
+      } else {
+        Alert.alert('Trạng thái', 'Các bản ghi đang chờ tải lên server khi có mạng.');
+      }
+    } catch (e) {}
+  };
+
   // ─── UI ──────────────────────────────────────────────────────────
   return (
     <View className="flex-1 bg-[#F8FAFC]">
@@ -184,9 +197,12 @@ export default function AttendanceScreen() {
 
           {/* Pending badge */}
           {pendingCount > 0 && (
-            <View className="absolute top-4 right-4 bg-orange-500 px-3 py-1.5 rounded-full">
-              <Text className="text-white text-xs font-bold">{pendingCount} chờ đồng bộ</Text>
-            </View>
+            <TouchableOpacity 
+              className="absolute top-4 right-4 bg-orange-500 px-3 py-1.5 rounded-full"
+              onPress={showSyncError}
+            >
+              <Text className="text-white text-xs font-bold">{pendingCount} chờ đồng bộ (Nhấn xem lỗi)</Text>
+            </TouchableOpacity>
           )}
 
           <Text className="text-emerald-300 font-bold text-xs tracking-widest uppercase mb-2">Chấm Công</Text>

@@ -20,10 +20,12 @@ const LiveTrackingMap = dynamic(() => import('@/src/components/admin/LiveTrackin
 
 export default function DriverTrackingPage() {
   const [activeTrips, setActiveTrips] = useState([]);
+  const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const supabase = createClient();
 
   useEffect(() => {
+    fetchUsers();
     fetchActiveTrips();
 
     // Subscribe to changes in trips table
@@ -38,6 +40,18 @@ export default function DriverTrackingPage() {
       supabase.removeChannel(channel);
     };
   }, []);
+
+  const fetchUsers = async () => {
+    try {
+      const res = await fetch('/api/admin/users');
+      const data = await res.json();
+      if (data.success) {
+        setUsers(data.users);
+      }
+    } catch (error) {
+      console.error('Error fetching users:', error);
+    }
+  };
 
   const fetchActiveTrips = async () => {
     try {
@@ -55,6 +69,12 @@ export default function DriverTrackingPage() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const getDriverName = driverId => {
+    const user = users.find(u => u.id === driverId);
+    if (!user) return driverId.substring(0, 8) + '...';
+    return user.full_name || user.email.split('@')[0];
   };
 
   return (
@@ -75,7 +95,7 @@ export default function DriverTrackingPage() {
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Left Side: Map (Spans 3 cols on large screens) */}
         <div className="lg:col-span-3">
-          <LiveTrackingMap />
+          <LiveTrackingMap users={users} />
         </div>
 
         {/* Right Side: Active Trips List */}
@@ -112,9 +132,9 @@ export default function DriverTrackingPage() {
                     <div className="flex items-center gap-2 text-sm text-slate-600">
                       <User size={14} />
                       <span className="truncate">
-                        Tài xế ID:{' '}
+                        Tài xế:{' '}
                         <span className="font-medium text-slate-800">
-                          {trip.driver_id.substring(0, 8)}...
+                          {getDriverName(trip.driver_id)}
                         </span>
                       </span>
                     </div>

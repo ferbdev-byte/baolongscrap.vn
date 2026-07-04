@@ -7,6 +7,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system';
 import { supabase } from './supabase';
+import { decode } from 'base64-arraybuffer';
 
 const QUEUE_KEY = '@attendance_queue';
 
@@ -23,6 +24,7 @@ export interface PendingAttendance {
   timestamp: string;   // ISO string
   synced: boolean;
   logId: string | null;  // attendance_log ID (set after sync)
+  error?: string; // Latest error message
 }
 
 // ─── Queue Management ──────────────────────────────────────────────
@@ -81,28 +83,31 @@ export const flushAttendanceQueue = async (): Promise<{ success: number; failed:
 
       // 1. Upload photo if exists and not yet uploaded
       if (item.photoLocalUri && !item.photoFileName) {
-        const fileName = `${item.userId}_${Date.now()}.jpg`;
-        const fileContent = await FileSystem.readAsStringAsync(item.photoLocalUri, {
-          encoding: FileSystem.EncodingType.Base64,
-        });
+        try {
+          const fileName = `${item.userId}_${Date.now()}.jpg`;
+          const fileContent = await FileSystem.readAsStringAsync(item.photoLocalUri, {
+            encoding: FileSystem.EncodingType.Base64,
+          });
 
-        const { decode } = require('base64-arraybuffer');
-        const arrayBuffer = decode(fileContent);
+          const arrayBuffer = decode(fileContent);
 
-        const { error: uploadError } = await supabase.storage
-          .from('attendance_proofs')
-          .upload(fileName, arrayBuffer, { contentType: 'image/jpeg' });
+          const { error: uploadError } = await supabase.storage
+            .from('attendance_proofs')
+            .upload(fileName, arrayBuffer, { contentType: 'image/jpeg' });
 
-        if (uploadError) throw uploadError;
+          if (uploadError) throw uploadError;
 
-        const { data: urlData } = supabase.storage
-          .from('attendance_proofs')
-          .getPublicUrl(fileName);
+          const { data: urlData } = supabase.storage
+            .from('attendance_proofs')
+            .getPublicUrl(fileName);
 
-        photoUrl = urlData.publicUrl;
-
-        // Mark fileName in queue so we don't re-upload
-        item.photoFileName = fileName;
+          photoUrl = urlData.publicUrl;
+          item.photoFileName = fileName;
+        } catch (photoErr: any) {
+          console.warn('[AttendanceQueue] Photo upload error (continuing without photo):', photoErr);
+          // If file not found or upload fails permanently, clear the URI so we don't block attendance sync
+          item.photoLocalUri = null;
+        }
       } else if (item.photoFileName) {
         const { data: urlData } = supabase.storage
           .from('attendance_proofs')
@@ -183,9 +188,11 @@ export const flushAttendanceQueue = async (): Promise<{ success: number; failed:
 
       // Mark as synced
       item.synced = true;
+      item.error = undefined;
       success++;
-    } catch (err) {
+    } catch (err: any) {
       console.warn(`[AttendanceQueue] Failed to sync item ${item.id}:`, err);
+      item.error = err.message || err.toString();
       failed++;
     }
   }
