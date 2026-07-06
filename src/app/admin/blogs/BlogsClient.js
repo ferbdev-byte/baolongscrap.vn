@@ -25,6 +25,32 @@ export default function BlogsClient({ initialBlogs }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
   const [loading, setLoading] = useState(false);
+  const [blogToDelete, setBlogToDelete] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  // Xử lý xóa bài viết
+  const handleDelete = async () => {
+    if (!blogToDelete) return;
+    setIsDeleting(true);
+
+    try {
+      const res = await fetch(`/api/admin/blogs?id=${blogToDelete.id}`, {
+        method: 'DELETE',
+      });
+      const data = await res.json();
+
+      if (!data.success) {
+        alert('Lỗi khi xóa bài viết: ' + (data.error || 'Unknown error'));
+      } else {
+        setBlogs(blogs.filter(b => b.id !== blogToDelete.id));
+        setBlogToDelete(null);
+      }
+    } catch (err) {
+      alert('Đã xảy ra lỗi hệ thống.');
+    } finally {
+      setIsDeleting(false);
+    }
+  };
 
   // Filter blogs based on search and status
   const filteredBlogs = blogs.filter(blog => {
@@ -247,11 +273,7 @@ export default function BlogsClient({ initialBlogs }) {
                           <span>Sửa</span>
                         </button>
                         <button
-                          onClick={() => {
-                            if (confirm('Bạn có chắc chắn muốn xóa bài viết này không?')) {
-                              alert('Delete functionality coming soon!');
-                            }
-                          }}
+                          onClick={() => setBlogToDelete(blog)}
                           className="flex items-center gap-1.5 px-3 py-2 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg transition-colors font-semibold text-sm"
                           title="Xóa"
                         >
@@ -272,6 +294,53 @@ export default function BlogsClient({ initialBlogs }) {
       {filteredBlogs.length > 0 && (
         <div className="text-center text-sm font-medium text-slate-500">
           Hiển thị {filteredBlogs.length} / {blogs.length} bài viết
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {blogToDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md overflow-hidden animate-in zoom-in-95 duration-200">
+            <div className="p-6">
+              <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mb-4">
+                <Trash2 className="w-6 h-6 text-red-600" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 mb-2">Xác nhận xóa bài viết</h3>
+              <p className="text-slate-500 mb-1">
+                Bạn có chắc chắn muốn xóa bài viết{' '}
+                <span className="font-semibold text-slate-900">
+                  &quot;{blogToDelete.title}&quot;
+                </span>
+                ?
+              </p>
+              <p className="text-red-500 text-sm font-medium">
+                Hành động này không thể hoàn tác và bài viết sẽ bị xóa vĩnh viễn khỏi hệ thống.
+              </p>
+            </div>
+            <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-3">
+              <button
+                onClick={() => setBlogToDelete(null)}
+                disabled={isDeleting}
+                className="px-4 py-2.5 text-slate-700 font-semibold hover:bg-slate-200 rounded-xl transition-colors disabled:opacity-50"
+              >
+                Hủy bỏ
+              </button>
+              <button
+                onClick={handleDelete}
+                disabled={isDeleting}
+                className="flex items-center gap-2 px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl transition-colors shadow-sm disabled:opacity-50"
+              >
+                {isDeleting ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    Đang xóa...
+                  </>
+                ) : (
+                  'Xác nhận xóa'
+                )}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

@@ -96,3 +96,37 @@ export const POST = withRoleAuth(
   },
   ['admin', 'editor']
 );
+
+// Xóa bài viết
+import { revalidatePath } from 'next/cache';
+
+export const DELETE = withRoleAuth(
+  async request => {
+    try {
+      if (!supabaseAdmin) throw new Error('Supabase Client not initialized');
+
+      const { searchParams } = new URL(request.url);
+      const id = searchParams.get('id');
+
+      if (!id) {
+        return NextResponse.json({ success: false, error: 'Thiếu ID bài viết' }, { status: 400 });
+      }
+
+      const { error } = await supabaseAdmin.from('blogs').delete().eq('id', id);
+
+      if (error) throw error;
+
+      // Đánh thức Server: Xóa Cache của trang chủ và trang blog
+      revalidatePath('/', 'layout');
+
+      return NextResponse.json({ success: true });
+    } catch (error) {
+      console.error('Error deleting blog:', error);
+      return NextResponse.json(
+        { success: false, error: error.message || 'Failed to delete blog' },
+        { status: 500 }
+      );
+    }
+  },
+  ['admin', 'editor']
+);

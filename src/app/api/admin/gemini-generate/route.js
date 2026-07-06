@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { GoogleGenerativeAI } from '@google/generative-ai';
+import { GoogleGenerativeAI, SchemaType } from '@google/generative-ai';
 
 // Extend Vercel serverless function timeout to 60s (default is 10s on Hobby plan)
 // Gemini generating 800+ word articles can take 30-60 seconds
@@ -49,45 +49,71 @@ export async function POST(req) {
 
     const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
+    const schema = {
+      type: SchemaType.OBJECT,
+      properties: {
+        title: {
+          type: SchemaType.STRING,
+          description: 'Tiêu đề bài viết hấp dẫn, giật tít, chứa từ khóa, tối đa 65 ký tự',
+        },
+        description: {
+          type: SchemaType.STRING,
+          description:
+            'Đoạn meta description chuẩn SEO, tóm tắt ý chính, kích thích click, tối đa 150 ký tự',
+        },
+        tags: {
+          type: SchemaType.STRING,
+          description:
+            'Các từ khóa phân cách bằng dấu phẩy. Ví dụ: từ khóa 1, từ khóa 2, thu mua phế liệu',
+        },
+        image_prompt: {
+          type: SchemaType.STRING,
+          description:
+            'Câu prompt tiếng Anh chi tiết để vẽ ảnh bìa minh họa thật xuất sắc cho bài viết. Mô tả RẤT CHI TIẾT, sống động, chân thực, mang tính nhiếp ảnh chuyên nghiệp (Photorealistic, cinematic lighting, 8k, highly detailed). KHÔNG ĐƯỢC có chữ (text/typography) xuất hiện trong bức ảnh.',
+        },
+        content: {
+          type: SchemaType.STRING,
+          description:
+            'Nội dung bài viết chi tiết bằng chuẩn Markdown. BẮT BUỘC KHÔNG CÓ THẺ H1 (#). Chỉ dùng thẻ H2 (##) và H3 (###). Phần liên hệ cuối bài viết phải có thông tin công ty.',
+        },
+      },
+      required: ['title', 'description', 'tags', 'image_prompt', 'content'],
+    };
+
     const model = genAI.getGenerativeModel({
       model: 'gemini-2.5-flash',
       generationConfig: {
         responseMimeType: 'application/json',
+        responseSchema: schema,
       },
     });
 
     const prompt = `
-      Bạn là một chuyên gia SEO và Content Marketing hàng đầu trong lĩnh vực Thu Mua Phế Liệu tại Việt Nam. 
-      Nhiệm vụ của bạn là viết một bài blog chuẩn SEO về chủ đề sau cho website Bảo Long Scrap: "${topic}"
+      Bạn là một Chuyên gia SEO (SEO Expert) và Senior Copywriter hàng đầu trong lĩnh vực Thu Mua Phế Liệu và Công nghiệp tái chế tại Việt Nam.
+      Nhiệm vụ của bạn là viết một bài blog chuẩn SEO Masterclass về chủ đề: "${topic}" cho website Bảo Long Scrap.
 
-      YÊU CẦU BẮT BUỘC VỀ ĐỊNH DẠNG (STANDARD):
-      1. Viết bằng tiếng Việt, giọng văn chuyên nghiệp, uy tín, thuyết phục khách hàng.
-      2. NỘI DUNG PHẢI RẤT ĐẦY ĐỦ VÀ CHI TIẾT (Tối thiểu 800 chữ). Phân tích sâu, giải thích rõ ràng, chấm phẩy chuẩn xác, có nhấn nhá in đậm/in nghiêng những từ khóa quan trọng. Tránh viết ngắn gọn hời hợt.
-      3. Định dạng nội dung (content) bằng Markdown chuẩn theo cấu trúc sau:
-         - Bắt đầu bằng 1 thẻ H5 (#####) chứa tóm tắt bài viết (Meta description).
-         - Tiếp theo là 1 thẻ H1 (#) chứa tiêu đề chính của bài viết.
-         - Sử dụng các thẻ H2 (##), H3 (###) cho các phần thân bài.
-         - Phần cuối cùng LUÔN LUÔN là phần liên hệ chính xác như sau:
+      THÔNG TIN CỐT LÕI CỦA CÔNG TY (BẢO LONG SCRAP DNA - HÃY DÙNG LÀM TÀI LIỆU THAM KHẢO):
+      - Dịch vụ: Thu mua phế liệu (sắt, đồng, nhôm, inox, chì, vải, nhựa, giấy, máy móc cũ, xác nhà xưởng, tàu bè).
+      - Khu vực: Khắp các tỉnh ĐBSCL (Đồng bằng sông Cửu Long) và TP.HCM.
+      - Ưu điểm cạnh tranh (Cam kết): Thu mua giá cao hơn thị trường 10-30%, không ép giá, có hoa hồng cao cho người giới thiệu, đội ngũ bốc xếp chuyên nghiệp, dọn dẹp kho bãi sạch sẽ miễn phí sau khi thu mua, thanh toán tiền mặt/chuyển khoản 1 lần duy nhất ngay tại chỗ.
+
+      YÊU CẦU BẮT BUỘC VỀ NỘI DUNG VÀ VĂN PHONG (COPYWRITING RULES):
+      1. Kỹ thuật viết: Áp dụng công thức PAS (Problem - Agitate - Solve) cho phần mở bài. Tuyệt đối KHÔNG dùng các câu sáo rỗng như "Trong thời đại hiện nay", "Có thể nói", "Nhìn chung". Hành văn sắc bén, đi thẳng vào vấn đề.
+      2. Tính chuyên sâu: NỘI DUNG PHẢI DÀI VÀ CHI TIẾT (Tối thiểu 1000 chữ). Phải đưa ra các VÍ DỤ THỰC TẾ, hoặc các giả định logic (ví dụ: "giá đồng đỏ phế liệu hiện nay dao động từ...", "quy trình phân loại nhôm..."). Sử dụng danh sách (bullet points) hoặc bảng (table) nếu cần để bài viết sinh động.
+      3. In đậm các từ khóa quan trọng và các con số/lợi ích để người đọc dễ quét (skim).
+
+      YÊU CẦU BẮT BUỘC VỀ ĐỊNH DẠNG (MARKDOWN STANDARD):
+      1. Định dạng nội dung (content) bằng Markdown thuần túy. TUYỆT ĐỐI KHÔNG escape các ký tự xuống dòng (không dùng \\n), hãy để nguyên cấu trúc đoạn văn bình thường.
+      2. Tuyệt đối KHÔNG tự sinh thẻ H1 (# Tiêu đề) bên trong nội dung (vì website đã có sẵn H1 rồi). Chỉ dùng H2 (##) và H3 (###).
+      3. Mở bài KHÔNG cần viết tiêu đề. Bắt đầu ngay bằng nội dung đoạn văn.
+      4. Phần cuối cùng LUÔN LUÔN là phần liên hệ (giữ nguyên định dạng này):
          
          ## Liên hệ với công ty Bảo Long Scrap
-         Hotline: (+84) 87.6789.252
-         Website: [https://baolongscrap.vn/](https://baolongscrap.vn/)
-         Email: info@baolongscrap.vn
-         Mã Số Thuế : 1702260628
-         Địa chỉ: A17-36A Khu Nam An Hòa, Rạch Giá, An Giang.
-
-      4. Tạo một ảnh minh họa bằng AI bằng cách dịch chủ đề sang tiếng Anh (khoảng 3-5 từ khóa, cách nhau bằng dấu %20) và điền vào URL sau: 
-         https://image.pollinations.ai/prompt/[TỪ_KHÓA_TIẾNG_ANH]?width=1200&height=630&nologo=true
-         (Ví dụ nếu chủ đề là thu mua đồng: https://image.pollinations.ai/prompt/copper%20scrap%20recycling?width=1200&height=630&nologo=true)
-
-      5. TRẢ VỀ ĐÚNG ĐỊNH DẠNG JSON sau (KHÔNG bọc trong markdown code fence, chỉ trả raw JSON thuần túy):
-      {
-        "title": "Tiêu đề bài viết hấp dẫn, chứa từ khóa chính, giật tít, tối đa 65 ký tự",
-        "description": "Đoạn meta description chuẩn SEO, tóm tắt ý chính, kích thích click, chứa từ khóa, tối đa 150 ký tự",
-        "tags": "từ khóa 1, từ khóa 2, thu mua phế liệu, từ khóa 4",
-        "image": "URL ảnh minh họa pollinations.ai ở bước 4",
-        "content": "Nội dung bài viết chi tiết, đầy đủ dấu câu, in đậm, Markdown chuẩn theo cấu trúc yêu cầu..."
-      }
+         - **Hotline**: (+84) 87.6789.252
+         - **Website**: [https://baolongscrap.vn/](https://baolongscrap.vn/)
+         - **Email**: info@baolongscrap.vn
+         - **Mã Số Thuế**: 1702260628
+         - **Địa chỉ**: A17-36A Khu Nam An Hòa, Rạch Giá, An Giang.
     `;
 
     const result = await model.generateContent(prompt);
@@ -98,6 +124,13 @@ export async function POST(req) {
     let data;
     try {
       data = safeParseJSON(text);
+
+      if (data.image_prompt) {
+        const encodedPrompt = encodeURIComponent(data.image_prompt);
+        // Added model=flux to natively support 1200x630 resolution without stretching/distortion
+        data.image = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=1200&height=630&model=flux&nologo=true`;
+        delete data.image_prompt;
+      }
     } catch (parseErr) {
       console.error('[gemini-generate] JSON parse failed. Raw text:', text.slice(0, 500));
       return NextResponse.json(

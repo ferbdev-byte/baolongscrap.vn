@@ -6,30 +6,30 @@ import ShareButtons from './Analytics/ShareButtons';
 
 const BlogDetails = ({ blog, slug: blogSlug }) => {
   return (
-    <div className="flex flex-col gap-6 mt-6">
+    <div className="flex flex-col gap-5">
       {/* Thông tin bài viết */}
-      <div className="flex flex-wrap items-center gap-3 text-sm md:text-base text-slate-600 dark:text-slate-400 font-medium">
+      <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600 dark:text-slate-400 font-medium">
         {/* Tác giả */}
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-cyan-400 to-blue-500 flex items-center justify-center text-white font-bold shadow-md">
+          <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white text-xs font-bold shadow-sm">
             {blog.author ? blog.author.charAt(0).toUpperCase() : 'A'}
           </div>
           <span className="text-slate-900 dark:text-white font-bold">{blog.author || 'Admin'}</span>
         </div>
 
-        <span className="text-slate-300 dark:text-slate-600">•</span>
+        <span className="text-slate-300 dark:text-slate-600/50">•</span>
         <time dateTime={blog.publishedAt}>{format(parseISO(blog.publishedAt), 'dd/MM/yyyy')}</time>
 
-        <span className="text-slate-300 dark:text-slate-600">•</span>
+        <span className="text-slate-300 dark:text-slate-600/50">•</span>
         <span>
           {blog.readingTime?.text?.replace('read', 'đọc').replace('min', 'phút') || '3 phút đọc'}
         </span>
 
-        <span className="text-slate-300 dark:text-slate-600">•</span>
-        <div className="flex items-center text-cyan-600 dark:text-cyan-400">
+        <span className="text-slate-300 dark:text-slate-600/50">•</span>
+        <div className="flex items-center text-blue-600 dark:text-blue-400">
           <svg
             xmlns="http://www.w3.org/2000/svg"
-            className="h-4 w-4 mr-1"
+            className="h-4 w-4 mr-1 opacity-70"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -52,7 +52,7 @@ const BlogDetails = ({ blog, slug: blogSlug }) => {
       </div>
 
       {/* Hành động (Like & Share) */}
-      <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-slate-200 dark:border-slate-800">
+      <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-slate-200/60 dark:border-slate-800/60">
         <LikeButton slug={blogSlug} />
         <ShareButtons slug={blogSlug} title={blog.title} description={blog.description} />
       </div>
