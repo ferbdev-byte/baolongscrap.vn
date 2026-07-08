@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { checkRateLimit } from '@/src/lib/rateLimit';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
@@ -25,6 +26,10 @@ const supabaseAdmin =
  */
 export async function POST(request, { params }) {
   try {
+    // Thêm Rate Limiting (Tối đa 30 likes bình luận mỗi phút từ 1 IP)
+    const rateLimitResponse = checkRateLimit(request, 'comment_like', 30, 60000);
+    if (rateLimitResponse) return rateLimitResponse;
+
     const { comment_id } = params;
     const body = await request.json();
     const { sessionId, userId } = body;

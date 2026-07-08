@@ -36,6 +36,12 @@ const nextConfig = {
       'lucide-react',
       '@lottiefiles/dotlottie-react',
       'react-hook-form',
+      'framer-motion',
+      '@mantine/core',
+      '@mantine/hooks',
+      'recharts',
+      '@supabase/supabase-js',
+      'exceljs',
     ],
     // Ultra-aggressive optimizations for 90%+
     scrollRestoration: true,
@@ -70,6 +76,32 @@ const nextConfig = {
     config.infrastructureLogging = {
       level: 'error',
     };
+
+    // Security: Code Obfuscation in production
+    if (!dev && !isServer) {
+      const WebpackObfuscator = require('webpack-obfuscator');
+      config.plugins.push(
+        new WebpackObfuscator(
+          {
+            rotateStringArray: true,
+            stringArray: true,
+            stringArrayThreshold: 0.75,
+            compact: true,
+            controlFlowFlattening: true,
+            controlFlowFlatteningThreshold: 0.5,
+            deadCodeInjection: false,
+            debugProtection: false,
+            disableConsoleOutput: false,
+            identifierNamesGenerator: 'hexadecimal',
+            log: false,
+            renameGlobals: false,
+            selfDefending: false,
+            unicodeEscapeSequence: false,
+          },
+          ['**/*.css', 'node_modules/**/*', '.next/**/*', 'webpack/**/*']
+        )
+      );
+    }
 
     // Performance optimizations
     if (!isServer) {

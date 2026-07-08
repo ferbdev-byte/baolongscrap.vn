@@ -1,10 +1,15 @@
 import { NextResponse } from 'next/server';
 import { supabase, supabaseAdmin } from '@/src/lib/supabase';
 import { requireRole } from '@/src/lib/auth/admin';
+import { checkRateLimit } from '@/src/lib/rateLimit';
 
 // Khách hàng tra cứu bằng tracking_code
 export async function GET(request) {
   try {
+    // Thêm Rate Limiting (Tối đa 10 lần tra cứu mỗi phút)
+    const rateLimitResponse = checkRateLimit(request, 'tracking_lookup', 10, 60000);
+    if (rateLimitResponse) return rateLimitResponse;
+
     const { searchParams } = new URL(request.url);
     const code = searchParams.get('code');
 

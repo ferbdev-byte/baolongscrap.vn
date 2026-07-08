@@ -8,9 +8,11 @@ import { cx } from '@/src/utils';
 import Script from 'next/script';
 import { useResponsive } from '../../hooks/useResponsive';
 import { useThrottle, useDebounce } from '../../hooks/usePerformance';
-import BlogSearch from '../BlogSearch';
 import { isActivationKey, generateAriaLabel } from '@/src/utils/accessibility';
 import { PhoneCall } from 'lucide-react';
+import dynamic from 'next/dynamic';
+
+const BlogSearch = dynamic(() => import('../BlogSearch'), { ssr: false });
 
 const Header = () => {
   const [click, setClick] = useState(false);
@@ -95,16 +97,6 @@ const Header = () => {
       </a>
 
       <header className={headerStyles} suppressHydrationWarning={true}>
-        <Script async src="https://www.googletagmanager.com/gtag/js?id=G-E54JLWXSZ5" />
-        <Script id="google-analytics">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-E54JLWXSZ5');
-          `}
-        </Script>
-
         {/* Logo - Left side */}
         <div className="flex-1 flex items-center justify-start">
           <Logo />

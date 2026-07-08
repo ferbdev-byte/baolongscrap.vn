@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import xss from 'xss';
+import { checkRateLimit } from '@/src/lib/rateLimit';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
@@ -96,6 +98,10 @@ export async function GET(request, { params }) {
  */
 export async function POST(request, { params }) {
   try {
+    // Thêm Rate Limiting (Tối đa 10 bình luận mỗi phút từ 1 IP)
+    const rateLimitResponse = checkRateLimit(request, 'blog_comment', 10, 60000);
+    if (rateLimitResponse) return rateLimitResponse;
+
     const { slug } = params;
     const body = await request.json();
     const { author_name, author_email, author_avatar, content, parent_id, user_id } = body;
@@ -134,16 +140,20 @@ export async function POST(request, { params }) {
       );
     }
 
+    // Sanitize inputs (XSS Protection)
+    const safeAuthorName = xss(author_name);
+    const safeContent = xss(content);
+
     // Insert comment
     const { data, error } = await supabaseAdmin
       .from('blog_comments')
       .insert({
         blog_slug: slug,
         user_id: user_id || null,
-        author_name,
+        author_name: safeAuthorName,
         author_email,
         author_avatar: author_avatar || null,
-        content,
+        content: safeContent,
         parent_id: parent_id || null,
         is_approved: false, // Requires moderation
       })
@@ -205,7 +215,7 @@ export async function PATCH(request, { params }) {
           { status: 400 }
         );
       }
-      updates.content = content;
+      updates.content = xss(content); // Sanitize input
     }
     if (is_approved !== undefined) {
       updates.is_approved = is_approved;

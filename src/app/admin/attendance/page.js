@@ -156,8 +156,8 @@ export default function AttendanceAdminPage() {
     return acc;
   }, {});
 
-  const exportToExcel = () => {
-    import('xlsx').then(XLSX => {
+  const exportToExcel = async () => {
+    try {
       if (!startDate || !endDate) {
         alert('Vui lòng chọn khoảng thời gian');
         return;
@@ -174,6 +174,13 @@ export default function AttendanceAdminPage() {
         );
         return;
       }
+
+      // Dynamic imports for performance
+      const ExcelJS = (await import('exceljs')).default || (await import('exceljs'));
+      const { saveAs } = (await import('file-saver')).default || (await import('file-saver'));
+
+      const workbook = new ExcelJS.Workbook();
+      const worksheet = workbook.addWorksheet('Chấm Công');
 
       // 1. Tạo danh sách các ngày dạng DD/MM
       const dayStrings = [];
@@ -227,7 +234,7 @@ export default function AttendanceAdminPage() {
         const type = log.attendance_type === 'remote' ? '(C.Trình)' : '(V.Phòng)';
         const cellValue = `${checkIn} -> ${checkOut} ${type}`;
 
-        if (employeeMap[email][dayStr] !== undefined) {
+        if (employeeMap[email] && employeeMap[email][dayStr] !== undefined) {
           if (employeeMap[email][dayStr] === '') {
             employeeMap[email][dayStr] = cellValue;
             employeeMap[email]['Tổng công'] += 1;
@@ -271,22 +278,40 @@ export default function AttendanceAdminPage() {
         return;
       }
 
-      const worksheet = XLSX.utils.json_to_sheet(excelData);
+      // Add headers
+      const headers = ['Tên nhân viên', 'Email', 'Tổng công', ...dayStrings];
+      worksheet.addRow(headers);
 
-      const wscols = [
-        { wch: 25 }, // Tên
-        { wch: 30 }, // Email
-        { wch: 10 }, // Tổng công
-        ...dayStrings.map(() => ({ wch: 22 })), // Các cột ngày
-      ];
-      worksheet['!cols'] = wscols;
+      // Add rows
+      excelData.forEach(row => {
+        const rowData = [
+          row['Tên nhân viên'],
+          row['Email'],
+          row['Tổng công'],
+          ...dayStrings.map(ds => row[ds]),
+        ];
+        worksheet.addRow(rowData);
+      });
 
-      const workbook = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(workbook, worksheet, `Chấm Công`);
+      // Adjust column widths
+      worksheet.getColumn(1).width = 25; // Tên
+      worksheet.getColumn(2).width = 30; // Email
+      worksheet.getColumn(3).width = 10; // Tổng công
+      for (let i = 0; i < dayStrings.length; i++) {
+        worksheet.getColumn(4 + i).width = 22; // Các cột ngày
+      }
 
+      const buffer = await workbook.xlsx.writeBuffer();
+      const blob = new Blob([buffer], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      });
       const fileName = `BangChamCong_${startDate}_den_${endDate}.xlsx`;
-      XLSX.writeFile(workbook, fileName);
-    });
+
+      saveAs(blob, fileName);
+    } catch (error) {
+      console.error('Lỗi khi xuất excel:', error);
+      alert('Đã có lỗi xảy ra khi xuất Excel');
+    }
   };
 
   const getStatusBadge = status => {

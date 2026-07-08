@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '../../../lib/supabase';
 import { sendContactNotification } from '@/src/lib/telegram';
 import xss from 'xss';
+import { checkRateLimit } from '@/src/lib/rateLimit';
 
 export async function POST(request) {
   try {
@@ -32,6 +33,10 @@ export async function POST(request) {
     const ip =
       request.headers.get('x-forwarded-for') || request.headers.get('x-real-ip') || 'unknown';
     const userAgent = request.headers.get('user-agent') || 'unknown';
+
+    // Rate Limiting Logic
+    const rateLimitResponse = checkRateLimit(request, 'contact_form', 3, 60000);
+    if (rateLimitResponse) return rateLimitResponse;
 
     console.log('📥 Contact form submission:', { name, email, service });
 

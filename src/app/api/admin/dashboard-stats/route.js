@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import { withRoleAuth } from '@/src/lib/auth/admin';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
@@ -8,7 +9,7 @@ const supabase = createClient(supabaseUrl, supabaseServiceKey, {
   auth: { persistSession: false },
 });
 
-export async function GET() {
+export const GET = withRoleAuth(async () => {
   try {
     // Parallel queries for dashboard stats
     const [
@@ -112,4 +113,4 @@ export async function GET() {
     console.error('Dashboard stats error:', error);
     return NextResponse.json({ success: false, error: error.message }, { status: 500 });
   }
-}
+}, ['admin', 'super_admin']);

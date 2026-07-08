@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenerativeAI, SchemaType } from '@google/generative-ai';
+import { withRoleAuth } from '@/src/lib/auth/admin';
 
 // Extend Vercel serverless function timeout to 60s (default is 10s on Hobby plan)
 // Gemini generating 800+ word articles can take 30-60 seconds
@@ -22,73 +23,74 @@ function safeParseJSON(text) {
   return JSON.parse(cleaned);
 }
 
-export async function POST(req) {
-  // --- Guard: API key must be present ---
-  if (!process.env.GEMINI_API_KEY) {
-    console.error('[gemini-generate] GEMINI_API_KEY is not set');
-    return NextResponse.json(
-      {
-        success: false,
-        error:
-          'Hệ thống chưa được cấu hình GEMINI_API_KEY. Vui lòng kiểm tra biến môi trường trên Vercel (Settings → Environment Variables) và redeploy.',
-      },
-      { status: 500 }
-    );
-  }
-
-  try {
-    const body = await req.json();
-    const { topic } = body;
-
-    if (!topic?.trim()) {
+export const POST = withRoleAuth(
+  async req => {
+    // --- Guard: API key must be present ---
+    if (!process.env.GEMINI_API_KEY) {
+      console.error('[gemini-generate] GEMINI_API_KEY is not set');
       return NextResponse.json(
-        { success: false, error: 'Vui lòng cung cấp chủ đề bài viết.' },
-        { status: 400 }
+        {
+          success: false,
+          error:
+            'Hệ thống chưa được cấu hình GEMINI_API_KEY. Vui lòng kiểm tra biến môi trường trên Vercel (Settings → Environment Variables) và redeploy.',
+        },
+        { status: 500 }
       );
     }
 
-    const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+    try {
+      const body = await req.json();
+      const { topic } = body;
 
-    const schema = {
-      type: SchemaType.OBJECT,
-      properties: {
-        title: {
-          type: SchemaType.STRING,
-          description: 'Tiêu đề bài viết hấp dẫn, giật tít, chứa từ khóa, tối đa 65 ký tự',
-        },
-        description: {
-          type: SchemaType.STRING,
-          description:
-            'Đoạn meta description chuẩn SEO, tóm tắt ý chính, kích thích click, tối đa 150 ký tự',
-        },
-        tags: {
-          type: SchemaType.STRING,
-          description:
-            'Các từ khóa phân cách bằng dấu phẩy. Ví dụ: từ khóa 1, từ khóa 2, thu mua phế liệu',
-        },
-        image_prompt: {
-          type: SchemaType.STRING,
-          description:
-            'Câu prompt tiếng Anh chi tiết để vẽ ảnh bìa minh họa thật xuất sắc cho bài viết. Mô tả RẤT CHI TIẾT, sống động, chân thực, mang tính nhiếp ảnh chuyên nghiệp (Photorealistic, cinematic lighting, 8k, highly detailed). KHÔNG ĐƯỢC có chữ (text/typography) xuất hiện trong bức ảnh.',
-        },
-        content: {
-          type: SchemaType.STRING,
-          description:
-            'Nội dung bài viết chi tiết bằng chuẩn Markdown. BẮT BUỘC KHÔNG CÓ THẺ H1 (#). Chỉ dùng thẻ H2 (##) và H3 (###). Phần liên hệ cuối bài viết phải có thông tin công ty.',
-        },
-      },
-      required: ['title', 'description', 'tags', 'image_prompt', 'content'],
-    };
+      if (!topic?.trim()) {
+        return NextResponse.json(
+          { success: false, error: 'Vui lòng cung cấp chủ đề bài viết.' },
+          { status: 400 }
+        );
+      }
 
-    const model = genAI.getGenerativeModel({
-      model: 'gemini-2.5-flash',
-      generationConfig: {
-        responseMimeType: 'application/json',
-        responseSchema: schema,
-      },
-    });
+      const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
-    const prompt = `
+      const schema = {
+        type: SchemaType.OBJECT,
+        properties: {
+          title: {
+            type: SchemaType.STRING,
+            description: 'Tiêu đề bài viết hấp dẫn, giật tít, chứa từ khóa, tối đa 65 ký tự',
+          },
+          description: {
+            type: SchemaType.STRING,
+            description:
+              'Đoạn meta description chuẩn SEO, tóm tắt ý chính, kích thích click, tối đa 150 ký tự',
+          },
+          tags: {
+            type: SchemaType.STRING,
+            description:
+              'Các từ khóa phân cách bằng dấu phẩy. Ví dụ: từ khóa 1, từ khóa 2, thu mua phế liệu',
+          },
+          image_prompt: {
+            type: SchemaType.STRING,
+            description:
+              'Câu prompt tiếng Anh chi tiết để vẽ ảnh bìa minh họa thật xuất sắc cho bài viết. Mô tả RẤT CHI TIẾT, sống động, chân thực, mang tính nhiếp ảnh chuyên nghiệp (Photorealistic, cinematic lighting, 8k, highly detailed). KHÔNG ĐƯỢC có chữ (text/typography) xuất hiện trong bức ảnh.',
+          },
+          content: {
+            type: SchemaType.STRING,
+            description:
+              'Nội dung bài viết chi tiết bằng chuẩn Markdown. BẮT BUỘC KHÔNG CÓ THẺ H1 (#). Chỉ dùng thẻ H2 (##) và H3 (###). Phần liên hệ cuối bài viết phải có thông tin công ty.',
+          },
+        },
+        required: ['title', 'description', 'tags', 'image_prompt', 'content'],
+      };
+
+      const model = genAI.getGenerativeModel({
+        model: 'gemini-2.5-flash',
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: schema,
+        },
+      });
+
+      const prompt = `
       Bạn là một Chuyên gia SEO (SEO Expert) và Senior Copywriter hàng đầu trong lĩnh vực Thu Mua Phế Liệu và Công nghiệp tái chế tại Việt Nam.
       Nhiệm vụ của bạn là viết một bài blog chuẩn SEO Masterclass về chủ đề: "${topic}" cho website Bảo Long Scrap.
 
@@ -116,53 +118,55 @@ export async function POST(req) {
          - **Địa chỉ**: A17-36A Khu Nam An Hòa, Rạch Giá, An Giang.
     `;
 
-    const result = await model.generateContent(prompt);
-    const response = await result.response;
-    const text = response.text();
+      const result = await model.generateContent(prompt);
+      const response = await result.response;
+      const text = response.text();
 
-    // Safely parse — handles both raw JSON and markdown-wrapped JSON
-    let data;
-    try {
-      data = safeParseJSON(text);
+      // Safely parse — handles both raw JSON and markdown-wrapped JSON
+      let data;
+      try {
+        data = safeParseJSON(text);
 
-      if (data.image_prompt) {
-        const encodedPrompt = encodeURIComponent(data.image_prompt);
-        // Added model=flux to natively support 1200x630 resolution without stretching/distortion
-        data.image = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=1200&height=630&model=flux&nologo=true`;
-        delete data.image_prompt;
+        if (data.image_prompt) {
+          const encodedPrompt = encodeURIComponent(data.image_prompt);
+          // Added model=flux to natively support 1200x630 resolution without stretching/distortion
+          data.image = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=1200&height=630&model=flux&nologo=true`;
+          delete data.image_prompt;
+        }
+      } catch (parseErr) {
+        console.error('[gemini-generate] JSON parse failed. Raw text:', text.slice(0, 500));
+        return NextResponse.json(
+          {
+            success: false,
+            error: 'AI trả về định dạng không hợp lệ. Vui lòng thử lại.',
+          },
+          { status: 500 }
+        );
       }
-    } catch (parseErr) {
-      console.error('[gemini-generate] JSON parse failed. Raw text:', text.slice(0, 500));
-      return NextResponse.json(
-        {
-          success: false,
-          error: 'AI trả về định dạng không hợp lệ. Vui lòng thử lại.',
-        },
-        { status: 500 }
-      );
+
+      return NextResponse.json({ success: true, data });
+    } catch (error) {
+      console.error('[gemini-generate] Error:', error);
+
+      // Provide user-friendly messages for common Gemini API errors
+      let userMessage = 'Đã xảy ra lỗi khi giao tiếp với AI. Vui lòng thử lại.';
+      if (error.message?.includes('API_KEY_INVALID') || error.message?.includes('401')) {
+        userMessage = 'GEMINI_API_KEY không hợp lệ. Vui lòng kiểm tra lại API Key trên Vercel.';
+      } else if (error.message?.includes('quota') || error.message?.includes('429')) {
+        userMessage = 'Đã vượt quá giới hạn API Gemini. Vui lòng thử lại sau ít phút.';
+      } else if (
+        error.message?.includes('503') ||
+        error.message?.includes('overloaded') ||
+        error.message?.includes('504')
+      ) {
+        userMessage = 'Gemini AI đang quá tải (hoặc Timeout). Vui lòng thử lại sau.';
+      }
+
+      // Tạm thời hiển thị cả raw error để debug
+      const finalError = `${userMessage} (Chi tiết: ${error.message})`;
+
+      return NextResponse.json({ success: false, error: finalError }, { status: 500 });
     }
-
-    return NextResponse.json({ success: true, data });
-  } catch (error) {
-    console.error('[gemini-generate] Error:', error);
-
-    // Provide user-friendly messages for common Gemini API errors
-    let userMessage = 'Đã xảy ra lỗi khi giao tiếp với AI. Vui lòng thử lại.';
-    if (error.message?.includes('API_KEY_INVALID') || error.message?.includes('401')) {
-      userMessage = 'GEMINI_API_KEY không hợp lệ. Vui lòng kiểm tra lại API Key trên Vercel.';
-    } else if (error.message?.includes('quota') || error.message?.includes('429')) {
-      userMessage = 'Đã vượt quá giới hạn API Gemini. Vui lòng thử lại sau ít phút.';
-    } else if (
-      error.message?.includes('503') ||
-      error.message?.includes('overloaded') ||
-      error.message?.includes('504')
-    ) {
-      userMessage = 'Gemini AI đang quá tải (hoặc Timeout). Vui lòng thử lại sau.';
-    }
-
-    // Tạm thời hiển thị cả raw error để debug
-    const finalError = `${userMessage} (Chi tiết: ${error.message})`;
-
-    return NextResponse.json({ success: false, error: finalError }, { status: 500 });
-  }
-}
+  },
+  ['admin', 'super_admin']
+);

@@ -11,7 +11,9 @@ import {
   Save,
   X,
   RefreshCw,
+  AlertTriangle,
 } from 'lucide-react';
+import toast from 'react-hot-toast';
 
 export default function InternalPricesPage() {
   const [prices, setPrices] = useState([]);
@@ -19,6 +21,7 @@ export default function InternalPricesPage() {
   const [isEditing, setIsEditing] = useState(null);
   const [editForm, setEditForm] = useState({});
   const [isAdding, setIsAdding] = useState(false);
+  const [deleteConfirmId, setDeleteConfirmId] = useState(null);
 
   useEffect(() => {
     fetchPrices();
@@ -61,27 +64,35 @@ export default function InternalPricesPage() {
       });
 
       if (res.ok) {
+        toast.success(isAdding ? 'Thêm mới thành công!' : 'Cập nhật thành công!');
         await fetchPrices();
         handleCancelEdit();
       } else {
-        alert('Có lỗi xảy ra khi lưu dữ liệu!');
+        const errData = await res.json();
+        toast.error(`Lỗi: ${errData.error || 'Có lỗi xảy ra khi lưu dữ liệu!'}`);
       }
     } catch (error) {
       console.error('Error saving:', error);
+      toast.error('Lỗi kết nối. Vui lòng thử lại!');
     }
   };
 
   const handleDelete = async id => {
-    if (!window.confirm('Bạn có chắc muốn xóa loại phế liệu này?')) return;
     try {
       const res = await fetch(`/api/admin/prices?id=${id}`, {
         method: 'DELETE',
       });
       if (res.ok) {
+        toast.success('Đã xóa thành công!');
         await fetchPrices();
+      } else {
+        toast.error('Có lỗi xảy ra khi xóa!');
       }
     } catch (error) {
       console.error('Error deleting:', error);
+      toast.error('Lỗi kết nối. Vui lòng thử lại!');
+    } finally {
+      setDeleteConfirmId(null);
     }
   };
 
@@ -331,7 +342,7 @@ export default function InternalPricesPage() {
                             <Edit2 className="w-4 h-4" />
                           </button>
                           <button
-                            onClick={() => handleDelete(price.id)}
+                            onClick={() => setDeleteConfirmId(price.id)}
                             className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -351,6 +362,37 @@ export default function InternalPricesPage() {
           )}
         </div>
       </div>
+
+      {/* Delete Confirmation Modal */}
+      {deleteConfirmId && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
+          <div className="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden transform transition-all">
+            <div className="p-6">
+              <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mb-4">
+                <AlertTriangle className="w-6 h-6 text-red-600" />
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 mb-2">Xác nhận xóa</h3>
+              <p className="text-slate-500 font-medium">
+                Bạn có chắc chắn muốn xóa loại phế liệu này? Hành động này không thể hoàn tác.
+              </p>
+            </div>
+            <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-3">
+              <button
+                onClick={() => setDeleteConfirmId(null)}
+                className="px-4 py-2 font-bold text-slate-600 hover:bg-slate-200 bg-slate-100 rounded-xl transition-colors"
+              >
+                Hủy
+              </button>
+              <button
+                onClick={() => handleDelete(deleteConfirmId)}
+                className="px-4 py-2 font-bold text-white bg-red-600 hover:bg-red-700 rounded-xl shadow-sm transition-colors"
+              >
+                Xác nhận Xóa
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

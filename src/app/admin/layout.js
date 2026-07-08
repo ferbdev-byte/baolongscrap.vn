@@ -24,6 +24,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import Link from 'next/link';
+import { Toaster } from 'react-hot-toast';
 
 export default function AdminLayout({ children }) {
   const router = useRouter();
@@ -404,6 +405,9 @@ export default function AdminLayout({ children }) {
           onClick={() => setSidebarOpen(false)}
         ></div>
       )}
+
+      {/* Notifications */}
+      <Toaster position="top-right" toastOptions={{ duration: 4000 }} />
     </div>
   );
 }

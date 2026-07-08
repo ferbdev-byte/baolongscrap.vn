@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { headers } from 'next/headers';
+import { checkRateLimit } from '@/src/lib/rateLimit';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
@@ -23,6 +24,10 @@ const supabaseAdmin =
  */
 export async function POST(request, { params }) {
   try {
+    // Thêm Rate Limiting (Tối đa 15 lần view mỗi phút từ 1 IP)
+    const rateLimitResponse = checkRateLimit(request, 'blog_view', 15, 60000);
+    if (rateLimitResponse) return rateLimitResponse;
+
     const { slug } = params;
     const body = await request.json().catch(() => ({}));
     const { sessionId, userId } = body;

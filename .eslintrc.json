@@ -1,5 +1,5 @@
 {
-  "extends": "next/core-web-vitals",
+  "extends": ["next/core-web-vitals", "plugin:security/recommended-legacy"],
   "rules": {
     // Add other Next.js core-web-vitals rules here if needed
 

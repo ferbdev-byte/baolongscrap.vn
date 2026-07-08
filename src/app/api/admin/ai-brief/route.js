@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { createClient } from '@supabase/supabase-js';
+import { withRoleAuth } from '@/src/lib/auth/admin';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
@@ -8,7 +9,7 @@ const supabase = createClient(supabaseUrl, supabaseServiceKey, {
   auth: { persistSession: false },
 });
 
-export async function GET() {
+export const GET = withRoleAuth(async () => {
   try {
     if (!process.env.GEMINI_API_KEY) {
       return NextResponse.json({ success: false, brief: null });
@@ -74,4 +75,4 @@ CHỈ TRẢ VỀ CÂU TÓM TẮT, KHÔNG CÓ JSON HAY MARKDOWN.`;
       error: error.message,
     });
   }
-}
+}, ['admin', 'super_admin']);
