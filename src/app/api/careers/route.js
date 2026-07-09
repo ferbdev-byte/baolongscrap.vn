@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
+import { checkRateLimit } from '@/src/lib/rateLimit';
+
 // Initialize Resend with API key
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -81,6 +83,10 @@ function getCareerEmailTemplate({ name, email, phone, position, hasCV }) {
 
 export async function POST(request) {
   try {
+    // 1. Áp dụng Rate Limiting (Tối đa 3 requests / phút / IP)
+    const rateLimitResponse = checkRateLimit(request, 'career_application', 3, 60000);
+    if (rateLimitResponse) return rateLimitResponse;
+
     // Parse multipart form data (supports file upload)
     const formData = await request.formData();
     const name = formData.get('name');

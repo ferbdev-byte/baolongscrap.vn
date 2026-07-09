@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
+import { checkRateLimit } from '@/src/lib/rateLimit';
+
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 
@@ -8,6 +10,10 @@ const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 export async function GET(request) {
   try {
+    // Áp dụng Rate Limiting (Tối đa 60 requests / phút / IP)
+    const rateLimitResponse = checkRateLimit(request, 'prices_view', 60, 60000);
+    if (rateLimitResponse) return rateLimitResponse;
+
     // Chỉ lấy những cột không nhạy cảm (category, material, trend)
     // KHÔNG LẤY price_min, price_max để bảo mật giá nội bộ
     const { data, error } = await supabase

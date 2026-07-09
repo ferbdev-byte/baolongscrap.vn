@@ -197,6 +197,29 @@ export default function AdminLayout({ children }) {
     item => !item.roles || (user && item.roles.includes(user.role))
   );
 
+  // Authorization check for the current pathname
+  const isAuthorizedPath = () => {
+    if (!user) return true; // Handled by middleware or loading state
+    if (pathname === '/admin/login' || pathname === '/admin') return true;
+
+    // Find matching nav item (most specific match first)
+    const matchingNav = [...navigation]
+      .sort((a, b) => b.href.length - a.href.length)
+      .find(item => pathname.startsWith(item.href) && item.href !== '/admin');
+
+    if (matchingNav) {
+      return !matchingNav.roles || matchingNav.roles.includes(user.role);
+    }
+
+    // If route is not in navigation but starts with /admin, we assume it's protected by admin role by default for safety
+    if (pathname.startsWith('/admin')) {
+      return user.role === 'admin';
+    }
+    return true;
+  };
+
+  const isAuth = isAuthorizedPath();
+
   if (loading) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
@@ -395,7 +418,23 @@ export default function AdminLayout({ children }) {
         </header>
 
         {/* Page Content */}
-        <main className="p-6 relative z-10">{children}</main>
+        <main className="p-6 relative z-10">
+          {!isAuth ? (
+            <div className="flex flex-col items-center justify-center min-h-[50vh] text-center animate-fade-in">
+              <Shield className="w-16 h-16 text-red-500 mb-4" />
+              <h2 className="text-2xl font-bold text-slate-900 mb-2">Truy cập bị từ chối</h2>
+              <p className="text-slate-500">Bạn không có quyền truy cập vào khu vực này.</p>
+              <Link
+                href="/admin"
+                className="mt-6 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white transition-colors rounded-xl font-bold"
+              >
+                Về Bảng Điều Khiển
+              </Link>
+            </div>
+          ) : (
+            children
+          )}
+        </main>
       </div>
 
       {/* Mobile Sidebar Overlay */}

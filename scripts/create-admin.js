@@ -29,7 +29,7 @@ const supabase = createClient(supabaseUrl, supabaseServiceKey, {
 
 // Admin credentials
 const ADMIN_EMAIL = 'admin@baolongscrap.vn';
-const ADMIN_PASSWORD = 'BaoLong@2025!Admin'; // ⚠️ Đổi password này!
+const ADMIN_PASSWORD = process.env.ADMIN_INITIAL_PASSWORD || 'BaoLong@2025!Admin'; // ⚠️ Please set ADMIN_INITIAL_PASSWORD in .env.local
 
 async function createAdminUser() {
   console.log('🔐 Creating admin user...\n');
