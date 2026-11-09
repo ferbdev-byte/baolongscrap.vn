@@ -88,12 +88,12 @@ export default function BlogAnalyticsPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 tracking-tight mb-2">Blog Analytics</h1>
-          <p className="text-slate-500 font-medium">Thống kê chi tiết về blog posts</p>
+          <h1 className="text-3xl font-black text-foreground tracking-tight mb-2">Blog Analytics</h1>
+          <p className="text-muted-foreground font-medium">Thống kê chi tiết về blog posts</p>
         </div>
         <Link
           href="/admin/blogs"
-          className="px-6 py-3 bg-eco-600 hover:bg-eco-700 text-white font-bold rounded-xl shadow-sm transition-colors"
+          className="px-6 py-3 bg-primary hover:bg-primary-hover text-primary-foreground font-bold rounded-xl shadow-sm transition-colors"
         >
           Quản lý Blog
         </Link>
@@ -101,58 +101,58 @@ export default function BlogAnalyticsPage() {
 
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div className="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-bold text-slate-500 mb-1">Tổng bài viết</p>
-              <p className="text-3xl font-black text-slate-900 tracking-tight">
+              <p className="text-sm font-bold text-muted-foreground mb-1">Tổng bài viết</p>
+              <p className="text-3xl font-black text-foreground tracking-tight">
                 {analytics.length}
               </p>
             </div>
-            <div className="p-3 rounded-xl bg-blue-50">
-              <BarChart3 className="w-6 h-6 text-blue-600" />
+            <div className="p-3 rounded-xl bg-blue-500/15">
+              <BarChart3 className="w-6 h-6 text-blue-400" />
             </div>
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div className="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-bold text-slate-500 mb-1">Tổng lượt xem</p>
-              <p className="text-3xl font-black text-slate-900 tracking-tight">
+              <p className="text-sm font-bold text-muted-foreground mb-1">Tổng lượt xem</p>
+              <p className="text-3xl font-black text-foreground tracking-tight">
                 {totalStats.views.toLocaleString()}
               </p>
             </div>
-            <div className="p-3 rounded-xl bg-green-50">
-              <Eye className="w-6 h-6 text-green-600" />
+            <div className="p-3 rounded-xl bg-primary-soft">
+              <Eye className="w-6 h-6 text-primary" />
             </div>
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div className="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-bold text-slate-500 mb-1">Tổng lượt thích</p>
-              <p className="text-3xl font-black text-slate-900 tracking-tight">
+              <p className="text-sm font-bold text-muted-foreground mb-1">Tổng lượt thích</p>
+              <p className="text-3xl font-black text-foreground tracking-tight">
                 {totalStats.likes.toLocaleString()}
               </p>
             </div>
-            <div className="p-3 rounded-xl bg-pink-50">
-              <Heart className="w-6 h-6 text-pink-600" />
+            <div className="p-3 rounded-xl bg-pink-500/15">
+              <Heart className="w-6 h-6 text-pink-400" />
             </div>
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div className="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-bold text-slate-500 mb-1">Tổng bình luận</p>
-              <p className="text-3xl font-black text-slate-900 tracking-tight">
+              <p className="text-sm font-bold text-muted-foreground mb-1">Tổng bình luận</p>
+              <p className="text-3xl font-black text-foreground tracking-tight">
                 {totalStats.comments.toLocaleString()}
               </p>
             </div>
-            <div className="p-3 rounded-xl bg-purple-50">
-              <MessageCircle className="w-6 h-6 text-purple-600" />
+            <div className="p-3 rounded-xl bg-purple-500/15">
+              <MessageCircle className="w-6 h-6 text-purple-400" />
             </div>
           </div>
         </div>
@@ -161,8 +161,8 @@ export default function BlogAnalyticsPage() {
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Bar Chart */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-          <h3 className="text-xl font-bold text-slate-900 mb-4">Top 10 bài viết</h3>
+        <div className="bg-card border border-border rounded-2xl p-6 shadow-sm">
+          <h3 className="text-xl font-bold text-foreground mb-4">Top 10 bài viết</h3>
           <ResponsiveContainer width="100%" height={300}>
             <BarChart data={engagementData}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
@@ -184,8 +184,8 @@ export default function BlogAnalyticsPage() {
         </div>
 
         {/* Pie Chart */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-          <h3 className="text-xl font-bold text-slate-900 mb-4">Top 5 bài viết theo lượt xem</h3>
+        <div className="bg-card border border-border rounded-2xl p-6 shadow-sm">
+          <h3 className="text-xl font-bold text-foreground mb-4">Top 5 bài viết theo lượt xem</h3>
           <ResponsiveContainer width="100%" height={300}>
             <PieChart>
               <Pie
@@ -220,14 +220,14 @@ export default function BlogAnalyticsPage() {
       </div>
 
       {/* Posts Table */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+      <div className="bg-card border border-border rounded-2xl p-6 shadow-sm">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-xl font-bold text-slate-900">Tất cả bài viết</h3>
+          <h3 className="text-xl font-bold text-foreground">Tất cả bài viết</h3>
           <div className="flex items-center gap-2">
             <select
               value={sortBy}
               onChange={e => setSortBy(e.target.value)}
-              className="px-4 py-2 bg-slate-50 text-slate-700 font-bold rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-eco-500 cursor-pointer"
+              className="px-4 py-2 bg-muted/60 text-foreground/80 font-bold rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-ring cursor-pointer"
             >
               <option value="total_views">Lượt xem</option>
               <option value="total_likes">Lượt thích</option>
@@ -235,7 +235,7 @@ export default function BlogAnalyticsPage() {
             </select>
             <button
               onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
-              className="p-2 bg-slate-50 text-slate-700 rounded-lg border border-slate-200 hover:bg-slate-100 transition-colors"
+              className="p-2 bg-muted/60 text-foreground/80 rounded-lg border border-border hover:bg-muted transition-colors"
             >
               {sortOrder === 'asc' ? (
                 <ArrowUp className="w-5 h-5" />
@@ -248,30 +248,30 @@ export default function BlogAnalyticsPage() {
 
         {loading ? (
           <div className="text-center py-12">
-            <Loader2 className="w-8 h-8 text-eco-600 animate-spin mx-auto" />
-            <p className="mt-4 font-medium text-slate-500">Đang tải...</p>
+            <Loader2 className="w-8 h-8 text-primary animate-spin mx-auto" />
+            <p className="mt-4 font-medium text-muted-foreground">Đang tải...</p>
           </div>
         ) : sortedAnalytics.length === 0 ? (
           <div className="text-center py-12">
             <BarChart3 className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-            <p className="font-medium text-slate-500">Chưa có dữ liệu analytics</p>
+            <p className="font-medium text-muted-foreground">Chưa có dữ liệu analytics</p>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-slate-200">
+          <div className="overflow-x-auto rounded-xl border border-border">
             <table className="w-full">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50">
-                  <th className="text-left py-3 px-4 text-slate-600 font-bold text-sm">Tiêu đề</th>
-                  <th className="text-center py-3 px-4 text-slate-600 font-bold text-sm">
+                <tr className="border-b border-border bg-muted/60">
+                  <th className="text-left py-3 px-4 text-muted-foreground font-bold text-sm">Tiêu đề</th>
+                  <th className="text-center py-3 px-4 text-muted-foreground font-bold text-sm">
                     <Eye className="w-4 h-4 inline" />
                   </th>
-                  <th className="text-center py-3 px-4 text-slate-600 font-bold text-sm">
+                  <th className="text-center py-3 px-4 text-muted-foreground font-bold text-sm">
                     <Heart className="w-4 h-4 inline" />
                   </th>
-                  <th className="text-center py-3 px-4 text-slate-600 font-bold text-sm">
+                  <th className="text-center py-3 px-4 text-muted-foreground font-bold text-sm">
                     <MessageCircle className="w-4 h-4 inline" />
                   </th>
-                  <th className="text-center py-3 px-4 text-slate-600 font-bold text-sm">
+                  <th className="text-center py-3 px-4 text-muted-foreground font-bold text-sm">
                     Cập nhật
                   </th>
                 </tr>
@@ -280,26 +280,26 @@ export default function BlogAnalyticsPage() {
                 {sortedAnalytics.map(item => (
                   <tr
                     key={item.id}
-                    className="border-b border-slate-100 hover:bg-slate-50 transition-colors last:border-0"
+                    className="border-b border-border hover:bg-muted/60 transition-colors last:border-0"
                   >
                     <td className="py-4 px-4">
                       <Link
                         href={`/blogs/${item.slug}`}
-                        className="text-slate-900 font-bold hover:text-eco-600 transition-colors"
+                        className="text-foreground font-bold hover:text-primary transition-colors"
                       >
                         {item.title}
                       </Link>
                     </td>
-                    <td className="text-center py-4 px-4 font-medium text-slate-700">
+                    <td className="text-center py-4 px-4 font-medium text-foreground/80">
                       {item.total_views.toLocaleString()}
                     </td>
-                    <td className="text-center py-4 px-4 font-medium text-slate-700">
+                    <td className="text-center py-4 px-4 font-medium text-foreground/80">
                       {item.total_likes.toLocaleString()}
                     </td>
-                    <td className="text-center py-4 px-4 font-medium text-slate-700">
+                    <td className="text-center py-4 px-4 font-medium text-foreground/80">
                       {item.total_comments.toLocaleString()}
                     </td>
-                    <td className="text-center py-4 px-4 text-slate-500 text-sm font-medium">
+                    <td className="text-center py-4 px-4 text-muted-foreground text-sm font-medium">
                       {new Date(item.updated_at).toLocaleDateString('vi-VN')}
                     </td>
                   </tr>

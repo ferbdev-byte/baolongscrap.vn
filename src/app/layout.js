@@ -26,6 +26,7 @@ import PerformanceMonitor from '@/src/components/Performance/PerformanceMonitor'
 import ServiceWorkerRegistration from '@/src/components/ServiceWorkerRegistration';
 import { criticalCSS } from '../styles/critical';
 import DeferredResources from '../components/Performance/DeferredResources';
+import BackgroundCanvas from '@/src/components/Three/BackgroundCanvas';
 import { criticalStyles } from '../utils/criticalCSS';
 
 const inter = Inter({
@@ -110,7 +111,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="vi" className="scroll-smooth">
+    <html lang="vi" className="dark scroll-smooth">
       <head>
         <meta charSet="utf-8" />
         <meta
@@ -188,19 +189,21 @@ export default function RootLayout({ children }) {
         className={cx(
           inter.variable,
           jakarta.variable,
-          'font-jakarta bg-slate-50',
-          'antialiased text-rendering-optimizelegibility text-slate-600',
+          'font-jakarta bg-background',
+          'antialiased text-rendering-optimizelegibility text-foreground',
           'min-h-screen flex flex-col'
         )}
         suppressHydrationWarning={true}
       >
+        <BackgroundCanvas />
+
         <Suspense fallback={<LoadingSpinner />}>
           <Header />
         </Suspense>
 
         <main
           id="main-content"
-          className="flex-1 relative pt-16 sm:pt-20 md:pt-24 lg:pt-28"
+          className="flex-1 relative pt-16 sm:pt-20 md:pt-24 lg:pt-28 [&:has(.admin-root)]:pt-0"
           role="main"
           aria-label="Nội dung chính"
         >

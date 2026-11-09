@@ -67,7 +67,7 @@ export default function CookieConsent() {
         isVisible ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
       }`}
     >
-      <div className="max-w-6xl mx-auto bg-white dark:bg-dark shadow-2xl rounded-lg border border-gray-200 dark:border-gray-700">
+      <div className="max-w-6xl mx-auto bg-card dark:bg-card shadow-2xl rounded-lg border border-border">
         <div className="p-4 md:p-6">
           <div className="flex items-start gap-4">
             {/* Cookie Icon */}
@@ -77,10 +77,10 @@ export default function CookieConsent() {
 
             {/* Content */}
             <div className="flex-1">
-              <h3 className="text-lg font-semibold text-dark dark:text-light mb-2">
-                🍪 Chúng tôi sử dụng cookies
+              <h3 className="text-lg font-semibold text-foreground dark:text-foreground mb-2">
+                Chúng tôi sử dụng cookies
               </h3>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+              <p className="text-sm text-muted-foreground mb-4">
                 Chúng tôi sử dụng cookies để phân tích lưu lượng truy cập và cải thiện trải nghiệm
                 của bạn. Dữ liệu được xử lý theo{' '}
                 <a
@@ -104,13 +104,13 @@ export default function CookieConsent() {
                 </button>
                 <button
                   onClick={handleReject}
-                  className="px-6 py-2 bg-gray-200 dark:bg-gray-700 text-dark dark:text-light rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors font-medium"
+                  className="px-6 py-2 bg-muted text-foreground dark:text-foreground rounded-lg hover:bg-gray-300 transition-colors font-medium"
                 >
                   Từ chối
                 </button>
                 <a
                   href="/privacy-policy"
-                  className="px-6 py-2 text-gray-600 dark:text-gray-400 hover:text-dark dark:hover:text-light transition-colors font-medium flex items-center justify-center"
+                  className="px-6 py-2 text-muted-foreground hover:text-dark dark:hover:text-foreground transition-colors font-medium flex items-center justify-center"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -122,10 +122,10 @@ export default function CookieConsent() {
             {/* Close Button */}
             <button
               onClick={handleReject}
-              className="flex-shrink-0 p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+              className="flex-shrink-0 p-2 hover:bg-muted rounded-lg transition-colors"
               aria-label="Đóng"
             >
-              <X className="w-5 h-5 text-gray-500" />
+              <X className="w-5 h-5 text-muted-foreground" />
             </button>
           </div>
         </div>

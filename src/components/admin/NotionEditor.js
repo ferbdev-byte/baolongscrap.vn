@@ -37,7 +37,7 @@ export default function NotionEditor({ initialContent, onChange }) {
   }, []);
 
   return (
-    <div className="rounded-lg overflow-hidden bg-white">
+    <div className="rounded-lg overflow-hidden bg-card">
       <SimpleMdeReact
         value={value}
         onChange={handleChange}

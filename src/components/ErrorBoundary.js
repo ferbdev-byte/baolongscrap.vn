@@ -33,17 +33,17 @@ class ErrorBoundary extends Component {
       return (
         <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800">
           <div className="max-w-md w-full mx-4">
-            <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-8 text-center border border-slate-200 dark:border-slate-700">
+            <div className="bg-card rounded-2xl shadow-2xl p-8 text-center border border-border">
               <div className="text-6xl mb-4">🔧</div>
-              <h2 className="text-2xl font-bold text-slate-800 dark:text-white mb-4">
+              <h2 className="text-2xl font-bold text-foreground dark:text-white mb-4">
                 Oops! Something went wrong
               </h2>
-              <p className="text-slate-600 dark:text-slate-400 mb-6">
+              <p className="text-muted-foreground mb-6">
                 We&apos;re sorry, but something unexpected happened. Please try refreshing the page.
               </p>
               <button
                 onClick={() => window.location.reload()}
-                className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl transition-colors duration-300"
+                className="px-6 py-3 bg-primary hover:bg-primary-hover text-primary-foreground font-semibold rounded-xl transition-colors duration-300"
               >
                 🔄 Refresh Page
               </button>

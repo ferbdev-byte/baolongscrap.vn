@@ -47,7 +47,7 @@ export function GoalsSection() {
               className="bg-gradient-to-br from-slate-800/30 to-slate-900/30 border border-slate-700/50 rounded-2xl p-6"
             >
               <h3 className="text-xl font-semibold text-white mb-3">{goal.title}</h3>
-              <p className="text-slate-400 text-sm">{goal.description}</p>
+              <p className="text-muted-foreground text-sm">{goal.description}</p>
             </motion.div>
           ))}
         </div>

@@ -1,223 +1,214 @@
 'use client';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import Logo from './Logo';
 import { FacebookIcon, ZaloIcon, TiktokIcon } from '../Icons';
 import siteMetadata from '@/src/utils/siteMetaData';
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { cx } from '@/src/utils';
-import Script from 'next/script';
-import { useResponsive } from '../../hooks/useResponsive';
-import { useThrottle, useDebounce } from '../../hooks/usePerformance';
-import { isActivationKey, generateAriaLabel } from '@/src/utils/accessibility';
+import { useThrottle } from '../../hooks/usePerformance';
+import { isActivationKey } from '@/src/utils/accessibility';
 import { PhoneCall } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import dynamic from 'next/dynamic';
 
 const BlogSearch = dynamic(() => import('../BlogSearch'), { ssr: false });
 
+const NAV_ITEMS = [
+  { href: '/', label: 'Trang Chủ' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/careers', label: 'Tuyển Dụng' },
+  { href: '/tra-cuu', label: 'Tra Cứu B2B' },
+  { href: '/contact', label: 'Liên Hệ' },
+];
+
+const SOCIAL_LINKS = [
+  { label: 'Facebook', href: siteMetadata.facebook || '#', Icon: FacebookIcon },
+  { label: 'Zalo', href: siteMetadata.zalo || 'https://zalo.me/0876789252', Icon: ZaloIcon },
+  { label: 'TikTok', href: siteMetadata.tiktok || '#', Icon: TiktokIcon },
+];
+
+const isActive = (pathname, href) =>
+  href === '/' ? pathname === '/' : pathname?.startsWith(href);
+
 const Header = () => {
-  const [click, setClick] = useState(false);
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
-  // Responsive hooks
-  const { isMobile, isTablet } = useResponsive();
-  const debouncedScrolled = useDebounce(scrolled, 100);
+  const toggle = useCallback(() => setOpen((o) => !o), []);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const handleToggle = useCallback(() => setClick(!click), [click]);
-
-  const handleScroll = useThrottle(() => {
-    if (typeof window !== 'undefined') {
-      setScrolled(window.scrollY > 50);
-    }
-  }, 16);
+  const handleScroll = useThrottle(() => setScrolled(window.scrollY > 24), 16);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [handleScroll]);
 
-  const navigationItems = useMemo(
-    () => [
-      { href: '/', label: 'Trang Chủ' },
-      { href: '/blog', label: 'Blog' },
-      { href: '/careers', label: 'Tuyển Dụng' },
-      { href: '/tra-cuu', label: 'Tra Cứu B2B' },
-      { href: '/contact', label: 'Liên Hệ' },
-    ],
-    []
-  );
+  // Close the mobile menu on navigation
+  useEffect(() => setOpen(false), [pathname]);
 
-  const socialLinks = useMemo(
-    () => [
-      {
-        icon: (
-          <FacebookIcon className="w-[18px] h-[18px] transition-transform duration-300 group-hover:scale-110" />
-        ),
-        href: siteMetadata.facebook || '#',
-        classes: 'text-slate-400 hover:text-blue-600 hover:bg-blue-50',
-      },
-      {
-        icon: (
-          <ZaloIcon className="w-[18px] h-[18px] transition-transform duration-300 group-hover:scale-110" />
-        ),
-        href: siteMetadata.zalo || 'https://zalo.me/0876789252',
-        classes: 'text-slate-400 hover:text-blue-500 hover:bg-blue-50',
-      },
-      {
-        icon: (
-          <TiktokIcon className="w-[18px] h-[18px] transition-transform duration-300 group-hover:scale-110" />
-        ),
-        href: siteMetadata.tiktok || '#',
-        classes: 'text-slate-400 hover:text-slate-900 hover:bg-slate-100',
-      },
-    ],
-    []
-  );
-
-  const headerStyles = useMemo(() => {
-    const baseClasses =
-      'w-full flex items-center justify-between fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm';
-    const responsivePadding = isMobile ? 'p-3 px-4' : isTablet ? 'p-4 px-6' : 'p-4 px-6 lg:px-10';
-
-    return cx(baseClasses, responsivePadding);
-  }, [isMobile, isTablet]);
+  // Admin has its own shell
+  if (pathname?.startsWith('/admin')) return null;
 
   return (
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-eco-600 focus:text-white focus:rounded-lg focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
       >
         Chuyển đến nội dung chính
       </a>
 
-      <header className={headerStyles} suppressHydrationWarning={true}>
-        {/* Logo - Left side */}
-        <div className="flex-1 flex items-center justify-start">
-          <Logo />
-        </div>
-
-        {/* Center Navigation - Responsive & Adaptive */}
-        <nav className="hidden lg:flex flex-none items-center justify-center space-x-8 xl:space-x-12 py-2 text-base font-bold text-slate-700 transition-all duration-500">
-          {navigationItems.map(item => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="transition-colors duration-300 hover:text-eco-700 relative group py-1"
-            >
-              {item.label}
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-eco-600 transition-all duration-300 group-hover:w-full"></span>
-            </Link>
-          ))}
-        </nav>
-
-        {/* Right side - Social Icons + CTA - Responsive */}
-        <div className="flex-1 flex items-center justify-end space-x-2 xl:space-x-4">
-          {/* Social Icons */}
-          <div className="hidden md:flex items-center space-x-2 mr-2">
-            {socialLinks.map((social, index) => (
-              <a
-                key={index}
-                href={social.href}
-                className={cx(
-                  'w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 group',
-                  social.classes
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Social link ${index + 1}`}
-              >
-                {social.icon}
-              </a>
-            ))}
+      <header
+        className={cx(
+          'fixed inset-x-0 top-0 z-50 px-3 transition-all duration-500 sm:px-4',
+          scrolled ? 'pt-2' : 'pt-4'
+        )}
+        suppressHydrationWarning={true}
+      >
+        <div
+          className={cx(
+            'glass mx-auto flex max-w-7xl items-center justify-between gap-4 !rounded-full pl-3 pr-2 transition-all duration-500 sm:pl-5',
+            scrolled ? 'py-1.5' : 'py-2.5'
+          )}
+        >
+          <div className="flex flex-1 items-center">
+            <Logo />
           </div>
 
-          <BlogSearch />
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Điều hướng chính">
+            {NAV_ITEMS.map((item) => {
+              const active = isActive(pathname, item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? 'page' : undefined}
+                  className={cx(
+                    'relative isolate rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300',
+                    active ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+                  )}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="nav-pill"
+                      className="absolute inset-0 -z-10 rounded-full bg-primary"
+                      style={{ boxShadow: 'var(--glow)' }}
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
-          {/* Hotline CTA Button */}
-          <a
-            href="tel:0876789252"
-            className="hidden lg:flex items-center gap-2 px-6 py-2.5 ml-2 bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold uppercase rounded-xl shadow-[0_4px_14px_0_rgba(249,115,22,0.39)] hover:shadow-[0_6px_20px_rgba(249,115,22,0.23)] hover:-translate-y-0.5 transition-all duration-300"
-          >
-            <div className="relative flex h-5 w-5 items-center justify-center">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-40"></span>
-              <PhoneCall className="w-4 h-4 relative z-10" />
+          <div className="flex flex-1 items-center justify-end gap-1 sm:gap-2">
+            <div className="hidden items-center md:flex">
+              {SOCIAL_LINKS.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex h-9 w-9 items-center justify-center rounded-full text-muted-foreground transition-colors duration-300 hover:bg-white/5 hover:text-primary"
+                >
+                  <Icon className="h-[17px] w-[17px]" />
+                </a>
+              ))}
             </div>
-            <span className="tracking-wide text-[15px]">GỌI NGAY: 087.678.9252</span>
-          </a>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="lg:hidden ml-2 w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-eco-500"
-            onClick={handleToggle}
-            onKeyDown={e => {
-              if (isActivationKey(e.key)) {
-                e.preventDefault();
-                handleToggle();
-              }
-            }}
-            aria-label={click ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
-            aria-expanded={click}
-            aria-controls="mobile-navigation"
-            aria-haspopup="true"
-          >
-            <div className="w-5 h-5 flex flex-col justify-center items-center">
-              <span
-                className={`bg-current block transition-all duration-300 ease-out h-0.5 w-5 rounded-sm ${click ? 'rotate-45 translate-y-1' : '-translate-y-0.5'}`}
-              ></span>
-              <span
-                className={`bg-current block transition-all duration-300 ease-out h-0.5 w-5 rounded-sm my-0.5 ${click ? 'opacity-0' : 'opacity-100'}`}
-              ></span>
-              <span
-                className={`bg-current block transition-all duration-300 ease-out h-0.5 w-5 rounded-sm ${click ? '-rotate-45 -translate-y-1' : 'translate-y-0.5'}`}
-              ></span>
-            </div>
-          </button>
+            <BlogSearch />
+
+            <a href="tel:0876789252" className="btn btn-cta hidden px-5 py-2.5 lg:inline-flex">
+              <PhoneCall className="h-4 w-4" aria-hidden="true" />
+              087.678.9252
+            </a>
+
+            <button
+              type="button"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/20 bg-white/5 text-foreground transition-colors hover:border-primary/60 lg:hidden"
+              onClick={toggle}
+              onKeyDown={(e) => {
+                if (isActivationKey(e.key)) {
+                  e.preventDefault();
+                  toggle();
+                }
+              }}
+              aria-label={open ? 'Đóng menu điều hướng' : 'Mở menu điều hướng'}
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
+            >
+              <span className="flex h-5 w-5 flex-col items-center justify-center">
+                <span
+                  className={cx(
+                    'block h-0.5 w-5 rounded-sm bg-current transition-all duration-300',
+                    open ? 'translate-y-1 rotate-45' : '-translate-y-0.5'
+                  )}
+                />
+                <span
+                  className={cx(
+                    'my-0.5 block h-0.5 w-5 rounded-sm bg-current transition-all duration-300',
+                    open ? 'opacity-0' : 'opacity-100'
+                  )}
+                />
+                <span
+                  className={cx(
+                    'block h-0.5 w-5 rounded-sm bg-current transition-all duration-300',
+                    open ? '-translate-y-1 -rotate-45' : 'translate-y-0.5'
+                  )}
+                />
+              </span>
+            </button>
+          </div>
         </div>
 
-        {/* Mobile Navigation */}
-        {click && (
-          <div
-            className={cx(
-              'lg:hidden absolute top-full left-0 right-0 z-50 animate-fadeInDown will-change-transform',
-              isMobile ? 'mt-2 mx-2' : 'mt-4 mx-4'
-            )}
-          >
-            <nav
+        <AnimatePresence>
+          {open && (
+            <motion.nav
               id="mobile-navigation"
-              className="bg-white border border-slate-200 rounded-2xl shadow-2xl py-4"
-              role="navigation"
+              aria-label="Điều hướng di động"
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="glass mx-auto mt-2 max-w-7xl p-3 lg:hidden"
             >
-              <ul className="flex flex-col space-y-1 px-4 sm:px-6" role="list">
-                {navigationItems.map(item => (
-                  <li key={item.href} role="listitem">
+              <ul className="flex flex-col gap-1">
+                {NAV_ITEMS.map((item, i) => (
+                  <motion.li
+                    key={item.href}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.04 * i }}
+                  >
                     <Link
                       href={item.href}
-                      className="text-slate-800 hover:text-eco-600 hover:bg-slate-50 transition-all duration-200 py-3 px-2 rounded-lg font-bold block"
-                      onClick={handleToggle}
+                      aria-current={isActive(pathname, item.href) ? 'page' : undefined}
+                      className={cx(
+                        'block rounded-2xl px-4 py-3 text-base font-semibold transition-colors',
+                        isActive(pathname, item.href)
+                          ? 'bg-primary/10 text-primary'
+                          : 'text-foreground hover:bg-white/5'
+                      )}
                     >
                       {item.label}
                     </Link>
-                  </li>
+                  </motion.li>
                 ))}
-                <li role="listitem" className="pt-4 mt-2 border-t border-slate-100">
-                  <a
-                    href="tel:0876789252"
-                    className="flex items-center justify-center gap-2 w-full py-3 bg-eco-orange text-white font-bold rounded-lg shadow-md hover:bg-eco-orangeHover transition-colors"
-                  >
-                    <PhoneCall className="w-5 h-5" />
-                    <span>Gọi Ngay: 087.678.9252</span>
+                <li className="mt-2 border-t border-white/10 pt-3">
+                  <a href="tel:0876789252" className="btn btn-cta w-full">
+                    <PhoneCall className="h-5 w-5" aria-hidden="true" />
+                    Gọi Ngay: 087.678.9252
                   </a>
                 </li>
               </ul>
-            </nav>
-          </div>
-        )}
+            </motion.nav>
+          )}
+        </AnimatePresence>
       </header>
     </>
   );

@@ -13,13 +13,13 @@ const FeaturedPosts = ({ blogs }) => {
 
   return (
     <section className="w-full mt-16 md:mt-24 px-5 sm:px-10 md:px-24 sxl:px-32 flex flex-col items-center justify-center max-w-[1600px] mx-auto">
-      <h2 className="w-full inline-block font-black capitalize text-2xl md:text-4xl text-slate-900 mb-10 tracking-tight">
+      <h2 className="w-full inline-block font-black capitalize text-2xl md:text-4xl text-foreground mb-10 tracking-tight">
         Bài Viết Mới Nhất
       </h2>
 
       <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-10 md:gap-16 items-center">
         {/* Left Column: Image */}
-        <div className="lg:col-span-7 relative w-full aspect-[4/3] md:aspect-[16/9] lg:aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl group border border-slate-100">
+        <div className="lg:col-span-7 relative w-full aspect-[4/3] md:aspect-[16/9] lg:aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl group border border-border">
           <Link href={featuredBlog.url}>
             <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent z-10 pointer-events-none" />
             <Image
@@ -46,16 +46,16 @@ const FeaturedPosts = ({ blogs }) => {
             />
           </div>
           <Link href={featuredBlog.url}>
-            <h3 className="font-black capitalize text-slate-900 hover:text-eco-700 transition-colors duration-300 text-3xl md:text-4xl leading-tight md:leading-tight mb-4">
+            <h3 className="font-black capitalize text-foreground hover:text-primary transition-colors duration-300 text-3xl md:text-4xl leading-tight md:leading-tight mb-4">
               {featuredBlog.title}
             </h3>
           </Link>
 
-          <p className="text-base md:text-lg text-slate-600 mb-6 font-medium line-clamp-3">
+          <p className="text-base md:text-lg text-muted-foreground mb-6 font-medium line-clamp-3">
             {featuredBlog.description}
           </p>
 
-          <div className="flex items-center gap-4 text-sm md:text-base font-bold text-slate-500">
+          <div className="flex items-center gap-4 text-sm md:text-base font-bold text-muted-foreground">
             <time dateTime={featuredBlog.publishedAt}>
               {format(new Date(featuredBlog.publishedAt), 'dd/MM/yyyy')}
             </time>

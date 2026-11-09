@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import GithubSlugger from 'github-slugger';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
@@ -9,17 +10,16 @@ const supabase = createClient(supabaseUrl, supabaseServiceKey, {
 
 // Hàm regex đơn giản để bóc tách Table of Content từ nội dung Markdown
 function extractTOC(content) {
-  const headingRegex = /^(#{2,3})\s+(.+)$/gm;
+  // Same slugger as rehype-slug in RenderMdx, so TOC links match the heading ids
+  const slugger = new GithubSlugger();
+  const headingRegex = /^(#{1,6})\s+(.+)$/gm;
   const toc = [];
   let match;
   while ((match = headingRegex.exec(content)) !== null) {
-    const level = match[1].length === 2 ? 'two' : 'three';
-    const text = match[2];
-    const slug = text
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/(^-|-$)+/g, '');
-    toc.push({ level, text, slug });
+    const depth = match[1].length;
+    const text = match[2].replace(/[*_`]/g, '').trim();
+    const slug = slugger.slug(text); // every heading, so duplicate counters stay in sync
+    if (depth === 2 || depth === 3) toc.push({ level: depth === 2 ? 'two' : 'three', text, slug });
   }
   return toc;
 }

@@ -11,8 +11,8 @@ const LoadingSpinner = ({ size = 'md', color = 'primary', className = '', text =
   const colorClasses = {
     primary: 'text-primary-600',
     white: 'text-white',
-    gray: 'text-gray-600',
-    green: 'text-green-600',
+    gray: 'text-muted-foreground',
+    green: 'text-primary',
   };
 
   return (

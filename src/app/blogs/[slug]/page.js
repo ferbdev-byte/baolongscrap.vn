@@ -1,15 +1,23 @@
-import BlogDetails from '@/src/components/Blog/BlogDetails';
 import RenderMdx from '@/src/components/Blog/RenderMdx';
-import Tag from '@/src/components/Elements/Tag';
+import ArticleToc from '@/src/components/Blog/ArticleToc';
+import BlogCard from '@/src/components/Blog/BlogCard';
+import ViewCounter from '@/src/components/Blog/Analytics/ViewCounter';
+import LikeButton from '@/src/components/Blog/Analytics/LikeButton';
+import ShareButtons from '@/src/components/Blog/Analytics/ShareButtons';
+import { Reveal, RevealItem } from '@/src/components/UI/Reveal';
+import IconTile from '@/src/components/UI/IconTile';
 import siteMetadata from '@/src/utils/siteMetaData';
 import { BlogStructuredData } from '@/src/components/SEO/StructuredData';
 import DynamicSEO from '@/src/components/SEO/DynamicSEO';
 import ScrollProgressIndicator from '@/src/components/UI/ScrollProgressIndicator';
 import { getAllBlogs } from '@/src/utils/getBlogs';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
+import { format, parseISO } from 'date-fns';
+import { CalendarDays, ChevronRight, Clock, Eye, ListTree, Phone, Recycle } from 'lucide-react';
 
 const CommentSection = dynamic(() => import('@/src/components/Blog/Analytics/CommentSection'), {
-  loading: () => <div className="mt-8 p-6 bg-slate-50 rounded-xl h-64 animate-pulse"></div>,
+  loading: () => <div className="glass mt-8 h-64 animate-pulse"></div>,
 });
 import { slug } from 'github-slugger';
 import Image from 'next/image';
@@ -70,6 +78,16 @@ export async function generateMetadata({ params }) {
   };
 }
 
+// Posts sharing the most tags first, newest as tie-break
+function relatedPosts(blog, allBlogs, count = 3) {
+  return allBlogs
+    .filter(b => b.isPublished && b._id !== blog._id)
+    .map(b => ({ b, shared: b.tags.filter(t => blog.tags.includes(t)).length }))
+    .sort((x, y) => y.shared - x.shared || new Date(y.b.publishedAt) - new Date(x.b.publishedAt))
+    .slice(0, count)
+    .map(({ b }) => b);
+}
+
 export default async function BlogPage({ params }) {
   const allBlogs = await getAllBlogs();
   const blog = allBlogs.find(blog => blog._raw.flattenedPath === params.slug);
@@ -78,44 +96,23 @@ export default async function BlogPage({ params }) {
     notFound();
   }
 
-  let imageList = [siteMetadata.socialBanner];
-  if (blog.image) {
-    imageList =
-      typeof blog.image.filePath === 'string'
-        ? [siteMetadata.siteUrl + blog.image.filePath.replace('../public', '')]
-        : blog.image;
-  }
-
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'NewsArticle',
-    headline: blog.title,
-    description: blog.description,
-    image: imageList,
-    datePublished: new Date(blog.publishedAt).toISOString(),
-    dateModified: new Date(blog.updatedAt || blog.publishedAt).toISOString(),
-    author: [
-      {
-        '@type': 'Person',
-        name: blog?.author ? [blog.author] : siteMetadata.author,
-        url: siteMetadata.twitter,
-      },
-    ],
-  };
+  const coverSrc = blog.image.filePath.replace('../public', '');
+  const readingTime =
+    blog.readingTime?.text?.replace('read', 'đọc').replace('min', 'phút') || '3 phút đọc';
+  const primaryTag = blog.tags[0];
+  const related = relatedPosts(blog, allBlogs);
 
   return (
     <>
-      {/* Scroll Progress Indicator cho blog posts */}
       <ScrollProgressIndicator />
 
-      {/* Enhanced SEO with Open Graph */}
       <DynamicSEO
         title={blog.title}
         description={blog.description}
         canonicalUrl={siteMetadata.siteUrl + blog.url}
         ogImage={
           typeof blog.image.filePath === 'string'
-            ? siteMetadata.siteUrl + blog.image.filePath.replace('../public', '')
+            ? siteMetadata.siteUrl + coverSrc
             : blog.image.filePath
         }
         ogType="article"
@@ -125,106 +122,227 @@ export default async function BlogPage({ params }) {
         author={blog?.author || siteMetadata.author}
       />
 
-      {/* Enhanced Structured Data for better SEO */}
       <BlogStructuredData blog={blog} />
 
-      <article>
-        {/* Full-width Hero Banner */}
-        <div className="relative w-full min-h-[60vh] lg:min-h-[70vh] flex items-center justify-center overflow-hidden mb-16 md:mb-24">
-          {/* Background Image */}
-          <div className="absolute inset-0 z-0">
-            <Image
-              src={blog.image.filePath.replace('../public', '')}
-              {...(blog.image.blurhashDataUrl
-                ? { placeholder: 'blur', blurDataURL: blog.image.blurhashDataUrl }
-                : {})}
-              alt={blog.title}
-              fill
-              className="object-cover object-center scale-105"
-              priority
-              sizes="100vw"
-            />
-            {/* Dark overlays to hide AI flaws and ensure text readability */}
-            <div className="absolute inset-0 bg-slate-900/60 dark:bg-slate-900/80 backdrop-blur-[6px] mix-blend-multiply" />
-            <div className="absolute inset-0 bg-gradient-to-t from-light via-transparent to-slate-900/40 dark:from-dark" />
-          </div>
+      <article className="relative pb-24">
+        <div className="grid-overlay pointer-events-none absolute inset-x-0 top-0 h-[42rem]" />
 
-          {/* Foreground Content */}
-          <div className="relative z-10 w-full max-w-5xl mx-auto px-5 md:px-10 flex flex-col items-center text-center pt-24 pb-16">
-            <div className="mb-6 lg:mb-8 inline-block">
-              <Tag
-                name={blog.tags[0]}
-                link={`/categories/${slug(blog.tags[0])}`}
-                className="px-6 text-xs md:text-sm font-bold uppercase tracking-wider py-2 bg-white/20 text-white backdrop-blur-md border border-white/30 hover:bg-white/30 hover:border-white/50 shadow-lg transition-all"
-              />
-            </div>
-            <h1 className="font-extrabold text-white text-3xl md:text-5xl lg:text-[4rem] leading-[1.2] lg:leading-[1.15] tracking-tight mb-6 lg:mb-8 drop-shadow-xl max-w-4xl">
+        {/* Header */}
+        <header className="relative mx-auto max-w-4xl px-4 pt-10 text-center sm:px-6 lg:pt-16">
+          <Reveal>
+            <nav
+              aria-label="Breadcrumb"
+              className="mb-8 flex items-center justify-center gap-1.5 text-xs text-muted-foreground"
+            >
+              <Link href="/" className="transition-colors hover:text-primary">
+                Trang chủ
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+              <Link href="/blog" className="transition-colors hover:text-primary">
+                Blog
+              </Link>
+              {primaryTag && (
+                <>
+                  <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <Link
+                    href={`/categories/${slug(primaryTag)}`}
+                    className="capitalize transition-colors hover:text-primary"
+                  >
+                    {primaryTag}
+                  </Link>
+                </>
+              )}
+            </nav>
+
+            {primaryTag && (
+              <Link href={`/categories/${slug(primaryTag)}`} className="eyebrow mb-6">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                {primaryTag}
+              </Link>
+            )}
+
+            <h1 className="font-jakarta text-4xl font-extrabold leading-[1.08] tracking-[-0.035em] text-foreground md:text-5xl lg:text-6xl">
               {blog.title}
             </h1>
 
-            <p className="text-lg md:text-xl lg:text-2xl text-slate-100 mb-8 lg:mb-10 font-medium leading-relaxed max-w-3xl drop-shadow-md">
-              {blog.description}
-            </p>
+            <p className="lead mx-auto mt-6 max-w-2xl">{blog.description}</p>
 
-            <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl px-6 md:px-10 py-5 border border-white/50 dark:border-slate-800 shadow-2xl inline-block transform hover:-translate-y-1 transition-transform duration-300">
-              <BlogDetails blog={blog} slug={params.slug} />
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-2 text-sm">
+              <span className="glass inline-flex items-center gap-2 !rounded-full py-1.5 pl-1.5 pr-4">
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                  {(blog.author || 'A').charAt(0).toUpperCase()}
+                </span>
+                <span className="font-semibold text-foreground">{blog.author || 'Admin'}</span>
+              </span>
+              <span className="glass inline-flex items-center gap-2 !rounded-full px-4 py-2 text-muted-foreground">
+                <CalendarDays className="h-4 w-4 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                <time dateTime={blog.publishedAt} className="font-mono text-xs">
+                  {format(parseISO(blog.publishedAt), 'dd/MM/yyyy')}
+                </time>
+              </span>
+              <span className="glass inline-flex items-center gap-2 !rounded-full px-4 py-2 text-muted-foreground">
+                <Clock className="h-4 w-4 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                {readingTime}
+              </span>
+              <span className="glass inline-flex items-center gap-2 !rounded-full px-4 py-2 text-muted-foreground">
+                <Eye className="h-4 w-4 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                <ViewCounter slug={params.slug} title={blog.title} />
+              </span>
+            </div>
+          </Reveal>
+        </header>
+
+        {/* Cover */}
+        <Reveal className="relative mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:mt-16">
+          <div className="absolute -inset-x-2 -inset-y-6 -z-10 rounded-[3rem] bg-gradient-to-tr from-primary/25 via-transparent to-[hsl(var(--neon-2)/0.2)] blur-3xl" />
+          <div className="glass p-2">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-[calc(var(--radius)-0.5rem)] md:aspect-[21/9]">
+              <Image
+                src={coverSrc}
+                {...(blog.image.blurhashDataUrl
+                  ? { placeholder: 'blur', blurDataURL: blog.image.blurhashDataUrl }
+                  : {})}
+                alt={blog.title}
+                fill
+                className="object-cover object-center"
+                priority
+                sizes="(min-width: 1152px) 1152px, 100vw"
+              />
             </div>
           </div>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-12 gap-y-12 lg:gap-12 xl:gap-16 mt-8 px-5 md:px-10 max-w-7xl mx-auto">
-          <div className="col-span-12 lg:col-span-4 relative">
-            <details
-              className="bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 text-slate-700 dark:text-slate-300 rounded-3xl p-6 lg:p-8 shadow-sm sticky top-24 max-h-[80vh] overflow-hidden overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-slate-200 dark:[&::-webkit-scrollbar-thumb]:bg-slate-700 [&::-webkit-scrollbar-thumb]:rounded-full transition-all"
-              open
-            >
-              <summary className="text-lg lg:text-xl font-extrabold cursor-pointer mb-2 text-slate-900 dark:text-white pb-4 border-b border-slate-200 dark:border-slate-800/60 list-none flex items-center justify-between">
-                <span>Nội dung chính</span>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5 text-slate-400"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
-                    clipRule="evenodd"
+        {/* Body: share rail | content | table of contents */}
+        <div className="mx-auto mt-14 grid max-w-7xl gap-10 px-4 sm:px-6 lg:mt-20 lg:grid-cols-[3.5rem_minmax(0,1fr)_17rem] lg:px-8 xl:gap-14">
+          <aside className="hidden lg:block">
+            <div className="sticky top-32">
+              <ShareButtons slug={params.slug} title={blog.title} description={blog.description} vertical />
+            </div>
+          </aside>
+
+          <div className="min-w-0">
+            {blog.toc.length > 0 && (
+              <details className="glass group mb-10 p-5 lg:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
+                  <span className="flex items-center gap-2">
+                    <ListTree className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                    Nội dung chính
+                  </span>
+                  <ChevronRight
+                    className="h-4 w-4 transition-transform group-open:rotate-90"
+                    aria-hidden="true"
                   />
-                </svg>
-              </summary>
-              <ul className="mt-4 font-in text-sm lg:text-base">
-                {blog.toc.map(heading => {
-                  return (
-                    <li key={`#${heading.slug}`} className="py-1.5">
-                      <a
-                        href={`#${heading.slug}`}
-                        data-level={heading.level}
-                        className="data-[level=two]:pl-0 data-[level=two]:pt-3 data-[level=two]:mt-2
-                                   data-[level=two]:border-t border-dashed border-slate-200 dark:border-slate-800
-                                   data-[level=three]:pl-4
-                                   sm:data-[level=three]:pl-6
-                                   flex items-start justify-start text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors"
-                      >
-                        {heading.level === 'three' ? (
-                          <span className="flex w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mr-3 mt-2 shrink-0">
-                            &nbsp;
-                          </span>
-                        ) : null}
-
-                        <span className="leading-snug">{heading.text}</span>
+                </summary>
+                <ol className="mt-4 space-y-2 text-sm">
+                  {blog.toc.map(h => (
+                    <li key={h.slug} className={h.level === 'three' ? 'pl-4' : ''}>
+                      <a href={`#${h.slug}`} className="text-muted-foreground hover:text-primary">
+                        {h.text}
                       </a>
                     </li>
-                  );
-                })}
-              </ul>
-            </details>
+                  ))}
+                </ol>
+              </details>
+            )}
+
+            {/* Reading surface: keeps the 3D background from fighting the text */}
+            <div className="mx-auto max-w-[72ch] rounded-[var(--radius)] border border-white/5 bg-background/80 px-5 py-10 backdrop-blur-md sm:px-10 md:py-14">
+              <RenderMdx blog={blog} />
+
+              {/* Tags + actions */}
+              <div className="mt-16 space-y-6 border-t border-white/10 pt-8">
+                {blog.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {blog.tags.map(tag => (
+                      <Link
+                        key={tag}
+                        href={`/categories/${slug(tag)}`}
+                        className="rounded-full border border-white/10 px-3 py-1.5 text-sm capitalize text-muted-foreground transition-colors hover:border-primary/60 hover:text-primary"
+                      >
+                        #{tag}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <LikeButton slug={params.slug} />
+                  <div className="lg:hidden">
+                    <ShareButtons slug={params.slug} title={blog.title} description={blog.description} />
+                  </div>
+                </div>
+              </div>
+
+              {/* Author */}
+              <div className="glass mt-10 flex items-center gap-5 p-6">
+                <span className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-primary text-xl font-bold text-primary-foreground shadow-[var(--glow)]">
+                  {(blog.author || 'A').charAt(0).toUpperCase()}
+                </span>
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
+                    Tác giả
+                  </p>
+                  <p className="text-lg font-bold text-foreground">{blog.author || 'Admin'}</p>
+                  <p className="text-sm text-muted-foreground">
+                    Bảo Long Scrap · Thu mua phế liệu & tiêu hủy tài liệu tại An Giang
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
-          <RenderMdx blog={blog} />
+
+          <aside className="hidden lg:block">
+            <div className="sticky top-32 max-h-[calc(100vh-9rem)] overflow-y-auto">
+              <ArticleToc toc={blog.toc} />
+            </div>
+          </aside>
         </div>
 
-        {/* Comment Section */}
-        <CommentSection slug={params.slug} />
+        {/* CTA */}
+        <section className="mx-auto mt-24 max-w-5xl px-4 sm:px-6">
+          <Reveal className="glass relative overflow-hidden px-6 py-12 md:flex md:items-center md:justify-between md:gap-10 md:px-12">
+            <div className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-full bg-primary/30 blur-[90px]" />
+            <div className="relative flex items-start gap-5">
+              <IconTile icon={Recycle} size="lg" solid className="animate-float" />
+              <div>
+                <h2 className="font-jakarta text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+                  Cần bán phế liệu hoặc tiêu hủy tài liệu?
+                </h2>
+                <p className="mt-2 text-muted-foreground">
+                  Liên hệ ngay để được tư vấn miễn phí và nhận báo giá tốt nhất.
+                </p>
+              </div>
+            </div>
+            <a href="tel:0876789252" className="btn btn-cta btn-lg relative mt-6 w-full md:mt-0 md:w-auto">
+              <Phone className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+              087.678.9252
+            </a>
+          </Reveal>
+        </section>
+
+        {/* Related */}
+        {related.length > 0 && (
+          <section className="mx-auto mt-24 max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal className="mb-10 flex items-end justify-between gap-4">
+              <h2 className="heading-lg !text-3xl md:!text-4xl">
+                Bài viết <span className="text-gradient">liên quan</span>
+              </h2>
+              <Link href="/blog" className="btn btn-outline hidden sm:inline-flex">
+                Tất cả bài viết
+              </Link>
+            </Reveal>
+            <Reveal stagger className="grid gap-6 md:grid-cols-3">
+              {related.map(post => (
+                <RevealItem key={post._id}>
+                  <BlogCard blog={post} />
+                </RevealItem>
+              ))}
+            </Reveal>
+          </section>
+        )}
+
+        <div className="mx-auto mt-24 max-w-4xl px-4 sm:px-6">
+          <CommentSection slug={params.slug} />
+        </div>
       </article>
     </>
   );

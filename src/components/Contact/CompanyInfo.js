@@ -66,7 +66,7 @@ export default function CompanyInfo() {
     <div className="w-full max-w-6xl mx-auto mt-16">
       {/* Company Logo & Name */}
       <div className="text-center mb-12">
-        <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-2xl mb-6 shadow-2xl shadow-emerald-500/30">
+        <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-r from-emerald-500 to-primary-hover rounded-2xl mb-6 shadow-2xl shadow-emerald-500/30">
           <svg
             className="w-10 h-10 text-white"
             fill="none"
@@ -97,7 +97,7 @@ export default function CompanyInfo() {
           <div key={index} className="group relative">
             <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-xl rounded-2xl border border-slate-700/50 p-6 h-full transform transition-all duration-300 hover:scale-105 hover:border-emerald-400/50 hover:shadow-2xl hover:shadow-emerald-500/20">
               {/* Icon */}
-              <div className="w-12 h-12 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-xl flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform duration-300">
+              <div className="w-12 h-12 bg-gradient-to-r from-emerald-500 to-primary-hover rounded-xl flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform duration-300">
                 {feature.icon}
               </div>
 
@@ -105,36 +105,36 @@ export default function CompanyInfo() {
               <h3 className="font-bold text-white mb-2 group-hover:text-emerald-300 transition-colors">
                 {feature.title}
               </h3>
-              <p className="text-slate-400 text-sm group-hover:text-slate-300 transition-colors">
+              <p className="text-muted-foreground text-sm group-hover:text-slate-300 transition-colors">
                 {feature.description}
               </p>
 
               {/* Hover overlay */}
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-emerald-500/10 to-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-emerald-500/10 to-primary-hover/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
             </div>
           </div>
         ))}
       </div>
 
       {/* Stats Section */}
-      <div className="bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 backdrop-blur-xl rounded-3xl border border-emerald-400/30 p-8 lg:p-12">
+      <div className="bg-gradient-to-r from-emerald-500/20 to-primary-hover/20 backdrop-blur-xl rounded-3xl border border-emerald-400/30 p-8 lg:p-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
           <div className="group">
-            <div className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
+            <div className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-emerald-400 to-primary-hover bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
               1000+
             </div>
             <p className="text-slate-300 font-medium">Khách hàng tin tương</p>
           </div>
 
           <div className="group">
-            <div className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
+            <div className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-primary to-primary-hover bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
               500+
             </div>
             <p className="text-slate-300 font-medium">Tấn tài liệu đã tiêu hủy</p>
           </div>
 
           <div className="group">
-            <div className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
+            <div className="text-4xl lg:text-5xl font-bold bg-gradient-to-r from-primary to-primary-hover bg-clip-text text-transparent mb-2 group-hover:scale-110 transition-transform duration-300">
               24/7
             </div>
             <p className="text-slate-300 font-medium">Hỗ trợ khách hàng</p>

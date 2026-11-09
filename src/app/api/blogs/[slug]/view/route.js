@@ -30,7 +30,10 @@ export async function POST(request, { params }) {
 
     const { slug } = params;
     const body = await request.json().catch(() => ({}));
-    const { sessionId, userId } = body;
+    // These go into a PostgREST .or() string, so accept only well-formed ids
+    const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const userId = UUID.test(body.userId || '') ? body.userId : null;
+    const sessionId = /^[\w-]{1,100}$/.test(body.sessionId || '') ? body.sessionId : null;
 
     // Get request metadata
     const headersList = headers();
@@ -41,14 +44,20 @@ export async function POST(request, { params }) {
     // Check if this view should count (prevent duplicate views within 30 minutes)
     const thirtyMinutesAgo = new Date(Date.now() - 30 * 60 * 1000).toISOString();
 
-    const { data: recentView } = await supabaseAdmin
-      .from('blog_views_log')
-      .select('id')
-      .eq('blog_slug', slug)
-      .or(`user_id.eq.${userId},session_id.eq.${sessionId}`)
-      .gte('viewed_at', thirtyMinutesAgo)
-      .limit(1)
-      .single();
+    const dedupe = [userId && `user_id.eq.${userId}`, sessionId && `session_id.eq.${sessionId}`]
+      .filter(Boolean)
+      .join(',');
+
+    const { data: recentView } = dedupe
+      ? await supabaseAdmin
+          .from('blog_views_log')
+          .select('id')
+          .eq('blog_slug', slug)
+          .or(dedupe)
+          .gte('viewed_at', thirtyMinutesAgo)
+          .limit(1)
+          .maybeSingle()
+      : { data: null };
 
     // If view already exists within 30 minutes, don't count it
     if (recentView) {

@@ -1,5 +1,35 @@
 import { supabaseAdmin } from './supabase';
 
+const isExpoToken = token =>
+  typeof token === 'string' &&
+  (token.startsWith('ExponentPushToken[') || token.startsWith('ExpoPushToken['));
+
+/** Sends one notification to the given Expo push tokens (deduplicated, chunked by 100). */
+export async function sendPushToTokens(rawTokens, title, body, data = {}) {
+  const tokens = [...new Set(rawTokens)].filter(isExpoToken);
+  if (tokens.length === 0) return false;
+
+  const messages = tokens.map(token => ({ to: token, sound: 'default', title, body, data }));
+
+  // Expo giới hạn 100 messages/request
+  for (let i = 0; i < messages.length; i += 100) {
+    const response = await fetch('https://exp.host/--/api/v2/push/send', {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'Accept-encoding': 'gzip, deflate',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(messages.slice(i, i + 100)),
+    });
+
+    if (!response.ok) {
+      console.error('Error sending push notifications chunk:', await response.text());
+    }
+  }
+  return true;
+}
+
 export async function sendExpoPushNotifications(title, body, data = {}) {
   try {
     // Lấy tất cả push token từ admin_devices
@@ -10,53 +40,29 @@ export async function sendExpoPushNotifications(title, body, data = {}) {
       return false;
     }
 
-    if (!devices || devices.length === 0) {
-      return false; // Không có thiết bị nào để gửi
-    }
-
-    // Lọc ra các token hợp lệ và deduplicate
-    const tokens = [...new Set(devices.map(d => d.push_token))].filter(
-      token => token.startsWith('ExponentPushToken[') || token.startsWith('ExpoPushToken[')
-    );
-
-    if (tokens.length === 0) return false;
-
-    // Chuẩn bị payload gửi lên Expo API
-    const messages = tokens.map(token => ({
-      to: token,
-      sound: 'default',
-      title,
-      body,
-      data,
-    }));
-
-    // Chia thành từng chunks nếu số lượng lớn (Expo giới hạn 100 messages/request)
-    const chunks = [];
-    const chunkSize = 100;
-    for (let i = 0; i < messages.length; i += chunkSize) {
-      chunks.push(messages.slice(i, i + chunkSize));
-    }
-
-    // Gửi từng chunk
-    for (const chunk of chunks) {
-      const response = await fetch('https://exp.host/--/api/v2/push/send', {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Accept-encoding': 'gzip, deflate',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(chunk),
-      });
-
-      if (!response.ok) {
-        console.error('Error sending push notifications chunk:', await response.text());
-      }
-    }
-
-    return true;
+    return await sendPushToTokens((devices || []).map(d => d.push_token), title, body, data);
   } catch (error) {
     console.error('Exception in sendExpoPushNotifications:', error);
+    return false;
+  }
+}
+
+/** Notifies every registered device of one user. */
+export async function sendPushToUser(userId, title, body, data = {}) {
+  try {
+    const { data: devices, error } = await supabaseAdmin
+      .from('admin_devices')
+      .select('push_token')
+      .eq('user_id', userId);
+
+    if (error) {
+      console.error('Error fetching user devices:', error);
+      return false;
+    }
+
+    return await sendPushToTokens((devices || []).map(d => d.push_token), title, body, data);
+  } catch (error) {
+    console.error('Exception in sendPushToUser:', error);
     return false;
   }
 }

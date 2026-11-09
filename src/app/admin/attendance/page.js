@@ -318,19 +318,19 @@ export default function AttendanceAdminPage() {
     switch (status) {
       case 'approved':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-green-50 text-green-700 border border-green-200">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-primary-soft text-primary border border-primary/30">
             <CheckCircle className="w-3 h-3" /> Đã duyệt
           </span>
         );
       case 'rejected':
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-red-50 text-red-700 border border-red-200">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-red-500/15 text-red-400 border border-red-500/30">
             <XCircle className="w-3 h-3" /> Từ chối
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-400 border border-amber-500/30">
             <AlertCircle className="w-3 h-3" /> Chờ duyệt
           </span>
         );
@@ -341,11 +341,11 @@ export default function AttendanceAdminPage() {
     <div className="p-6 max-w-7xl mx-auto">
       <div className="mb-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
-            <Activity className="w-6 h-6 text-eco-600" />
+          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+            <Activity className="w-6 h-6 text-primary" />
             Nhật ký Chấm công & Nghỉ phép
           </h1>
-          <p className="text-slate-500 mt-1 text-sm">
+          <p className="text-muted-foreground mt-1 text-sm">
             Quản lý lịch sử điểm danh, vị trí làm việc và đơn xin nghỉ phép
           </p>
         </div>
@@ -353,7 +353,7 @@ export default function AttendanceAdminPage() {
         <button
           onClick={exportToExcel}
           disabled={loading || (filteredLogs.length === 0 && filteredLeaves.length === 0)}
-          className="inline-flex items-center gap-2 px-4 py-2.5 bg-eco-600 hover:bg-eco-700 text-white rounded-xl font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm shadow-eco-600/20"
+          className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary hover:bg-primary-hover text-primary-foreground rounded-xl font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed shadow-sm shadow-eco-600/20"
         >
           <Download className="w-5 h-5" />
           Xuất file Excel
@@ -361,41 +361,29 @@ export default function AttendanceAdminPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex space-x-1 bg-slate-100/50 p-1 rounded-xl mb-6 w-full md:w-fit border border-slate-200/60">
+      <div className="flex space-x-1 bg-muted/50 p-1 rounded-xl mb-6 w-full md:w-fit border border-border/60">
         <button
           onClick={() => setActiveTab('attendance')}
-          className={`flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${
-            activeTab === 'attendance'
-              ? 'bg-white text-eco-600 shadow-sm ring-1 ring-slate-200/50'
-              : 'text-slate-500 hover:text-slate-700 hover:bg-slate-200/50'
-          }`}
+          className={`flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${ activeTab === 'attendance' ? 'bg-card text-primary shadow-sm ring-1 ring-border/50' : 'text-muted-foreground hover:text-foreground/80 hover:bg-white/5/50' }`}
         >
           <Clock className="w-4 h-4" />
           Lịch sử Chấm công
         </button>
         <button
           onClick={() => setActiveTab('leaves')}
-          className={`flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${
-            activeTab === 'leaves'
-              ? 'bg-white text-eco-600 shadow-sm ring-1 ring-slate-200/50'
-              : 'text-slate-500 hover:text-slate-700 hover:bg-slate-200/50'
-          }`}
+          className={`flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${ activeTab === 'leaves' ? 'bg-card text-primary shadow-sm ring-1 ring-border/50' : 'text-muted-foreground hover:text-foreground/80 hover:bg-white/5/50' }`}
         >
           <ClipboardList className="w-4 h-4" />
           Đơn xin nghỉ phép
           {leaves.filter(l => l.status === 'pending').length > 0 && (
-            <span className="ml-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-rose-100 text-[10px] font-bold text-rose-600">
+            <span className="ml-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-rose-500/15 text-[10px] font-bold text-rose-400">
               {leaves.filter(l => l.status === 'pending').length}
             </span>
           )}
         </button>
         <button
           onClick={() => setActiveTab('waypoints')}
-          className={`flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${
-            activeTab === 'waypoints'
-              ? 'bg-white text-eco-600 shadow-sm ring-1 ring-slate-200/50'
-              : 'text-slate-500 hover:text-slate-700 hover:bg-slate-200/50'
-          }`}
+          className={`flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium rounded-lg transition-all duration-200 ${ activeTab === 'waypoints' ? 'bg-card text-primary shadow-sm ring-1 ring-border/50' : 'text-muted-foreground hover:text-foreground/80 hover:bg-white/5/50' }`}
         >
           <MapPin className="w-4 h-4" />
           Báo cáo điểm dừng
@@ -403,36 +391,36 @@ export default function AttendanceAdminPage() {
       </div>
 
       {/* Filters */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm mb-6 flex flex-col md:flex-row gap-4">
+      <div className="bg-card border border-border rounded-2xl p-4 shadow-sm mb-6 flex flex-col md:flex-row gap-4">
         <div className="flex-1 relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
           <input
             type="text"
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
             placeholder="Tìm theo tên hoặc email nhân viên..."
-            className="w-full pl-11 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-eco-500/50"
+            className="w-full pl-11 pr-4 py-2.5 bg-muted/60 border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ring/50"
           />
         </div>
         <div className="flex w-full md:w-auto gap-2">
           <div className="relative flex-1 md:w-40">
-            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <input
               type="date"
               value={startDate}
               onChange={e => setStartDate(e.target.value)}
-              className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-eco-500/50"
+              className="w-full pl-9 pr-3 py-2.5 bg-muted/60 border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ring/50"
               title="Từ ngày"
             />
           </div>
-          <div className="flex items-center text-slate-400">-</div>
+          <div className="flex items-center text-muted-foreground">-</div>
           <div className="relative flex-1 md:w-40">
-            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <input
               type="date"
               value={endDate}
               onChange={e => setEndDate(e.target.value)}
-              className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-eco-500/50"
+              className="w-full pl-9 pr-3 py-2.5 bg-muted/60 border border-border rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-ring/50"
               title="Đến ngày"
             />
           </div>
@@ -440,19 +428,19 @@ export default function AttendanceAdminPage() {
       </div>
 
       {/* Data Table */}
-      <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+      <div className="bg-card border border-border rounded-2xl shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           {loading ? (
-            <div className="p-10 text-center text-slate-500">Đang tải dữ liệu...</div>
+            <div className="p-10 text-center text-muted-foreground">Đang tải dữ liệu...</div>
           ) : activeTab === 'attendance' ? (
             filteredLogs.length === 0 ? (
-              <div className="p-10 flex flex-col items-center justify-center text-slate-400">
+              <div className="p-10 flex flex-col items-center justify-center text-muted-foreground">
                 <Clock className="w-10 h-10 mb-2 opacity-50" />
                 <p>Không có lịch sử chấm công nào trong khoảng thời gian này.</p>
               </div>
             ) : (
-              <table className="w-full text-left text-sm text-slate-600">
-                <thead className="bg-slate-50 border-b border-slate-200 text-slate-900 font-semibold">
+              <table className="w-full text-left text-sm text-muted-foreground">
+                <thead className="bg-muted/60 border-b border-border text-foreground font-semibold">
                   <tr>
                     <th className="px-6 py-4">Nhân viên</th>
                     <th className="px-6 py-4">Loại hình</th>
@@ -462,41 +450,37 @@ export default function AttendanceAdminPage() {
                     <th className="px-6 py-4 text-center">Ảnh</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-border">
                   {Object.keys(groupedLogs).map(dateKey => (
                     <React.Fragment key={dateKey}>
-                      <tr className="bg-slate-50/80 border-t border-slate-200">
-                        <td colSpan="6" className="px-6 py-3 font-semibold text-slate-700">
+                      <tr className="bg-muted/60 border-t border-border">
+                        <td colSpan="6" className="px-6 py-3 font-semibold text-foreground/80">
                           Ngày {dateKey}
                         </td>
                       </tr>
                       {groupedLogs[dateKey].map(log => (
-                        <tr key={log.id} className="hover:bg-slate-50 transition-colors">
+                        <tr key={log.id} className="hover:bg-muted/60 transition-colors">
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-3">
-                              <div className="w-9 h-9 rounded-full bg-eco-100 flex items-center justify-center flex-shrink-0">
-                                <User className="w-4 h-4 text-eco-600" />
+                              <div className="w-9 h-9 rounded-full bg-primary-soft flex items-center justify-center flex-shrink-0">
+                                <User className="w-4 h-4 text-primary" />
                               </div>
                               <div>
-                                <p className="font-semibold text-slate-900">
+                                <p className="font-semibold text-foreground">
                                   {log.profiles?.full_name || 'Không rõ'}
                                 </p>
-                                <p className="text-xs text-slate-500">{log.profiles?.email}</p>
+                                <p className="text-xs text-muted-foreground">{log.profiles?.email}</p>
                               </div>
                             </div>
                           </td>
                           <td className="px-6 py-4">
                             <span
-                              className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border ${
-                                log.attendance_type === 'remote'
-                                  ? 'bg-blue-50 text-blue-700 border-blue-200'
-                                  : 'bg-green-50 text-green-700 border-green-200'
-                              }`}
+                              className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border ${ log.attendance_type === 'remote' ? 'bg-blue-500/15 text-blue-400 border-blue-500/30' : 'bg-green-500/15 text-primary border-green-500/30' }`}
                             >
                               {log.attendance_type === 'remote' ? 'Công trình' : 'Văn phòng'}
                             </span>
                           </td>
-                          <td className="px-6 py-4 font-medium text-slate-900">
+                          <td className="px-6 py-4 font-medium text-foreground">
                             {new Date(log.check_in_time).toLocaleTimeString('vi-VN', {
                               hour: '2-digit',
                               minute: '2-digit',
@@ -504,14 +488,14 @@ export default function AttendanceAdminPage() {
                           </td>
                           <td className="px-6 py-4">
                             {log.check_out_time ? (
-                              <span className="font-medium text-slate-900">
+                              <span className="font-medium text-foreground">
                                 {new Date(log.check_out_time).toLocaleTimeString('vi-VN', {
                                   hour: '2-digit',
                                   minute: '2-digit',
                                 })}
                               </span>
                             ) : (
-                              <span className="text-slate-400 text-xs italic">Chưa check-out</span>
+                              <span className="text-muted-foreground text-xs italic">Chưa check-out</span>
                             )}
                           </td>
                           <td className="px-6 py-4">
@@ -520,20 +504,20 @@ export default function AttendanceAdminPage() {
                                 href={`https://www.google.com/maps/search/?api=1&query=${log.latitude},${log.longitude}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 hover:underline font-medium text-sm transition-colors"
+                                className="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-400 hover:underline font-medium text-sm transition-colors"
                               >
                                 <MapPin className="w-4 h-4" />
                                 Bản đồ
                               </a>
                             ) : (
-                              <span className="text-slate-400 text-sm">-</span>
+                              <span className="text-muted-foreground text-sm">-</span>
                             )}
                           </td>
                           <td className="px-6 py-4 text-center">
                             {log.photo_url ? (
                               <button
                                 onClick={() => setSelectedImage(getPublicUrl(log.photo_url))}
-                                className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors"
+                                className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-muted hover:bg-muted text-muted-foreground transition-colors"
                                 title="Xem ảnh"
                               >
                                 <ImageIcon className="w-5 h-5" />
@@ -551,13 +535,13 @@ export default function AttendanceAdminPage() {
             )
           ) : activeTab === 'waypoints' ? (
             filteredWaypoints.length === 0 ? (
-              <div className="p-10 flex flex-col items-center justify-center text-slate-400">
+              <div className="p-10 flex flex-col items-center justify-center text-muted-foreground">
                 <MapPin className="w-10 h-10 mb-2 opacity-50" />
                 <p>Không có báo cáo điểm dừng nào trong khoảng thời gian này.</p>
               </div>
             ) : (
-              <table className="w-full text-left text-sm text-slate-600">
-                <thead className="bg-slate-50 border-b border-slate-200 text-slate-900 font-semibold">
+              <table className="w-full text-left text-sm text-muted-foreground">
+                <thead className="bg-muted/60 border-b border-border text-foreground font-semibold">
                   <tr>
                     <th className="px-6 py-4">Nhân viên</th>
                     <th className="px-6 py-4">Thời gian</th>
@@ -566,23 +550,23 @@ export default function AttendanceAdminPage() {
                     <th className="px-6 py-4 text-center">Ảnh đính kèm</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-border">
                   {filteredWaypoints.map(wp => (
-                    <tr key={wp.id} className="hover:bg-slate-50 transition-colors">
+                    <tr key={wp.id} className="hover:bg-muted/60 transition-colors">
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-full bg-eco-100 flex items-center justify-center flex-shrink-0">
-                            <User className="w-4 h-4 text-eco-600" />
+                          <div className="w-9 h-9 rounded-full bg-primary-soft flex items-center justify-center flex-shrink-0">
+                            <User className="w-4 h-4 text-primary" />
                           </div>
                           <div>
-                            <p className="font-semibold text-slate-900">
+                            <p className="font-semibold text-foreground">
                               {wp.profiles?.full_name || 'Không rõ'}
                             </p>
-                            <p className="text-xs text-slate-500">{wp.profiles?.email}</p>
+                            <p className="text-xs text-muted-foreground">{wp.profiles?.email}</p>
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 font-medium text-slate-900">
+                      <td className="px-6 py-4 font-medium text-foreground">
                         {new Date(wp.created_at).toLocaleString('vi-VN', {
                           day: '2-digit',
                           month: '2-digit',
@@ -591,7 +575,7 @@ export default function AttendanceAdminPage() {
                           minute: '2-digit',
                         })}
                       </td>
-                      <td className="px-6 py-4 italic text-slate-600">
+                      <td className="px-6 py-4 italic text-muted-foreground">
                         &quot;{wp.location_note || 'Báo cáo lộ trình'}&quot;
                       </td>
                       <td className="px-6 py-4">
@@ -600,20 +584,20 @@ export default function AttendanceAdminPage() {
                             href={`https://www.google.com/maps/search/?api=1&query=${wp.latitude},${wp.longitude}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-700 hover:underline font-medium text-sm transition-colors"
+                            className="inline-flex items-center gap-1.5 text-blue-400 hover:text-blue-400 hover:underline font-medium text-sm transition-colors"
                           >
                             <MapPin className="w-4 h-4" />
                             Bản đồ
                           </a>
                         ) : (
-                          <span className="text-slate-400 text-sm">-</span>
+                          <span className="text-muted-foreground text-sm">-</span>
                         )}
                       </td>
                       <td className="px-6 py-4 text-center">
                         {wp.photo_url ? (
                           <button
                             onClick={() => setSelectedImage(getPublicUrl(wp.photo_url))}
-                            className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors"
+                            className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-muted hover:bg-muted text-muted-foreground transition-colors"
                             title="Xem ảnh"
                           >
                             <ImageIcon className="w-5 h-5" />
@@ -628,13 +612,13 @@ export default function AttendanceAdminPage() {
               </table>
             )
           ) : filteredLeaves.length === 0 ? (
-            <div className="p-10 flex flex-col items-center justify-center text-slate-400">
+            <div className="p-10 flex flex-col items-center justify-center text-muted-foreground">
               <ClipboardList className="w-10 h-10 mb-2 opacity-50" />
               <p>Không có đơn xin nghỉ nào trong khoảng thời gian này.</p>
             </div>
           ) : (
-            <table className="w-full text-left text-sm text-slate-600">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-900 font-semibold">
+            <table className="w-full text-left text-sm text-muted-foreground">
+              <thead className="bg-muted/60 border-b border-border text-foreground font-semibold">
                 <tr>
                   <th className="px-6 py-4">Nhân viên</th>
                   <th className="px-6 py-4">Ngày gửi đơn</th>
@@ -644,17 +628,17 @@ export default function AttendanceAdminPage() {
                   <th className="px-6 py-4 text-center">Hành động</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border">
                 {filteredLeaves.map(leave => (
-                  <tr key={leave.id} className="hover:bg-slate-50 transition-colors">
+                  <tr key={leave.id} className="hover:bg-muted/60 transition-colors">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full bg-eco-100 flex items-center justify-center flex-shrink-0">
-                          <User className="w-4 h-4 text-eco-600" />
+                        <div className="w-9 h-9 rounded-full bg-primary-soft flex items-center justify-center flex-shrink-0">
+                          <User className="w-4 h-4 text-primary" />
                         </div>
                         <div>
-                          <p className="font-semibold text-slate-900">{leave.user_name}</p>
-                          <p className="text-xs text-slate-500">{leave.user_email}</p>
+                          <p className="font-semibold text-foreground">{leave.user_name}</p>
+                          <p className="text-xs text-muted-foreground">{leave.user_email}</p>
                         </div>
                       </div>
                     </td>
@@ -662,14 +646,14 @@ export default function AttendanceAdminPage() {
                       {new Date(leave.created_at).toLocaleDateString('vi-VN')}
                     </td>
                     <td className="px-6 py-4">
-                      <div className="font-medium text-slate-900">
+                      <div className="font-medium text-foreground">
                         {new Date(leave.start_date).toLocaleDateString('vi-VN')}
                         {leave.start_date !== leave.end_date &&
                           ` - ${new Date(leave.end_date).toLocaleDateString('vi-VN')}`}
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <span className="italic text-slate-600">&quot;{leave.reason}&quot;</span>
+                      <span className="italic text-muted-foreground">&quot;{leave.reason}&quot;</span>
                     </td>
                     <td className="px-6 py-4">{getStatusBadge(leave.status)}</td>
                     <td className="px-6 py-4">
@@ -678,14 +662,14 @@ export default function AttendanceAdminPage() {
                           <>
                             <button
                               onClick={() => handleUpdateLeaveStatus(leave.id, 'approved')}
-                              className="p-2 bg-green-50 text-green-600 rounded-lg hover:bg-green-100 transition-colors"
+                              className="p-2 bg-primary-soft text-primary rounded-lg hover:bg-primary-soft transition-colors"
                               title="Duyệt đơn"
                             >
                               <CheckCircle className="w-5 h-5" />
                             </button>
                             <button
                               onClick={() => handleUpdateLeaveStatus(leave.id, 'rejected')}
-                              className="p-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-colors"
+                              className="p-2 bg-red-500/15 text-red-400 rounded-lg hover:bg-red-500/15 transition-colors"
                               title="Từ chối"
                             >
                               <XCircle className="w-5 h-5" />

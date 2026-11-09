@@ -13,12 +13,12 @@ export default function NotFound() {
           <div className="relative">
             {/* Background decoration */}
             <div className="absolute inset-0 flex items-center justify-center opacity-5">
-              <span className="text-[20rem] font-black text-gray-900 dark:text-gray-100">404</span>
+              <span className="text-[20rem] font-black text-foreground">404</span>
             </div>
 
             {/* Main content */}
             <div className="relative z-10">
-              <div className="inline-flex items-center justify-center w-32 h-32 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full mb-8 shadow-lg">
+              <div className="inline-flex items-center justify-center w-32 h-32 bg-gradient-to-br from-primary to-primary-hover rounded-full mb-8 shadow-lg">
                 <svg
                   className="w-16 h-16 text-white"
                   fill="none"
@@ -34,15 +34,15 @@ export default function NotFound() {
                 </svg>
               </div>
 
-              <h1 className="text-5xl md:text-7xl font-black text-gray-900 dark:text-white mb-4">
+              <h1 className="text-5xl md:text-7xl font-black text-foreground dark:text-white mb-4">
                 404
               </h1>
 
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-700 dark:text-gray-300 mb-4">
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground/80 mb-4">
                 Trang không tồn tại
               </h2>
 
-              <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto">
+              <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
                 Rất tiếc, trang bạn đang tìm kiếm không tồn tại hoặc đã được di chuyển. Hãy thử tìm
                 kiếm nội dung khác hoặc quay về trang chủ.
               </p>
@@ -53,7 +53,7 @@ export default function NotFound() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
             <Link
               href="/"
-              className="inline-flex items-center px-8 py-3 bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-blue-800 transform hover:-translate-y-0.5 transition-all duration-200 shadow-lg hover:shadow-xl"
+              className="inline-flex items-center px-8 py-3 bg-gradient-to-r from-primary to-blue-700 text-white font-semibold rounded-lg hover:from-blue-700 hover:to-blue-800 transform hover:-translate-y-0.5 transition-all duration-200 shadow-lg hover:shadow-xl"
             >
               <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -68,7 +68,7 @@ export default function NotFound() {
 
             <Link
               href="/blog"
-              className="inline-flex items-center px-8 py-3 bg-white dark:bg-slate-700 text-gray-700 dark:text-gray-200 font-semibold rounded-lg border-2 border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500 hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200"
+              className="inline-flex items-center px-8 py-3 bg-card text-gray-700 font-semibold rounded-lg border-2 border-border hover:border-border hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200"
             >
               <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -85,18 +85,18 @@ export default function NotFound() {
 
         {/* Search Suggestion */}
         <div className="max-w-md mx-auto mb-16">
-          <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg p-6 border border-gray-100 dark:border-gray-700">
-            <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 text-center">
+          <div className="bg-card rounded-xl shadow-lg p-6 border border-border">
+            <h3 className="text-lg font-semibold text-foreground dark:text-white mb-4 text-center">
               Tìm kiếm nội dung
             </h3>
             <div className="relative">
               <input
                 type="text"
                 placeholder="Tìm kiếm dịch vụ, bài viết..."
-                className="w-full px-4 py-3 pl-12 border border-gray-300 dark:border-gray-600 dark:bg-slate-700 dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-4 py-3 pl-12 border border-border dark:text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary"
               />
               <svg
-                className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-300"
+                className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-muted-foreground"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -109,7 +109,7 @@ export default function NotFound() {
                 />
               </svg>
             </div>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center">
+            <p className="text-xs text-muted-foreground mt-2 text-center">
               Nhấn Enter để tìm kiếm
             </p>
           </div>
@@ -118,7 +118,7 @@ export default function NotFound() {
         {/* Featured Content */}
         {featuredBlogs.length > 0 && (
           <div className="max-w-6xl mx-auto">
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white text-center mb-8">
+            <h3 className="text-2xl font-bold text-foreground dark:text-white text-center mb-8">
               Bài viết mới nhất
             </h3>
 
@@ -140,7 +140,7 @@ export default function NotFound() {
           <div className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-slate-800 dark:to-slate-700 rounded-2xl p-8">
             {/* Company Logo */}
             <div className="text-center mb-6">
-              <div className="inline-flex items-center justify-center w-20 h-20 bg-white dark:bg-slate-600 rounded-full mb-4 shadow-lg p-2">
+              <div className="inline-flex items-center justify-center w-20 h-20 bg-card rounded-full mb-4 shadow-lg p-2">
                 <Image
                   src="/logo.png"
                   alt="Bảo Long Scrap Logo"
@@ -151,13 +151,13 @@ export default function NotFound() {
               </div>
             </div>
 
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white text-center mb-6">
+            <h3 className="text-2xl font-bold text-foreground dark:text-white text-center mb-6">
               Cần hỗ trợ?
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="text-center">
-                <div className="inline-flex items-center justify-center w-12 h-12 bg-blue-100 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-xl mb-4">
+                <div className="inline-flex items-center justify-center w-12 h-12 bg-primary-soft dark:bg-primary/10 text-primary dark:text-primary rounded-xl mb-4">
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       strokeLinecap="round"
@@ -167,18 +167,18 @@ export default function NotFound() {
                     />
                   </svg>
                 </div>
-                <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Gọi điện</h4>
-                <p className="text-gray-600 dark:text-gray-400 text-sm mb-2">Hotline 24/7</p>
+                <h4 className="font-semibold text-foreground dark:text-white mb-2">Gọi điện</h4>
+                <p className="text-muted-foreground text-sm mb-2">Hotline 24/7</p>
                 <a
                   href="tel:0909123456"
-                  className="text-blue-600 dark:text-blue-400 font-medium hover:text-blue-700 dark:hover:text-blue-300"
+                  className="text-primary dark:text-primary font-medium hover:text-primary dark:hover:text-primary"
                 >
                   0909 123 456
                 </a>
               </div>
 
               <div className="text-center">
-                <div className="inline-flex items-center justify-center w-12 h-12 bg-green-100 dark:bg-green-900/20 text-green-600 dark:text-green-400 rounded-xl mb-4">
+                <div className="inline-flex items-center justify-center w-12 h-12 bg-primary-soft dark:bg-green-900/20 text-primary dark:text-green-400 rounded-xl mb-4">
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path
                       strokeLinecap="round"
@@ -188,11 +188,11 @@ export default function NotFound() {
                     />
                   </svg>
                 </div>
-                <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Email</h4>
-                <p className="text-gray-600 dark:text-gray-400 text-sm mb-2">Liên hệ trực tiếp</p>
+                <h4 className="font-semibold text-foreground dark:text-white mb-2">Email</h4>
+                <p className="text-muted-foreground text-sm mb-2">Liên hệ trực tiếp</p>
                 <a
                   href="mailto:info@baolongscrap.vn"
-                  className="text-green-600 dark:text-green-400 font-medium hover:text-green-700 dark:hover:text-green-300"
+                  className="text-primary dark:text-green-400 font-medium hover:text-primary dark:hover:text-green-300"
                 >
                   info@baolongscrap.vn
                 </a>
@@ -209,8 +209,8 @@ export default function NotFound() {
                     />
                   </svg>
                 </div>
-                <h4 className="font-semibold text-gray-900 dark:text-white mb-2">Live Chat</h4>
-                <p className="text-gray-600 dark:text-gray-400 text-sm mb-2">Hỗ trợ nhanh</p>
+                <h4 className="font-semibold text-foreground dark:text-white mb-2">Live Chat</h4>
+                <p className="text-muted-foreground text-sm mb-2">Hỗ trợ nhanh</p>
                 <Link
                   href="/contact"
                   className="text-purple-600 dark:text-purple-400 font-medium hover:text-purple-700 dark:hover:text-purple-300"

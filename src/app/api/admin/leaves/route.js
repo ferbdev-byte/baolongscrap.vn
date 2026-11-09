@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { NextResponse } from 'next/server';
 import { withRoleAuth } from '@/src/lib/auth/admin';
+import { sendPushToUser } from '@/src/lib/pushNotifications';
 
 export const GET = withRoleAuth(
   async request => {
@@ -11,8 +12,10 @@ export const GET = withRoleAuth(
       );
 
       const { searchParams } = new URL(request.url);
-      const startDate = searchParams.get('startDate');
-      const endDate = searchParams.get('endDate');
+      // Dates go into a PostgREST .or() string, so only accept plain YYYY-MM-DD
+      const isoDate = value => (/^\d{4}-\d{2}-\d{2}$/.test(value || '') ? value : null);
+      const startDate = isoDate(searchParams.get('startDate'));
+      const endDate = isoDate(searchParams.get('endDate'));
 
       let query = supabaseAdmin
         .from('leave_requests')
@@ -95,23 +98,8 @@ export const POST = withRoleAuth(
 
       // Send push notification to the employee
       try {
-        const title = 'Cập nhật đơn xin nghỉ';
-        const body = `Đơn xin nghỉ của bạn đã bị ${status === 'approved' ? 'phê duyệt' : 'từ chối'}.`;
-        // wait, "đã bị phê duyệt" is bad Vietnamese. "đã được phê duyệt" is correct.
         const bodyText = `Đơn xin nghỉ từ ${new Date(data.start_date).toLocaleDateString('vi-VN')} của bạn đã ${status === 'approved' ? 'được phê duyệt' : 'bị từ chối'}.`;
-
-        const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-        await fetch(`${baseUrl}/api/notifications/send`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            target: 'user',
-            userId: data.user_id,
-            title: title,
-            message: bodyText,
-            data: { type: 'leave_update' },
-          }),
-        });
+        await sendPushToUser(data.user_id, 'Cập nhật đơn xin nghỉ', bodyText, { type: 'leave_update' });
       } catch (pushErr) {
         console.error('Failed to send push notification:', pushErr);
       }

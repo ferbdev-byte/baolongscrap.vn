@@ -1,13 +1,13 @@
 'use client';
 
-import { Facebook, Twitter, Linkedin, Link2, MessageCircle } from 'lucide-react';
+import { Check, Facebook, Twitter, Linkedin, Link2, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
 
 /**
  * ShareButtons Component
  * Social media sharing buttons
  */
-export default function ShareButtons({ slug, title, description }) {
+export default function ShareButtons({ slug, title, description, vertical = false }) {
   const [copied, setCopied] = useState(false);
 
   const url = typeof window !== 'undefined' ? `${window.location.origin}/blogs/${slug}` : '';
@@ -35,67 +35,48 @@ export default function ShareButtons({ slug, title, description }) {
     }
   };
 
+  const btn =
+    'flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-muted-foreground backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/60 hover:text-primary';
+
+  const items = [
+    { label: 'Chia sẻ lên Facebook', Icon: Facebook, onClick: () => openShareWindow(shareLinks.facebook) },
+    { label: 'Chia sẻ lên Twitter', Icon: Twitter, onClick: () => openShareWindow(shareLinks.twitter) },
+    { label: 'Chia sẻ lên LinkedIn', Icon: Linkedin, onClick: () => openShareWindow(shareLinks.linkedin) },
+    { label: 'Chia sẻ qua Zalo', Icon: MessageCircle, onClick: () => openShareWindow(shareLinks.zalo) },
+  ];
+
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-sm text-slate-600 dark:text-slate-400 font-medium mr-2">Chia sẻ:</span>
-
-      {/* Facebook */}
-      <button
-        onClick={() => openShareWindow(shareLinks.facebook)}
-        className="p-2 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors"
-        title="Chia sẻ lên Facebook"
+    <div className={`flex items-center gap-2 ${vertical ? 'flex-col' : 'flex-wrap'}`}>
+      <span
+        className={`font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground ${
+          vertical ? 'mb-1 [writing-mode:vertical-rl] rotate-180' : 'mr-1'
+        }`}
       >
-        <Facebook className="w-4 h-4" />
-      </button>
+        Chia sẻ
+      </span>
 
-      {/* Twitter */}
-      <button
-        onClick={() => openShareWindow(shareLinks.twitter)}
-        className="p-2 rounded-lg bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400 hover:bg-sky-200 dark:hover:bg-sky-900/50 transition-colors"
-        title="Chia sẻ lên Twitter"
-      >
-        <Twitter className="w-4 h-4" />
-      </button>
+      {items.map(({ label, Icon, onClick }) => (
+        <button key={label} type="button" onClick={onClick} className={btn} title={label} aria-label={label}>
+          <Icon className="h-4 w-4" strokeWidth={1.75} />
+        </button>
+      ))}
 
-      {/* LinkedIn */}
       <button
-        onClick={() => openShareWindow(shareLinks.linkedin)}
-        className="p-2 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors"
-        title="Chia sẻ lên LinkedIn"
-      >
-        <Linkedin className="w-4 h-4" />
-      </button>
-
-      {/* Zalo */}
-      <button
-        onClick={() => openShareWindow(shareLinks.zalo)}
-        className="p-2 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors"
-        title="Chia sẻ qua Zalo"
-      >
-        <MessageCircle className="w-4 h-4" />
-      </button>
-
-      {/* Copy Link */}
-      <button
+        type="button"
         onClick={handleCopyLink}
-        className={`
-          p-2 rounded-lg transition-all duration-300
-          ${
-            copied
-              ? 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400'
-              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
-          }
-        `}
+        className={`${btn} ${copied ? '!border-primary !text-primary shadow-[var(--glow)]' : ''}`}
         title={copied ? 'Đã sao chép!' : 'Sao chép link'}
+        aria-label={copied ? 'Đã sao chép link' : 'Sao chép link'}
       >
-        <Link2 className={`w-4 h-4 ${copied ? 'animate-pulse' : ''}`} />
+        {copied ? (
+          <Check className="h-4 w-4" strokeWidth={1.75} />
+        ) : (
+          <Link2 className="h-4 w-4" strokeWidth={1.75} />
+        )}
       </button>
-
-      {copied && (
-        <span className="text-xs text-green-600 dark:text-green-400 animate-fade-in">
-          Đã sao chép!
-        </span>
-      )}
+      <span className="sr-only" aria-live="polite">
+        {copied ? 'Đã sao chép link' : ''}
+      </span>
     </div>
   );
 }

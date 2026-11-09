@@ -40,11 +40,11 @@ const LazyPageComponents = ({ testimonials, services, stats, randomBlogs }) => {
         <TestimonialsSection testimonials={memoizedTestimonials} />
       </Suspense>
 
-      <Suspense fallback={<div className="h-32 bg-gray-100 animate-pulse rounded-lg" />}>
+      <Suspense fallback={<div className="h-32 bg-muted animate-pulse rounded-lg" />}>
         <PartnersSection />
       </Suspense>
 
-      <Suspense fallback={<div className="h-96 bg-gray-100 animate-pulse rounded-lg" />}>
+      <Suspense fallback={<div className="h-96 bg-muted animate-pulse rounded-lg" />}>
         <BlogSection blogs={randomBlogs} />
       </Suspense>
     </>

@@ -112,7 +112,7 @@ export default function ContactFormSimple() {
                 name="name"
                 value={formData.name}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all"
+                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-all"
                 placeholder="Nhập họ và tên của bạn"
                 required
               />
@@ -127,7 +127,7 @@ export default function ContactFormSimple() {
                 name="email"
                 value={formData.email}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all"
+                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-all"
                 placeholder="example@email.com"
                 required
               />
@@ -143,7 +143,7 @@ export default function ContactFormSimple() {
                 name="phone"
                 value={formData.phone}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all"
+                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-all"
                 placeholder="0123 456 789"
               />
             </div>
@@ -155,7 +155,7 @@ export default function ContactFormSimple() {
                 name="company"
                 value={formData.company}
                 onChange={handleInputChange}
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all"
+                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-all"
                 placeholder="Tên công ty (nếu có)"
               />
             </div>
@@ -168,7 +168,7 @@ export default function ContactFormSimple() {
               name="service"
               value={formData.service}
               onChange={handleInputChange}
-              className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all"
+              className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-all"
             >
               <option value="" className="bg-slate-800">
                 Chọn dịch vụ
@@ -191,7 +191,7 @@ export default function ContactFormSimple() {
               value={formData.message}
               onChange={handleInputChange}
               rows={5}
-              className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 transition-all resize-none"
+              className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-all resize-none"
               placeholder="Mô tả chi tiết yêu cầu của bạn..."
               required
             />
@@ -202,7 +202,7 @@ export default function ContactFormSimple() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className={`inline-flex items-center px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/30 ${
+              className={`inline-flex items-center px-8 py-4 bg-gradient-to-r from-primary to-primary-hover hover:from-primary hover:to-blue-700 text-white font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/30 ${
                 isSubmitting ? 'opacity-70 cursor-not-allowed' : ''
               }`}
             >

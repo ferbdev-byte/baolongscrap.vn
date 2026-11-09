@@ -85,7 +85,7 @@ export default function BlogSearchFilter({ blogs, onFilter }) {
     <div className="space-y-4">
       {/* Search bar */}
       <div className="relative">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
         <input
           type="text"
           placeholder="Tìm kiếm bài viết..."
@@ -94,7 +94,7 @@ export default function BlogSearchFilter({ blogs, onFilter }) {
             setSearchTerm(e.target.value);
             applyFilters();
           }}
-          className="w-full pl-12 pr-12 py-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-lg"
+          className="w-full pl-12 pr-12 py-4 rounded-2xl border border-border bg-card text-slate-800 focus:outline-none focus:ring-2 focus:ring-ring shadow-lg"
         />
         {searchTerm && (
           <button
@@ -102,7 +102,7 @@ export default function BlogSearchFilter({ blogs, onFilter }) {
               setSearchTerm('');
               applyFilters();
             }}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-muted-foreground"
           >
             <X className="w-5 h-5" />
           </button>
@@ -113,12 +113,12 @@ export default function BlogSearchFilter({ blogs, onFilter }) {
       <div className="flex items-center justify-between">
         <button
           onClick={() => setShowFilters(!showFilters)}
-          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+          className="flex items-center gap-2 px-4 py-2 rounded-xl bg-muted text-slate-700 hover:bg-muted transition-colors"
         >
           <SlidersHorizontal className="w-4 h-4" />
           Bộ lọc
           {(selectedTags.length > 0 || dateRange !== 'all') && (
-            <span className="ml-1 px-2 py-0.5 bg-blue-600 text-white text-xs rounded-full">
+            <span className="ml-1 px-2 py-0.5 bg-primary text-primary-foreground text-xs rounded-full">
               {selectedTags.length + (dateRange !== 'all' ? 1 : 0)}
             </span>
           )}
@@ -127,7 +127,7 @@ export default function BlogSearchFilter({ blogs, onFilter }) {
         {(searchTerm || selectedTags.length > 0 || dateRange !== 'all' || sortBy !== 'date') && (
           <button
             onClick={clearFilters}
-            className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+            className="text-sm text-primary dark:text-primary hover:underline"
           >
             Xóa bộ lọc
           </button>
@@ -136,10 +136,10 @@ export default function BlogSearchFilter({ blogs, onFilter }) {
 
       {/* Advanced filters */}
       {showFilters && (
-        <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-6">
+        <div className="p-6 rounded-2xl bg-muted/60 border border-border space-y-6">
           {/* Tags filter */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-3">
+            <label className="block text-sm font-medium text-foreground/80 mb-3">
               Chủ đề
             </label>
             <div className="flex flex-wrap gap-2">
@@ -150,11 +150,7 @@ export default function BlogSearchFilter({ blogs, onFilter }) {
                     toggleTag(tag);
                     applyFilters();
                   }}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                    selectedTags.includes(tag)
-                      ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
-                      : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-600 hover:border-blue-500 dark:hover:border-blue-500'
-                  }`}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${ selectedTags.includes(tag) ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'bg-white text-slate-700 border border-border hover:border-primary dark:hover:border-primary' }`}
                 >
                   #{tag}
                 </button>
@@ -164,7 +160,7 @@ export default function BlogSearchFilter({ blogs, onFilter }) {
 
           {/* Date range filter */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-3">
+            <label className="block text-sm font-medium text-foreground/80 mb-3">
               Thời gian đăng
             </label>
             <div className="flex flex-wrap gap-2">
@@ -180,11 +176,7 @@ export default function BlogSearchFilter({ blogs, onFilter }) {
                     setDateRange(value);
                     applyFilters();
                   }}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                    dateRange === value
-                      ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
-                      : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-600 hover:border-blue-500 dark:hover:border-blue-500'
-                  }`}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${ dateRange === value ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'bg-white text-slate-700 border border-border hover:border-primary dark:hover:border-primary' }`}
                 >
                   {label}
                 </button>
@@ -194,7 +186,7 @@ export default function BlogSearchFilter({ blogs, onFilter }) {
 
           {/* Sort by */}
           <div>
-            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-3">
+            <label className="block text-sm font-medium text-foreground/80 mb-3">
               Sắp xếp theo
             </label>
             <div className="flex flex-wrap gap-2">
@@ -208,11 +200,7 @@ export default function BlogSearchFilter({ blogs, onFilter }) {
                     setSortBy(value);
                     applyFilters();
                   }}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
-                    sortBy === value
-                      ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
-                      : 'bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-600 hover:border-blue-500 dark:hover:border-blue-500'
-                  }`}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${ sortBy === value ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'bg-white text-slate-700 border border-border hover:border-primary dark:hover:border-primary' }`}
                 >
                   {label}
                 </button>

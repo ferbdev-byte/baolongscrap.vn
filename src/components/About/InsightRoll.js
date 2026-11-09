@@ -2,7 +2,7 @@ import React from 'react';
 
 const InsightRoll = ({ insights }) => {
   return (
-    <div className="w-full bg-gradient-to-r from-emerald-600 via-green-500 to-teal-600 text-white overflow-hidden relative">
+    <div className="w-full bg-gradient-to-r from-emerald-600 via-green-500 to-primary-hover text-white overflow-hidden relative">
       {/* Background pattern */}
       <div className="absolute inset-0 opacity-20">
         <div
@@ -25,10 +25,10 @@ const InsightRoll = ({ insights }) => {
             </span>
             {index < insights.length - 1 && (
               <div className="mx-4 sm:mx-6 flex items-center">
-                <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                <div className="w-2 h-2 bg-card rounded-full animate-pulse"></div>
                 <div className="w-8 sm:w-12 h-0.5 bg-gradient-to-r from-white/50 to-transparent mx-2"></div>
                 <div
-                  className="w-2 h-2 bg-white rounded-full animate-pulse"
+                  className="w-2 h-2 bg-card rounded-full animate-pulse"
                   style={{ animationDelay: '300ms' }}
                 ></div>
               </div>

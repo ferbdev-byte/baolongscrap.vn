@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { cx } from '@/src/utils';
+import { Sparkles } from 'lucide-react';
 
 export default function AIGeneratorModal({ isOpen, onClose, onSuccess }) {
   const [topic, setTopic] = useState('');
@@ -48,15 +49,15 @@ export default function AIGeneratorModal({ isOpen, onClose, onSuccess }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden animate-in zoom-in-95 duration-200">
-        <div className="px-6 py-5 border-b border-gray-100 flex justify-between items-center bg-gradient-to-r from-blue-50 to-indigo-50">
-          <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-            <span className="text-xl">✨</span> Trợ Lý AI Gemini
+      <div className="bg-card rounded-2xl shadow-xl w-full max-w-lg overflow-hidden animate-in zoom-in-95 duration-200">
+        <div className="px-6 py-5 border-b border-border flex justify-between items-center bg-primary/10">
+          <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
+            <Sparkles className="h-5 w-5 text-primary" strokeWidth={1.75} /> Trợ Lý AI Gemini
           </h3>
           <button
             onClick={onClose}
             disabled={loading}
-            className="text-gray-400 hover:text-gray-600 transition-colors disabled:opacity-50"
+            className="text-muted-foreground hover:text-muted-foreground transition-colors disabled:opacity-50"
           >
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path
@@ -70,13 +71,13 @@ export default function AIGeneratorModal({ isOpen, onClose, onSuccess }) {
         </div>
 
         <form onSubmit={handleGenerate} className="p-6">
-          <p className="text-sm text-gray-600 mb-4">
+          <p className="text-sm text-muted-foreground mb-4">
             Nhập chủ đề hoặc từ khóa. AI sẽ tự động phân tích và viết một bài blog chuẩn SEO chuyên
             nghiệp về ngành thu mua phế liệu.
           </p>
 
           <div className="mb-4">
-            <label className="block text-sm font-semibold text-gray-700 mb-2">
+            <label className="block text-sm font-semibold text-foreground/80 mb-2">
               Chủ đề bài viết
             </label>
             <textarea
@@ -84,13 +85,13 @@ export default function AIGeneratorModal({ isOpen, onClose, onSuccess }) {
               onChange={e => setTopic(e.target.value)}
               disabled={loading}
               placeholder="VD: Thu mua phế liệu đồng giá cao tại TP.HCM, quy trình thu mua..."
-              className="w-full bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block p-3 transition-all min-h-[100px] resize-none disabled:bg-gray-100"
+              className="w-full bg-muted/60 border border-border text-foreground text-sm rounded-xl focus:ring-2 focus:ring-ring focus:border-primary block p-3 transition-all min-h-[100px] resize-none disabled:bg-muted"
               required
             />
           </div>
 
           {error && (
-            <div className="mb-4 text-sm text-red-600 bg-red-50 p-3 rounded-lg border border-red-100 flex items-start gap-2">
+            <div className="mb-4 text-sm text-red-400 bg-red-500/15 p-3 rounded-lg border border-red-500/30 flex items-start gap-2">
               <svg
                 className="w-5 h-5 flex-shrink-0"
                 fill="none"
@@ -113,14 +114,14 @@ export default function AIGeneratorModal({ isOpen, onClose, onSuccess }) {
               type="button"
               onClick={onClose}
               disabled={loading}
-              className="px-4 py-2.5 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-xl hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-200 transition-colors disabled:opacity-50"
+              className="px-4 py-2.5 text-sm font-medium text-foreground/80 bg-card border border-border rounded-xl hover:bg-muted/60 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-border transition-colors disabled:opacity-50"
             >
               Hủy bỏ
             </button>
             <button
               type="submit"
               disabled={loading || !topic.trim()}
-              className="inline-flex items-center px-6 py-2.5 text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 shadow-sm shadow-blue-200 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex items-center px-6 py-2.5 text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-indigo-600 rounded-xl hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ring shadow-sm shadow-blue-200 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <>

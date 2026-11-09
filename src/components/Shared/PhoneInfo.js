@@ -146,7 +146,7 @@ const PhoneInfo = () => {
             </button>
 
             <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center shadow-lg">
+              <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center shadow-lg">
                 <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                 </svg>
@@ -164,9 +164,9 @@ const PhoneInfo = () => {
             <a
               href="tel:+84876789252"
               onClick={handlePhoneClick}
-              className="group flex items-center space-x-3 p-3 bg-slate-800/50 hover:bg-slate-700/70 rounded-xl border border-slate-700/30 hover:border-blue-500/50 transition-all duration-300 cursor-pointer"
+              className="group flex items-center space-x-3 p-3 bg-slate-800/50 hover:bg-slate-700/70 rounded-xl border border-slate-700/30 hover:border-primary/50 transition-all duration-300 cursor-pointer"
             >
-              <div className="flex-shrink-0 w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center group-hover:bg-blue-500/30 transition-colors duration-300">
+              <div className="flex-shrink-0 w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center group-hover:bg-primary/30 transition-colors duration-300">
                 <svg className="w-5 h-5 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
                 </svg>
@@ -183,9 +183,9 @@ const PhoneInfo = () => {
             <a
               href="mailto:info@baolongscrap.vn"
               onClick={handleEmailClick}
-              className="group flex items-center space-x-3 p-3 bg-slate-800/50 hover:bg-slate-700/70 rounded-xl border border-slate-700/30 hover:border-green-500/50 transition-all duration-300 cursor-pointer"
+              className="group flex items-center space-x-3 p-3 bg-slate-800/50 hover:bg-slate-700/70 rounded-xl border border-slate-700/30 hover:border-primary/50 transition-all duration-300 cursor-pointer"
             >
-              <div className="flex-shrink-0 w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center group-hover:bg-green-500/30 transition-colors duration-300">
+              <div className="flex-shrink-0 w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center group-hover:bg-primary/30 transition-colors duration-300">
                 <svg className="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                   <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
@@ -201,7 +201,7 @@ const PhoneInfo = () => {
 
             {/* Address */}
             <div className="group flex items-center space-x-3 p-3 bg-slate-800/50 hover:bg-slate-700/70 rounded-xl border border-slate-700/30 hover:border-orange-500/50 transition-all duration-300">
-              <div className="flex-shrink-0 w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center group-hover:bg-orange-500/30 transition-colors duration-300">
+              <div className="flex-shrink-0 w-10 h-10 bg-cta/20 rounded-lg flex items-center justify-center group-hover:bg-cta/30 transition-colors duration-300">
                 <svg className="w-5 h-5 text-orange-400" fill="currentColor" viewBox="0 0 20 20">
                   <path
                     fillRule="evenodd"
@@ -245,7 +245,7 @@ const PhoneInfo = () => {
             <div className="flex space-x-2">
               <a
                 href="tel:+84876789252"
-                className="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-medium py-2.5 px-4 rounded-lg text-center text-sm transition-all duration-300 shadow-lg hover:shadow-blue-500/25"
+                className="flex-1 bg-primary hover:bg-primary-hover text-primary-foreground font-medium py-2.5 px-4 rounded-lg text-center text-sm transition-all duration-300 shadow-lg hover:shadow-primary/20"
               >
                 <div className="flex items-center justify-center space-x-2">
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -256,7 +256,7 @@ const PhoneInfo = () => {
               </a>
               <a
                 href="mailto:info@baolongscrap.vn"
-                className="flex-1 bg-green-600 hover:bg-green-700 text-white font-medium py-2.5 px-4 rounded-lg text-center text-sm transition-all duration-300 shadow-lg hover:shadow-green-500/25"
+                className="flex-1 bg-primary hover:bg-primary-hover text-primary-foreground font-medium py-2.5 px-4 rounded-lg text-center text-sm transition-all duration-300 shadow-lg hover:shadow-green-500/25"
               >
                 <div className="flex items-center justify-center space-x-2">
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -294,18 +294,7 @@ const PhoneInfo = () => {
           onClick={toggleContactInfo}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
-          className={`
-            relative flex items-center justify-center w-14 h-14 
-            bg-gradient-to-r from-blue-500 via-purple-600 to-pink-500 
-            hover:from-blue-600 hover:via-purple-700 hover:to-pink-600
-            text-white rounded-full shadow-lg hover:shadow-xl
-            transform transition-all duration-300 ease-out
-            hover:scale-110
-            ${isVisible ? 'animate-bounce' : 'translate-y-10 opacity-0'}
-            ${showContactInfo ? 'scale-110' : ''}
-            ${isDragging ? 'cursor-grabbing scale-105' : ''}
-            focus:outline-none focus:ring-4 focus:ring-blue-500/30
-          `}
+          className={` relative flex items-center justify-center w-14 h-14 bg-primary hover:bg-primary-hover text-primary-foreground rounded-full shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out hover:scale-110 ${isVisible ? 'animate-bounce' : 'translate-y-10 opacity-0'} ${showContactInfo ? 'scale-110' : ''} ${isDragging ? 'cursor-grabbing scale-105' : ''} focus:outline-none focus:ring-4 focus:ring-ring/30 `}
           style={{
             cursor: isDragging ? 'grabbing' : 'pointer',
           }}

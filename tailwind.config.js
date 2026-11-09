@@ -41,11 +41,46 @@ module.exports = {
     },
     extend: {
       colors: {
+        // Semantic tokens: values live in src/app/globals.css (:root / .dark)
+        background: 'hsl(var(--background) / <alpha-value>)',
+        foreground: 'hsl(var(--foreground) / <alpha-value>)',
+        card: {
+          DEFAULT: 'hsl(var(--card) / <alpha-value>)',
+          foreground: 'hsl(var(--card-foreground) / <alpha-value>)',
+        },
+        muted: {
+          DEFAULT: 'hsl(var(--muted) / <alpha-value>)',
+          foreground: 'hsl(var(--muted-foreground) / <alpha-value>)',
+        },
+        border: 'hsl(var(--border) / <alpha-value>)',
+        input: 'hsl(var(--input) / <alpha-value>)',
+        ring: 'hsl(var(--ring) / <alpha-value>)',
+        primary: {
+          DEFAULT: 'hsl(var(--primary) / <alpha-value>)',
+          hover: 'hsl(var(--primary-hover) / <alpha-value>)',
+          foreground: 'hsl(var(--primary-foreground) / <alpha-value>)',
+          soft: 'hsl(var(--primary-soft) / <alpha-value>)',
+          'soft-foreground': 'hsl(var(--primary-soft-foreground) / <alpha-value>)',
+        },
+        cta: {
+          DEFAULT: 'hsl(var(--cta) / <alpha-value>)',
+          hover: 'hsl(var(--cta-hover) / <alpha-value>)',
+          foreground: 'hsl(var(--cta-foreground) / <alpha-value>)',
+        },
+        inverse: {
+          DEFAULT: 'hsl(var(--inverse) / <alpha-value>)',
+          foreground: 'hsl(var(--inverse-foreground) / <alpha-value>)',
+          muted: 'hsl(var(--inverse-muted) / <alpha-value>)',
+        },
+        destructive: {
+          DEFAULT: 'hsl(var(--destructive) / <alpha-value>)',
+          foreground: 'hsl(var(--destructive-foreground) / <alpha-value>)',
+        },
+        // Legacy names kept so existing classes keep working
         dark: '#0F172A',
         light: '#F8FAFC',
-        accent: '#16A34A',
-        accentDark: '#15803D',
-        gray: '#64748B',
+        accent: 'hsl(var(--primary) / <alpha-value>)',
+        accentDark: 'hsl(var(--primary-hover) / <alpha-value>)',
         eco: {
           50: '#F0FDF4',
           100: '#DCFCE7',

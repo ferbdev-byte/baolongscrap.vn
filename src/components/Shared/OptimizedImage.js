@@ -61,10 +61,10 @@ const OptimizedImage = ({
   if (error) {
     return (
       <div
-        className={`bg-gray-200 dark:bg-gray-700 flex items-center justify-center ${className}`}
+        className={`bg-muted flex items-center justify-center ${className}`}
         style={{ width: width || 'auto', height: height || 'auto' }}
       >
-        <span className="text-gray-500 dark:text-gray-400 text-sm">Không thể tải ảnh</span>
+        <span className="text-muted-foreground text-sm">Không thể tải ảnh</span>
       </div>
     );
   }

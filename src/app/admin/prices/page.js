@@ -100,19 +100,19 @@ export default function InternalPricesPage() {
     switch (trend) {
       case 'up':
         return (
-          <span className="flex items-center text-green-600 bg-green-100 px-2 py-1 rounded text-xs font-bold">
+          <span className="flex items-center text-primary bg-primary-soft px-2 py-1 rounded text-xs font-bold">
             <ArrowUpRight className="w-3 h-3 mr-1" /> Tăng
           </span>
         );
       case 'down':
         return (
-          <span className="flex items-center text-red-600 bg-red-100 px-2 py-1 rounded text-xs font-bold">
+          <span className="flex items-center text-red-400 bg-red-500/15 px-2 py-1 rounded text-xs font-bold">
             <ArrowDownRight className="w-3 h-3 mr-1" /> Giảm
           </span>
         );
       default:
         return (
-          <span className="flex items-center text-slate-600 bg-slate-100 px-2 py-1 rounded text-xs font-bold">
+          <span className="flex items-center text-muted-foreground bg-muted px-2 py-1 rounded text-xs font-bold">
             <Minus className="w-3 h-3 mr-1" /> Ổn định
           </span>
         );
@@ -123,17 +123,17 @@ export default function InternalPricesPage() {
     <div className="space-y-6 max-w-6xl mx-auto">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 tracking-tight mb-2">
+          <h1 className="text-3xl font-black text-foreground tracking-tight mb-2">
             Bảng Giá Nội Bộ
           </h1>
-          <p className="text-slate-500 font-medium">
+          <p className="text-muted-foreground font-medium">
             Bảng giá tham khảo dành riêng cho Sale chốt khách. (Không hiển thị ra ngoài website)
           </p>
         </div>
         <div className="flex items-center gap-3">
           <button
             onClick={fetchPrices}
-            className="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-muted hover:bg-muted text-foreground/80 font-bold rounded-xl transition-colors"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} /> Làm mới
           </button>
@@ -151,30 +151,30 @@ export default function InternalPricesPage() {
               });
               setIsEditing('new');
             }}
-            className="flex items-center gap-2 px-4 py-2 bg-eco-600 hover:bg-eco-700 text-white font-bold rounded-xl transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-hover text-primary-foreground font-bold rounded-xl transition-colors"
           >
             <Plus className="w-5 h-5" /> Thêm Loại Mới
           </button>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div className="bg-card rounded-2xl shadow-sm border border-border overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200">
-                <th className="p-4 font-bold text-slate-600 text-sm">Phân loại</th>
-                <th className="p-4 font-bold text-slate-600 text-sm">Chi tiết</th>
-                <th className="p-4 font-bold text-slate-600 text-sm">Giá Sàn (Min)</th>
-                <th className="p-4 font-bold text-slate-600 text-sm">Giá Trần (Max)</th>
-                <th className="p-4 font-bold text-slate-600 text-sm">Đơn vị</th>
-                <th className="p-4 font-bold text-slate-600 text-sm">Xu hướng (Public)</th>
-                <th className="p-4 font-bold text-slate-600 text-sm text-right">Thao tác</th>
+              <tr className="bg-muted/60 border-b border-border">
+                <th className="p-4 font-bold text-muted-foreground text-sm">Phân loại</th>
+                <th className="p-4 font-bold text-muted-foreground text-sm">Chi tiết</th>
+                <th className="p-4 font-bold text-muted-foreground text-sm">Giá Sàn (Min)</th>
+                <th className="p-4 font-bold text-muted-foreground text-sm">Giá Trần (Max)</th>
+                <th className="p-4 font-bold text-muted-foreground text-sm">Đơn vị</th>
+                <th className="p-4 font-bold text-muted-foreground text-sm">Xu hướng (Public)</th>
+                <th className="p-4 font-bold text-muted-foreground text-sm text-right">Thao tác</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-border">
               {isAdding && (
-                <tr className="bg-blue-50/50">
+                <tr className="bg-blue-500/15">
                   <td className="p-4">
                     <input
                       type="text"
@@ -231,13 +231,13 @@ export default function InternalPricesPage() {
                   <td className="p-4 text-right flex justify-end gap-2">
                     <button
                       onClick={handleSave}
-                      className="p-2 bg-green-100 text-green-700 rounded hover:bg-green-200"
+                      className="p-2 bg-primary-soft text-primary rounded hover:bg-green-500/25"
                     >
                       <Save className="w-4 h-4" />
                     </button>
                     <button
                       onClick={handleCancelEdit}
-                      className="p-2 bg-slate-100 text-slate-700 rounded hover:bg-slate-200"
+                      className="p-2 bg-muted text-foreground/80 rounded hover:bg-muted"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -247,14 +247,14 @@ export default function InternalPricesPage() {
 
               {loading && !isAdding ? (
                 <tr>
-                  <td colSpan="7" className="p-8 text-center text-slate-500">
+                  <td colSpan="7" className="p-8 text-center text-muted-foreground">
                     Đang tải dữ liệu...
                   </td>
                 </tr>
               ) : (
                 prices.map(price =>
                   isEditing === price.id ? (
-                    <tr key={price.id} className="bg-blue-50/50">
+                    <tr key={price.id} className="bg-blue-500/15">
                       <td className="p-4">
                         <input
                           type="text"
@@ -309,41 +309,41 @@ export default function InternalPricesPage() {
                       <td className="p-4 text-right flex justify-end gap-2">
                         <button
                           onClick={handleSave}
-                          className="p-2 bg-green-100 text-green-700 rounded hover:bg-green-200"
+                          className="p-2 bg-primary-soft text-primary rounded hover:bg-green-500/25"
                         >
                           <Save className="w-4 h-4" />
                         </button>
                         <button
                           onClick={handleCancelEdit}
-                          className="p-2 bg-slate-100 text-slate-700 rounded hover:bg-slate-200"
+                          className="p-2 bg-muted text-foreground/80 rounded hover:bg-muted"
                         >
                           <X className="w-4 h-4" />
                         </button>
                       </td>
                     </tr>
                   ) : (
-                    <tr key={price.id} className="hover:bg-slate-50 transition-colors">
-                      <td className="p-4 font-bold text-slate-900">{price.category}</td>
-                      <td className="p-4 text-slate-700">{price.material}</td>
-                      <td className="p-4 font-bold text-slate-600">
+                    <tr key={price.id} className="hover:bg-muted/60 transition-colors">
+                      <td className="p-4 font-bold text-foreground">{price.category}</td>
+                      <td className="p-4 text-foreground/80">{price.material}</td>
+                      <td className="p-4 font-bold text-muted-foreground">
                         {Number(price.price_min).toLocaleString('vi-VN')}
                       </td>
-                      <td className="p-4 font-bold text-eco-600">
+                      <td className="p-4 font-bold text-primary">
                         {Number(price.price_max).toLocaleString('vi-VN')}
                       </td>
-                      <td className="p-4 text-slate-500 text-sm">{price.unit}</td>
+                      <td className="p-4 text-muted-foreground text-sm">{price.unit}</td>
                       <td className="p-4">{renderTrendIcon(price.trend)}</td>
                       <td className="p-4 text-right">
                         <div className="flex justify-end gap-2">
                           <button
                             onClick={() => handleEdit(price)}
-                            className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                            className="p-2 text-blue-400 hover:bg-blue-500/15 rounded-lg transition-colors"
                           >
                             <Edit2 className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => setDeleteConfirmId(price.id)}
-                            className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                            className="p-2 text-red-400 hover:bg-red-500/15 rounded-lg transition-colors"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -357,7 +357,7 @@ export default function InternalPricesPage() {
           </table>
           {!loading && prices.length === 0 && !isAdding && (
             <div className="text-center py-10">
-              <p className="text-slate-500">Chưa có dữ liệu bảng giá. Vui lòng thêm dữ liệu mới.</p>
+              <p className="text-muted-foreground">Chưa có dữ liệu bảng giá. Vui lòng thêm dữ liệu mới.</p>
             </div>
           )}
         </div>
@@ -366,20 +366,20 @@ export default function InternalPricesPage() {
       {/* Delete Confirmation Modal */}
       {deleteConfirmId && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden transform transition-all">
+          <div className="bg-card rounded-2xl shadow-xl border border-border w-full max-w-sm overflow-hidden transform transition-all">
             <div className="p-6">
-              <div className="w-12 h-12 rounded-full bg-red-100 flex items-center justify-center mb-4">
-                <AlertTriangle className="w-6 h-6 text-red-600" />
+              <div className="w-12 h-12 rounded-full bg-red-500/15 flex items-center justify-center mb-4">
+                <AlertTriangle className="w-6 h-6 text-red-400" />
               </div>
-              <h3 className="text-xl font-bold text-slate-900 mb-2">Xác nhận xóa</h3>
-              <p className="text-slate-500 font-medium">
+              <h3 className="text-xl font-bold text-foreground mb-2">Xác nhận xóa</h3>
+              <p className="text-muted-foreground font-medium">
                 Bạn có chắc chắn muốn xóa loại phế liệu này? Hành động này không thể hoàn tác.
               </p>
             </div>
-            <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-3">
+            <div className="p-4 bg-muted/60 border-t border-border flex items-center justify-end gap-3">
               <button
                 onClick={() => setDeleteConfirmId(null)}
-                className="px-4 py-2 font-bold text-slate-600 hover:bg-slate-200 bg-slate-100 rounded-xl transition-colors"
+                className="px-4 py-2 font-bold text-muted-foreground hover:bg-muted bg-muted rounded-xl transition-colors"
               >
                 Hủy
               </button>

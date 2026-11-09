@@ -12,7 +12,7 @@ const StatsSection = memo(({ stats }) => {
   const displayStats = stats || defaultStats;
 
   return (
-    <section className="py-12 bg-gradient-to-r from-blue-600 to-cyan-600">
+    <section className="py-12 bg-gradient-to-r from-primary to-primary-hover">
       <div className="max-w-6xl mx-auto px-4">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {displayStats.map((stat, index) => (

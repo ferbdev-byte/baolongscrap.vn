@@ -18,11 +18,7 @@ const LoadingSpinner = ({ size = 'medium', className = '', adaptive = true }) =>
     return (
       <div className={`flex items-center justify-center p-4 ${className}`}>
         <div
-          className={`
-            ${sizeClasses[size]} 
-            border-2 border-gray-300 border-t-accent 
-            rounded-full animate-spin
-          `}
+          className={` ${sizeClasses[size]} border-2 border-border border-t-accent rounded-full animate-spin `}
           role="status"
           aria-label="Đang tải"
         >
@@ -37,11 +33,7 @@ const LoadingSpinner = ({ size = 'medium', className = '', adaptive = true }) =>
       <div className="relative">
         {/* Outer ring */}
         <div
-          className={`
-            ${sizeClasses[size]} 
-            border-4 border-gray-200 dark:border-gray-700 
-            rounded-full animate-pulse
-          `}
+          className={` ${sizeClasses[size]} border-4 border-border rounded-full animate-pulse `}
         />
 
         {/* Inner spinning ring */}
@@ -61,7 +53,7 @@ const LoadingSpinner = ({ size = 'medium', className = '', adaptive = true }) =>
         />
       </div>
 
-      <div className="mt-4 text-sm text-gray-600 dark:text-gray-400 animate-pulse">
+      <div className="mt-4 text-sm text-muted-foreground animate-pulse">
         Đang tải nội dung...
       </div>
     </div>

@@ -14,6 +14,12 @@ import ReactLeafletDriftMarker from 'react-leaflet-drift-marker';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { createClient } from '@/src/lib/supabase/client';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Factory, Truck } from 'lucide-react';
+
+// Lucide icons as SVG strings for Leaflet divIcon markers
+const markerSvg = (Icon, color) =>
+  renderToStaticMarkup(<Icon size={18} color={color} strokeWidth={2} aria-hidden="true" />);
 
 // Fix Leaflet default icon in Next.js
 delete L.Icon.Default.prototype._getIconUrl;
@@ -46,11 +52,10 @@ const createTruckIcon = (isMoving = false) =>
         }
         <div style="
           width: 36px; height: 36px; border-radius: 50%;
-          background: ${isMoving ? '#10b981' : '#64748b'};
+          background: ${isMoving ? '#3dff8f' : '#64748b'};
           display: flex; align-items: center; justify-content: center;
           box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-          font-size: 18px;
-        ">🚛</div>
+        ">${markerSvg(Truck, isMoving ? '#05110c' : '#ffffff')}</div>
       </div>
       <style>
         @keyframes ping {
@@ -69,11 +74,10 @@ const companyIcon = L.divIcon({
   html: `
     <div style="
       width: 40px; height: 40px; border-radius: 50%;
-      background: #1e40af; border: 3px solid white;
+      background: #05110c; border: 2px solid #3dff8f;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 2px 8px rgba(0,0,0,0.4);
-      font-size: 18px;
-    ">🏭</div>
+    ">${markerSvg(Factory, '#3dff8f')}</div>
   `,
   iconSize: [40, 40],
   iconAnchor: [20, 20],
@@ -166,6 +170,25 @@ export default function LiveTrackingMap({ users = [] }) {
     // Real-time: subscribe to trip status changes (completed → remove from map)
     const tripChannel = supabase
       .channel('live:trips')
+      // New trips started after the page loaded must appear too
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'trips' }, payload => {
+        const trip = payload.new;
+        if (trip.status !== 'in_progress') return;
+        setTrips(prev =>
+          prev.some(t => t.id === trip.id)
+            ? prev
+            : [
+                ...prev,
+                {
+                  id: trip.id,
+                  driver_id: trip.driver_id,
+                  started_at: trip.started_at,
+                  status: trip.status,
+                  total_km: trip.total_km,
+                },
+              ]
+        );
+      })
       .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'trips' }, payload => {
         if (payload.new.status === 'completed') {
           setTrips(prev => prev.filter(t => t.id !== payload.new.id));
@@ -193,7 +216,7 @@ export default function LiveTrackingMap({ users = [] }) {
 
   return (
     <div
-      className="h-[600px] w-full rounded-xl overflow-hidden shadow-sm border border-slate-200"
+      className="h-[600px] w-full rounded-xl overflow-hidden shadow-sm border border-border"
       style={{ zIndex: 0 }}
     >
       <MapContainer
@@ -210,7 +233,7 @@ export default function LiveTrackingMap({ users = [] }) {
         {/* Company HQ Marker + Geofence */}
         <Marker position={COMPANY_COORD} icon={companyIcon}>
           <Popup>
-            <strong>🏭 Bảo Long Scrap</strong>
+            <strong>Bảo Long Scrap</strong>
             <br />
             Khu vực kho chính (300m)
           </Popup>
@@ -263,8 +286,10 @@ export default function LiveTrackingMap({ users = [] }) {
               >
                 <Popup>
                   <div style={{ minWidth: 180 }}>
-                    <div style={{ fontWeight: 700, marginBottom: 6, fontSize: 14 }}>
-                      🚛 {driverName}
+                    <div
+                      style={{ fontWeight: 700, marginBottom: 6, fontSize: 14, display: 'flex', alignItems: 'center', gap: 6 }}
+                    >
+                      <Truck size={16} strokeWidth={1.75} aria-hidden="true" /> {driverName}
                     </div>
                     <table style={{ width: '100%', fontSize: 12, borderCollapse: 'collapse' }}>
                       <tbody>
@@ -276,7 +301,7 @@ export default function LiveTrackingMap({ users = [] }) {
                               color: data.isMoving ? '#10b981' : '#64748b',
                             }}
                           >
-                            {data.isMoving ? '🟢 Đang chạy' : '⚪ Đứng yên'}
+                            {data.isMoving ? '● Đang chạy' : '○ Đứng yên'}
                           </td>
                         </tr>
                         <tr>

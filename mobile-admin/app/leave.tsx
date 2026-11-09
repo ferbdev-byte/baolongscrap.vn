@@ -79,9 +79,14 @@ export default function LeaveRequestScreen() {
       // Notify admins
       try {
         const apiUrl = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000';
+        // The push endpoint requires a signed-in user
+        const { data: { session } } = await supabase.auth.getSession();
         await fetch(`${apiUrl}/api/notifications/send`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${session?.access_token ?? ''}`,
+          },
           body: JSON.stringify({
             target: 'admins',
             title: 'Có đơn xin nghỉ mới',

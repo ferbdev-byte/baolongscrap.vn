@@ -42,8 +42,8 @@ const HomeCoverSection = ({ blogs }) => {
             top: '10%',
           }}
         />
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-cyan-400/20 to-blue-500/20 rounded-full blur-3xl animate-float animation-delay-2000" />
-        <div className="absolute bottom-1/4 right-1/4 w-48 h-48 bg-gradient-to-r from-blue-500/20 to-cyan-400/20 rounded-full blur-3xl animate-float animation-delay-4000" />
+        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-gradient-to-r from-primary/20 to-primary-hover/20 rounded-full blur-3xl animate-float animation-delay-2000" />
+        <div className="absolute bottom-1/4 right-1/4 w-48 h-48 bg-gradient-to-r from-primary/20 to-primary-hover/20 rounded-full blur-3xl animate-float animation-delay-4000" />
       </div>
 
       <article
@@ -69,7 +69,7 @@ const HomeCoverSection = ({ blogs }) => {
           priority
         />
 
-        <div className="w-full lg:w-3/4 p-6 sm:p-8 md:p-12 lg:p-16 flex flex-col items-start justify-center z-10 text-light">
+        <div className="w-full lg:w-3/4 p-6 sm:p-8 md:p-12 lg:p-16 flex flex-col items-start justify-center z-10 text-foreground">
           {/* Enhanced Tag with glassmorphism */}
           <div className="relative mb-6">
             <Tag link={`/categories/${slug(blog.tags[0])}`} name={blog.tags[0]} />
@@ -78,9 +78,9 @@ const HomeCoverSection = ({ blogs }) => {
           <Link href={blog.url} className="mt-6 group">
             <h1 className="font-bold capitalize text-lg sm:text-xl md:text-3xl lg:text-4xl leading-tight">
               <span
-                className="bg-gradient-to-r from-cyan-400 to-blue-500 dark:from-cyan-300 dark:to-blue-400 bg-[length:0px_6px]
+                className="bg-gradient-to-r from-primary to-primary-hover dark:from-cyan-300 dark:to-primary-hover bg-[length:0px_6px]
                 hover:bg-[length:100%_6px] bg-left-bottom bg-no-repeat transition-[background-size] duration-500 
-                group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-300 group-hover:to-blue-400"
+                group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-cyan-300 group-hover:to-primary-hover"
               >
                 {blog.title}
               </span>
@@ -99,7 +99,7 @@ const HomeCoverSection = ({ blogs }) => {
           <Link href={blog.url} className="mt-8 group">
             <button className="btn-primary relative overflow-hidden">
               <span className="relative z-10">Đọc Thêm</span>
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-gradient-to-r from-primary to-primary-hover opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </button>
           </Link>
 

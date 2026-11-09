@@ -5,26 +5,32 @@ import { useRouter, usePathname } from 'next/navigation';
 import { createClient } from '@/src/lib/supabase/client';
 import {
   LayoutDashboard,
-  FileText,
-  Mail,
-  BarChart3,
   Settings,
   LogOut,
   Menu,
   X,
   ChevronDown,
   User,
-  Users,
   Shield,
-  Bell,
-  MessageCircle,
-  TrendingUp,
+  ExternalLink,
   Search,
-  Activity,
-  MapPin,
+  SquarePen,
+  Newspaper,
+  ChartLine,
+  MessageSquareText,
+  Inbox,
+  BadgeDollarSign,
+  ScanSearch,
+  Route,
+  CalendarCheck2,
+  UsersRound,
+  Settings2,
 } from 'lucide-react';
 import Link from 'next/link';
 import { Toaster } from 'react-hot-toast';
+import { cx } from '@/src/utils';
+import NotificationsPanel from '@/src/components/admin/NotificationsPanel';
+import CommandPalette from '@/src/components/admin/CommandPalette';
 
 export default function AdminLayout({ children }) {
   const router = useRouter();
@@ -32,49 +38,25 @@ export default function AdminLayout({ children }) {
   const supabase = createClient();
 
   const [user, setUser] = useState(null);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [loading, setLoading] = useState(true);
   const [unreadCount, setUnreadCount] = useState(0);
+  // Counts come from <NotificationsPanel> (realtime), shared with the sidebar badges
   const [pendingCommentsCount, setPendingCommentsCount] = useState(0);
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
-  // Fetch pending comments count
+  // Ctrl/Cmd+K opens the command palette
   useEffect(() => {
-    const fetchPendingComments = async () => {
-      try {
-        const { count, error } = await supabase
-          .from('blog_comments')
-          .select('*', { count: 'exact', head: true })
-          .eq('is_approved', false);
-
-        if (!error) {
-          setPendingCommentsCount(count || 0);
-        }
-      } catch (error) {
-        console.error('Error fetching pending comments:', error);
+    const onKey = e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen(open => !open);
       }
     };
-
-    // Initial fetch
-    fetchPendingComments();
-
-    // Listen for custom events from comments page (instant update)
-    const handleCommentEvent = () => {
-      fetchPendingComments();
-    };
-
-    window.addEventListener('comment-approved', handleCommentEvent);
-    window.addEventListener('comment-rejected', handleCommentEvent);
-    window.addEventListener('comment-deleted', handleCommentEvent);
-    window.addEventListener('comment-submitted', handleCommentEvent); // New comment event
-
-    return () => {
-      window.removeEventListener('comment-approved', handleCommentEvent);
-      window.removeEventListener('comment-rejected', handleCommentEvent);
-      window.removeEventListener('comment-deleted', handleCommentEvent);
-      window.removeEventListener('comment-submitted', handleCommentEvent);
-    };
-  }, [supabase]);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   useEffect(() => {
     const getUser = async () => {
@@ -124,70 +106,70 @@ export default function AdminLayout({ children }) {
     {
       name: 'Blog Posts',
       href: '/admin/blogs',
-      icon: FileText,
+      icon: Newspaper,
       badge: null,
       roles: ['admin', 'employee'],
     },
     {
       name: 'Blog Analytics',
       href: '/admin/blogs/analytics',
-      icon: TrendingUp,
+      icon: ChartLine,
       badge: null,
       roles: ['admin'], // Chỉ admin xem thống kê
     },
     {
       name: 'Blog Comments',
       href: '/admin/blogs/comments',
-      icon: MessageCircle,
+      icon: MessageSquareText,
       badge: pendingCommentsCount > 0 ? pendingCommentsCount.toString() : null,
       roles: ['admin', 'employee'],
     },
     {
       name: 'Contact Messages',
       href: '/admin/contacts',
-      icon: Mail,
+      icon: Inbox,
       badge: unreadCount > 0 ? unreadCount.toString() : null,
       roles: ['admin', 'employee'],
     },
     {
       name: 'Bảng Giá Nội Bộ',
       href: '/admin/prices',
-      icon: Activity,
+      icon: BadgeDollarSign,
       badge: null,
       roles: ['admin', 'employee'],
     },
     {
       name: 'Mã Tra Cứu',
       href: '/admin/tracking',
-      icon: Search,
+      icon: ScanSearch,
       badge: null,
       roles: ['admin', 'employee'],
     },
     {
       name: 'Theo Dõi Tài Xế',
       href: '/admin/driver-tracking',
-      icon: MapPin,
+      icon: Route,
       badge: null,
       roles: ['admin'],
     },
     {
       name: 'Chấm Công',
       href: '/admin/attendance',
-      icon: Activity,
+      icon: CalendarCheck2,
       badge: null,
       roles: ['admin'],
     },
     {
       name: 'Quản lý Tài khoản',
       href: '/admin/users',
-      icon: Users,
+      icon: UsersRound,
       badge: null,
       roles: ['admin'], // Chỉ admin được quản lý nhân viên
     },
     {
       name: 'Settings',
       href: '/admin/settings',
-      icon: Settings,
+      icon: Settings2,
       badge: null,
       roles: ['admin'], // Chỉ admin được đổi cài đặt hệ thống
     },
@@ -220,63 +202,120 @@ export default function AdminLayout({ children }) {
 
   const isAuth = isAuthorizedPath();
 
+  // Close the mobile drawer whenever the route changes
+  useEffect(() => setSidebarOpen(false), [pathname]);
+
+  const activeNav = [...navigation]
+    .sort((a, b) => b.href.length - a.href.length)
+    .find(item => (item.href === '/admin' ? pathname === '/admin' : pathname.startsWith(item.href)));
+  const pageTitle = activeNav?.name || 'Dashboard';
+  const displayName = user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Admin';
+  const commands = [
+    ...filteredNavigation.map(item => ({
+      id: item.href,
+      label: item.name,
+      group: 'Đi tới trang',
+      icon: item.icon,
+      run: () => router.push(item.href),
+    })),
+    {
+      id: 'new-post',
+      label: 'Viết bài mới',
+      group: 'Thao tác',
+      icon: SquarePen,
+      keywords: 'blog tao bai viet',
+      run: () => router.push('/admin/blogs/create'),
+    },
+    {
+      id: 'new-tracking',
+      label: 'Tạo mã tra cứu B2B',
+      group: 'Thao tác',
+      icon: ScanSearch,
+      keywords: 'tracking ma tieu huy',
+      run: () => router.push('/admin/tracking'),
+    },
+    {
+      id: 'view-site',
+      label: 'Mở website',
+      group: 'Thao tác',
+      icon: ExternalLink,
+      run: () => window.open('/', '_blank', 'noopener'),
+    },
+    {
+      id: 'logout',
+      label: 'Đăng xuất',
+      group: 'Tài khoản',
+      icon: LogOut,
+      keywords: 'logout sign out',
+      run: handleLogout,
+    },
+  ];
+
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="w-16 h-16 border-4 border-eco-500/30 border-t-eco-600 rounded-full animate-spin"></div>
+      <div className="admin-root flex min-h-screen items-center justify-center">
+        <div className="h-14 w-14 animate-spin rounded-full border-4 border-primary/20 border-t-primary shadow-[var(--glow)]" />
       </div>
     );
   }
 
   // Bỏ qua layout admin (sidebar, topbar) nếu đang ở trang login
   if (pathname === '/admin/login') {
-    return <>{children}</>;
+    return <div className="admin-root">{children}</div>;
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 font-jakarta text-slate-900">
+    <div className="admin-root min-h-screen font-jakarta text-foreground">
+      <div className="grid-overlay pointer-events-none fixed inset-0 opacity-40" />
+
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 z-40 h-screen transition-transform duration-300 ${
+        className={cx(
+          'fixed inset-y-0 left-0 z-40 p-3 transition-transform duration-300 lg:translate-x-0',
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } lg:translate-x-0 shadow-lg lg:shadow-none`}
+        )}
+        aria-label="Điều hướng quản trị"
       >
-        <div className="h-full w-64 bg-white border-r border-slate-200 flex flex-col">
-          {/* Logo */}
-          <div className="p-6 border-b border-slate-100">
-            <Link href="/admin" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 bg-eco-600 rounded-xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
-                <Shield className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h2 className="font-bold text-slate-900 tracking-tight">Admin Panel</h2>
-                <p className="text-xs text-slate-500 font-medium">Bảo Long Scrap</p>
-              </div>
+        <div className="glass flex h-full w-64 flex-col !bg-[hsl(var(--background)/0.75)]">
+          {/* Brand */}
+          <div className="border-b border-white/10 p-5">
+            <Link href="/admin" className="group flex items-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-[var(--glow)] transition-transform group-hover:scale-105">
+                <Shield className="h-5 w-5" strokeWidth={1.75} />
+              </span>
+              <span>
+                <span className="block font-bold tracking-tight text-foreground">Admin Panel</span>
+                <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
+                  Bảo Long Scrap
+                </span>
+              </span>
             </Link>
           </div>
 
           {/* Navigation */}
-          <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
+          <nav className="flex-1 space-y-1 overflow-y-auto p-3">
             {filteredNavigation.map(item => {
-              const isActive = pathname === item.href;
+              const isActive = activeNav?.href === item.href;
               const Icon = item.icon;
-
               return (
                 <Link
                   key={item.name}
                   href={item.href}
-                  className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group font-medium ${
+                  aria-current={isActive ? 'page' : undefined}
+                  className={cx(
+                    'group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200',
                     isActive
-                      ? 'bg-eco-50 text-eco-700 shadow-sm border border-eco-100'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-eco-600'
-                  }`}
+                      ? 'bg-primary/15 text-primary'
+                      : 'text-muted-foreground hover:bg-white/5 hover:text-foreground'
+                  )}
                 >
-                  <Icon
-                    className={`w-5 h-5 ${isActive ? 'text-eco-600' : 'text-slate-400 group-hover:text-eco-500'}`}
-                  />
-                  <span className="flex-1">{item.name}</span>
+                  {isActive && (
+                    <span className="absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-primary shadow-[var(--glow)]" />
+                  )}
+                  <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                  <span className="flex-1 truncate">{item.name}</span>
                   {item.badge && (
-                    <span className="px-2 py-0.5 text-xs font-bold bg-red-500 text-white rounded-full">
+                    <span className="rounded-full bg-primary px-2 py-0.5 font-mono text-[10px] font-bold text-primary-foreground">
                       {item.badge}
                     </span>
                   )}
@@ -285,85 +324,74 @@ export default function AdminLayout({ children }) {
             })}
           </nav>
 
-          {/* User Profile */}
-          <div className="p-4 border-t border-slate-100 bg-slate-50/50">
+          {/* User */}
+          <div className="border-t border-white/10 p-3">
             <div className="relative">
               <button
+                type="button"
                 onClick={() => setProfileMenuOpen(!profileMenuOpen)}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 transition-all duration-200 text-slate-700 group shadow-sm"
+                aria-expanded={profileMenuOpen}
+                className="group flex w-full items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 transition-colors hover:border-primary/40"
               >
-                <div className="w-9 h-9 flex-shrink-0 bg-eco-100 text-eco-700 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform">
-                  <span className="text-base font-bold">
-                    {user?.email?.charAt(0)?.toUpperCase() || 'A'}
-                  </span>
-                </div>
-                <div className="flex-1 text-left min-w-0 overflow-hidden">
-                  <p className="text-sm font-bold text-slate-900 truncate leading-tight">
-                    {user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Admin'}
-                  </p>
-                  <p className="text-[11px] text-slate-500 font-medium truncate leading-tight mt-0.5">
+                <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-primary/15 font-bold text-primary">
+                  {user?.email?.charAt(0)?.toUpperCase() || 'A'}
+                </span>
+                <span className="min-w-0 flex-1 text-left">
+                  <span className="block truncate text-sm font-semibold text-foreground">{displayName}</span>
+                  <span className="block truncate text-[11px] text-muted-foreground">
                     {user?.email || 'admin@baolongscrap.vn'}
-                  </p>
-                </div>
+                  </span>
+                </span>
                 <ChevronDown
-                  className={`w-4 h-4 text-slate-400 flex-shrink-0 transition-transform ${profileMenuOpen ? 'rotate-180' : ''}`}
+                  className={cx(
+                    'h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform',
+                    profileMenuOpen && 'rotate-180'
+                  )}
                 />
               </button>
 
-              {/* Profile Dropdown */}
               {profileMenuOpen && (
-                <div className="absolute bottom-full left-0 right-0 mb-2 bg-white border border-slate-200 rounded-xl shadow-xl overflow-hidden z-50">
-                  {/* User Info */}
-                  <div className="px-4 py-3 border-b border-slate-100 bg-slate-50">
-                    <p className="text-sm font-bold text-slate-900 truncate">
-                      {user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Admin'}
-                    </p>
-                    <p className="text-xs text-slate-500 font-medium truncate">
+                <div className="absolute bottom-full left-0 right-0 z-50 mb-2 overflow-hidden rounded-2xl border border-white/10 bg-[hsl(var(--background)/0.95)] shadow-2xl backdrop-blur-xl">
+                  <div className="border-b border-white/10 px-4 py-3">
+                    <p className="truncate text-sm font-semibold text-foreground">{displayName}</p>
+                    <p className="truncate text-xs text-muted-foreground">
                       {user?.email || 'admin@baolongscrap.vn'}
                     </p>
-                    <div className="flex items-center gap-2 mt-2">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-green-100 border border-green-200 text-green-700 font-bold text-xs rounded-full">
-                        <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></span>
-                        Online
-                      </span>
-                    </div>
+                    <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-primary/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-primary">
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
+                      {user?.role || 'online'}
+                    </span>
                   </div>
-
-                  {/* Menu Items */}
                   <div className="py-1">
-                    <button
-                      onClick={() => {
-                        setProfileMenuOpen(false);
-                        router.push('/admin/settings');
-                      }}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-eco-600 transition-colors font-medium"
-                    >
-                      <Settings className="w-4 h-4" />
-                      <span className="text-sm">Cài đặt tài khoản</span>
-                    </button>
-                    <button
-                      onClick={() => {
-                        setProfileMenuOpen(false);
-                        router.push('/admin/settings?tab=profile');
-                      }}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-slate-600 hover:bg-slate-50 hover:text-eco-600 transition-colors font-medium"
-                    >
-                      <User className="w-4 h-4" />
-                      <span className="text-sm">Thông tin cá nhân</span>
-                    </button>
+                    {[
+                      { label: 'Cài đặt tài khoản', href: '/admin/settings', Icon: Settings },
+                      { label: 'Thông tin cá nhân', href: '/admin/settings?tab=profile', Icon: User },
+                    ].map(({ label, href, Icon }) => (
+                      <button
+                        key={href}
+                        type="button"
+                        onClick={() => {
+                          setProfileMenuOpen(false);
+                          router.push(href);
+                        }}
+                        className="flex w-full items-center gap-3 px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-white/5 hover:text-primary"
+                      >
+                        <Icon className="h-4 w-4" strokeWidth={1.75} />
+                        {label}
+                      </button>
+                    ))}
                   </div>
-
-                  {/* Logout */}
-                  <div className="border-t border-slate-100">
+                  <div className="border-t border-white/10">
                     <button
+                      type="button"
                       onClick={() => {
                         setProfileMenuOpen(false);
                         handleLogout();
                       }}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-red-600 hover:bg-red-50 transition-colors font-bold"
+                      className="flex w-full items-center gap-3 px-4 py-2.5 text-sm font-semibold text-destructive transition-colors hover:bg-destructive/10"
                     >
-                      <LogOut className="w-4 h-4" />
-                      <span className="text-sm">Đăng xuất</span>
+                      <LogOut className="h-4 w-4" strokeWidth={1.75} />
+                      Đăng xuất
                     </button>
                   </div>
                 </div>
@@ -373,61 +401,73 @@ export default function AdminLayout({ children }) {
         </div>
       </aside>
 
-      {/* Main Content */}
-      <div className={`transition-all duration-300 ${sidebarOpen ? 'lg:ml-64' : 'ml-0'}`}>
-        {/* Top Bar */}
-        <header className="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between px-6 py-4">
-            {/* Mobile Menu Button */}
-            <button
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="lg:hidden p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors"
-            >
-              {sidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-
-            {/* Desktop Breadcrumb */}
-            <div className="hidden lg:block">
-              <h1 className="text-2xl font-black text-slate-900 tracking-tight">
-                {navigation.find(item => item.href === pathname)?.name || 'Dashboard'}
-              </h1>
+      {/* Main */}
+      <div className="relative lg:pl-[17.5rem]">
+        <header className="sticky top-0 z-30 px-3 pt-3">
+          <div className="glass flex items-center justify-between gap-4 !rounded-2xl !bg-[hsl(var(--background)/0.7)] px-4 py-3">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(!sidebarOpen)}
+                aria-label={sidebarOpen ? 'Đóng menu' : 'Mở menu'}
+                aria-expanded={sidebarOpen}
+                className="rounded-xl border border-white/10 p-2 text-muted-foreground transition-colors hover:text-foreground lg:hidden"
+              >
+                {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
+              <div>
+                <p className="hidden font-mono text-[10px] uppercase tracking-[0.2em] text-primary sm:block">
+                  Quản trị
+                </p>
+                <h1 className="font-jakarta text-lg font-bold tracking-tight text-foreground sm:text-xl">
+                  {pageTitle}
+                </h1>
+              </div>
             </div>
 
-            {/* Right Actions */}
-            <div className="flex items-center gap-4">
-              {/* Notifications */}
-              <Link
-                href="/admin"
-                className="relative p-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 transition-colors"
-                title="Xem thông báo"
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setPaletteOpen(true)}
+                className="hidden items-center gap-2 rounded-xl border border-white/10 py-2 pl-3 pr-2 text-sm text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground md:flex"
+                aria-label="Tìm nhanh (Ctrl K)"
               >
-                <Bell className="w-5 h-5" />
-                <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 border-2 border-white rounded-full animate-pulse"></span>
-              </Link>
-
-              {/* Quick Actions */}
-              <Link
-                href="/"
-                target="_blank"
-                className="hidden sm:flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 rounded-xl transition-colors text-white font-bold text-sm shadow-sm"
+                <Search className="h-4 w-4" />
+                <span className="pr-6">Tìm nhanh…</span>
+                <kbd className="rounded-md border border-white/15 px-1.5 py-0.5 font-mono text-[10px]">Ctrl K</kbd>
+              </button>
+              <button
+                type="button"
+                onClick={() => setPaletteOpen(true)}
+                className="rounded-xl border border-white/10 p-2.5 text-muted-foreground transition-colors hover:text-primary md:hidden"
+                aria-label="Tìm nhanh"
               >
+                <Search className="h-5 w-5" />
+              </button>
+              <NotificationsPanel
+                supabase={supabase}
+                onCounts={({ contacts, comments }) => {
+                  setUnreadCount(contacts);
+                  setPendingCommentsCount(comments);
+                }}
+              />
+              <Link href="/" target="_blank" className="btn btn-outline hidden !px-4 !py-2 sm:inline-flex">
                 Xem website
+                <ExternalLink className="h-4 w-4" strokeWidth={1.75} />
               </Link>
             </div>
           </div>
         </header>
 
-        {/* Page Content */}
-        <main className="p-6 relative z-10">
+        <main className="relative z-10 p-3 pt-6 sm:p-6">
           {!isAuth ? (
-            <div className="flex flex-col items-center justify-center min-h-[50vh] text-center animate-fade-in">
-              <Shield className="w-16 h-16 text-red-500 mb-4" />
-              <h2 className="text-2xl font-bold text-slate-900 mb-2">Truy cập bị từ chối</h2>
-              <p className="text-slate-500">Bạn không có quyền truy cập vào khu vực này.</p>
-              <Link
-                href="/admin"
-                className="mt-6 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white transition-colors rounded-xl font-bold"
-              >
+            <div className="glass mx-auto flex min-h-[50vh] max-w-lg flex-col items-center justify-center p-10 text-center">
+              <span className="mb-5 flex h-16 w-16 items-center justify-center rounded-3xl border border-destructive/40 bg-destructive/10 text-destructive">
+                <Shield className="h-8 w-8" strokeWidth={1.75} />
+              </span>
+              <h2 className="mb-2 text-2xl font-bold text-foreground">Truy cập bị từ chối</h2>
+              <p className="text-muted-foreground">Bạn không có quyền truy cập vào khu vực này.</p>
+              <Link href="/admin" className="btn btn-primary mt-6">
                 Về Bảng Điều Khiển
               </Link>
             </div>
@@ -437,16 +477,28 @@ export default function AdminLayout({ children }) {
         </main>
       </div>
 
-      {/* Mobile Sidebar Overlay */}
+      {/* Mobile overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-30 lg:hidden"
+          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden"
           onClick={() => setSidebarOpen(false)}
-        ></div>
+          aria-hidden="true"
+        />
       )}
 
-      {/* Notifications */}
-      <Toaster position="top-right" toastOptions={{ duration: 4000 }} />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} commands={commands} />
+
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          duration: 4000,
+          style: {
+            background: 'hsl(var(--card))',
+            color: 'hsl(var(--foreground))',
+            border: '1px solid hsl(var(--border))',
+          },
+        }}
+      />
     </div>
   );
 }
