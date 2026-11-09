@@ -6,8 +6,29 @@ import { checkRateLimit } from '@/src/lib/rateLimit';
 // Initialize Resend with API key
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-// Email template for job application
-function getCareerEmailTemplate({ name, email, phone, position, hasCV }) {
+const escapeHtml = value =>
+  String(value).replace(
+    /[&<>"']/g,
+    ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]
+  );
+
+// CVs only: checked by extension and MIME type on the server
+const CV_TYPES = {
+  pdf: ['application/pdf'],
+  doc: ['application/msword'],
+  docx: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+};
+const isAllowedCv = file => {
+  const ext = file.name?.split('.').pop()?.toLowerCase();
+  return Boolean(CV_TYPES[ext]?.includes(file.type));
+};
+
+// Email template for job application (all fields are user input, so escape them)
+function getCareerEmailTemplate(fields) {
+  const { name, email, phone, position } = Object.fromEntries(
+    ['name', 'email', 'phone', 'position'].map(k => [k, escapeHtml(fields[k])])
+  );
+  const { hasCV } = fields;
   return `
     <!DOCTYPE html>
     <html>
@@ -113,6 +134,13 @@ export async function POST(request) {
     if (cvFile && cvFile.size > 5 * 1024 * 1024) {
       return NextResponse.json(
         { error: 'File CV quá lớn. Vui lòng chọn file dưới 5MB.' },
+        { status: 400 }
+      );
+    }
+
+    if (cvFile && cvFile.size > 0 && !isAllowedCv(cvFile)) {
+      return NextResponse.json(
+        { error: 'Chỉ chấp nhận file CV định dạng PDF, DOC hoặc DOCX.' },
         { status: 400 }
       );
     }

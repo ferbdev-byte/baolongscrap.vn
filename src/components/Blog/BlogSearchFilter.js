@@ -118,7 +118,7 @@ export default function BlogSearchFilter({ blogs, onFilter }) {
           <SlidersHorizontal className="w-4 h-4" />
           Bộ lọc
           {(selectedTags.length > 0 || dateRange !== 'all') && (
-            <span className="ml-1 px-2 py-0.5 bg-primary text-white text-xs rounded-full">
+            <span className="ml-1 px-2 py-0.5 bg-primary text-primary-foreground text-xs rounded-full">
               {selectedTags.length + (dateRange !== 'all' ? 1 : 0)}
             </span>
           )}

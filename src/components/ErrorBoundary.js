@@ -43,7 +43,7 @@ class ErrorBoundary extends Component {
               </p>
               <button
                 onClick={() => window.location.reload()}
-                className="px-6 py-3 bg-primary hover:bg-primary-hover text-white font-semibold rounded-xl transition-colors duration-300"
+                className="px-6 py-3 bg-primary hover:bg-primary-hover text-primary-foreground font-semibold rounded-xl transition-colors duration-300"
               >
                 🔄 Refresh Page
               </button>

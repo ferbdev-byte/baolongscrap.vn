@@ -203,7 +203,7 @@ export default function RootLayout({ children }) {
 
         <main
           id="main-content"
-          className="flex-1 relative pt-16 sm:pt-20 md:pt-24 lg:pt-28"
+          className="flex-1 relative pt-16 sm:pt-20 md:pt-24 lg:pt-28 [&:has(.admin-root)]:pt-0"
           role="main"
           aria-label="Nội dung chính"
         >

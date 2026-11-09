@@ -9,6 +9,7 @@ const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
 const MAX_REQUESTS_PER_WINDOW = 10; // max requests per window
 const CONTACT_FORM_MAX_REQUESTS = 3; // stricter for contact form
 const AI_GENERATE_MAX_REQUESTS = 5; // AI generation (expensive, but allow reasonable use)
+const ADMIN_MAX_REQUESTS = 120; // authenticated back-office APIs
 
 /**
  * Combined middleware for rate limiting AND admin protection
@@ -72,9 +73,10 @@ export async function middleware(request) {
       }
     );
 
+    // getUser() verifies the token with Supabase Auth (getSession() trusts the cookie)
     const {
-      data: { session },
-    } = await supabase.auth.getSession();
+      data: { user: session },
+    } = await supabase.auth.getUser();
 
     // If not authenticated and not on login page, redirect to login
     if (!session && pathname !== '/admin/login') {
@@ -100,11 +102,20 @@ export async function middleware(request) {
     const now = Date.now();
 
     // Get rate limit config based on endpoint
-    const limit = pathname.includes('/contact')
-      ? CONTACT_FORM_MAX_REQUESTS
-      : pathname.includes('/gemini-generate')
-        ? AI_GENERATE_MAX_REQUESTS
-        : MAX_REQUESTS_PER_WINDOW;
+    // Back-office APIs are auth-guarded and used interactively (CRM drag & drop),
+    // so they get a roomier limit; '/api/contact' must not match '/api/contacts'.
+    const isBackOffice =
+      pathname.startsWith('/api/admin/') ||
+      pathname === '/api/contacts' ||
+      pathname.startsWith('/api/tracking/') ||
+      pathname.startsWith('/api/notifications');
+    const limit = pathname.includes('/gemini-generate')
+      ? AI_GENERATE_MAX_REQUESTS
+      : pathname === '/api/contact'
+        ? CONTACT_FORM_MAX_REQUESTS
+        : isBackOffice
+          ? ADMIN_MAX_REQUESTS
+          : MAX_REQUESTS_PER_WINDOW;
 
     // Get user's request history
     const userKey = `${ip}:${pathname}`;

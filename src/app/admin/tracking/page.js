@@ -136,10 +136,10 @@ export default function TrackingAdminPage() {
   };
 
   const statusMap = {
-    received: { label: 'Đã tiếp nhận', color: 'bg-slate-100 text-slate-700' },
-    processing: { label: 'Đang xử lý', color: 'bg-blue-100 text-blue-700' },
-    destroyed: { label: 'Đã tiêu hủy', color: 'bg-orange-100 text-orange-700' },
-    completed: { label: 'Hoàn tất (Có GCN)', color: 'bg-green-100 text-green-700' },
+    received: { label: 'Đã tiếp nhận', color: 'bg-muted text-foreground/80' },
+    processing: { label: 'Đang xử lý', color: 'bg-blue-500/15 text-blue-400' },
+    destroyed: { label: 'Đã tiêu hủy', color: 'bg-orange-500/15 text-orange-400' },
+    completed: { label: 'Hoàn tất (Có GCN)', color: 'bg-primary-soft text-primary' },
   };
 
   const filteredTrackings = trackings.filter(
@@ -153,22 +153,22 @@ export default function TrackingAdminPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Mã Tra cứu (B2B Portal)</h1>
-          <p className="text-slate-500 text-sm mt-1">
+          <h1 className="text-2xl font-bold text-foreground">Mã Tra cứu (B2B Portal)</h1>
+          <p className="text-muted-foreground text-sm mt-1">
             Quản lý mã tracking, cập nhật trạng thái tiêu hủy cho Khách hàng.
           </p>
         </div>
         <div className="flex items-center gap-3">
           <button
             onClick={fetchTrackings}
-            className="p-2 text-slate-400 hover:text-eco-600 bg-white border border-slate-200 rounded-lg shadow-sm transition-colors"
+            className="p-2 text-muted-foreground hover:text-primary bg-card border border-border rounded-lg shadow-sm transition-colors"
             title="Làm mới"
           >
             <RefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />
           </button>
           <button
             onClick={openCreateModal}
-            className="flex items-center gap-2 px-4 py-2 bg-eco-600 text-white font-medium rounded-lg hover:bg-eco-700 transition-colors shadow-sm"
+            className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground font-medium rounded-lg hover:bg-primary-hover transition-colors shadow-sm"
           >
             <Plus className="w-5 h-5" />
             Tạo Mã Tracking
@@ -177,24 +177,24 @@ export default function TrackingAdminPage() {
       </div>
 
       {/* Toolbar */}
-      <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+      <div className="bg-card p-4 rounded-xl border border-border shadow-sm">
         <div className="relative max-w-md">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
           <input
             type="text"
             placeholder="Tìm theo mã hoặc tên khách hàng..."
             value={searchQuery}
             onChange={e => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-sm focus:border-eco-500 focus:ring-1 focus:ring-eco-500 outline-none transition-all"
+            className="w-full pl-10 pr-4 py-2 bg-muted/60 border border-border rounded-lg text-sm focus:border-primary focus:ring-1 focus:ring-ring outline-none transition-all"
           />
         </div>
       </div>
 
       {/* Table */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm whitespace-nowrap">
-            <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
+            <thead className="bg-muted/60 text-muted-foreground border-b border-border">
               <tr>
                 <th className="px-6 py-4 font-medium">Mã Tracking</th>
                 <th className="px-6 py-4 font-medium">Khách hàng / Dịch vụ</th>
@@ -203,30 +203,30 @@ export default function TrackingAdminPage() {
                 <th className="px-6 py-4 font-medium text-right">Hành động</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-border">
               {loading ? (
                 <tr>
-                  <td colSpan="5" className="px-6 py-8 text-center text-slate-500">
+                  <td colSpan="5" className="px-6 py-8 text-center text-muted-foreground">
                     Đang tải dữ liệu...
                   </td>
                 </tr>
               ) : filteredTrackings.length === 0 ? (
                 <tr>
-                  <td colSpan="5" className="px-6 py-8 text-center text-slate-500">
+                  <td colSpan="5" className="px-6 py-8 text-center text-muted-foreground">
                     Chưa có mã tracking nào.
                   </td>
                 </tr>
               ) : (
                 filteredTrackings.map(t => (
-                  <tr key={t.id} className="hover:bg-slate-50 transition-colors group">
-                    <td className="px-6 py-4 font-bold text-eco-700">{t.tracking_code}</td>
+                  <tr key={t.id} className="hover:bg-muted/60 transition-colors group">
+                    <td className="px-6 py-4 font-bold text-primary">{t.tracking_code}</td>
                     <td className="px-6 py-4">
-                      <div className="font-medium text-slate-900">{t.client_name}</div>
-                      <div className="text-slate-500 text-xs mt-0.5">{t.service_type}</div>
+                      <div className="font-medium text-foreground">{t.client_name}</div>
+                      <div className="text-muted-foreground text-xs mt-0.5">{t.service_type}</div>
                     </td>
                     <td className="px-6 py-4">
                       <span
-                        className={`px-2.5 py-1 text-xs font-semibold rounded-full ${statusMap[t.status]?.color || 'bg-slate-100 text-slate-600'}`}
+                        className={`px-2.5 py-1 text-xs font-semibold rounded-full ${statusMap[t.status]?.color || 'bg-muted text-muted-foreground'}`}
                       >
                         {statusMap[t.status]?.label || t.status}
                       </span>
@@ -239,7 +239,7 @@ export default function TrackingAdminPage() {
                           <PlayCircle className="w-5 h-5 text-slate-200" />
                         )}
                         {t.certificate_url ? (
-                          <FileCheck className="w-5 h-5 text-green-500" title="Có Chứng nhận" />
+                          <FileCheck className="w-5 h-5 text-primary" title="Có Chứng nhận" />
                         ) : (
                           <FileCheck className="w-5 h-5 text-slate-200" />
                         )}
@@ -248,13 +248,13 @@ export default function TrackingAdminPage() {
                     <td className="px-6 py-4 text-right">
                       <button
                         onClick={() => openEditModal(t)}
-                        className="text-eco-600 hover:text-eco-800 font-medium text-sm mr-4"
+                        className="text-primary hover:text-primary-soft-foreground font-medium text-sm mr-4"
                       >
                         Cập nhật
                       </button>
                       <button
                         onClick={() => handleDelete(t.id)}
-                        className="text-red-500 hover:text-red-700 font-medium text-sm"
+                        className="text-red-500 hover:text-red-400 font-medium text-sm"
                       >
                         Xóa
                       </button>
@@ -279,10 +279,10 @@ export default function TrackingAdminPage() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-2xl shadow-xl w-full max-w-lg relative z-10 overflow-hidden flex flex-col max-h-[90vh]"
+              className="bg-card rounded-2xl shadow-xl w-full max-w-lg relative z-10 overflow-hidden flex flex-col max-h-[90vh]"
             >
-              <div className="p-6 border-b border-slate-100 flex justify-between items-center">
-                <h3 className="text-xl font-bold text-slate-900">
+              <div className="p-6 border-b border-border flex justify-between items-center">
+                <h3 className="text-xl font-bold text-foreground">
                   {editingId ? 'Cập nhật Tracking' : 'Tạo Mã Tracking Mới'}
                 </h3>
               </div>
@@ -290,7 +290,7 @@ export default function TrackingAdminPage() {
               <div className="p-6 overflow-y-auto">
                 <form id="trackingForm" onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-sm font-semibold text-slate-700 mb-1">
+                    <label className="block text-sm font-semibold text-foreground/80 mb-1">
                       Mã Tracking
                     </label>
                     <div className="flex gap-2">
@@ -298,7 +298,7 @@ export default function TrackingAdminPage() {
                         type="text"
                         value={formData.tracking_code}
                         onChange={e => setFormData({ ...formData, tracking_code: e.target.value })}
-                        className="flex-1 px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-eco-500 font-mono font-bold"
+                        className="flex-1 px-4 py-2 bg-muted/60 border border-border rounded-lg text-foreground focus:outline-none focus:border-primary font-mono font-bold"
                         readOnly={!!editingId}
                         required
                       />
@@ -306,7 +306,7 @@ export default function TrackingAdminPage() {
                         <button
                           type="button"
                           onClick={generateCode}
-                          className="px-3 py-2 bg-slate-200 text-slate-700 rounded-lg hover:bg-slate-300 font-medium text-sm"
+                          className="px-3 py-2 bg-muted text-foreground/80 rounded-lg hover:bg-slate-300 font-medium text-sm"
                         >
                           Tạo ngẫu nhiên
                         </button>
@@ -315,26 +315,26 @@ export default function TrackingAdminPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-slate-700 mb-1">
+                    <label className="block text-sm font-semibold text-foreground/80 mb-1">
                       Khách hàng / Doanh nghiệp
                     </label>
                     <input
                       type="text"
                       value={formData.client_name}
                       onChange={e => setFormData({ ...formData, client_name: e.target.value })}
-                      className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-eco-500"
+                      className="w-full px-4 py-2 bg-muted/60 border border-border rounded-lg text-foreground focus:outline-none focus:border-primary"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-slate-700 mb-1">
+                    <label className="block text-sm font-semibold text-foreground/80 mb-1">
                       Loại Dịch vụ
                     </label>
                     <select
                       value={formData.service_type}
                       onChange={e => setFormData({ ...formData, service_type: e.target.value })}
-                      className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-eco-500"
+                      className="w-full px-4 py-2 bg-muted/60 border border-border rounded-lg text-foreground focus:outline-none focus:border-primary"
                     >
                       <option value="Tiêu hủy giấy">Tiêu hủy giấy bảo mật</option>
                       <option value="Xử lý chất thải nguy hại">Xử lý chất thải nguy hại</option>
@@ -344,13 +344,13 @@ export default function TrackingAdminPage() {
                   {editingId && (
                     <>
                       <div>
-                        <label className="block text-sm font-semibold text-slate-700 mb-1">
+                        <label className="block text-sm font-semibold text-foreground/80 mb-1">
                           Trạng thái Tiến độ
                         </label>
                         <select
                           value={formData.status}
                           onChange={e => setFormData({ ...formData, status: e.target.value })}
-                          className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-eco-500"
+                          className="w-full px-4 py-2 bg-muted/60 border border-border rounded-lg text-foreground focus:outline-none focus:border-primary"
                         >
                           <option value="received">Đã tiếp nhận yêu cầu</option>
                           <option value="processing">Đang tiến hành tiêu hủy</option>
@@ -359,9 +359,9 @@ export default function TrackingAdminPage() {
                         </select>
                       </div>
 
-                      <div className="pt-2 border-t border-slate-100">
-                        <label className="block text-sm font-semibold text-slate-700 mb-1 flex items-center gap-2">
-                          <Video className="w-4 h-4 text-slate-400" /> Link Video Tiêu hủy
+                      <div className="pt-2 border-t border-border">
+                        <label className="block text-sm font-semibold text-foreground/80 mb-1 flex items-center gap-2">
+                          <Video className="w-4 h-4 text-muted-foreground" /> Link Video Tiêu hủy
                           (Youtube/Drive)
                         </label>
                         <input
@@ -369,13 +369,13 @@ export default function TrackingAdminPage() {
                           value={formData.video_url}
                           onChange={e => setFormData({ ...formData, video_url: e.target.value })}
                           placeholder="https://youtu.be/..."
-                          className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-blue-500"
+                          className="w-full px-4 py-2 bg-muted/60 border border-border rounded-lg text-foreground focus:outline-none focus:border-primary"
                         />
                       </div>
 
                       <div>
-                        <label className="block text-sm font-semibold text-slate-700 mb-1 flex items-center gap-2">
-                          <FileText className="w-4 h-4 text-slate-400" /> Link Tải File PDF (Giấy
+                        <label className="block text-sm font-semibold text-foreground/80 mb-1 flex items-center gap-2">
+                          <FileText className="w-4 h-4 text-muted-foreground" /> Link Tải File PDF (Giấy
                           chứng nhận)
                         </label>
                         <input
@@ -385,7 +385,7 @@ export default function TrackingAdminPage() {
                             setFormData({ ...formData, certificate_url: e.target.value })
                           }
                           placeholder="https://drive.google.com/..."
-                          className="w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 focus:outline-none focus:border-green-500"
+                          className="w-full px-4 py-2 bg-muted/60 border border-border rounded-lg text-foreground focus:outline-none focus:border-primary"
                         />
                       </div>
                     </>
@@ -393,18 +393,18 @@ export default function TrackingAdminPage() {
                 </form>
               </div>
 
-              <div className="p-6 border-t border-slate-100 bg-slate-50 flex justify-end gap-3 shrink-0">
+              <div className="p-6 border-t border-border bg-muted/60 flex justify-end gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-5 py-2.5 text-slate-600 font-medium hover:bg-slate-200 rounded-lg transition-colors"
+                  className="px-5 py-2.5 text-muted-foreground font-medium hover:bg-muted rounded-lg transition-colors"
                 >
                   Hủy
                 </button>
                 <button
                   type="submit"
                   form="trackingForm"
-                  className="px-5 py-2.5 bg-eco-600 text-white font-medium hover:bg-eco-700 rounded-lg transition-colors shadow-sm"
+                  className="px-5 py-2.5 bg-primary text-primary-foreground font-medium hover:bg-primary-hover rounded-lg transition-colors shadow-sm"
                 >
                   {editingId ? 'Lưu Thay Đổi' : 'Tạo Mã'}
                 </button>

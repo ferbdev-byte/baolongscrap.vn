@@ -4,11 +4,12 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import dynamic from 'next/dynamic';
 import AIGeneratorModal from '@/src/components/admin/AIGeneratorModal';
+import { CircleCheckBig, SquarePen, Sparkles } from 'lucide-react';
 
 const NotionEditor = dynamic(() => import('@/src/components/admin/NotionEditor'), {
   ssr: false,
   loading: () => (
-    <div className="h-64 bg-gray-50 rounded-lg animate-pulse border border-gray-200 flex items-center justify-center">
+    <div className="h-64 bg-muted/60 rounded-lg animate-pulse border border-border flex items-center justify-center">
       Đang tải trình soạn thảo...
     </div>
   ),
@@ -74,7 +75,7 @@ export default function CreateBlogPage() {
       content: data.content || prev.content,
       image: data.image || prev.image,
     }));
-    setToastMessage('✨ AI đã viết xong bài chuyên nghiệp cho bạn!');
+    setToastMessage('AI đã viết xong bài chuyên nghiệp cho bạn!');
     setTimeout(() => setToastMessage(''), 4000);
   };
 
@@ -109,7 +110,7 @@ export default function CreateBlogPage() {
         throw new Error(data.error);
       }
 
-      setToastMessage('✅ Lưu bài viết thành công! Đang chuyển hướng...');
+      setToastMessage('Lưu bài viết thành công! Đang chuyển hướng...');
       setTimeout(() => {
         router.push('/admin/blogs');
         router.refresh();
@@ -126,24 +127,29 @@ export default function CreateBlogPage() {
       {/* Header */}
       <div className="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-gray-900 tracking-tight">✍️ Viết Bài Mới</h1>
-          <p className="mt-2 text-sm text-gray-500">
+          <h1 className="flex items-center gap-3 text-3xl font-extrabold text-foreground tracking-tight">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-primary/30 bg-primary/10 text-primary">
+              <SquarePen className="h-5 w-5" strokeWidth={1.75} />
+            </span>
+            Viết Bài Mới
+          </h1>
+          <p className="mt-2 text-sm text-muted-foreground">
             Tạo nội dung blog mới. Mọi thay đổi sẽ được lưu trữ an toàn.
           </p>
         </div>
         <div className="flex items-center gap-3">
           <button
             onClick={() => setIsAIModalOpen(true)}
-            className="inline-flex items-center px-4 py-2 text-sm font-bold text-white bg-gradient-to-r from-blue-600 to-indigo-600 border border-transparent rounded-lg shadow-sm hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all"
+            className="btn btn-primary !px-4 !py-2"
           >
-            <span className="mr-2">✨</span> Viết bằng AI
+            <Sparkles className="h-4 w-4" strokeWidth={1.75} /> Viết bằng AI
           </button>
           <button
             onClick={() => router.back()}
-            className="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors"
+            className="inline-flex items-center px-4 py-2 text-sm font-medium text-foreground/80 bg-card border border-border rounded-lg shadow-sm hover:bg-muted/60 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-ring transition-colors"
           >
             <svg
-              className="w-5 h-5 mr-2 -ml-1 text-gray-500"
+              className="w-5 h-5 mr-2 -ml-1 text-muted-foreground"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -161,7 +167,7 @@ export default function CreateBlogPage() {
       </div>
 
       {error && (
-        <div className="mb-6 bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg shadow-sm">
+        <div className="mb-6 bg-red-500/15 border-l-4 border-red-500 p-4 rounded-r-lg shadow-sm">
           <div className="flex">
             <div className="flex-shrink-0">
               <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
@@ -173,8 +179,8 @@ export default function CreateBlogPage() {
               </svg>
             </div>
             <div className="ml-3">
-              <p className="text-sm text-red-700 font-medium">Lỗi xảy ra:</p>
-              <p className="text-sm text-red-600 mt-1">{error}</p>
+              <p className="text-sm text-red-400 font-medium">Lỗi xảy ra:</p>
+              <p className="text-sm text-red-400 mt-1">{error}</p>
             </div>
           </div>
         </div>
@@ -182,9 +188,9 @@ export default function CreateBlogPage() {
 
       <form onSubmit={handleSubmit} className="space-y-8">
         {/* Section: Thông tin cơ bản */}
-        <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
-          <h2 className="text-lg font-semibold text-gray-900 mb-6 flex items-center">
-            <span className="bg-green-100 text-green-700 p-2 rounded-lg mr-3">
+        <div className="bg-card p-8 rounded-2xl shadow-sm border border-border">
+          <h2 className="text-lg font-semibold text-foreground mb-6 flex items-center">
+            <span className="bg-primary-soft text-primary p-2 rounded-lg mr-3">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -198,7 +204,7 @@ export default function CreateBlogPage() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              <label className="block text-sm font-semibold text-foreground/80 mb-2">
                 Tiêu đề bài viết <span className="text-red-500">*</span>
               </label>
               <input
@@ -207,12 +213,12 @@ export default function CreateBlogPage() {
                 required
                 value={formData.title}
                 onChange={handleChange}
-                className="w-full bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 block p-3 transition-all"
+                className="w-full bg-muted/60 border border-border text-foreground text-sm rounded-xl focus:ring-2 focus:ring-ring focus:border-primary block p-3 transition-all"
                 placeholder="Ví dụ: Cách phân loại rác thải tại nguồn..."
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              <label className="block text-sm font-semibold text-foreground/80 mb-2">
                 Đường dẫn (Slug) <span className="text-red-500">*</span>
               </label>
               <input
@@ -221,10 +227,10 @@ export default function CreateBlogPage() {
                 required
                 value={formData.slug}
                 onChange={handleChange}
-                className="w-full bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 block p-3 transition-all font-mono"
+                className="w-full bg-muted/60 border border-border text-foreground text-sm rounded-xl focus:ring-2 focus:ring-ring focus:border-primary block p-3 transition-all font-mono"
                 placeholder="cach-phan-loai-rac"
               />
-              <p className="mt-2 text-xs text-gray-500 flex items-center">
+              <p className="mt-2 text-xs text-muted-foreground flex items-center">
                 <svg className="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
                     strokeLinecap="round"
@@ -240,9 +246,9 @@ export default function CreateBlogPage() {
         </div>
 
         {/* Section: SEO & Phân loại */}
-        <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
-          <h2 className="text-lg font-semibold text-gray-900 mb-6 flex items-center">
-            <span className="bg-blue-100 text-blue-700 p-2 rounded-lg mr-3">
+        <div className="bg-card p-8 rounded-2xl shadow-sm border border-border">
+          <h2 className="text-lg font-semibold text-foreground mb-6 flex items-center">
+            <span className="bg-blue-500/15 text-blue-400 p-2 rounded-lg mr-3">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -256,20 +262,20 @@ export default function CreateBlogPage() {
           </h2>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <div className="flex flex-col h-full">
-              <label className="block text-sm font-semibold text-gray-700 mb-2">
+              <label className="block text-sm font-semibold text-foreground/80 mb-2">
                 Mô tả ngắn (SEO)
               </label>
               <textarea
                 name="description"
                 value={formData.description}
                 onChange={handleChange}
-                className="flex-grow w-full bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 block p-3 transition-all min-h-[120px] resize-none"
+                className="flex-grow w-full bg-muted/60 border border-border text-foreground text-sm rounded-xl focus:ring-2 focus:ring-ring focus:border-primary block p-3 transition-all min-h-[120px] resize-none"
                 placeholder="Đoạn mô tả ngắn hiển thị trên Google..."
               />
             </div>
             <div className="space-y-6">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-foreground/80 mb-2">
                   Link Ảnh Bìa (URL)
                 </label>
                 <input
@@ -277,12 +283,12 @@ export default function CreateBlogPage() {
                   name="image"
                   value={formData.image}
                   onChange={handleChange}
-                  className="w-full bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 block p-3 transition-all"
+                  className="w-full bg-muted/60 border border-border text-foreground text-sm rounded-xl focus:ring-2 focus:ring-ring focus:border-primary block p-3 transition-all"
                   placeholder="https://..."
                 />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <label className="block text-sm font-semibold text-foreground/80 mb-2">
                   Từ khóa (Tags)
                 </label>
                 <input
@@ -290,19 +296,19 @@ export default function CreateBlogPage() {
                   name="tags"
                   value={formData.tags}
                   onChange={handleChange}
-                  className="w-full bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 block p-3 transition-all"
+                  className="w-full bg-muted/60 border border-border text-foreground text-sm rounded-xl focus:ring-2 focus:ring-ring focus:border-primary block p-3 transition-all"
                   placeholder="tin-tuc, tai-che, moi-truong"
                 />
-                <p className="mt-2 text-xs text-gray-500">Phân cách nhau bằng dấu phẩy (,)</p>
+                <p className="mt-2 text-xs text-muted-foreground">Phân cách nhau bằng dấu phẩy (,)</p>
               </div>
             </div>
           </div>
         </div>
 
         {/* Section: Soạn thảo nội dung */}
-        <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
-          <h2 className="text-lg font-semibold text-gray-900 mb-2 flex items-center">
-            <span className="bg-purple-100 text-purple-700 p-2 rounded-lg mr-3">
+        <div className="bg-card p-8 rounded-2xl shadow-sm border border-border">
+          <h2 className="text-lg font-semibold text-foreground mb-2 flex items-center">
+            <span className="bg-purple-500/15 text-purple-400 p-2 rounded-lg mr-3">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -314,11 +320,11 @@ export default function CreateBlogPage() {
             </span>
             Nội dung bài viết <span className="text-red-500 ml-1">*</span>
           </h2>
-          <p className="text-sm text-gray-500 mb-6 ml-12">
+          <p className="text-sm text-muted-foreground mb-6 ml-12">
             Hỗ trợ viết bằng cú pháp Markdown hoặc sử dụng thanh công cụ trực quan.
           </p>
 
-          <div className="prose-editor-container border border-gray-200 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-green-500 focus-within:border-green-500 transition-all">
+          <div className="prose-editor-container border border-border rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-ring focus-within:border-primary transition-all">
             <NotionEditor
               initialContent={formData.content}
               onChange={markdown => {
@@ -329,17 +335,17 @@ export default function CreateBlogPage() {
         </div>
 
         {/* Section: Xuất bản */}
-        <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="bg-card p-8 rounded-2xl shadow-sm border border-border flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 w-full md:w-auto">
             <div className="w-full sm:w-auto">
-              <label className="block text-sm font-semibold text-gray-700 mb-2">Tác giả</label>
+              <label className="block text-sm font-semibold text-foreground/80 mb-2">Tác giả</label>
               <input
                 type="text"
                 name="author"
                 required
                 value={formData.author}
                 onChange={handleChange}
-                className="w-full sm:w-48 bg-gray-50 border border-gray-200 text-gray-900 text-sm rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 block p-3 transition-all"
+                className="w-full sm:w-48 bg-muted/60 border border-border text-foreground text-sm rounded-xl focus:ring-2 focus:ring-ring focus:border-primary block p-3 transition-all"
               />
             </div>
 
@@ -352,9 +358,9 @@ export default function CreateBlogPage() {
                   onChange={handleChange}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
-                <span className="ml-3 text-sm font-semibold text-gray-900">
-                  {formData.is_published ? '🟢 Trạng thái: Công khai' : '⚪ Trạng thái: Bản nháp'}
+                <div className="w-11 h-6 bg-muted peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-green-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-card after:border-border after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                <span className="ml-3 text-sm font-semibold text-foreground">
+                  {formData.is_published ? 'Trạng thái: Công khai' : 'Trạng thái: Bản nháp'}
                 </span>
               </label>
             </div>
@@ -363,7 +369,7 @@ export default function CreateBlogPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full md:w-auto inline-flex justify-center items-center px-8 py-3.5 text-white bg-green-600 hover:bg-green-700 font-bold rounded-xl shadow-sm hover:shadow transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full md:w-auto inline-flex justify-center items-center px-8 py-3.5 text-primary-foreground bg-primary hover:bg-primary-hover font-bold rounded-xl shadow-sm hover:shadow transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
               <>
@@ -416,8 +422,8 @@ export default function CreateBlogPage() {
       {/* Toast Notification */}
       {toastMessage && (
         <div className="fixed top-4 right-4 z-50 animate-fade-in-down">
-          <div className="bg-green-600 text-white px-6 py-3 rounded-xl shadow-lg font-semibold flex items-center gap-3">
-            <span className="text-xl">🚀</span>
+          <div className="bg-primary text-primary-foreground px-6 py-3 rounded-xl shadow-lg font-semibold flex items-center gap-3">
+            <CircleCheckBig className="h-5 w-5" strokeWidth={1.75} />
             {toastMessage}
             <button
               onClick={() => setToastMessage('')}

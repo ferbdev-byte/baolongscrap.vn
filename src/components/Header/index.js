@@ -49,6 +49,9 @@ const Header = () => {
   // Close the mobile menu on navigation
   useEffect(() => setOpen(false), [pathname]);
 
+  // Admin has its own shell
+  if (pathname?.startsWith('/admin')) return null;
+
   return (
     <>
       <a

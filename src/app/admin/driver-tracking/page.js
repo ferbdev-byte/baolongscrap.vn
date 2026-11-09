@@ -9,8 +9,8 @@ import { createClient } from '@/src/lib/supabase/client';
 const LiveTrackingMap = dynamic(() => import('@/src/components/admin/LiveTrackingMap'), {
   ssr: false,
   loading: () => (
-    <div className="h-[600px] w-full flex items-center justify-center bg-slate-100 rounded-xl animate-pulse z-0">
-      <div className="flex flex-col items-center text-slate-400">
+    <div className="h-[600px] w-full flex items-center justify-center bg-muted rounded-xl animate-pulse z-0">
+      <div className="flex flex-col items-center text-muted-foreground">
         <MapPin size={48} className="mb-4 animate-bounce" />
         <p className="font-medium">Đang tải bản đồ...</p>
       </div>
@@ -83,11 +83,11 @@ export default function DriverTrackingPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-800 flex items-center gap-2">
-            <Truck className="text-emerald-500" />
+          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
+            <Truck className="text-primary" />
             Live Tracking Tài Xế
           </h1>
-          <p className="text-slate-500 text-sm mt-1">
+          <p className="text-muted-foreground text-sm mt-1">
             Theo dõi vị trí các xe đang đi công tác theo thời gian thực (Geofence Auto).
           </p>
         </div>
@@ -100,9 +100,9 @@ export default function DriverTrackingPage() {
         </div>
 
         {/* Right Side: Active Trips List */}
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-[600px]">
-          <div className="p-4 border-b border-slate-100 bg-slate-50">
-            <h2 className="font-semibold text-slate-800 flex items-center gap-2">
+        <div className="bg-card rounded-xl border border-border shadow-sm overflow-hidden flex flex-col h-[600px]">
+          <div className="p-4 border-b border-border bg-muted/60">
+            <h2 className="font-semibold text-foreground flex items-center gap-2">
               <Activity size={18} className="text-blue-500" />
               Chuyến Đang Chạy ({activeTrips.length})
             </h2>
@@ -110,9 +110,9 @@ export default function DriverTrackingPage() {
 
           <div className="p-4 flex-1 overflow-y-auto space-y-4">
             {loading ? (
-              <div className="text-center text-sm text-slate-500 py-4">Đang tải...</div>
+              <div className="text-center text-sm text-muted-foreground py-4">Đang tải...</div>
             ) : activeTrips.length === 0 ? (
-              <div className="text-center text-sm text-slate-500 py-8 flex flex-col items-center justify-center h-full">
+              <div className="text-center text-sm text-muted-foreground py-8 flex flex-col items-center justify-center h-full">
                 <Truck size={32} className="text-slate-300 mb-2" />
                 <p>Không có xe nào đang chạy</p>
               </div>
@@ -120,29 +120,29 @@ export default function DriverTrackingPage() {
               activeTrips.map(trip => (
                 <div
                   key={trip.id}
-                  className="p-3 rounded-lg border border-slate-100 bg-slate-50 hover:bg-blue-50/50 transition-colors"
+                  className="p-3 rounded-lg border border-border bg-muted/60 hover:bg-blue-500/15 transition-colors"
                 >
                   <div className="flex justify-between items-start mb-2">
-                    <span className="text-xs font-medium px-2 py-1 bg-emerald-100 text-emerald-700 rounded-full flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                    <span className="text-xs font-medium px-2 py-1 bg-primary-soft text-primary rounded-full flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"></span>
                       Đang chạy
                     </span>
                   </div>
 
                   <div className="space-y-2 mt-3">
-                    <div className="flex items-center gap-2 text-sm text-slate-600">
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
                       <User size={14} />
                       <span className="truncate">
                         Tài xế:{' '}
-                        <span className="font-medium text-slate-800">
+                        <span className="font-medium text-foreground">
                           {getDriverName(trip.driver_id)}
                         </span>
                       </span>
                     </div>
 
-                    <div className="flex justify-between items-center text-xs text-slate-500 pt-2 border-t border-slate-100">
+                    <div className="flex justify-between items-center text-xs text-muted-foreground pt-2 border-t border-border">
                       <span>Bắt đầu lúc:</span>
-                      <span className="font-medium text-slate-700">
+                      <span className="font-medium text-foreground/80">
                         {new Date(trip.started_at).toLocaleTimeString('vi-VN', {
                           hour: '2-digit',
                           minute: '2-digit',

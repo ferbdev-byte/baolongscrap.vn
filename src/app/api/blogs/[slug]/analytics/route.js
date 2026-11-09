@@ -78,7 +78,14 @@ export async function GET(request, { params }) {
     const referrerBreakdown = {};
     if (referrers) {
       referrers.forEach(({ referrer }) => {
-        const source = referrer === 'direct' ? 'Direct' : new URL(referrer).hostname || 'Unknown';
+        let source = 'Unknown';
+        if (referrer === 'direct') source = 'Direct';
+        else {
+          // A junk Referer stored once must not break this endpoint
+          try {
+            source = new URL(referrer).hostname || 'Unknown';
+          } catch {}
+        }
         referrerBreakdown[source] = (referrerBreakdown[source] || 0) + 1;
       });
     }
@@ -124,25 +131,23 @@ export async function GET(request, { params }) {
 
 /**
  * PUT /api/blogs/[slug]/analytics
- * Update blog analytics metadata (admin only)
- *
- * Body: { title: string }
+ * Sync the analytics row's title from the published blog.
+ * The title comes from the blogs table, never from the (public) request body,
+ * and unknown slugs are rejected.
  */
 export async function PUT(request, { params }) {
   try {
     const { slug } = params;
-    const body = await request.json();
-    const { title } = body;
+    const { data: blog } = await supabaseAdmin
+      .from('blogs')
+      .select('title')
+      .eq('slug', slug)
+      .maybeSingle();
 
-    if (!title) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: 'title is required',
-        },
-        { status: 400 }
-      );
+    if (!blog) {
+      return NextResponse.json({ success: false, error: 'Blog not found' }, { status: 404 });
     }
+    const { title } = blog;
 
     // Upsert analytics entry
     const { data, error } = await supabaseAdmin

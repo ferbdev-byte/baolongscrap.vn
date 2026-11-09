@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { createClient } from '@/src/lib/supabase/client';
+import toast from 'react-hot-toast';
 import {
   Mail,
   Search,
@@ -36,14 +37,14 @@ import {
 import { CSS } from '@dnd-kit/utilities';
 
 const COLUMNS = [
-  { id: 'new', title: 'Khách Mới', color: 'bg-blue-100 text-blue-700 border-blue-200' },
+  { id: 'new', title: 'Khách Mới', color: 'bg-blue-500/15 text-blue-400 border-blue-500/30' },
   {
     id: 'negotiating',
     title: 'Đang Báo Giá',
-    color: 'bg-yellow-100 text-yellow-700 border-yellow-200',
+    color: 'bg-yellow-500/15 text-yellow-400 border-yellow-500/30',
   },
-  { id: 'won', title: 'Đã Chốt (Chờ bốc)', color: 'bg-green-100 text-green-700 border-green-200' },
-  { id: 'lost', title: 'Hủy/Thất bại', color: 'bg-slate-100 text-slate-700 border-slate-200' },
+  { id: 'won', title: 'Đã Chốt (Chờ bốc)', color: 'bg-primary-soft text-primary border-primary/30' },
+  { id: 'lost', title: 'Hủy/Thất bại', color: 'bg-muted text-foreground/80 border-border' },
 ];
 
 function SortableItem({ item, onUpdateStatus, onDelete, userRole }) {
@@ -61,46 +62,44 @@ function SortableItem({ item, onUpdateStatus, onDelete, userRole }) {
     <div
       ref={setNodeRef}
       style={style}
-      className={`bg-white border rounded-xl p-4 mb-3 shadow-sm relative group cursor-default
-        ${isDragging ? 'shadow-lg border-eco-500 scale-105 z-50' : 'border-slate-200 hover:border-eco-300'}
-      `}
+      className={`bg-card border rounded-xl p-4 mb-3 shadow-sm relative group cursor-default ${isDragging ? 'shadow-lg border-primary scale-105 z-50' : 'border-border hover:border-primary'} `}
     >
       <div
         {...attributes}
         {...listeners}
-        className="absolute top-2 right-2 text-slate-300 hover:text-slate-500 cursor-grab active:cursor-grabbing p-1"
+        className="absolute top-2 right-2 text-slate-300 hover:text-muted-foreground cursor-grab active:cursor-grabbing p-1"
       >
         <GripVertical className="w-4 h-4" />
       </div>
 
       <div className="pr-6">
-        <h3 className="font-bold text-slate-900 text-sm mb-1">{item.name}</h3>
-        <div className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-2">
+        <h3 className="font-bold text-foreground text-sm mb-1">{item.name}</h3>
+        <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground mb-2">
           <Phone className="w-3 h-3" /> {item.phone || 'Không có SĐT'}
         </div>
 
         {item.subject === 'Yêu cầu báo giá VIP' ? (
-          <div className="bg-yellow-50 border border-yellow-200 rounded p-2 mb-2 text-xs">
-            <span className="font-bold text-yellow-700 flex items-center gap-1">
+          <div className="bg-yellow-500/15 border border-yellow-500/30 rounded p-2 mb-2 text-xs">
+            <span className="font-bold text-yellow-400 flex items-center gap-1">
               <AlertTriangle className="w-3 h-3" /> Báo giá VIP
             </span>
-            <p className="text-yellow-600 mt-1 line-clamp-2">{item.message}</p>
+            <p className="text-yellow-400 mt-1 line-clamp-2">{item.message}</p>
           </div>
         ) : (
-          <div className="bg-slate-50 border border-slate-100 rounded p-2 mb-2 text-xs">
-            <span className="font-bold text-slate-600">{item.subject}</span>
-            <p className="text-slate-500 mt-1 line-clamp-2">{item.message}</p>
+          <div className="bg-muted/60 border border-border rounded p-2 mb-2 text-xs">
+            <span className="font-bold text-muted-foreground">{item.subject}</span>
+            <p className="text-muted-foreground mt-1 line-clamp-2">{item.message}</p>
           </div>
         )}
 
-        <div className="flex justify-between items-center mt-3 pt-3 border-t border-slate-100">
-          <span className="text-[10px] font-bold text-slate-400 flex items-center gap-1">
+        <div className="flex justify-between items-center mt-3 pt-3 border-t border-border">
+          <span className="text-[10px] font-bold text-muted-foreground flex items-center gap-1">
             <Clock className="w-3 h-3" /> {new Date(item.createdAt).toLocaleDateString('vi-VN')}
           </span>
           {userRole === 'admin' && (
             <button
               onClick={() => onDelete(item.id)}
-              className="text-slate-400 hover:text-red-500 transition-colors"
+              className="text-muted-foreground hover:text-red-500 transition-colors"
             >
               <Trash2 className="w-4 h-4" />
             </button>
@@ -113,7 +112,7 @@ function SortableItem({ item, onUpdateStatus, onDelete, userRole }) {
             onClick={() =>
               onUpdateStatus(item.id, 'won', `BL-${Math.floor(Math.random() * 10000)}`)
             }
-            className="w-full mt-2 bg-eco-600 hover:bg-eco-700 text-white text-xs font-bold py-1.5 rounded"
+            className="w-full mt-2 bg-primary hover:bg-primary-hover text-primary-foreground text-xs font-bold py-1.5 rounded"
           >
             Tạo Mã Tracking
           </button>
@@ -171,6 +170,9 @@ export default function ContactsCRMPage() {
           if (st === 'unread') st = 'new';
           if (st === 'read') st = 'negotiating';
           if (st === 'replied') st = 'won';
+          // Statuses written by the Telegram bot
+          if (st === 'contacted') st = 'negotiating';
+          if (st === 'rejected') st = 'lost';
 
           return {
             id: contact.id,
@@ -215,9 +217,17 @@ export default function ContactsCRMPage() {
               : m
           )
         );
+      } else {
+        const { error } = await res.json().catch(() => ({}));
+        toast.error(
+          res.status === 403
+            ? 'Bạn không có quyền cập nhật trạng thái lead này.'
+            : error || 'Không lưu được trạng thái. Vui lòng thử lại.'
+        );
       }
     } catch (error) {
       console.error(error);
+      toast.error('Mất kết nối, trạng thái chưa được lưu.');
     }
   };
 
@@ -231,9 +241,12 @@ export default function ContactsCRMPage() {
       });
       if (res.ok) {
         setMessages(prev => prev.filter(m => m.id !== id));
+      } else {
+        toast.error(res.status === 403 ? 'Bạn không có quyền xóa lead.' : 'Xóa lead thất bại.');
       }
     } catch (error) {
       console.error(error);
+      toast.error('Mất kết nối, chưa xóa được lead.');
     }
   };
 
@@ -275,25 +288,25 @@ export default function ContactsCRMPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shrink-0">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 tracking-tight mb-2">Scrap CRM</h1>
-          <p className="text-slate-500 font-medium">
+          <h1 className="text-3xl font-black text-foreground tracking-tight mb-2">Scrap CRM</h1>
+          <p className="text-muted-foreground font-medium">
             Quản lý phễu khách hàng bán phế liệu (Kéo thả để chuyển trạng thái)
           </p>
         </div>
         <div className="flex items-center gap-3 w-full sm:w-auto">
           <div className="relative w-full sm:w-64">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <input
               type="text"
               placeholder="Tìm tên, SĐT..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-eco-500"
+              className="w-full pl-9 pr-4 py-2 bg-card border border-border rounded-lg text-sm focus:outline-none focus:border-primary"
             />
           </div>
           <button
             onClick={fetchMessages}
-            className="p-2 bg-white border border-slate-200 text-slate-600 rounded-lg hover:bg-slate-50"
+            className="p-2 bg-card border border-border text-muted-foreground rounded-lg hover:bg-muted/60"
           >
             <RefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />
           </button>
@@ -310,13 +323,13 @@ export default function ContactsCRMPage() {
               return (
                 <div
                   key={col.id}
-                  className="flex-1 flex flex-col bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden"
+                  className="flex-1 flex flex-col bg-muted/60 rounded-2xl border border-border overflow-hidden"
                 >
                   <div
-                    className={`p-4 border-b border-slate-200 ${col.color.split(' ')[0]} bg-opacity-20`}
+                    className={`p-4 border-b border-border ${col.color.split(' ')[0]} bg-opacity-20`}
                   >
                     <div className="flex justify-between items-center">
-                      <h2 className="font-bold text-slate-900">{col.title}</h2>
+                      <h2 className="font-bold text-foreground">{col.title}</h2>
                       <span className={`text-xs font-bold px-2 py-0.5 rounded-full ${col.color}`}>
                         {colMessages.length}
                       </span>

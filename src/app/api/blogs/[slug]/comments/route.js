@@ -20,25 +20,17 @@ const supabaseAdmin =
  * GET /api/blogs/[slug]/comments
  * Get all approved comments for a blog post
  *
- * Query params:
- * - includeUnapproved: boolean (admin only)
+ * Moderation (approve/edit/delete) lives in the authenticated /api/admin/comments.
  */
 export async function GET(request, { params }) {
   try {
     const { slug } = params;
-    const { searchParams } = new URL(request.url);
-    const includeUnapproved = searchParams.get('includeUnapproved') === 'true';
-
-    let query = supabaseAdmin
+    const query = supabaseAdmin
       .from('blog_comments')
       .select('*')
       .eq('blog_slug', slug)
+      .eq('is_approved', true)
       .order('created_at', { ascending: false });
-
-    // Only show approved comments unless explicitly requested
-    if (!includeUnapproved) {
-      query = query.eq('is_approved', true);
-    }
 
     const { data, error } = await query;
 
@@ -49,7 +41,8 @@ export async function GET(request, { params }) {
     const rootComments = [];
 
     // First pass: create map of all comments
-    data.forEach(comment => {
+    // Never expose commenters' emails publicly
+    data.forEach(({ author_email, ...comment }) => {
       commentMap[comment.id] = { ...comment, replies: [] };
     });
 
@@ -164,7 +157,7 @@ export async function POST(request, { params }) {
 
     return NextResponse.json({
       success: true,
-      comment: data,
+      comment: { ...data, author_email: undefined },
       message: 'Comment submitted successfully. It will be visible after approval.',
     });
   } catch (error) {
@@ -173,114 +166,6 @@ export async function POST(request, { params }) {
       {
         success: false,
         error: error.message || 'Failed to create comment',
-      },
-      { status: 500 }
-    );
-  }
-}
-
-/**
- * PATCH /api/blogs/[slug]/comments
- * Update a comment (edit content or moderate)
- *
- * Body: {
- *   comment_id: string,
- *   content?: string,
- *   is_approved?: boolean (admin only)
- * }
- */
-export async function PATCH(request, { params }) {
-  try {
-    const body = await request.json();
-    const { comment_id, content, is_approved } = body;
-
-    if (!comment_id) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: 'comment_id is required',
-        },
-        { status: 400 }
-      );
-    }
-
-    const updates = {};
-    if (content !== undefined) {
-      if (content.length < 3 || content.length > 5000) {
-        return NextResponse.json(
-          {
-            success: false,
-            error: 'Comment must be between 3 and 5000 characters',
-          },
-          { status: 400 }
-        );
-      }
-      updates.content = xss(content); // Sanitize input
-    }
-    if (is_approved !== undefined) {
-      updates.is_approved = is_approved;
-    }
-
-    const { data, error } = await supabaseAdmin
-      .from('blog_comments')
-      .update(updates)
-      .eq('id', comment_id)
-      .select()
-      .single();
-
-    if (error) throw error;
-
-    return NextResponse.json({
-      success: true,
-      comment: data,
-    });
-  } catch (error) {
-    console.error('Error updating comment:', error);
-    return NextResponse.json(
-      {
-        success: false,
-        error: error.message || 'Failed to update comment',
-      },
-      { status: 500 }
-    );
-  }
-}
-
-/**
- * DELETE /api/blogs/[slug]/comments
- * Delete a comment
- *
- * Query: ?comment_id=xxx
- */
-export async function DELETE(request, { params }) {
-  try {
-    const { searchParams } = new URL(request.url);
-    const comment_id = searchParams.get('comment_id');
-
-    if (!comment_id) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: 'comment_id is required',
-        },
-        { status: 400 }
-      );
-    }
-
-    const { error } = await supabaseAdmin.from('blog_comments').delete().eq('id', comment_id);
-
-    if (error) throw error;
-
-    return NextResponse.json({
-      success: true,
-      message: 'Comment deleted successfully',
-    });
-  } catch (error) {
-    console.error('Error deleting comment:', error);
-    return NextResponse.json(
-      {
-        success: false,
-        error: error.message || 'Failed to delete comment',
       },
       { status: 500 }
     );

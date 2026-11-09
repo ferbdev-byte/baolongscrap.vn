@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone, Clock } from 'lucide-react';
 import { Reveal, RevealItem } from '../UI/Reveal';
 
@@ -35,6 +36,7 @@ const CONTACTS = [
 ];
 
 export default function ModernFooter() {
+  const pathname = usePathname();
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [currentDate, setCurrentDate] = useState('');
 
@@ -49,6 +51,8 @@ export default function ModernFooter() {
       new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })
     );
   }, []);
+
+  if (pathname?.startsWith('/admin')) return null;
 
   return (
     <footer className="relative overflow-hidden border-t border-white/10 pt-20 text-foreground">

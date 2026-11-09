@@ -1,17 +1,41 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createClient } from '@/src/lib/supabase/client';
-import { Lock, Mail, Eye, EyeOff, ShieldCheck, AlertCircle, ArrowLeft, Leaf } from 'lucide-react';
+import {
+  ArrowLeft,
+  AtSign,
+  Eye,
+  EyeOff,
+  KeyRound,
+  LoaderCircle,
+  LockKeyhole,
+  ShieldCheck,
+  TriangleAlert,
+} from 'lucide-react';
 import { trackEvent } from '@/src/lib/analytics.ts';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import Link from 'next/link';
+
+const LoginScene = dynamic(() => import('@/src/components/admin/LoginScene'), { ssr: false });
+
+// Only same-site admin paths; blocks open redirects like ?redirectTo=https://evil.example
+function safeRedirect(value) {
+  if (!value || !value.startsWith('/admin') || value.startsWith('//')) return '/admin';
+  return value;
+}
+
+const INPUT =
+  'block w-full rounded-xl border border-white/10 bg-white/5 py-3.5 pl-11 font-medium text-foreground transition-all placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30 disabled:opacity-60';
+
+const ease = [0.22, 1, 0.36, 1];
 
 export default function AdminLoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirectTo = searchParams.get('redirectTo') || '/admin';
+  const redirectTo = safeRedirect(searchParams.get('redirectTo'));
   const supabase = createClient();
 
   const [email, setEmail] = useState('');
@@ -19,14 +43,16 @@ export default function AdminLoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [sceneStatus, setSceneStatus] = useState('idle');
 
   const handleLogin = async e => {
     e.preventDefault();
     setError('');
     setLoading(true);
+    setSceneStatus('loading');
 
     try {
-      const { data, error: authError } = await supabase.auth.signInWithPassword({
+      const { error: authError } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
@@ -34,183 +60,196 @@ export default function AdminLoginPage() {
       if (authError) throw authError;
 
       trackEvent('admin_login', { status: 'success' });
-      router.push(redirectTo);
-      router.refresh();
+      setSceneStatus('success');
+      // Let the camera dive play before leaving
+      setTimeout(() => {
+        router.push(redirectTo);
+        router.refresh();
+      }, 700);
     } catch (err) {
       console.error('Login error:', err);
       setError(err.message || 'Đăng nhập thất bại. Vui lòng kiểm tra lại thông tin.');
+      setSceneStatus('error');
       trackEvent('admin_login', { status: 'failed', error: err.message });
-    } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex font-jakarta relative overflow-hidden">
-      {/* Background Decorators */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-eco-100 rounded-full blur-[100px] opacity-70"></div>
-        <div className="absolute top-1/2 -left-20 w-[500px] h-[500px] bg-blue-50 rounded-full blur-[100px] opacity-60"></div>
+    <div className="relative flex min-h-screen overflow-hidden font-jakarta">
+      {/* 3D scene fills the screen; on desktop it sits behind the left half */}
+      <div className="absolute inset-0 lg:right-[42%]">
+        <LoginScene status={sceneStatus} />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-background lg:block" />
       </div>
+      <div className="grid-overlay pointer-events-none absolute inset-0 opacity-50" />
 
-      <div className="flex w-full z-10">
-        {/* Left Side: Branding / Visual (Hidden on mobile) */}
-        <div className="hidden lg:flex w-1/2 bg-eco-600 relative overflow-hidden flex-col justify-between p-12">
-          {/* Abstract pattern inside the solid color */}
-          <div
-            className="absolute inset-0 opacity-10"
-            style={{
-              backgroundImage:
-                "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
-            }}
-          ></div>
+      <div className="relative z-10 flex w-full">
+        {/* Brand side */}
+        <div className="hidden w-[58%] flex-col justify-between p-12 lg:flex">
+          <Link
+            href="/"
+            className="inline-flex w-max items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-muted-foreground backdrop-blur-md transition-colors hover:border-primary/50 hover:text-foreground"
+          >
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
+            Quay lại trang chủ
+          </Link>
 
-          <div className="relative z-10">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors"
-            >
-              <ArrowLeft className="w-5 h-5" />
-              <span className="font-medium">Quay lại trang chủ</span>
-            </Link>
-          </div>
-
-          <div className="relative z-10 max-w-md">
-            <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-8 shadow-xl">
-              <Leaf className="w-8 h-8 text-eco-600" />
-            </div>
-            <h1 className="text-4xl font-black text-white leading-tight mb-6">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease, delay: 0.2 }}
+            className="max-w-md space-y-5"
+          >
+            <span className="eyebrow">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
+              Control Center
+            </span>
+            <h1 className="font-jakarta text-5xl font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground">
               Hệ thống Quản trị
-              <br />
-              Bảo Long Scrap
+              <span className="text-gradient glow-text block">Bảo Long Scrap</span>
             </h1>
-            <p className="text-eco-50 text-lg leading-relaxed">
+            <p className="text-lg leading-relaxed text-muted-foreground">
               Quản lý toàn bộ quy trình thu gom, tái chế và cung cấp trải nghiệm số tốt nhất cho
               khách hàng B2B của bạn.
             </p>
-          </div>
+          </motion.div>
 
-          <div className="relative z-10 flex items-center gap-4 text-eco-100 text-sm">
-            <span>© 2025 Bao Long Scrap</span>
-            <span className="w-1 h-1 bg-eco-400 rounded-full"></span>
-            <span>Bảo mật bởi Supabase Auth</span>
+          <div className="flex items-center gap-3 font-mono text-xs text-muted-foreground">
+            <span>© {new Date().getFullYear()} Bao Long Scrap</span>
+            <span className="h-1 w-1 rounded-full bg-primary" />
+            <span className="flex items-center gap-1.5">
+              <LockKeyhole className="h-3.5 w-3.5 text-primary" strokeWidth={1.75} />
+              Bảo mật bởi Supabase Auth
+            </span>
           </div>
         </div>
 
-        {/* Right Side: Login Form */}
-        <div className="w-full lg:w-1/2 flex items-center justify-center p-6 sm:p-12">
+        {/* Form side */}
+        <div className="flex w-full items-center justify-center p-5 sm:p-12 lg:w-[42%]">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="w-full max-w-md bg-white p-8 sm:p-10 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 relative"
+            initial={{ opacity: 0, y: 24, scale: 0.98 }}
+            animate={
+              sceneStatus === 'error'
+                ? { opacity: 1, y: 0, scale: 1, x: [0, -10, 10, -6, 6, 0] }
+                : { opacity: 1, y: 0, scale: 1, x: 0 }
+            }
+            transition={{ duration: sceneStatus === 'error' ? 0.45 : 0.7, ease }}
+            className="glass relative w-full max-w-md overflow-hidden !bg-[hsl(var(--background)/0.7)] p-8 sm:p-10"
           >
-            {/* Mobile back link */}
+            <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary/25 blur-[80px]" />
+
             <Link
               href="/"
-              className="lg:hidden flex items-center gap-2 text-slate-500 hover:text-slate-800 mb-8 transition-colors w-max"
+              className="relative mb-8 flex w-max items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground lg:hidden"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span className="text-sm font-medium">Quay lại</span>
+              <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
+              Quay lại
             </Link>
 
-            <div className="mb-8">
-              <h2 className="text-3xl font-black text-slate-900 mb-2">Đăng nhập</h2>
-              <p className="text-slate-500">
+            <div className="relative mb-8">
+              <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-[var(--glow)]">
+                <KeyRound className="h-6 w-6" strokeWidth={1.75} />
+              </span>
+              <h2 className="mb-2 font-jakarta text-3xl font-bold tracking-tight text-foreground">
+                Đăng nhập
+              </h2>
+              <p className="text-muted-foreground">
                 Vui lòng nhập thông tin để truy cập không gian làm việc.
               </p>
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-6">
-              {error && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="flex items-start gap-3 p-4 bg-red-50 border border-red-100 rounded-2xl"
-                >
-                  <AlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
-                  <p className="text-sm text-red-700 font-medium">{error}</p>
-                </motion.div>
-              )}
+            <form onSubmit={handleLogin} className="relative space-y-5">
+              <AnimatePresence>
+                {error && (
+                  <motion.div
+                    role="alert"
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="flex items-start gap-3 overflow-hidden rounded-2xl border border-destructive/40 bg-destructive/10 p-4"
+                  >
+                    <TriangleAlert className="mt-0.5 h-5 w-5 flex-shrink-0 text-destructive" strokeWidth={1.75} />
+                    <p className="text-sm font-medium text-destructive">{error}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               <div className="space-y-2">
-                <label htmlFor="email" className="block text-sm font-bold text-slate-700">
+                <label htmlFor="email" className="block text-sm font-semibold text-foreground/85">
                   Email quản trị
                 </label>
-                <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <Mail className="h-5 w-5 text-slate-400 group-focus-within:text-eco-600 transition-colors" />
-                  </div>
+                <div className="group relative">
+                  <AtSign
+                    className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary"
+                    strokeWidth={1.75}
+                  />
                   <input
                     id="email"
                     type="email"
+                    autoComplete="username"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     required
                     disabled={loading}
-                    className="block w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-eco-500/20 focus:border-eco-500 transition-all font-medium"
+                    className={`${INPUT} pr-4`}
                     placeholder="admin@baolongscrap.vn"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <label htmlFor="password" className="block text-sm font-bold text-slate-700">
-                    Mật khẩu
-                  </label>
-                  {/* Quên mật khẩu placeholder */}
-                  <a
-                    href="#"
-                    className="text-sm font-medium text-eco-600 hover:text-eco-700 transition-colors"
-                  >
-                    Quên mật khẩu?
-                  </a>
-                </div>
-                <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                    <Lock className="h-5 w-5 text-slate-400 group-focus-within:text-eco-600 transition-colors" />
-                  </div>
+                <label htmlFor="password" className="block text-sm font-semibold text-foreground/85">
+                  Mật khẩu
+                </label>
+                <div className="group relative">
+                  <LockKeyhole
+                    className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-primary"
+                    strokeWidth={1.75}
+                  />
                   <input
                     id="password"
                     type={showPassword ? 'text' : 'password'}
+                    autoComplete="current-password"
                     value={password}
                     onChange={e => setPassword(e.target.value)}
                     required
                     disabled={loading}
-                    className="block w-full pl-11 pr-12 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-eco-500/20 focus:border-eco-500 transition-all font-medium"
+                    className={`${INPUT} pr-12`}
                     placeholder="••••••••"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 transition-colors"
+                    aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                    className="absolute inset-y-0 right-0 flex items-center pr-4 text-muted-foreground transition-colors hover:text-foreground"
                   >
-                    {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                    {showPassword ? (
+                      <EyeOff className="h-5 w-5" strokeWidth={1.75} />
+                    ) : (
+                      <Eye className="h-5 w-5" strokeWidth={1.75} />
+                    )}
                   </button>
                 </div>
               </div>
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="relative w-full flex items-center justify-center gap-2 py-4 px-4 border border-transparent rounded-xl text-white font-bold bg-eco-600 hover:bg-eco-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-eco-500 transition-all shadow-[0_8px_20px_rgba(22,163,74,0.25)] hover:shadow-[0_10px_25px_rgba(22,163,74,0.35)] disabled:opacity-70 disabled:cursor-not-allowed group overflow-hidden"
-              >
+              <button type="submit" disabled={loading} className="btn btn-primary btn-lg w-full disabled:cursor-not-allowed disabled:opacity-70">
                 {loading ? (
                   <>
-                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
-                    <span>Đang xác thực...</span>
+                    <LoaderCircle className="h-5 w-5 animate-spin" strokeWidth={1.75} />
+                    {sceneStatus === 'success' ? 'Đang vào hệ thống...' : 'Đang xác thực...'}
                   </>
                 ) : (
                   <>
-                    <span className="relative z-10">Đăng nhập hệ thống</span>
-                    <ShieldCheck className="w-5 h-5 relative z-10 group-hover:scale-110 transition-transform" />
-
-                    {/* Shine effect */}
-                    <div className="absolute inset-0 -translate-x-full group-hover:animate-[shimmer_1.5s_infinite] bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+                    Đăng nhập hệ thống
+                    <ShieldCheck className="h-5 w-5" strokeWidth={1.75} />
                   </>
                 )}
               </button>
+
+              <p className="text-center text-xs text-muted-foreground">
+                Quên mật khẩu? Liên hệ quản trị viên để được đặt lại.
+              </p>
             </form>
           </motion.div>
         </div>

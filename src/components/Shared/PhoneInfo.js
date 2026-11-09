@@ -245,7 +245,7 @@ const PhoneInfo = () => {
             <div className="flex space-x-2">
               <a
                 href="tel:+84876789252"
-                className="flex-1 bg-primary hover:bg-primary-hover text-white font-medium py-2.5 px-4 rounded-lg text-center text-sm transition-all duration-300 shadow-lg hover:shadow-primary/20"
+                className="flex-1 bg-primary hover:bg-primary-hover text-primary-foreground font-medium py-2.5 px-4 rounded-lg text-center text-sm transition-all duration-300 shadow-lg hover:shadow-primary/20"
               >
                 <div className="flex items-center justify-center space-x-2">
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -256,7 +256,7 @@ const PhoneInfo = () => {
               </a>
               <a
                 href="mailto:info@baolongscrap.vn"
-                className="flex-1 bg-primary hover:bg-primary-hover text-white font-medium py-2.5 px-4 rounded-lg text-center text-sm transition-all duration-300 shadow-lg hover:shadow-green-500/25"
+                className="flex-1 bg-primary hover:bg-primary-hover text-primary-foreground font-medium py-2.5 px-4 rounded-lg text-center text-sm transition-all duration-300 shadow-lg hover:shadow-green-500/25"
               >
                 <div className="flex items-center justify-center space-x-2">
                   <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
@@ -294,7 +294,7 @@ const PhoneInfo = () => {
           onClick={toggleContactInfo}
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
-          className={` relative flex items-center justify-center w-14 h-14 bg-primary hover:bg-primary-hover text-white rounded-full shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out hover:scale-110 ${isVisible ? 'animate-bounce' : 'translate-y-10 opacity-0'} ${showContactInfo ? 'scale-110' : ''} ${isDragging ? 'cursor-grabbing scale-105' : ''} focus:outline-none focus:ring-4 focus:ring-ring/30 `}
+          className={` relative flex items-center justify-center w-14 h-14 bg-primary hover:bg-primary-hover text-primary-foreground rounded-full shadow-lg hover:shadow-xl transform transition-all duration-300 ease-out hover:scale-110 ${isVisible ? 'animate-bounce' : 'translate-y-10 opacity-0'} ${showContactInfo ? 'scale-110' : ''} ${isDragging ? 'cursor-grabbing scale-105' : ''} focus:outline-none focus:ring-4 focus:ring-ring/30 `}
           style={{
             cursor: isDragging ? 'grabbing' : 'pointer',
           }}

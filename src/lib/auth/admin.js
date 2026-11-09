@@ -2,6 +2,28 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@/src/lib/supabase/server';
 
 /**
+ * Resolves the signed-in user's role. Uses getUser(), which verifies the JWT with
+ * Supabase Auth; getSession() only decodes the cookie and can be forged.
+ */
+async function resolveUserRole(supabase) {
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.getUser();
+  if (error || !user) return { user: null, role: null };
+
+  const { data: roleData } = await supabase
+    .from('user_roles')
+    .select('role')
+    .eq('user_id', user.id)
+    .single();
+
+  // Email fallback is safe only because the user above is server-verified
+  const role = roleData?.role || (user.email === 'admin@baolongscrap.vn' ? 'admin' : null);
+  return { user, role };
+}
+
+/**
  * Higher-Order Function (HOC) to protect Next.js API Routes.
  * Checks for either a valid x-admin-api-key OR a valid Supabase Auth session with the required role.
  *
@@ -27,26 +49,10 @@ export function withRoleAuth(handler, allowedRoles = ['admin']) {
         try {
           const supabase = createClient();
           if (supabase) {
-            const {
-              data: { session },
-            } = await supabase.auth.getSession();
-            if (session?.user) {
-              // Fetch user role from user_roles table
-              const { data: roleData, error: roleError } = await supabase
-                .from('user_roles')
-                .select('role')
-                .eq('user_id', session.user.id)
-                .single();
-
-              if (roleData && !roleError) {
-                userRole = roleData.role;
-              } else if (session.user.email === 'admin@baolongscrap.vn') {
-                userRole = 'admin';
-              }
-              
-              if (allowedRoles.includes(userRole)) {
-                isAuthorized = true;
-              }
+            const resolved = await resolveUserRole(supabase);
+            userRole = resolved.role;
+            if (userRole && allowedRoles.includes(userRole)) {
+              isAuthorized = true;
             }
           }
         } catch (sessionError) {
@@ -92,23 +98,11 @@ export async function requireRole(allowedRoles = ['admin']) {
 
     const supabase = createClient();
     if (supabase) {
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
-      if (session?.user) {
-        user = session.user;
-        const { data: roleData } = await supabase
-          .from('user_roles')
-          .select('role')
-          .eq('user_id', session.user.id)
-          .single();
-
-        let currentRole = roleData?.role || (session.user.email === 'admin@baolongscrap.vn' ? 'admin' : null);
-
-        if (currentRole && allowedRoles.includes(currentRole)) {
-          isAuthorized = true;
-          userRole = currentRole;
-        }
+      const resolved = await resolveUserRole(supabase);
+      user = resolved.user;
+      if (resolved.role && allowedRoles.includes(resolved.role)) {
+        isAuthorized = true;
+        userRole = resolved.role;
       }
     }
 

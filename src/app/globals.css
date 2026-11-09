@@ -489,3 +489,21 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* One icon weight across the admin (lucide renders svg.lucide) */
+.admin-root svg.lucide {
+  stroke-width: 1.75;
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-14deg);
+  }
+  75% {
+    transform: rotate(14deg);
+  }
+}
