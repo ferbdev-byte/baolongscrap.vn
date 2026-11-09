@@ -67,9 +67,6 @@ const LazyScriptLoader = () => {
         </>
       )}
 
-      {/* Moment.js from giatuidana.com - Load after interactive */}
-      <Script src="https://giatuidana.com/scripts/moment.min.js" strategy="afterInteractive" />
-
       {/* Other third-party scripts can be added here */}
     </>
   );
