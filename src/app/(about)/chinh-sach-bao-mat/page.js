@@ -1,5 +1,6 @@
 export const metadata = {
-  title: 'Điều Khoản Sử Dụng & Chính Sách Bảo Mật - Bảo Long Scrap',
+  title: 'Điều Khoản Sử Dụng & Chính Sách Bảo Mật',
+  alternates: { canonical: '/chinh-sach-bao-mat' },
   description:
     'Điều khoản sử dụng và chính sách bảo mật dữ liệu cá nhân của website baolongscrap.vn và Zalo Mini App Bảo Long Scrap.',
 };
