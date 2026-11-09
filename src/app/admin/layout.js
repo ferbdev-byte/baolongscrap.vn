@@ -21,8 +21,6 @@ import {
   Inbox,
   BadgeDollarSign,
   ScanSearch,
-  Route,
-  CalendarCheck2,
   UsersRound,
   Settings2,
 } from 'lucide-react';
@@ -144,20 +142,6 @@ export default function AdminLayout({ children }) {
       icon: ScanSearch,
       badge: null,
       roles: ['admin', 'employee'],
-    },
-    {
-      name: 'Theo Dõi Tài Xế',
-      href: '/admin/driver-tracking',
-      icon: Route,
-      badge: null,
-      roles: ['admin'],
-    },
-    {
-      name: 'Chấm Công',
-      href: '/admin/attendance',
-      icon: CalendarCheck2,
-      badge: null,
-      roles: ['admin'],
     },
     {
       name: 'Quản lý Tài khoản',
