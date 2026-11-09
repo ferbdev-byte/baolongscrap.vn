@@ -3,6 +3,7 @@ import { supabaseAdmin } from '../../../lib/supabase';
 import { sendContactNotification } from '@/src/lib/telegram';
 import xss from 'xss';
 import { checkRateLimit } from '@/src/lib/rateLimit';
+import { forwardToTracking } from '@/src/lib/trackingForward';
 
 // The Zalo Mini App (zalo-mini-app/) posts here cross-origin from Zalo's webview, or localhost in `zmp start`
 const CORS_ORIGIN = /^(https:\/\/h5\.zdn\.vn|zbrowser:\/\/h5\.zdn\.vn|http:\/\/localhost(:\d+)?)$/;
@@ -12,6 +13,10 @@ const corsHeaders = request => {
     ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' }
     : {};
 };
+
+// The Zalo Mini App (not localhost) marks its requests so tracking can tell them from the website's form
+const ZALO_ORIGIN = /^(https:\/\/h5\.zdn\.vn|zbrowser:\/\/h5\.zdn\.vn)$/;
+const sourceOf = request => (ZALO_ORIGIN.test(request.headers.get('origin') || '') ? 'ZALO' : 'FORM');
 
 export function OPTIONS(request) {
   return new NextResponse(null, {
@@ -68,6 +73,18 @@ async function handlePost(request) {
     const rateLimitResponse = checkRateLimit(request, 'contact_form', 3, 60000);
     if (rateLimitResponse) return rateLimitResponse;
 
+    // A copy for the tracking system (the admin). It starts now so a sleeping server wakes while we save below, is off unless
+    // TRACKING_API_URL and TRACKING_SITE_KEY are set, and can never fail this request: it always resolves.
+    const forwarding = forwardToTracking({
+      name: body.name,
+      email: body.email,
+      phone: body.phone,
+      service: body.service,
+      message: body.message,
+      ip,
+      source: sourceOf(request),
+    });
+
     console.log('📥 Contact form submission:', { name, email, service });
 
     // 1️⃣ SAVE TO DATABASE via Supabase
@@ -121,6 +138,9 @@ async function handlePost(request) {
       { name, email, phone, service, message, ip_address: ip },
       dbResult[0].id
     );
+
+    // Give the copy a few seconds to land before answering; whatever happens, the visitor's request is already saved above.
+    await Promise.race([forwarding, new Promise(resolve => setTimeout(resolve, 4000))]);
 
     // 4️⃣ SUCCESS RESPONSE
     return NextResponse.json(
