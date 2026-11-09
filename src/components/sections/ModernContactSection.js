@@ -2,19 +2,83 @@
 import { useState, useEffect, useId, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  MapPin,
-  Mail,
-  Phone,
-  Clock,
-  ShieldCheck,
-  Send,
-  CheckCircle2,
-  AlertCircle,
-  Building2,
-  Lock,
-  Leaf,
-  ChevronDown,
+  AtSign,
+  Biohazard,
+  CalendarClock,
+  Check,
+  ChevronsUpDown,
+  CircleCheckBig,
+  FileX2,
+  Headset,
+  LoaderCircle,
+  LockKeyhole,
+  MapPinned,
+  MessagesSquare,
+  Navigation,
+  PhoneCall,
+  SendHorizontal,
+  TriangleAlert,
 } from 'lucide-react';
+import { Reveal, RevealItem } from '../UI/Reveal';
+import IconTile from '../UI/IconTile';
+import { cx } from '@/src/utils';
+
+const SERVICES = [
+  { label: 'Tiêu hủy giấy', icon: FileX2 },
+  { label: 'Xử lý chất thải nguy hại', icon: Biohazard },
+];
+
+const CONTACT_INFO = [
+  {
+    icon: MapPinned,
+    title: 'Địa chỉ thu mua',
+    content: 'A17-36A Khu Nam An Hòa',
+    subContent: 'Phường Rạch Giá, Tỉnh An Giang',
+    href: 'https://www.google.com/maps/search/?api=1&query=A17-36A+Khu+Nam+An+H%C3%B2a+R%E1%BA%A1ch+Gi%C3%A1',
+    action: 'Chỉ đường',
+    actionIcon: Navigation,
+  },
+  {
+    icon: AtSign,
+    title: 'Email liên hệ',
+    content: 'info@baolongscrap.vn',
+    subContent: 'Phản hồi trong vòng 24h',
+    href: 'mailto:info@baolongscrap.vn',
+    action: 'Gửi email',
+  },
+  {
+    icon: PhoneCall,
+    title: 'Hotline 24/7',
+    content: '(+84) 876 789 252',
+    subContent: 'Hỗ trợ khách hàng liên tục',
+    href: 'tel:0876789252',
+    action: 'Gọi ngay',
+  },
+  {
+    icon: CalendarClock,
+    title: 'Giờ làm việc',
+    content: 'Thứ 2 - Thứ 6',
+    subContent: '8:00 Sáng - 5:00 Chiều',
+  },
+];
+
+const FIELD =
+  'w-full rounded-xl border bg-white/5 px-4 py-3.5 font-medium text-foreground outline-none transition-all duration-300 placeholder:text-muted-foreground';
+const fieldState = (invalid, focused) =>
+  invalid
+    ? 'border-destructive/70 focus:ring-2 focus:ring-destructive/30'
+    : focused
+      ? 'border-primary ring-2 ring-ring/30'
+      : 'border-white/10 hover:border-white/25';
+
+function FieldError({ id, children }) {
+  return (
+    <p id={id} role="alert" className="flex items-center gap-1.5 pl-1 text-sm font-medium text-destructive">
+      <TriangleAlert className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+      {children}
+    </p>
+  );
+}
 
 export default function ModernContactSection() {
   const [formData, setFormData] = useState({
@@ -34,23 +98,23 @@ export default function ModernContactSection() {
   const [fieldErrors, setFieldErrors] = useState({});
   const [touchedFields, setTouchedFields] = useState({});
   const [focusedField, setFocusedField] = useState(null);
-  const [isMounted, setIsMounted] = useState(false);
   const [isServiceDropdownOpen, setIsServiceDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  // Xử lý click ra ngoài để đóng Dropdown
+  // Close the service dropdown on outside click or Escape
   useEffect(() => {
     const handleClickOutside = event => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setIsServiceDropdownOpen(false);
       }
     };
+    const handleKey = event => event.key === 'Escape' && setIsServiceDropdownOpen(false);
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  useEffect(() => {
-    setIsMounted(true);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
   }, []);
 
   const uniqueId = useId();
@@ -59,51 +123,6 @@ export default function ModernContactSection() {
   const phoneId = `${uniqueId}-phone`;
   const serviceId = `${uniqueId}-service`;
   const messageId = `${uniqueId}-message`;
-
-  const services = ['Tiêu hủy giấy', 'Xử lý chất thải nguy hại'];
-
-  const contactInfo = [
-    {
-      icon: <Building2 className="w-6 h-6" />,
-      title: 'Địa chỉ thu mua',
-      content: 'A17-36A Khu Nam An Hòa',
-      subContent: 'Phường Rạch Giá, Tỉnh An Giang',
-      color: 'blue',
-      gradient: 'from-primary/10 to-indigo-500/10',
-      iconColor: 'text-primary',
-      delay: 0.1,
-    },
-    {
-      icon: <Mail className="w-6 h-6" />,
-      title: 'Email liên hệ',
-      content: 'info@baolongscrap.vn',
-      subContent: 'Phản hồi trong vòng 24h',
-      color: 'cyan',
-      gradient: 'from-primary/10 to-primary-hover/10',
-      iconColor: 'text-cyan-600',
-      delay: 0.2,
-    },
-    {
-      icon: <Phone className="w-6 h-6" />,
-      title: 'Hotline 24/7',
-      content: '(+84) 876 789 252',
-      subContent: 'Hỗ trợ khách hàng liên tục',
-      color: 'emerald',
-      gradient: 'from-emerald-500/10 to-primary-hover/10',
-      iconColor: 'text-primary',
-      delay: 0.3,
-    },
-    {
-      icon: <Clock className="w-6 h-6" />,
-      title: 'Giờ làm việc',
-      content: 'Thứ 2 - Thứ 6',
-      subContent: '8:00 Sáng - 5:00 Chiều',
-      color: 'orange',
-      gradient: 'from-orange-500/10 to-amber-500/10',
-      iconColor: 'text-cta',
-      delay: 0.4,
-    },
-  ];
 
   const validateField = (name, value) => {
     const errors = {};
@@ -153,10 +172,6 @@ export default function ModernContactSection() {
     const { name } = e.target;
     setTouchedFields(prev => ({ ...prev, [name]: true }));
     setFocusedField(null);
-  };
-
-  const handleFocus = name => {
-    setFocusedField(name);
   };
 
   const isFormValid = () => {
@@ -212,408 +227,321 @@ export default function ModernContactSection() {
     }
   };
 
-  return (
-    <section
-      id="contact-section"
-      className="relative bg-muted/60 text-foreground overflow-hidden pt-20 pb-24 font-sans border-t border-border"
-    >
-      {/* Background Ambience */}
-      <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary-soft rounded-full blur-[100px] opacity-60 translate-x-1/3 -translate-y-1/3" />
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary-soft rounded-full blur-[100px] opacity-60 -translate-x-1/3 translate-y-1/3" />
-      </div>
+  const invalid = field => Boolean(fieldErrors[field] && touchedFields[field]);
+  const textField = (field, id, type, label, placeholder, autoComplete) => (
+    <div className="space-y-2">
+      <label htmlFor={id} className="block pl-1 text-sm font-semibold text-foreground/85">
+        {label} <span className="text-destructive">*</span>
+      </label>
+      <input
+        type={type}
+        id={id}
+        name={field}
+        autoComplete={autoComplete}
+        value={formData[field]}
+        onChange={handleChange}
+        onBlur={handleBlur}
+        onFocus={() => setFocusedField(field)}
+        aria-invalid={invalid(field)}
+        aria-describedby={invalid(field) ? `${id}-error` : undefined}
+        className={cx(FIELD, fieldState(invalid(field), focusedField === field))}
+        placeholder={placeholder}
+      />
+      {invalid(field) && <FieldError id={`${id}-error`}>{fieldErrors[field]}</FieldError>}
+    </div>
+  );
 
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        {/* Header Section */}
-        <div className="text-center mb-16 lg:mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-soft border border-primary/30 text-primary font-bold text-sm mb-6 uppercase tracking-wide"
-          >
+  const selectedService = SERVICES.find(s => s.label === formData.service);
+
+  return (
+    <section id="contact-section" className="section relative w-full overflow-hidden text-foreground">
+      <div className="grid-overlay pointer-events-none absolute inset-0 opacity-70" />
+
+      <div className="relative z-10 mx-auto max-w-7xl">
+        {/* Header */}
+        <Reveal className="mx-auto mb-16 max-w-3xl space-y-5 text-center lg:mb-20">
+          <span className="eyebrow">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
             </span>
             Tư vấn & Báo giá
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-3xl md:text-5xl font-black text-foreground tracking-tight mb-6"
-          >
-            Sẵn Sàng Hỗ Trợ Doanh Nghiệp
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto font-medium leading-relaxed"
-          >
+          </span>
+          <h2 className="heading-lg md:text-6xl">
+            Sẵn Sàng <span className="text-gradient glow-text">Hỗ Trợ</span> Doanh Nghiệp
+          </h2>
+          <p className="lead">
             Đội ngũ chuyên gia của Bảo Long Scrap luôn sẵn sàng lắng nghe và cung cấp giải pháp thu
             gom, tiêu hủy tối ưu nhất cho bạn.
-          </motion.p>
-        </div>
+          </p>
+        </Reveal>
 
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-start">
-          {/* Left Column: Contact Cards */}
-          <div className="lg:col-span-5 space-y-6">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="mb-8"
-            >
-              <h3 className="text-2xl font-bold text-foreground mb-4 flex items-center gap-3">
-                <Leaf className="w-6 h-6 text-primary" />
+        <div className="grid items-start gap-8 lg:grid-cols-12">
+          {/* Left: contact channels */}
+          <div className="space-y-6 lg:col-span-5">
+            <Reveal className="space-y-3">
+              <h3 className="flex items-center gap-3 font-jakarta text-2xl font-bold text-foreground">
+                <IconTile icon={Headset} size="sm" solid />
                 Kết nối với chúng tôi
               </h3>
-              <p className="text-muted-foreground leading-relaxed font-medium">
+              <p className="leading-relaxed text-muted-foreground">
                 Cho dù bạn cần tiêu hủy tài liệu bảo mật, thu gom phế liệu hay có bất kỳ thắc mắc
                 nào về quy trình, đừng ngần ngại liên hệ nhé.
               </p>
-            </motion.div>
+            </Reveal>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-4">
-              {contactInfo.map((info, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: info.delay }}
-                  whileHover={{ scale: 1.02 }}
-                  className="group relative p-6 rounded-2xl bg-card hover:bg-muted/60 border border-border hover:border-primary/30 transition-all duration-300 overflow-hidden shadow-sm hover:shadow-md"
-                >
-                  <div
-                    className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${info.gradient} rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
-                  />
-
-                  <div className="relative z-10 flex items-start gap-5">
-                    <div
-                      className={`flex-shrink-0 w-12 h-12 rounded-xl bg-muted/60 border border-border flex items-center justify-center ${info.iconColor} group-hover:scale-110 group-hover:bg-card transition-all duration-300 shadow-sm`}
+            <Reveal stagger className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              {CONTACT_INFO.map(info => {
+                const Wrapper = info.href ? 'a' : 'div';
+                const ActionIcon = info.actionIcon || info.icon;
+                return (
+                  <RevealItem key={info.title}>
+                    <Wrapper
+                      {...(info.href
+                        ? {
+                            href: info.href,
+                            ...(info.href.startsWith('http') && {
+                              target: '_blank',
+                              rel: 'noopener noreferrer',
+                            }),
+                          }
+                        : {})}
+                      className="glass card-hover group relative flex h-full items-center gap-5 overflow-hidden p-5"
                     >
-                      {info.icon}
-                    </div>
-                    <div>
-                      <h4 className="text-lg font-bold text-foreground mb-1">{info.title}</h4>
-                      <p className="text-foreground/80 font-semibold mb-1">{info.content}</p>
-                      <p className="text-sm text-muted-foreground font-medium">{info.subContent}</p>
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+                      <span className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-primary/0 blur-3xl transition-colors duration-700 group-hover:bg-primary/20" />
+                      <IconTile icon={info.icon} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-mono text-[11px] uppercase tracking-[0.18em] text-primary">
+                          {info.title}
+                        </span>
+                        <span className="mt-1 block truncate font-semibold text-foreground">
+                          {info.content}
+                        </span>
+                        <span className="block text-sm text-muted-foreground">{info.subContent}</span>
+                      </span>
+                      {info.action && (
+                        <span className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-primary/30 px-3 py-1.5 text-xs font-semibold text-primary opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:flex lg:flex">
+                          <ActionIcon className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                          {info.action}
+                        </span>
+                      )}
+                    </Wrapper>
+                  </RevealItem>
+                );
+              })}
+            </Reveal>
 
-            {/* Trust Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.5 }}
-              className="mt-8 p-6 rounded-2xl bg-primary-soft border border-primary/30 relative overflow-hidden"
-            >
-              <div className="flex items-center gap-4 mb-3">
-                <ShieldCheck className="w-8 h-8 text-primary" />
-                <h4 className="text-lg font-bold text-primary-soft-foreground">Cam kết từ Bảo Long</h4>
+            <Reveal className="relative overflow-hidden rounded-[var(--radius)] border border-primary/30 bg-primary/10 p-6">
+              <div className="mb-3 flex items-center gap-4">
+                <IconTile icon={LockKeyhole} size="sm" solid />
+                <h4 className="font-jakarta text-lg font-bold text-foreground">Cam kết từ Bảo Long</h4>
               </div>
-              <p className="text-primary text-sm leading-relaxed font-medium">
+              <p className="text-sm leading-relaxed text-foreground/80">
                 Bảo mật tuyệt đối thông tin khách hàng. Hệ thống của chúng tôi đạt chuẩn ISO 14001
                 về quy trình bảo vệ môi trường.
               </p>
-            </motion.div>
+            </Reveal>
           </div>
 
-          {/* Right Column: Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-7 relative"
-          >
-            <div className="relative p-8 sm:p-10 rounded-3xl bg-card border border-border shadow-xl">
-              <div className="relative z-10">
-                <div className="mb-8">
-                  <h3 className="text-2xl sm:text-3xl font-bold text-foreground mb-3">
+          {/* Right: form */}
+          <Reveal direction="left" delay={0.15} className="relative lg:col-span-7">
+            <div className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-tr from-primary/20 via-transparent to-[hsl(var(--neon-2)/0.15)] blur-2xl" />
+            <div className="glass relative overflow-hidden p-6 sm:p-10">
+              <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/20 blur-[100px]" />
+
+              <div className="relative mb-8 flex items-start gap-4">
+                <IconTile icon={MessagesSquare} size="lg" className="hidden sm:inline-flex" />
+                <div>
+                  <h3 className="mb-2 font-jakarta text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                     Gửi Yêu Cầu Tư Vấn
                   </h3>
-                  <p className="text-muted-foreground font-medium">
+                  <p className="text-muted-foreground">
                     Điền thông tin chi tiết để chúng tôi phục vụ bạn tốt nhất.
                   </p>
                 </div>
+              </div>
 
-                <AnimatePresence mode="wait">
-                  {status.success && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -10, height: 0 }}
-                      animate={{ opacity: 1, y: 0, height: 'auto' }}
-                      exit={{ opacity: 0, y: -10, height: 0 }}
-                      className="mb-8 p-5 bg-primary-soft border border-primary/30 rounded-2xl flex items-start gap-4 overflow-hidden"
-                    >
-                      <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
-                      <div>
-                        <h4 className="text-primary-soft-foreground font-bold mb-1">Gửi thành công!</h4>
-                        <p className="text-primary text-sm font-medium">
-                          Cảm ơn bạn. Bộ phận CSKH sẽ liên hệ với bạn trong thời gian sớm nhất.
-                        </p>
-                      </div>
-                    </motion.div>
-                  )}
-
-                  {status.error && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -10, height: 0 }}
-                      animate={{ opacity: 1, y: 0, height: 'auto' }}
-                      exit={{ opacity: 0, y: -10, height: 0 }}
-                      className="mb-8 p-5 bg-red-50 border border-red-200 rounded-2xl flex items-start gap-4 overflow-hidden"
-                    >
-                      <AlertCircle className="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" />
-                      <div>
-                        <h4 className="text-red-700 font-bold mb-1">Đã có lỗi xảy ra</h4>
-                        <p className="text-red-600 text-sm font-medium">{status.error}</p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-                  <div className="grid sm:grid-cols-2 gap-6">
-                    {/* Name Field */}
-                    <div className="space-y-2">
-                      <label
-                        htmlFor={nameId}
-                        className="block text-sm font-bold text-foreground/80 ml-1"
-                      >
-                        Họ và tên <span className="text-red-500">*</span>
-                      </label>
-                      <div className="relative group">
-                        <input
-                          type="text"
-                          id={nameId}
-                          name="name"
-                          value={formData.name}
-                          onChange={handleChange}
-                          onBlur={handleBlur}
-                          onFocus={() => handleFocus('name')}
-                          className={`w-full px-5 py-4 bg-muted/60 border rounded-xl text-foreground placeholder-slate-400 outline-none transition-all duration-300 font-medium ${ fieldErrors.name && touchedFields.name ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10' : focusedField === 'name' ? 'border-eco-500 focus:ring-4 focus:ring-eco-500/10' : 'border-slate-200 hover:border-slate-300' }`}
-                          placeholder="Nguyễn Văn A"
-                        />
-                      </div>
-                      {fieldErrors.name && touchedFields.name && (
-                        <p className="text-red-500 text-sm pl-1 font-medium">{fieldErrors.name}</p>
-                      )}
+              <AnimatePresence mode="wait">
+                {status.success && (
+                  <motion.div
+                    role="status"
+                    initial={{ opacity: 0, y: -10, height: 0 }}
+                    animate={{ opacity: 1, y: 0, height: 'auto' }}
+                    exit={{ opacity: 0, y: -10, height: 0 }}
+                    className="relative mb-8 flex items-start gap-4 overflow-hidden rounded-2xl border border-primary/40 bg-primary/10 p-5"
+                  >
+                    <CircleCheckBig className="mt-0.5 h-6 w-6 flex-shrink-0 text-primary" strokeWidth={1.75} />
+                    <div>
+                      <h4 className="mb-1 font-bold text-foreground">Gửi thành công!</h4>
+                      <p className="text-sm text-foreground/80">
+                        Cảm ơn bạn. Bộ phận CSKH sẽ liên hệ với bạn trong thời gian sớm nhất.
+                      </p>
                     </div>
+                  </motion.div>
+                )}
 
-                    {/* Phone Field */}
-                    <div className="space-y-2">
-                      <label
-                        htmlFor={phoneId}
-                        className="block text-sm font-bold text-foreground/80 ml-1"
-                      >
-                        Số điện thoại <span className="text-red-500">*</span>
-                      </label>
-                      <div className="relative group">
-                        <input
-                          type="tel"
-                          id={phoneId}
-                          name="phone"
-                          value={formData.phone}
-                          onChange={handleChange}
-                          onBlur={handleBlur}
-                          onFocus={() => handleFocus('phone')}
-                          className={`w-full px-5 py-4 bg-muted/60 border rounded-xl text-foreground placeholder-slate-400 outline-none transition-all duration-300 font-medium ${ fieldErrors.phone && touchedFields.phone ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10' : focusedField === 'phone' ? 'border-eco-500 focus:ring-4 focus:ring-eco-500/10' : 'border-slate-200 hover:border-slate-300' }`}
-                          placeholder="0909 123 456"
-                        />
-                      </div>
-                      {fieldErrors.phone && touchedFields.phone && (
-                        <p className="text-red-500 text-sm pl-1 font-medium">{fieldErrors.phone}</p>
-                      )}
+                {status.error && (
+                  <motion.div
+                    role="alert"
+                    initial={{ opacity: 0, y: -10, height: 0 }}
+                    animate={{ opacity: 1, y: 0, height: 'auto' }}
+                    exit={{ opacity: 0, y: -10, height: 0 }}
+                    className="relative mb-8 flex items-start gap-4 overflow-hidden rounded-2xl border border-destructive/40 bg-destructive/10 p-5"
+                  >
+                    <TriangleAlert className="mt-0.5 h-6 w-6 flex-shrink-0 text-destructive" strokeWidth={1.75} />
+                    <div>
+                      <h4 className="mb-1 font-bold text-foreground">Đã có lỗi xảy ra</h4>
+                      <p className="text-sm text-destructive">{status.error}</p>
                     </div>
-                  </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-                  <div className="grid sm:grid-cols-2 gap-6">
-                    {/* Email Field */}
-                    <div className="space-y-2">
-                      <label
-                        htmlFor={emailId}
-                        className="block text-sm font-bold text-foreground/80 ml-1"
+              <form onSubmit={handleSubmit} className="relative space-y-5" noValidate>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {textField('name', nameId, 'text', 'Họ và tên', 'Nguyễn Văn A', 'name')}
+                  {textField('phone', phoneId, 'tel', 'Số điện thoại', '0909 123 456', 'tel')}
+                </div>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {textField('email', emailId, 'email', 'Địa chỉ Email', 'example@email.com', 'email')}
+
+                  {/* Service picker */}
+                  <div className="space-y-2">
+                    <label id={`${serviceId}-label`} className="block pl-1 text-sm font-semibold text-foreground/85">
+                      Dịch vụ quan tâm <span className="text-destructive">*</span>
+                    </label>
+                    <div className="relative" ref={dropdownRef}>
+                      <button
+                        type="button"
+                        id={serviceId}
+                        aria-haspopup="listbox"
+                        aria-expanded={isServiceDropdownOpen}
+                        aria-labelledby={`${serviceId}-label ${serviceId}`}
+                        aria-invalid={invalid('service')}
+                        onClick={() => {
+                          setIsServiceDropdownOpen(open => !open);
+                          setFocusedField('service');
+                          if (!touchedFields.service) {
+                            setTouchedFields(prev => ({ ...prev, service: true }));
+                          }
+                        }}
+                        className={cx(
+                          FIELD,
+                          'flex items-center justify-between gap-3 text-left',
+                          fieldState(invalid('service'), isServiceDropdownOpen),
+                          !formData.service && 'text-muted-foreground'
+                        )}
                       >
-                        Địa chỉ Email <span className="text-red-500">*</span>
-                      </label>
-                      <div className="relative group">
-                        <input
-                          type="email"
-                          id={emailId}
-                          name="email"
-                          value={formData.email}
-                          onChange={handleChange}
-                          onBlur={handleBlur}
-                          onFocus={() => handleFocus('email')}
-                          className={`w-full px-5 py-4 bg-muted/60 border rounded-xl text-foreground placeholder-slate-400 outline-none transition-all duration-300 font-medium ${ fieldErrors.email && touchedFields.email ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10' : focusedField === 'email' ? 'border-eco-500 focus:ring-4 focus:ring-eco-500/10' : 'border-slate-200 hover:border-slate-300' }`}
-                          placeholder="example@email.com"
-                        />
-                      </div>
-                      {fieldErrors.email && touchedFields.email && (
-                        <p className="text-red-500 text-sm pl-1 font-medium">{fieldErrors.email}</p>
-                      )}
-                    </div>
+                        <span className="flex min-w-0 items-center gap-2.5">
+                          {selectedService && (
+                            <selectedService.icon className="h-4 w-4 flex-shrink-0 text-primary" strokeWidth={1.75} />
+                          )}
+                          <span className="truncate">{formData.service || '-- Chọn dịch vụ --'}</span>
+                        </span>
+                        <ChevronsUpDown className="h-4 w-4 flex-shrink-0 text-muted-foreground" strokeWidth={1.75} />
+                      </button>
 
-                    {/* Service Field */}
-                    <div className="space-y-2">
-                      <label
-                        htmlFor={serviceId}
-                        className="block text-sm font-bold text-foreground/80 ml-1"
-                      >
-                        Dịch vụ quan tâm <span className="text-red-500">*</span>
-                      </label>
-                      <div className="relative group" ref={dropdownRef}>
-                        {/* Custom Dropdown Trigger */}
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setIsServiceDropdownOpen(!isServiceDropdownOpen);
-                            handleFocus('service');
-                            if (!touchedFields.service) {
-                              setTouchedFields(prev => ({ ...prev, service: true }));
-                            }
-                          }}
-                          className={`w-full px-5 py-4 bg-muted/60 border rounded-xl outline-none transition-all duration-300 cursor-pointer font-medium flex justify-between items-center ${ fieldErrors.service && touchedFields.service ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10' : isServiceDropdownOpen ? 'border-eco-500 ring-4 ring-ring/10 bg-white' : 'border-slate-200 hover:border-border hover:bg-slate-100/50' } ${!formData.service ? 'text-slate-400' : 'text-slate-900'}`}
-                        >
-                          <span className="truncate">
-                            {formData.service || '-- Chọn dịch vụ --'}
-                          </span>
-                          <ChevronDown
-                            className={`w-5 h-5 text-muted-foreground transition-transform duration-300 ${isServiceDropdownOpen ? 'rotate-180 text-eco-500' : ''}`}
-                          />
-                        </button>
-
-                        {/* Custom Dropdown Menu */}
-                        <AnimatePresence>
-                          {isServiceDropdownOpen && (
-                            <motion.div
-                              initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                              animate={{ opacity: 1, y: 0, scale: 1 }}
-                              exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                              transition={{ duration: 0.2, ease: 'easeOut' }}
-                              className="absolute z-50 w-full mt-2 bg-card border border-border rounded-xl shadow-[0_10px_40px_-10px_rgba(0,0,0,0.1)] overflow-hidden"
-                            >
-                              <div className="py-2">
-                                {services.map((service, idx) => (
+                      <AnimatePresence>
+                        {isServiceDropdownOpen && (
+                          <motion.ul
+                            role="listbox"
+                            aria-labelledby={`${serviceId}-label`}
+                            initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                            transition={{ duration: 0.18, ease: 'easeOut' }}
+                            className="absolute z-50 mt-2 w-full overflow-hidden rounded-2xl border border-white/10 bg-[hsl(var(--background)/0.95)] p-1.5 shadow-2xl backdrop-blur-xl"
+                          >
+                            {SERVICES.map(service => {
+                              const selected = formData.service === service.label;
+                              return (
+                                <li key={service.label} role="option" aria-selected={selected}>
                                   <button
-                                    key={idx}
                                     type="button"
                                     onClick={() => {
-                                      // Trigger onChange behavior
-                                      handleChange({ target: { name: 'service', value: service } });
+                                      handleChange({ target: { name: 'service', value: service.label } });
                                       setIsServiceDropdownOpen(false);
                                     }}
-                                    className={`w-full px-5 py-3 text-left transition-colors duration-200 font-medium flex items-center justify-between group ${ formData.service === service ? 'bg-eco-50 text-eco-700' : 'text-slate-700 hover:bg-muted/60 hover:text-eco-600' }`}
-                                  >
-                                    <span>{service}</span>
-                                    {formData.service === service && (
-                                      <CheckCircle2 className="w-5 h-5 text-primary drop-shadow-sm" />
+                                    className={cx(
+                                      'flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left font-medium transition-colors',
+                                      selected
+                                        ? 'bg-primary/15 text-primary'
+                                        : 'text-foreground/85 hover:bg-white/5 hover:text-foreground'
                                     )}
+                                  >
+                                    <IconTile icon={service.icon} size="sm" solid={selected} />
+                                    <span className="flex-1">{service.label}</span>
+                                    {selected && <Check className="h-4 w-4" strokeWidth={2} />}
                                   </button>
-                                ))}
-                              </div>
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                      {fieldErrors.service && touchedFields.service && (
-                        <p className="text-red-500 text-sm pl-1 font-medium">
-                          {fieldErrors.service}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Message Field */}
-                  <div className="space-y-2">
-                    <label
-                      htmlFor={messageId}
-                      className="block text-sm font-bold text-foreground/80 ml-1"
-                    >
-                      Chi tiết yêu cầu <span className="text-red-500">*</span>
-                    </label>
-                    <div className="relative group">
-                      <textarea
-                        id={messageId}
-                        name="message"
-                        rows="4"
-                        value={formData.message}
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        onFocus={() => handleFocus('message')}
-                        className={`w-full px-5 py-4 bg-muted/60 border rounded-xl text-foreground placeholder-slate-400 outline-none transition-all duration-300 resize-none font-medium ${ fieldErrors.message && touchedFields.message ? 'border-red-300 focus:border-red-500 focus:ring-4 focus:ring-red-500/10' : focusedField === 'message' ? 'border-eco-500 focus:ring-4 focus:ring-eco-500/10' : 'border-slate-200 hover:border-slate-300' }`}
-                        placeholder="Hãy mô tả rõ hơn về nhu cầu của bạn (số lượng, địa điểm, loại tài liệu...)"
-                      />
-                    </div>
-                    <div className="flex justify-between items-center px-1">
-                      {fieldErrors.message && touchedFields.message ? (
-                        <p className="text-red-500 text-sm font-medium">{fieldErrors.message}</p>
-                      ) : (
-                        <span />
-                      )}
-                      <span className="text-xs text-muted-foreground font-semibold">
-                        {formData.message.length}/500
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Submit Button */}
-                  <div className="pt-4">
-                    <button
-                      type="submit"
-                      disabled={status.loading}
-                      className={`relative w-full overflow-hidden rounded-xl font-bold text-lg py-4 transition-all duration-300 shadow-lg ${ status.loading ? 'bg-slate-200 text-muted-foreground cursor-not-allowed' : 'bg-eco-orange text-white hover:bg-cta-hover hover:shadow-cta/20 cursor-pointer transform hover:-translate-y-1' }`}
-                    >
-                      <span className="relative z-10 flex items-center justify-center gap-2">
-                        {status.loading ? (
-                          <>
-                            <svg
-                              className="animate-spin -ml-1 mr-3 h-5 w-5 text-muted-foreground"
-                              xmlns="http://www.w3.org/2000/svg"
-                              fill="none"
-                              viewBox="0 0 24 24"
-                            >
-                              <circle
-                                className="opacity-25"
-                                cx="12"
-                                cy="12"
-                                r="10"
-                                stroke="currentColor"
-                                strokeWidth="4"
-                              ></circle>
-                              <path
-                                className="opacity-75"
-                                fill="currentColor"
-                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                              ></path>
-                            </svg>
-                            Đang xử lý...
-                          </>
-                        ) : (
-                          <>
-                            Gửi Yêu Cầu Tư Vấn <Send className="w-5 h-5 ml-1" />
-                          </>
+                                </li>
+                              );
+                            })}
+                          </motion.ul>
                         )}
-                      </span>
-                    </button>
-                    <p className="text-center text-muted-foreground text-sm mt-4 font-medium">
-                      Bằng việc gửi form, bạn đồng ý với chính sách bảo mật của chúng tôi.
-                    </p>
+                      </AnimatePresence>
+                    </div>
+                    {invalid('service') && <FieldError id={`${serviceId}-error`}>{fieldErrors.service}</FieldError>}
                   </div>
-                </form>
-              </div>
+                </div>
+
+                {/* Message */}
+                <div className="space-y-2">
+                  <label htmlFor={messageId} className="block pl-1 text-sm font-semibold text-foreground/85">
+                    Chi tiết yêu cầu <span className="text-destructive">*</span>
+                  </label>
+                  <textarea
+                    id={messageId}
+                    name="message"
+                    rows="4"
+                    maxLength={500}
+                    value={formData.message}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    onFocus={() => setFocusedField('message')}
+                    aria-invalid={invalid('message')}
+                    aria-describedby={invalid('message') ? `${messageId}-error` : undefined}
+                    className={cx(FIELD, 'resize-none', fieldState(invalid('message'), focusedField === 'message'))}
+                    placeholder="Hãy mô tả rõ hơn về nhu cầu của bạn (số lượng, địa điểm, loại tài liệu...)"
+                  />
+                  <div className="flex items-center justify-between px-1">
+                    {invalid('message') ? (
+                      <FieldError id={`${messageId}-error`}>{fieldErrors.message}</FieldError>
+                    ) : (
+                      <span />
+                    )}
+                    <span className="font-mono text-xs text-muted-foreground">
+                      {formData.message.length}/500
+                    </span>
+                  </div>
+                </div>
+
+                <div className="pt-3">
+                  <button
+                    type="submit"
+                    disabled={status.loading}
+                    className="btn btn-cta btn-lg w-full disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {status.loading ? (
+                      <>
+                        <LoaderCircle className="h-5 w-5 animate-spin" strokeWidth={1.75} aria-hidden="true" />
+                        Đang xử lý...
+                      </>
+                    ) : (
+                      <>
+                        Gửi Yêu Cầu Tư Vấn
+                        <SendHorizontal className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                      </>
+                    )}
+                  </button>
+                  <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-sm text-muted-foreground">
+                    <LockKeyhole className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                    Bằng việc gửi form, bạn đồng ý với chính sách bảo mật của chúng tôi.
+                  </p>
+                </div>
+              </form>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

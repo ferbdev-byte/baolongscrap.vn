@@ -82,7 +82,7 @@ export default function LikeButton({ slug }) {
     <button
       onClick={handleLike}
       disabled={isLoading}
-      className={` group flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 font-medium ${ isLiked ? 'bg-gradient-to-r from-pink-500 to-red-500 text-white shadow-lg shadow-pink-500/30' : 'bg-slate-100 text-slate-700 hover:bg-muted dark:hover:bg-card' } disabled:opacity-50 disabled:cursor-not-allowed `}
+      className={`group flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold backdrop-blur-md transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 ${isLiked ? "border-primary bg-primary text-primary-foreground shadow-[var(--glow)]" : "border-white/10 bg-white/5 text-foreground hover:border-primary/60 hover:text-primary"}`}
       title={isLiked ? 'Bỏ thích' : 'Thích bài viết này'}
     >
       <Heart
@@ -91,7 +91,7 @@ export default function LikeButton({ slug }) {
           ${isLiked ? 'fill-current scale-110' : 'group-hover:scale-110'}
         `}
       />
-      <span className="text-sm">{likes.toLocaleString()}</span>
+      <span className="font-mono">{likes.toLocaleString()}</span>
       <span className="text-xs hidden sm:inline">{isLiked ? 'Đã thích' : 'Thích'}</span>
     </button>
   );

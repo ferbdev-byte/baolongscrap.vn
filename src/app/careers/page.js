@@ -1,24 +1,30 @@
 'use client';
-import { useState, useId, useEffect } from 'react';
-import Link from 'next/link';
+import { useState, useId } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import TypingEffect from '../../components/Shared/TypingEffect';
 import {
-  Briefcase,
-  MapPin,
-  Clock,
-  ChevronRight,
-  Leaf,
-  Users,
-  TrendingUp,
-  Send,
-  CheckCircle,
   AlertCircle,
-  FileText,
-  UserSquare2,
+  ArrowRight,
+  Briefcase,
+  CalendarClock,
   CalendarDays,
+  Check,
+  CheckCircle2,
   CheckSquare,
+  ChevronDown,
+  Clock,
+  FileText,
+  Leaf,
+  MapPin,
+  Send,
+  TrendingUp,
+  UploadCloud,
+  Users,
+  UserSquare2,
+  X,
 } from 'lucide-react';
+import { Reveal, RevealItem } from '../../components/UI/Reveal';
+import IconTile from '../../components/UI/IconTile';
+import { cx } from '@/src/utils';
 
 const jobPositions = [
   {
@@ -95,48 +101,65 @@ const workEnvironment = [
     title: 'Môi trường Xanh',
     description:
       'Cùng chung tay tạo nên những giá trị bền vững và bảo vệ môi trường, mang lại dấu ấn tích cực cho cộng đồng.',
-    icon: <Leaf className="w-8 h-8 text-primary" />,
+    icon: Leaf,
   },
   {
     title: 'Tôn trọng & Cộng tác',
     description:
       'Văn hóa mở, luôn lắng nghe và khuyến khích mỗi cá nhân đóng góp ý tưởng để đội ngũ cùng tiến lên.',
-    icon: <Users className="w-8 h-8 text-primary" />,
+    icon: Users,
   },
   {
     title: 'Cơ hội Thăng tiến',
     description:
       'Sự nghiệp gắn liền với sự phát triển mạnh mẽ của công ty, lộ trình thăng tiến minh bạch, công bằng.',
-    icon: <TrendingUp className="w-8 h-8 text-cta" />,
+    icon: TrendingUp,
   },
 ];
 
 const recruitmentProcess = [
-  {
-    step: 1,
-    title: 'Gửi hồ sơ',
-    description: 'Nộp CV qua form trực tuyến hoặc tới văn phòng.',
-    icon: <FileText className="w-6 h-6" />,
-  },
-  {
-    step: 2,
-    title: 'Phỏng vấn',
-    description: 'Trao đổi chuyên môn và sự phù hợp văn hóa.',
-    icon: <UserSquare2 className="w-6 h-6" />,
-  },
-  {
-    step: 3,
-    title: 'Đánh giá',
-    description: 'Phản hồi kết quả minh bạch, rõ ràng.',
-    icon: <CalendarDays className="w-6 h-6" />,
-  },
-  {
-    step: 4,
-    title: 'Nhận việc',
-    description: 'Gia nhập đội ngũ xuất sắc của Bảo Long Scrap.',
-    icon: <CheckSquare className="w-6 h-6" />,
-  },
+  { step: 1, title: 'Gửi hồ sơ', description: 'Nộp CV qua form trực tuyến hoặc tới văn phòng.', icon: FileText },
+  { step: 2, title: 'Phỏng vấn', description: 'Trao đổi chuyên môn và sự phù hợp văn hóa.', icon: UserSquare2 },
+  { step: 3, title: 'Đánh giá', description: 'Phản hồi kết quả minh bạch, rõ ràng.', icon: CalendarDays },
+  { step: 4, title: 'Nhận việc', description: 'Gia nhập đội ngũ xuất sắc của Bảo Long Scrap.', icon: CheckSquare },
 ];
+
+const INPUT =
+  'w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 font-medium text-foreground transition-all placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/30';
+
+const ease = [0.22, 1, 0.36, 1];
+
+// "Heading:" lines become section labels, "- x" lines become checklist items
+function JobDescription({ text }) {
+  return (
+    <div className="space-y-1 text-sm leading-relaxed text-muted-foreground md:text-base">
+      {text.split('\n').map((line, idx) => {
+        const trimmed = line.trim();
+        if (!trimmed) return null;
+        if (trimmed.startsWith('-')) {
+          return (
+            <p key={idx} className="flex items-start gap-3 py-1">
+              <Check className="mt-1 h-4 w-4 flex-shrink-0 text-primary" strokeWidth={2} aria-hidden="true" />
+              <span className="text-foreground/85">{trimmed.slice(1).trim()}</span>
+            </p>
+          );
+        }
+        if (trimmed.endsWith(':')) {
+          return (
+            <p key={idx} className="pb-1 pt-5 font-mono text-[11px] uppercase tracking-[0.2em] text-primary first:pt-0">
+              {trimmed.slice(0, -1)}
+            </p>
+          );
+        }
+        return (
+          <p key={idx} className="pt-3 text-foreground/85 first:pt-0">
+            {trimmed}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
 
 export default function CareersPage() {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -160,15 +183,12 @@ export default function CareersPage() {
   const positionId = `${uniqueId}-position`;
   const cvId = `${uniqueId}-cv`;
 
-  const [isMounted, setIsMounted] = useState(false);
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
   const filteredJobs =
     selectedCategory === 'all'
       ? jobPositions
       : jobPositions.filter(job => job.category === selectedCategory);
+  const countFor = id =>
+    id === 'all' ? jobPositions.length : jobPositions.filter(j => j.category === id).length;
 
   const handleInputChange = e => {
     const { name, value } = e.target;
@@ -220,60 +240,61 @@ export default function CareersPage() {
   };
 
   const scrollToForm = jobTitle => {
-    if (jobTitle) {
-      setFormData(prev => ({ ...prev, position: typeof jobTitle === 'string' ? jobTitle : '' }));
+    if (typeof jobTitle === 'string') {
+      setFormData(prev => ({ ...prev, position: jobTitle }));
     }
     setShowForm(true);
     setTimeout(() => {
-      if (typeof window !== 'undefined') {
-        document.getElementById('application-form')?.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start',
-        });
-      }
+      document.getElementById('application-form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 100);
   };
 
-  const toggleJD = id => {
-    if (expandedJobId === id) {
-      setExpandedJobId(null);
-    } else {
-      setExpandedJobId(id);
-    }
-  };
-
-  if (!isMounted) return null;
+  const toggleJD = id => setExpandedJobId(current => (current === id ? null : id));
 
   return (
-    <main className="min-h-screen text-foreground overflow-hidden font-sans">
-      {/* Hero Section */}
-      <section className="relative pt-32 lg:pt-40 pb-16 lg:pb-24 px-6 lg:px-8 max-w-7xl mx-auto z-10">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-16">
-          <div className="flex-1 space-y-8 text-center lg:text-left">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
+    <main className="min-h-screen overflow-hidden text-foreground">
+      {/* Hero */}
+      <section className="relative px-4 pb-20 pt-10 sm:px-6 lg:px-8 lg:pb-28 lg:pt-16">
+        <div className="grid-overlay pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-12">
+          <div className="space-y-8 lg:col-span-7">
+            <motion.span
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-soft border border-primary/30 text-primary font-bold text-sm mb-2"
+              transition={{ duration: 0.6, ease }}
+              className="eyebrow"
             >
-              <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+              </span>
               Cơ Hội Nghề Nghiệp
-            </motion.div>
+            </motion.span>
 
-            <h1 className="text-5xl md:text-6xl lg:text-[70px] font-black tracking-tight leading-[1.1] text-foreground">
-              <TypingEffect text="Gia Nhập" speed={50} className="block" showCursor={false} />
-              <TypingEffect
-                text="Bảo Long Scrap"
-                speed={50}
-                className="block mt-2 text-primary"
-                showCursor={true}
-              />
+            <h1 className="heading-xl">
+              <motion.span
+                className="block"
+                initial={{ opacity: 0, y: 28, filter: 'blur(8px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.9, ease, delay: 0.1 }}
+              >
+                Gia Nhập
+              </motion.span>
+              <motion.span
+                className="text-gradient glow-text block pb-2"
+                initial={{ opacity: 0, y: 28, filter: 'blur(8px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                transition={{ duration: 0.9, ease, delay: 0.25 }}
+              >
+                Bảo Long Scrap
+              </motion.span>
             </h1>
 
             <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.4 }}
-              className="text-lg text-muted-foreground font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease, delay: 0.4 }}
+              className="lead max-w-xl"
             >
               Chúng tôi tìm kiếm những cá nhân tận tâm, có chung tầm nhìn về một ngành công nghiệp
               tái chế chuyên nghiệp, an toàn và bảo vệ môi trường.
@@ -282,243 +303,299 @@ export default function CareersPage() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4"
+              transition={{ duration: 0.8, ease, delay: 0.55 }}
+              className="flex flex-col gap-3 sm:flex-row"
             >
-              <a
-                href="#positions"
-                className="group relative overflow-hidden flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-hover text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
-              >
-                <span className="relative z-10 flex items-center gap-2">
-                  Xem Vị Trí Hiện Tại
-                  <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              <a href="#positions" className="btn btn-primary btn-lg group">
+                Xem Vị Trí Hiện Tại
+                <span className="rounded-full bg-primary-foreground/15 px-2 py-0.5 font-mono text-xs">
+                  {jobPositions.length}
                 </span>
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" strokeWidth={1.75} />
               </a>
-              <button
-                onClick={scrollToForm}
-                className="px-8 py-4 bg-card hover:bg-muted/60 border-2 border-border hover:border-border text-foreground/80 font-bold rounded-xl transition-all duration-300 shadow-sm"
-              >
+              <button type="button" onClick={scrollToForm} className="btn btn-outline btn-lg">
+                <UploadCloud className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                 Nộp Hồ Sơ Trực Tiếp
               </button>
             </motion.div>
           </div>
 
+          {/* Live openings panel */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex-1 relative hidden lg:flex justify-center items-center"
+            transition={{ duration: 1, ease, delay: 0.2 }}
+            className="relative lg:col-span-5"
           >
-            {/* Clean illustration replacement */}
-            <div className="w-[450px] h-[450px] relative flex items-center justify-center bg-card rounded-[3rem] shadow-xl border border-border overflow-hidden">
-              <div className="absolute inset-0 bg-primary-soft/50"></div>
-              <Leaf className="w-48 h-48 text-primary relative z-10" strokeWidth={1.5} />
-              <div className="absolute top-12 left-12 w-24 h-24 bg-primary-soft rounded-full mix-blend-multiply opacity-70 blur-2xl"></div>
-              <div className="absolute bottom-12 right-12 w-32 h-32 bg-orange-100 rounded-full mix-blend-multiply opacity-70 blur-2xl"></div>
+            <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-tr from-primary/25 via-transparent to-[hsl(var(--neon-2)/0.2)] blur-2xl" />
+            <div className="glass p-6">
+              <div className="mb-5 flex items-center justify-between">
+                <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
+                  Đang tuyển dụng
+                </p>
+                <span className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" /> live
+                </span>
+              </div>
+              <ul className="space-y-3">
+                {jobPositions.map((job, i) => (
+                  <motion.li
+                    key={job.id}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6, ease, delay: 0.5 + i * 0.12 }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setExpandedJobId(job.id);
+                        document.getElementById('positions')?.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      className="group flex w-full items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-left transition-all hover:border-primary/50 hover:bg-primary/5"
+                    >
+                      <IconTile icon={Briefcase} size="sm" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-semibold text-foreground group-hover:text-primary">
+                          {job.title}
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                          {job.department} · {job.location}
+                        </span>
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" />
+                    </button>
+                  </motion.li>
+                ))}
+              </ul>
+              <div className="mt-5 grid grid-cols-2 gap-3 border-t border-white/10 pt-5 text-center">
+                <div>
+                  <p className="font-jakarta text-3xl font-extrabold text-primary">{jobPositions.length}</p>
+                  <p className="text-xs text-muted-foreground">Vị trí đang mở</p>
+                </div>
+                <div>
+                  <p className="font-jakarta text-3xl font-extrabold text-primary">
+                    {jobPositions.filter(j => j.urgent).length}
+                  </p>
+                  <p className="text-xs text-muted-foreground">Tuyển gấp</p>
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Values / Work Environment */}
-      <section className="relative py-20 bg-card/70 backdrop-blur-sm border-y border-border z-10">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-black text-foreground mb-4 tracking-tight">
-              Môi Trường Làm Việc
+      {/* Work environment */}
+      <section className="section">
+        <div className="mx-auto max-w-7xl">
+          <Reveal className="mx-auto mb-14 max-w-2xl space-y-4 text-center">
+            <span className="eyebrow">Văn hóa</span>
+            <h2 className="heading-lg">
+              Môi Trường <span className="text-gradient">Làm Việc</span>
             </h2>
-            <p className="text-muted-foreground font-medium text-lg max-w-2xl mx-auto">
+            <p className="lead">
               Đề cao tính thực tế, kỷ luật, an toàn và cơ hội thăng tiến minh bạch cho mọi nhân sự.
             </p>
-          </motion.div>
+          </Reveal>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {workEnvironment.map((env, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="bg-muted/60 border border-border p-8 rounded-2xl hover:shadow-lg hover:border-primary/30 transition-all duration-300"
-              >
-                <div className="w-16 h-16 rounded-xl bg-card border border-border flex items-center justify-center shadow-sm mb-6">
-                  {env.icon}
-                </div>
-                <h3 className="text-xl font-bold text-foreground mb-3">{env.title}</h3>
-                <p className="text-muted-foreground font-medium leading-relaxed">{env.description}</p>
-              </motion.div>
+          <Reveal stagger className="grid gap-5 md:grid-cols-3">
+            {workEnvironment.map(env => (
+              <RevealItem key={env.title} className="glass card-hover group p-8">
+                <IconTile icon={env.icon} size="lg" className="mb-6" />
+                <h3 className="mb-3 font-jakarta text-xl font-bold text-foreground">{env.title}</h3>
+                <p className="leading-relaxed text-muted-foreground">{env.description}</p>
+              </RevealItem>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Recruitment Timeline */}
-      <section className="relative py-20 bg-muted/40 backdrop-blur-sm z-10">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-black text-foreground mb-4 tracking-tight">
-              Quy Trình Ứng Tuyển
+      {/* Recruitment process */}
+      <section className="section">
+        <div className="mx-auto max-w-7xl">
+          <Reveal className="mx-auto mb-16 max-w-2xl space-y-4 text-center">
+            <span className="eyebrow">Quy trình</span>
+            <h2 className="heading-lg">
+              Quy Trình <span className="text-gradient">Ứng Tuyển</span>
             </h2>
-            <p className="text-muted-foreground font-medium text-lg max-w-2xl mx-auto">
-              Nhanh chóng, rõ ràng và tôn trọng thời gian của ứng viên.
-            </p>
-          </div>
+            <p className="lead">Nhanh chóng, rõ ràng và tôn trọng thời gian của ứng viên.</p>
+          </Reveal>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-12 relative z-10">
-            {recruitmentProcess.map((proc, idx) => (
-              <div key={idx} className="flex flex-col items-center text-center group">
-                <div className="w-16 h-16 rounded-2xl bg-card border border-border group-hover:border-primary group-hover:bg-primary-soft flex items-center justify-center text-muted-foreground group-hover:text-primary shadow-sm transition-all duration-300 mb-6">
-                  {proc.icon}
-                </div>
-                <h4 className="text-lg font-bold text-foreground mb-2">
-                  Bước {proc.step}: {proc.title}
-                </h4>
-                <p className="text-muted-foreground text-sm font-medium">{proc.description}</p>
-              </div>
+          <Reveal stagger as="ol" className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {/* Neon rail behind the steps */}
+            <span
+              aria-hidden="true"
+              className="absolute left-[12.5%] right-[12.5%] top-8 hidden h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent lg:block"
+            />
+            {recruitmentProcess.map(proc => (
+              <RevealItem as="li" key={proc.step} className="group relative text-center">
+                <IconTile icon={proc.icon} size="lg" solid={proc.step === 1} className="relative mx-auto mb-6 bg-background" />
+                <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
+                  Bước {String(proc.step).padStart(2, '0')}
+                </p>
+                <h3 className="mb-2 font-jakarta text-lg font-bold text-foreground">{proc.title}</h3>
+                <p className="text-sm text-muted-foreground">{proc.description}</p>
+              </RevealItem>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Job Openings */}
-      <section id="positions" className="relative py-20 bg-card/70 backdrop-blur-sm border-t border-border z-10">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-black text-foreground mb-4 tracking-tight">
-              Vị Trí Đang Mở
+      {/* Open positions */}
+      <section id="positions" className="section scroll-mt-24">
+        <div className="mx-auto max-w-4xl">
+          <Reveal className="mb-10 space-y-4 text-center">
+            <span className="eyebrow">Tuyển dụng</span>
+            <h2 className="heading-lg">
+              Vị Trí <span className="text-gradient">Đang Mở</span>
             </h2>
+          </Reveal>
+
+          <div role="tablist" aria-label="Lọc theo bộ phận" className="mb-10 flex flex-wrap justify-center gap-2">
+            {categories.map(cat => {
+              const active = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={cx(
+                    'relative isolate inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors duration-300',
+                    active
+                      ? 'border-transparent text-primary-foreground'
+                      : 'border-white/10 bg-white/5 text-muted-foreground hover:border-primary/50 hover:text-foreground'
+                  )}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="career-filter"
+                      className="absolute inset-0 -z-10 rounded-full bg-primary"
+                      style={{ boxShadow: 'var(--glow)' }}
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  {cat.label}
+                  <span className={cx('font-mono text-xs', active ? 'opacity-70' : 'opacity-60')}>
+                    {countFor(cat.id)}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex flex-wrap gap-3 justify-center mb-12">
-            {categories.map(cat => (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-6 py-2.5 rounded-full font-bold transition-all duration-300 text-sm ${ selectedCategory === cat.id ? 'bg-eco-600 text-white shadow-md' : 'bg-slate-100 text-muted-foreground hover:bg-slate-200' }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-
-          <motion.div layout className="grid gap-6 max-w-4xl mx-auto">
-            <AnimatePresence>
+          <motion.div layout className="grid gap-4">
+            <AnimatePresence mode="popLayout">
               {filteredJobs.length > 0 ? (
-                filteredJobs.map(job => (
-                  <motion.div
-                    layout
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 0.2 }}
-                    key={job.id}
-                    className="group bg-card border border-border p-6 md:p-8 rounded-2xl hover:border-primary hover:shadow-lg transition-all duration-300 flex flex-col gap-6 cursor-pointer"
-                    onClick={() => toggleJD(job.id)}
-                  >
-                    <div className="flex flex-col md:flex-row justify-between gap-6">
-                      <div className="flex-1">
-                        <div className="flex flex-wrap items-center gap-3 mb-4">
-                          <h3 className="text-2xl font-black text-foreground group-hover:text-primary transition-colors tracking-tight">
-                            {job.title}
-                          </h3>
-                          {job.urgent && (
-                            <span className="px-3 py-1 bg-orange-100 text-orange-700 text-xs font-bold rounded-full uppercase tracking-wider">
-                              Tuyển Gấp
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="flex flex-wrap gap-4 text-sm text-muted-foreground font-medium">
-                          <div className="flex items-center gap-1.5 bg-muted/60 px-3 py-1.5 rounded-md border border-border">
-                            <Briefcase className="w-4 h-4 text-muted-foreground" />
-                            <span>{job.department}</span>
-                          </div>
-                          <div className="flex items-center gap-1.5 bg-muted/60 px-3 py-1.5 rounded-md border border-border">
-                            <MapPin className="w-4 h-4 text-muted-foreground" />
-                            <span>{job.location}</span>
-                          </div>
-                          <div className="flex items-center gap-1.5 bg-muted/60 px-3 py-1.5 rounded-md border border-border">
-                            <Clock className="w-4 h-4 text-muted-foreground" />
-                            <span>{job.type}</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div
-                        className="flex flex-col sm:flex-row items-center gap-3 mt-4 md:mt-0"
-                        onClick={e => e.stopPropagation()}
-                      >
-                        <button
-                          onClick={() => toggleJD(job.id)}
-                          className="w-full sm:w-auto px-6 py-2.5 bg-muted text-foreground/80 font-bold rounded-xl hover:bg-muted transition-colors duration-300"
-                        >
-                          {expandedJobId === job.id ? 'Thu gọn' : 'Chi Tiết'}
-                        </button>
-                        <button
-                          onClick={() => scrollToForm(job.title)}
-                          className="w-full sm:w-auto px-6 py-2.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-xl shadow-md transition-all duration-300 flex items-center justify-center gap-2"
-                        >
-                          Ứng Tuyển <ChevronRight className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* JD Expansion Area */}
-                    <AnimatePresence>
-                      {expandedJobId === job.id && job.description && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: 'auto' }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.3 }}
-                          className="border-t border-border pt-6 mt-2 overflow-hidden"
-                        >
-                          <div
-                            className="text-sm md:text-base text-muted-foreground font-medium leading-relaxed cursor-text"
-                            onClick={e => e.stopPropagation()}
-                          >
-                            {job.description.split('\n').map((line, idx) => {
-                              const isBullet = line.trim().startsWith('-');
-                              return (
-                                <p
-                                  key={idx}
-                                  className={
-                                    isBullet
-                                      ? 'ml-4 mb-2 flex items-start gap-2'
-                                      : 'font-bold mt-5 mb-3 text-foreground'
-                                  }
-                                >
-                                  {isBullet && (
-                                    <span className="text-primary mt-1.5 text-xl leading-none">
-                                      •
-                                    </span>
-                                  )}
-                                  <span>{isBullet ? line.substring(1).trim() : line}</span>
-                                </p>
-                              );
-                            })}
-                          </div>
-                        </motion.div>
+                filteredJobs.map(job => {
+                  const open = expandedJobId === job.id;
+                  return (
+                    <motion.article
+                      layout
+                      key={job.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.96 }}
+                      transition={{ duration: 0.35, ease }}
+                      className={cx(
+                        'glass group overflow-hidden transition-colors duration-500',
+                        open && '!border-primary/50'
                       )}
-                    </AnimatePresence>
-                  </motion.div>
-                ))
+                    >
+                      <div className="flex flex-col gap-6 p-6 md:flex-row md:items-center md:p-8">
+                        <div className="min-w-0 flex-1">
+                          <div className="mb-4 flex flex-wrap items-center gap-3">
+                            <h3 className="font-jakarta text-xl font-bold tracking-tight text-foreground md:text-2xl">
+                              {job.title}
+                            </h3>
+                            {job.urgent && (
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-primary">
+                                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
+                                Tuyển Gấp
+                              </span>
+                            )}
+                          </div>
+                          <ul className="flex flex-wrap gap-2 text-sm text-muted-foreground">
+                            {[
+                              [Briefcase, job.department],
+                              [MapPin, job.location],
+                              [Clock, job.type],
+                              [CalendarClock, `Hạn: ${job.deadline}`],
+                            ].map(([Icon, label]) => (
+                              <li
+                                key={label}
+                                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5"
+                              >
+                                <Icon className="h-3.5 w-3.5 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                                {label}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="flex flex-col gap-2 sm:flex-row">
+                          <button
+                            type="button"
+                            onClick={() => toggleJD(job.id)}
+                            aria-expanded={open}
+                            aria-controls={`jd-${job.id}`}
+                            className="btn btn-outline"
+                          >
+                            {open ? 'Thu gọn' : 'Chi Tiết'}
+                            <ChevronDown
+                              className={cx('h-4 w-4 transition-transform duration-300', open && 'rotate-180')}
+                              strokeWidth={1.75}
+                            />
+                          </button>
+                          <button type="button" onClick={() => scrollToForm(job.title)} className="btn btn-primary">
+                            Ứng Tuyển
+                            <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+                          </button>
+                        </div>
+                      </div>
+
+                      <AnimatePresence initial={false}>
+                        {open && job.description && (
+                          <motion.div
+                            id={`jd-${job.id}`}
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.4, ease }}
+                            className="overflow-hidden"
+                          >
+                            <div className="mx-6 border-t border-white/10 pb-8 pt-6 md:mx-8">
+                              <JobDescription text={job.description} />
+                              <button
+                                type="button"
+                                onClick={() => scrollToForm(job.title)}
+                                className="btn btn-primary mt-8 w-full sm:w-auto"
+                              >
+                                Ứng tuyển vị trí này
+                                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+                              </button>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </motion.article>
+                  );
+                })
               ) : (
                 <motion.div
+                  key="empty"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="py-16 text-center bg-muted/60 rounded-2xl border border-border"
+                  exit={{ opacity: 0 }}
+                  className="glass flex flex-col items-center gap-4 px-6 py-16 text-center"
                 >
-                  <AlertCircle className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-                  <p className="text-muted-foreground font-medium text-lg">
+                  <IconTile icon={AlertCircle} size="lg" />
+                  <p className="max-w-md text-lg text-muted-foreground">
                     Hiện chưa có vị trí trống ở danh mục này. Vui lòng quay lại sau.
                   </p>
+                  <button type="button" onClick={scrollToForm} className="btn btn-outline">
+                    Gửi hồ sơ để được liên hệ khi có vị trí
+                  </button>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -526,173 +603,190 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* Application Form Drawer */}
+      {/* Application form */}
       <AnimatePresence>
         {showForm && (
           <motion.section
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.5, ease }}
             id="application-form"
-            className="relative py-20 bg-muted/60 border-t border-border overflow-hidden z-20"
+            className="relative scroll-mt-24 overflow-hidden"
           >
-            <div className="max-w-3xl mx-auto px-6 lg:px-8">
-              <div className="text-center mb-10">
-                <h2 className="text-3xl md:text-4xl font-black text-foreground mb-4 tracking-tight">
-                  Nộp Hồ Sơ Tự Ứng Tuyển
-                </h2>
-                <p className="text-muted-foreground font-medium">
-                  Điền đầy đủ thông tin bên dưới và đính kèm CV (PDF/DOC/DOCX).
-                </p>
-              </div>
+            <div className="mx-auto max-w-3xl px-4 pb-24 pt-4 sm:px-6">
+              <div className="glass relative overflow-hidden p-6 md:p-10">
+                <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary/25 blur-[90px]" />
 
-              {submitSuccess ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="bg-primary-soft border border-primary/30 rounded-2xl p-10 text-center shadow-sm"
-                >
-                  <CheckCircle className="w-16 h-16 text-primary mx-auto mb-4" />
-                  <h3 className="text-2xl font-black text-foreground mb-3">Gửi Hồ Sơ Thành Công!</h3>
-                  <p className="text-muted-foreground font-medium text-lg">
-                    Cảm ơn bạn đã ứng tuyển. Khối nhân sự sẽ xem xét và phản hồi trong thời gian sớm
-                    nhất.
-                  </p>
-                </motion.div>
-              ) : (
-                <motion.form
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  onSubmit={handleSubmit}
-                  className="bg-card p-8 md:p-10 rounded-3xl border border-border shadow-xl shadow-slate-200/50"
-                >
-                  <div className="grid md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label htmlFor={nameId} className="text-sm font-bold text-foreground/80">
-                        Họ và tên <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id={nameId}
-                        name="name"
-                        type="text"
-                        required
-                        value={formData.name}
-                        onChange={handleInputChange}
-                        className="w-full bg-muted/60 border border-border text-foreground font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-ring transition-all placeholder:text-muted-foreground"
-                        placeholder="Vd: Nguyễn Văn A"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label htmlFor={phoneId} className="text-sm font-bold text-foreground/80">
-                        Số điện thoại <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id={phoneId}
-                        name="phone"
-                        type="tel"
-                        required
-                        value={formData.phone}
-                        onChange={handleInputChange}
-                        className="w-full bg-muted/60 border border-border text-foreground font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-ring transition-all placeholder:text-muted-foreground"
-                        placeholder="Vd: 0987 654 321"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label htmlFor={emailId} className="text-sm font-bold text-foreground/80">
-                        Email liên hệ <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id={emailId}
-                        name="email"
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        className="w-full bg-muted/60 border border-border text-foreground font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-ring transition-all placeholder:text-muted-foreground"
-                        placeholder="email@example.com"
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label htmlFor={positionId} className="text-sm font-bold text-foreground/80">
-                        Vị trí ứng tuyển <span className="text-red-500">*</span>
-                      </label>
-                      <select
-                        id={positionId}
-                        name="position"
-                        required
-                        value={formData.position}
-                        onChange={handleInputChange}
-                        className="w-full bg-muted/60 border border-border text-foreground font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-ring transition-all"
-                      >
-                        <option value="">-- Chọn vị trí --</option>
-                        {jobPositions.map(job => (
-                          <option key={job.id} value={job.title}>
-                            {job.title}
-                          </option>
-                        ))}
-                        <option value="Khác">Vị trí khác</option>
-                      </select>
-                    </div>
+                <div className="relative mb-8 flex items-start justify-between gap-4">
+                  <div className="space-y-2">
+                    <span className="eyebrow">Ứng tuyển</span>
+                    <h2 className="font-jakarta text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+                      Nộp Hồ Sơ Tự Ứng Tuyển
+                    </h2>
+                    <p className="text-muted-foreground">
+                      Điền đầy đủ thông tin bên dưới và đính kèm CV (PDF/DOC/DOCX).
+                    </p>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowForm(false)}
+                    disabled={isSubmitting}
+                    aria-label="Đóng form ứng tuyển"
+                    className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-white/10 text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground disabled:opacity-50"
+                  >
+                    <X className="h-5 w-5" strokeWidth={1.75} />
+                  </button>
+                </div>
 
-                  <div className="space-y-2 mt-6">
-                    <label htmlFor={cvId} className="text-sm font-bold text-foreground/80">
-                      Đính kèm CV <span className="text-red-500">*</span>
-                    </label>
-                    <div className="relative w-full border-2 border-dashed border-border hover:border-primary bg-muted/60 rounded-xl p-8 transition-colors text-center">
-                      <input
-                        id={cvId}
-                        name="cv"
-                        type="file"
-                        required
-                        onChange={handleFileChange}
-                        accept=".pdf,.doc,.docx"
-                        className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                      />
-                      <div className="text-muted-foreground">
-                        <FileText className="w-10 h-10 mx-auto mb-3 text-slate-300" />
-                        <p className="mb-1 font-medium">
-                          <span className="text-primary font-bold">Bấm để chọn</span> hoặc kéo thả
+                {submitSuccess ? (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="relative flex flex-col items-center gap-4 rounded-2xl border border-primary/30 bg-primary/10 p-10 text-center"
+                    role="status"
+                  >
+                    <IconTile icon={CheckCircle2} size="lg" solid />
+                    <h3 className="font-jakarta text-2xl font-bold text-foreground">Gửi Hồ Sơ Thành Công!</h3>
+                    <p className="text-lg text-muted-foreground">
+                      Cảm ơn bạn đã ứng tuyển. Khối nhân sự sẽ xem xét và phản hồi trong thời gian
+                      sớm nhất.
+                    </p>
+                  </motion.div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="relative">
+                    <div className="grid gap-5 md:grid-cols-2">
+                      <div className="space-y-2">
+                        <label htmlFor={nameId} className="text-sm font-semibold text-foreground/85">
+                          Họ và tên <span className="text-destructive">*</span>
+                        </label>
+                        <input
+                          id={nameId}
+                          name="name"
+                          type="text"
+                          required
+                          autoComplete="name"
+                          value={formData.name}
+                          onChange={handleInputChange}
+                          className={INPUT}
+                          placeholder="Vd: Nguyễn Văn A"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label htmlFor={phoneId} className="text-sm font-semibold text-foreground/85">
+                          Số điện thoại <span className="text-destructive">*</span>
+                        </label>
+                        <input
+                          id={phoneId}
+                          name="phone"
+                          type="tel"
+                          required
+                          autoComplete="tel"
+                          value={formData.phone}
+                          onChange={handleInputChange}
+                          className={INPUT}
+                          placeholder="Vd: 0987 654 321"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label htmlFor={emailId} className="text-sm font-semibold text-foreground/85">
+                          Email liên hệ <span className="text-destructive">*</span>
+                        </label>
+                        <input
+                          id={emailId}
+                          name="email"
+                          type="email"
+                          required
+                          autoComplete="email"
+                          value={formData.email}
+                          onChange={handleInputChange}
+                          className={INPUT}
+                          placeholder="email@example.com"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label htmlFor={positionId} className="text-sm font-semibold text-foreground/85">
+                          Vị trí ứng tuyển <span className="text-destructive">*</span>
+                        </label>
+                        <select
+                          id={positionId}
+                          name="position"
+                          required
+                          value={formData.position}
+                          onChange={handleInputChange}
+                          className={cx(INPUT, '[&>option]:bg-background')}
+                        >
+                          <option value="">-- Chọn vị trí --</option>
+                          {jobPositions.map(job => (
+                            <option key={job.id} value={job.title}>
+                              {job.title}
+                            </option>
+                          ))}
+                          <option value="Khác">Vị trí khác</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 space-y-2">
+                      <label htmlFor={cvId} className="text-sm font-semibold text-foreground/85">
+                        Đính kèm CV <span className="text-destructive">*</span>
+                      </label>
+                      <div className="group relative rounded-2xl border-2 border-dashed border-white/15 bg-white/[0.03] p-8 text-center transition-colors focus-within:border-primary hover:border-primary/60">
+                        <input
+                          id={cvId}
+                          name="cv"
+                          type="file"
+                          required
+                          onChange={handleFileChange}
+                          accept=".pdf,.doc,.docx"
+                          className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                        />
+                        <IconTile icon={UploadCloud} size="lg" className="mx-auto mb-4" />
+                        <p className="mb-1 font-medium text-muted-foreground">
+                          <span className="font-semibold text-primary">Bấm để chọn</span> hoặc kéo thả
                           file
                         </p>
                         <p className="text-xs text-muted-foreground">Hỗ trợ PDF, DOC, DOCX (Tối đa 5MB)</p>
                         {formData.cv && (
-                          <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-primary-soft border border-primary/30 rounded-full text-primary">
-                            <CheckCircle className="w-4 h-4" />
-                            <span className="text-sm font-bold">{formData.cv.name}</span>
-                          </div>
+                          <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">
+                            <CheckCircle2 className="h-4 w-4" strokeWidth={1.75} />
+                            {formData.cv.name}
+                          </span>
                         )}
                       </div>
                     </div>
-                  </div>
 
-                  {submitError && (
-                    <div className="mt-6 flex items-start gap-3 bg-red-50 border border-red-200 rounded-xl px-4 py-3 text-red-600 text-sm font-medium">
-                      <AlertCircle className="w-5 h-5 flex-shrink-0" />
-                      <span>{submitError}</span>
+                    {submitError && (
+                      <div
+                        role="alert"
+                        className="mt-5 flex items-start gap-3 rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive"
+                      >
+                        <AlertCircle className="h-5 w-5 flex-shrink-0" strokeWidth={1.75} />
+                        <span>{submitError}</span>
+                      </div>
+                    )}
+
+                    <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="btn btn-primary btn-lg flex-1 disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        {isSubmitting ? 'Đang gửi...' : 'Nộp Hồ Sơ'}
+                        {!isSubmitting && <Send className="h-4 w-4" strokeWidth={1.75} />}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setShowForm(false)}
+                        disabled={isSubmitting}
+                        className="btn btn-outline btn-lg disabled:opacity-50"
+                      >
+                        Đóng
+                      </button>
                     </div>
-                  )}
-
-                  <div className="mt-8 flex flex-col sm:flex-row gap-4">
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="flex-1 flex items-center justify-center gap-2 px-8 py-3.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-xl transition-all shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
-                    >
-                      {isSubmitting ? 'Đang gửi...' : 'Nộp Hồ Sơ'}
-                      {!isSubmitting && <Send className="w-4 h-4 ml-1" />}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setShowForm(false)}
-                      disabled={isSubmitting}
-                      className="px-8 py-3.5 bg-muted hover:bg-muted text-foreground/80 font-bold rounded-xl transition-all disabled:opacity-50"
-                    >
-                      Đóng
-                    </button>
-                  </div>
-                </motion.form>
-              )}
+                  </form>
+                )}
+              </div>
             </div>
           </motion.section>
         )}
