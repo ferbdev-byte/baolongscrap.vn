@@ -46,17 +46,6 @@ const DeferredResources = () => {
         links.forEach(link => observer.observe(link));
       }
 
-      // Preload critical images after initial load
-      const criticalImages = [
-        '/hero-baolongscrap.jpg',
-        '/7.jpg',
-        '/bang-bao-gia-tieu-huy-giay-tai-lieu-bao-long-scrap.jpg',
-      ];
-
-      criticalImages.forEach(src => {
-        const img = new Image();
-        img.src = src;
-      });
     }, 1000); // Wait 1 second after initial load
 
     return () => clearTimeout(timer);

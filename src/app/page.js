@@ -3,7 +3,6 @@ import Head from 'next/head';
 import businessData from '../data/businessData.json';
 import OptimizedImage from '../components/Shared/OptimizedImage';
 import Link from 'next/link';
-import { UltraLazySection } from '../components/UltraLazyLoading';
 import ModernHeroSection from '../components/sections/ModernHeroSection';
 import { Reveal, RevealItem } from '../components/UI/Reveal';
 import Tilt3D from '../components/UI/Tilt3D';
@@ -84,9 +83,9 @@ export default async function Home() {
                       className="max-h-full object-contain opacity-80 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0"
                     />
                   </div>
-                  <h3 className="text-center text-[11px] font-semibold uppercase leading-tight tracking-widest text-muted-foreground transition-colors group-hover:text-primary">
+                  <p className="text-center text-[11px] font-semibold uppercase leading-tight tracking-widest text-muted-foreground transition-colors group-hover:text-primary">
                     {partner.name}
-                  </h3>
+                  </p>
                 </Tilt3D>
               ))}
             </ul>
@@ -94,7 +93,7 @@ export default async function Home() {
         </section>
 
         {/* Latest posts */}
-        <UltraLazySection className="section">
+        <section className="section">
           <div className="mx-auto max-w-7xl">
             <Reveal className="mb-14 flex flex-col items-start justify-between gap-6 md:mb-16 md:flex-row md:items-end">
               <div className="max-w-2xl space-y-5">
@@ -127,7 +126,7 @@ export default async function Home() {
               ))}
             </Reveal>
           </div>
-        </UltraLazySection>
+        </section>
 
         <ModernContactSection />
 

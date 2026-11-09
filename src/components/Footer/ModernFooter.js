@@ -169,11 +169,8 @@ export default function ModernFooter() {
             lưu.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-6 font-medium text-muted-foreground">
-            <Link href="/terms" className="transition-colors hover:text-primary">
-              Điều khoản
-            </Link>
-            <Link href="/privacy" className="transition-colors hover:text-primary">
-              Bảo mật
+            <Link href="/chinh-sach-bao-mat" className="transition-colors hover:text-primary">
+              Điều khoản & Bảo mật
             </Link>
             <span className="flex items-center gap-1.5 font-mono text-xs">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
