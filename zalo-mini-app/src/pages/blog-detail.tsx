@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import Markdown from "react-markdown";
-import { Box, Button, Header, Page, Spinner, Text, useParams } from "zmp-ui";
+import { Box, Button, Spinner, Text, useParams } from "zmp-ui";
+
+import HeroPage from "@/components/hero-page";
 
 import { absUrl, Blog, formatDate, getBlog } from "@/lib/api";
 import { share } from "@/lib/zalo";
@@ -16,8 +18,7 @@ export default function BlogDetailPage() {
   }, [slug]);
 
   return (
-    <Page className="page">
-      <Header title="Bài viết" />
+    <HeroPage title="Bài viết" back>
       {blog === undefined && (
         <Box className="flex justify-center py-10">
           <Spinner />
@@ -40,6 +41,6 @@ export default function BlogDetailPage() {
           </Button>
         </Box>
       )}
-    </Page>
+    </HeroPage>
   );
 }

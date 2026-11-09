@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { CircleCheck } from "lucide-react";
-import { Box, Button, Header, Input, Page, Select, Sheet, Text, useLocation, useSnackbar } from "zmp-ui";
+import { Box, Button, Input, Select, Sheet, Text, useLocation, useSnackbar } from "zmp-ui";
+
+import HeroPage from "@/components/hero-page";
 
 import { CATEGORIES, MATERIALS, WEIGHTS } from "@/data/materials";
 import { sendContact } from "@/lib/api";
@@ -53,8 +55,7 @@ export default function RequestPage() {
   }
 
   return (
-    <Page className="page">
-      <Header title="Yêu cầu báo giá" showBackIcon={false} />
+    <HeroPage title="Báo giá">
 
       <Box className="section space-y-4">
         <Select label="Loại phế liệu / dịch vụ" placeholder="Chọn loại" closeOnSelect {...field("material")} onChange={v => set("material")(String(v))}>
@@ -118,6 +119,6 @@ export default function RequestPage() {
           </Button>
         </Box>
       </Sheet>
-    </Page>
+    </HeroPage>
   );
 }

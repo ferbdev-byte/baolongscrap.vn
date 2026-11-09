@@ -1,14 +1,15 @@
 # Bảo Long Scrap – Zalo Mini App
 
-Mini App riêng cho khách bán phế liệu / cần tiêu hủy tài liệu, không phải bản sao của [baolongscrap.vn](https://baolongscrap.vn): giao diện chuẩn ZaUI (sáng/tối theo Zalo, xanh Bảo Long làm màu nhấn), mỗi màn hình phục vụ một việc.
+Mini App riêng cho khách bán phế liệu / cần tiêu hủy tài liệu, không phải bản sao của [baolongscrap.vn](https://baolongscrap.vn). Bố cục theo kiểu Mini App doanh nghiệp: dải màu xanh Bảo Long ở đầu trang, thẻ trắng nổi đè lên (lưới phím tắt hoặc tiêu đề), thẻ OA dưới tiêu đề, thanh 5 tab có OA ở giữa. Nội dung, ảnh và logo đối tác lấy từ website (ảnh đi qua `/_next/image` của website để nhẹ).
 Dựng từ template chính thức [`zmp-blank-templates`](https://github.com/Zalo-MiniApp/zmp-blank-templates) (React + TypeScript + Vite, `zmp-sdk`, `zmp-ui`).
 
 | Tab | Nội dung | Nguồn dữ liệu |
 |---|---|---|
-| Trang chủ | Thẻ "Báo giá trong 24 giờ" + nút Gửi yêu cầu báo giá (+ Quan tâm OA), 4 tiện ích (Gọi, Chat, Tuyển dụng, Chia sẻ), lưới danh mục, 3 bước, liên hệ | tĩnh |
+| Trang chủ | Lưới 6 phím tắt, thẻ OA, banner trượt, Dịch vụ (thẻ ảnh + nút Báo giá), tin mới nhất, khách hàng & đối tác | `src/data/site.ts` (từ website), Supabase `blogs` |
 | Thu mua | Danh mục vật liệu / dịch vụ; chạm một mục để mở form đã chọn sẵn | `src/data/materials.ts` |
+| OA | Mở chat Zalo (OA nếu có `VITE_ZALO_OA_ID`) | — |
+| Tin tức | Tab Bài viết (Supabase `blogs`, chỉ bài đã xuất bản) và Tuyển dụng (`src/data/jobs.ts`, chép từ `src/app/careers/page.js`) | |
 | Báo giá | Form (nút gửi ghim ở đáy): loại, khối lượng, địa chỉ thu gom, ghi chú, họ tên ("Dùng tên Zalo"), SĐT → màn hình xác nhận | `POST https://baolongscrap.vn/api/contact` (gửi SĐT thay email) |
-| Tin tức | Tab Bài viết (Supabase `blogs`, anon key, chỉ bài đã xuất bản) và Tuyển dụng (`src/data/jobs.ts`, chép từ `src/app/careers/page.js`) | |
 
 API Zalo dùng (zmp-sdk): `openPhone`, `openChat` (OA), `followOA`, `openShareSheet` (deep link), `getUserInfo` (chỉ tên, sau khi người dùng đồng ý), `openWebview` (điều khoản).
 

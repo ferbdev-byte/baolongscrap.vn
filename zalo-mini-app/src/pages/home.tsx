@@ -1,125 +1,140 @@
-import { BriefcaseBusiness, ChevronRight, LayoutGrid, Mail, MapPin, MessageCircle, Phone, Share2 } from "lucide-react";
-import { Avatar, Box, Button, Header, List, Page, Text, useNavigate } from "zmp-ui";
+import { useEffect, useState } from "react";
+import { BriefcaseBusiness, FileLock2, LayoutGrid, Newspaper, Phone, Send } from "lucide-react";
+import { Box, Swiper, Text, useNavigate } from "zmp-ui";
 
-import { CATEGORIES } from "@/data/materials";
-import { ADDRESS, EMAIL, HOTLINE_DISPLAY } from "@/lib/config";
-import { callHotline, chatZalo, followBaoLong, share } from "@/lib/zalo";
-import logo from "@/static/logo.png";
+import HeroPage from "@/components/hero-page";
+import OACard from "@/components/oa-card";
+import { BANNERS, PARTNERS, SERVICES, STATS } from "@/data/site";
+import { absUrl, Blog, formatDate, getBlogs } from "@/lib/api";
+import { callHotline } from "@/lib/zalo";
 
-// Same promises as the website hero (src/components/sections/ModernHeroSection.js)
-const TRUST = ["Thu gom miễn phí", "Thanh toán nhanh", "Giá cao"];
-const STEPS = ["Gửi yêu cầu báo giá", "Bảo Long gọi lại báo giá", "Thu gom tận nơi, thanh toán ngay"];
-const chevron = <ChevronRight size={20} className="text-muted" />;
+const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+function Section({ title, more, children }: { title: string; more?: () => void; children: React.ReactNode }) {
+  return (
+    <Box className="space-y-3">
+      <Box className="flex items-center justify-between px-1">
+        <Text.Title size="normal">{title}</Text.Title>
+        {more && (
+          <button className="pressable text-muted min-h-[44px] px-1 text-sm" onClick={more}>
+            Xem thêm
+          </button>
+        )}
+      </Box>
+      {children}
+    </Box>
+  );
+}
 
 export default function HomePage() {
   const navigate = useNavigate();
-  const utilities = [
-    { Icon: Phone, label: "Gọi hotline", onClick: callHotline },
-    { Icon: MessageCircle, label: "Chat Zalo", onClick: () => chatZalo("Xin chào Bảo Long Scrap, tôi cần tư vấn") },
+  const [latest, setLatest] = useState<Blog | null>(null);
+
+  useEffect(() => {
+    getBlogs()
+      .then(b => setLatest(b[0] ?? null))
+      .catch(() => setLatest(null));
+  }, []);
+
+  const shortcuts = [
+    { Icon: LayoutGrid, label: "Thu mua", onClick: () => navigate("/materials") },
+    { Icon: Send, label: "Báo giá", onClick: () => navigate("/request") },
+    { Icon: FileLock2, label: "Tiêu hủy", onClick: () => navigate("/request", { state: { material: "Tài liệu mật" } }) },
+    { Icon: Newspaper, label: "Tin tức", onClick: () => navigate("/news") },
     { Icon: BriefcaseBusiness, label: "Tuyển dụng", onClick: () => navigate("/news", { state: { tab: "jobs" } }) },
-    { Icon: Share2, label: "Chia sẻ", onClick: () => share() },
+    { Icon: Phone, label: "Gọi hotline", onClick: callHotline },
   ];
 
+  const grid = (
+    <Box className="grid grid-cols-3 gap-y-4">
+      {shortcuts.map(({ Icon, label, onClick }) => (
+        <button key={label} className="shortcut pressable" onClick={onClick}>
+          <span className="shortcut-icon">
+            <Icon size={28} strokeWidth={1.75} />
+          </span>
+          <Text size="small" className="font-medium">
+            {label}
+          </Text>
+        </button>
+      ))}
+    </Box>
+  );
+
   return (
-    <Page className="page">
-      <Header title="Bảo Long Scrap" showBackIcon={false} />
+    <HeroPage card={grid}>
+      <OACard />
 
-      <Box className="section space-y-4">
-        <Box className="flex items-center gap-3">
-          <Avatar src={logo} size={48} />
-          <Box className="min-w-0 flex-1">
-            <Text.Title size="small">Báo giá trong 24 giờ</Text.Title>
-            <Text size="small" className="text-muted">
-              Thu mua phế liệu & tiêu hủy tài liệu tại An Giang
-            </Text>
-          </Box>
-        </Box>
-        <Box className="flex flex-wrap gap-2">
-          {TRUST.map(t => (
-            <span key={t} className="chip">
-              {t}
-            </span>
-          ))}
-        </Box>
-        <Button fullWidth onClick={() => navigate("/request")}>
-          Gửi yêu cầu báo giá
-        </Button>
-        {followBaoLong && (
-          <Button fullWidth variant="secondary" onClick={followBaoLong}>
-            Quan tâm Bảo Long trên Zalo
-          </Button>
-        )}
-      </Box>
-
-      <Box className="section grid grid-cols-4 gap-1">
-        {utilities.map(({ Icon, label, onClick }) => (
-          <button key={label} className="pressable flex flex-col items-center gap-2 rounded-xl py-2" onClick={onClick}>
-            <span className="icon-tile icon-tile-lg">
-              <Icon size={24} strokeWidth={1.75} />
-            </span>
-            <Text size="xSmall" className="text-center">
-              {label}
-            </Text>
-          </button>
-        ))}
-      </Box>
-
-      <Box className="section space-y-3">
-        <Text.Header>Chúng tôi thu mua</Text.Header>
-        <Box className="grid grid-cols-3 gap-2">
-          {CATEGORIES.map(({ id, title, icon: Icon }) => (
-            <button key={id} className="pressable tile" onClick={() => navigate("/materials", { state: { open: id } })}>
-              <span className="icon-tile">
-                <Icon size={20} strokeWidth={1.75} />
+      <Swiper autoplay={!reducedMotion} loop dots duration={5000} className="banner">
+        {BANNERS.map(b => (
+          <Swiper.Slide key={b.title}>
+            <button className="banner-slide" onClick={() => navigate("/request", { state: { material: b.material } })}>
+              <img src={b.image} alt="" />
+              <span className="banner-text">
+                <strong>{b.title}</strong>
+                <span>{b.sub}</span>
               </span>
-              <Text size="xSmall" className="text-center">
-                {title}
-              </Text>
             </button>
-          ))}
-          <button className="pressable tile" onClick={() => navigate("/materials")}>
-            <span className="icon-tile">
-              <LayoutGrid size={20} strokeWidth={1.75} />
-            </span>
-            <Text size="xSmall" className="text-center">
-              Xem tất cả
-            </Text>
-          </button>
-        </Box>
-      </Box>
+          </Swiper.Slide>
+        ))}
+      </Swiper>
 
-      <Box className="section space-y-3">
-        <Text.Header>Thu gom trong 3 bước</Text.Header>
-        {STEPS.map((s, i) => (
-          <Box key={s} className="flex items-center gap-3">
-            <span className="step">{i + 1}</span>
-            <Text size="small">{s}</Text>
+      <Section title="Dịch vụ" more={() => navigate("/materials")}>
+        {SERVICES.map(s => (
+          <Box key={s.kicker} className="service-card">
+            <img src={s.image} alt="" className="service-img" loading="lazy" />
+            <Box className="flex min-w-0 flex-1 flex-col justify-between gap-2 p-3">
+              <Box>
+                <Text size="xSmall" className="text-muted">
+                  {s.kicker}
+                </Text>
+                <Text className="text-primary font-bold leading-snug">{s.title}</Text>
+                <Text size="xSmall" className="text-muted mt-1">
+                  {s.note}
+                </Text>
+              </Box>
+              <button className="pill-btn self-end" onClick={() => navigate("/request", { state: { material: s.material } })}>
+                Báo giá
+              </button>
+            </Box>
           </Box>
         ))}
-      </Box>
+      </Section>
 
-      <Box className="section-list">
-        <List>
-          {[
-            { Icon: Phone, title: HOTLINE_DISPLAY, sub: "Hotline / Zalo", onClick: callHotline },
-            { Icon: MapPin, title: "Địa chỉ", sub: ADDRESS },
-            { Icon: Mail, title: "Email", sub: EMAIL },
-          ].map(({ Icon, title, sub, onClick }) => (
-            <List.Item
-              key={title}
-              prefix={
-                <span className="icon-tile">
-                  <Icon size={20} strokeWidth={1.75} />
-                </span>
-              }
-              title={title}
-              subTitle={sub}
-              suffix={onClick && chevron}
-              onClick={onClick}
-            />
+      {latest && (
+        <Section title="Tin tức" more={() => navigate("/news")}>
+          <button className="news-card pressable" onClick={() => navigate(`/news/${latest.slug}`)}>
+            <img src={absUrl(latest.image)} alt="" loading="lazy" />
+            <Box className="space-y-1 p-3 text-left">
+              <Text className="text-primary line-clamp-2 font-bold">{latest.title}</Text>
+              <Text size="xSmall" className="text-muted">
+                {formatDate(latest.published_at || latest.created_at)}
+              </Text>
+            </Box>
+          </button>
+        </Section>
+      )}
+
+      <Section title="Khách hàng & đối tác">
+        <Box className="stats">
+          {STATS.map(s => (
+            <Box key={s.label} className="text-center">
+              <Text.Title size="large" className="text-primary">
+                {s.value}
+              </Text.Title>
+              <Text size="xSmall" className="text-muted">
+                {s.label}
+              </Text>
+            </Box>
           ))}
-        </List>
-      </Box>
-    </Page>
+        </Box>
+        <Box className="grid grid-cols-4 gap-3 px-1">
+          {PARTNERS.map(p => (
+            <Box key={p.name} className="partner">
+              <img src={p.logo} alt={p.name} loading="lazy" />
+            </Box>
+          ))}
+        </Box>
+      </Section>
+    </HeroPage>
   );
 }

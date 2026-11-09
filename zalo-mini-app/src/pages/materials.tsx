@@ -1,6 +1,9 @@
 import { useEffect } from "react";
 import { ChevronRight } from "lucide-react";
-import { Box, Header, List, Page, Text, useLocation, useNavigate } from "zmp-ui";
+import { Box, List, Text, useLocation, useNavigate } from "zmp-ui";
+
+import HeroPage from "@/components/hero-page";
+import OACard from "@/components/oa-card";
 
 import { CATEGORIES } from "@/data/materials";
 
@@ -13,8 +16,8 @@ export default function MaterialsPage() {
   }, [open]);
 
   return (
-    <Page className="page">
-      <Header title="Thu mua" showBackIcon={false} />
+    <HeroPage title="Thu mua">
+      <OACard />
       <Text size="small" className="text-muted px-1 pb-3">
         Chọn loại để gửi yêu cầu. Giá thay đổi theo thị trường, Bảo Long sẽ gọi lại báo giá.
       </Text>
@@ -36,6 +39,6 @@ export default function MaterialsPage() {
           </List>
         </Box>
       ))}
-    </Page>
+    </HeroPage>
   );
 }

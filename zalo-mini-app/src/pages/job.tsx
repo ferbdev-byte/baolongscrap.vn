@@ -1,4 +1,6 @@
-import { Box, Button, Header, Page, Text, useParams } from "zmp-ui";
+import { Box, Button, Text, useParams } from "zmp-ui";
+
+import HeroPage from "@/components/hero-page";
 
 import { JOBS } from "@/data/jobs";
 import { EMAIL } from "@/lib/config";
@@ -8,8 +10,7 @@ export default function JobPage() {
   const job = JOBS.find(j => String(j.id) === useParams().id);
 
   return (
-    <Page className="page">
-      <Header title="Tuyển dụng" />
+    <HeroPage title="Tuyển dụng" back>
       {!job ? (
         <Text className="text-muted p-4 text-center">Vị trí không còn tuyển.</Text>
       ) : (
@@ -36,6 +37,6 @@ export default function JobPage() {
           </Box>
         </>
       )}
-    </Page>
+    </HeroPage>
   );
 }
