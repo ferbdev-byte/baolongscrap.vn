@@ -24,7 +24,6 @@ const NAV = [
   { href: '/', label: 'Trang Chủ' },
   { href: '/blog', label: 'Blog' },
   { href: '/careers', label: 'Tuyển Dụng' },
-  { href: '/tra-cuu', label: 'Tra Cứu B2B' },
   { href: '/contact', label: 'Liên Hệ' },
 ];
 
