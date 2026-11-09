@@ -95,7 +95,8 @@ const ContactChatWidget = () => {
   const asked = new Set(messages.filter((m) => m.from === 'user').map((m) => m.text));
 
   return (
-    <div className="fixed bottom-3 left-2 z-50 origin-bottom-left scale-75 sm:bottom-5 sm:left-6 sm:scale-100">
+    // Bottom-left on phones/tablets; from lg the hero CTAs sit bottom-left, so move above the scroll-to-top button
+    <div className="fixed bottom-3 left-2 z-50 origin-bottom-left scale-75 sm:bottom-5 sm:left-6 sm:scale-100 lg:bottom-24 lg:left-auto lg:right-6 lg:origin-bottom-right">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -106,8 +107,7 @@ const ContactChatWidget = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            style={{ transformOrigin: 'bottom left' }}
-            className="glass absolute bottom-[8.5rem] left-0 flex w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden !bg-[hsl(var(--background)/0.85)]"
+            className="glass absolute bottom-[8.5rem] left-0 flex origin-bottom-left lg:left-auto lg:right-0 lg:origin-bottom-right w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden !bg-[hsl(var(--background)/0.85)]"
           >
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
               <div>
@@ -205,10 +205,10 @@ const ContactChatWidget = () => {
           <motion.button
             type="button"
             onClick={toggle}
-            initial={{ opacity: 0, x: -10, scale: 0.9 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
+            initial={{ opacity: 0, y: 8, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="glass absolute bottom-[7.5rem] left-2 w-60 rounded-2xl rounded-bl-sm px-4 py-3 text-left text-sm text-foreground"
+            className="glass absolute bottom-[7.5rem] left-2 w-60 rounded-2xl rounded-bl-sm lg:left-auto lg:right-2 lg:rounded-bl-2xl lg:rounded-br-sm px-4 py-3 text-left text-sm text-foreground"
           >
             {GREETING}
           </motion.button>
