@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Professional waste management website for Bảo Long Scrap - An Giang, Vietnam",
   "private": true,
+  "engines": {
+    "node": "26.x"
+  },
   "scripts": {
     "dev": "next dev",
     "dev:windows": "next dev --turbo",
