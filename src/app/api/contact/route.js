@@ -4,7 +4,34 @@ import { sendContactNotification } from '@/src/lib/telegram';
 import xss from 'xss';
 import { checkRateLimit } from '@/src/lib/rateLimit';
 
+// The Zalo Mini App (zalo-mini-app/) posts here cross-origin from Zalo's webview, or localhost in `zmp start`
+const CORS_ORIGIN = /^(https:\/\/h5\.zdn\.vn|zbrowser:\/\/h5\.zdn\.vn|http:\/\/localhost(:\d+)?)$/;
+const corsHeaders = request => {
+  const origin = request.headers.get('origin');
+  return origin && CORS_ORIGIN.test(origin)
+    ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' }
+    : {};
+};
+
+export function OPTIONS(request) {
+  return new NextResponse(null, {
+    status: 204,
+    headers: {
+      ...corsHeaders(request),
+      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Max-Age': '86400',
+    },
+  });
+}
+
 export async function POST(request) {
+  const response = await handlePost(request);
+  Object.entries(corsHeaders(request)).forEach(([k, v]) => response.headers.set(k, v));
+  return response;
+}
+
+async function handlePost(request) {
   try {
     const body = await request.json();
 

@@ -1,0 +1,124 @@
+/* Tokens copied from the website (src/app/globals.css): dark "Futuristic 3D", neon eco green. */
+:root {
+  --background: 152 58% 4%;
+  --foreground: 140 30% 96%;
+  --muted: 150 35% 11%;
+  --muted-foreground: 145 12% 70%;
+  --border: 145 40% 22%;
+  --input: 150 35% 14%;
+  --primary: 145 100% 62%;
+  --primary-hover: 145 100% 72%;
+  --primary-foreground: 152 58% 4%;
+  --neon-2: 172 100% 55%;
+  --destructive: 0 90% 64%;
+  --radius: 1.25rem;
+  --glass-bg: 150 40% 10% / 0.45;
+  --glass-border: 145 100% 80% / 0.1;
+  --glow: 0 0 24px hsl(145 100% 62% / 0.45), 0 0 64px hsl(145 100% 62% / 0.2);
+
+  /* ZaUI (dark theme is forced in layout.tsx) */
+  --zaui-dark-body-background-color: hsl(var(--background));
+  --zaui-dark-text-color: hsl(var(--foreground));
+  --zaui-dark-header-background-color: hsl(var(--background));
+  --zaui-dark-header-title-color: hsl(var(--foreground));
+  --zaui-dark-bottom-navigation-background-color: hsl(150 45% 6%);
+  --zaui-dark-bottom-navigation-color: hsl(var(--muted-foreground));
+  --zaui-dark-bottom-navigation-active-color: hsl(var(--primary));
+  --zaui-dark-bottom-navigation-divider-color: hsl(var(--glass-border));
+}
+
+body,
+.zaui-page {
+  background-color: hsl(var(--background));
+  background-image:
+    radial-gradient(40rem 30rem at 90% -10%, hsl(145 100% 40% / 0.14), transparent 60%),
+    radial-gradient(30rem 30rem at -20% 40%, hsl(172 100% 40% / 0.08), transparent 60%);
+  color: hsl(var(--foreground));
+}
+
+.page {
+  padding: 16px 16px 96px;
+}
+
+.glass {
+  border-radius: var(--radius);
+  border: 1px solid hsl(var(--glass-border));
+  background-color: hsl(var(--glass-bg));
+  backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 hsl(145 100% 90% / 0.06) inset, 0 20px 50px -20px hsl(0 0% 0% / 0.6);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 9999px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.15s, background-color 0.15s;
+  &:active { transform: scale(0.97); }
+  &:disabled { opacity: 0.5; }
+}
+.btn-primary,
+.btn-cta {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  box-shadow: var(--glow);
+}
+.btn-outline {
+  border: 1px solid hsl(var(--primary) / 0.3);
+  background: hsl(0 0% 100% / 0.05);
+  color: hsl(var(--foreground));
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  border: 1px solid hsl(var(--primary) / 0.3);
+  background: hsl(var(--primary) / 0.1);
+  padding: 4px 12px;
+  font-family: "Roboto Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: hsl(var(--primary));
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--neon-2)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.field {
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--input));
+  padding: 12px 14px;
+  font-size: 15px;
+  color: hsl(var(--foreground));
+  outline: none;
+  &:focus { border-color: hsl(var(--primary)); }
+  &::placeholder { color: hsl(var(--muted-foreground)); }
+}
+
+/* Markdown body of blog posts */
+.prose {
+  line-height: 1.7;
+  font-size: 15px;
+  h2 { font-size: 20px; font-weight: 700; margin: 24px 0 8px; }
+  h3 { font-size: 17px; font-weight: 700; margin: 20px 0 8px; }
+  p, ul, ol { margin: 0 0 12px; }
+  ul { list-style: disc; padding-left: 20px; }
+  ol { list-style: decimal; padding-left: 20px; }
+  a { color: hsl(var(--primary)); }
+  img { border-radius: 12px; margin: 12px 0; }
+  blockquote { border-left: 3px solid hsl(var(--primary)); padding-left: 12px; color: hsl(var(--muted-foreground)); }
+}
