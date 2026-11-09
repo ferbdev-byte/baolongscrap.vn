@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Box, Header, Icon, List, Page, Spinner, Tabs, Text, useNavigate } from "zmp-ui";
+import { BriefcaseBusiness, ChevronRight } from "lucide-react";
+import { Box, Header, List, Page, Spinner, Tabs, Text, useNavigate } from "zmp-ui";
 
 import { JOBS } from "@/data/jobs";
 import { absUrl, Blog, formatDate, getBlogs } from "@/lib/api";
@@ -24,7 +25,7 @@ function Posts() {
   return (
     <Box className="section-list">
       {blogs.map(b => (
-        <button key={b.id} className="post-row" onClick={() => navigate(`/news/${b.slug}`)}>
+        <button key={b.id} className="post-row pressable" onClick={() => navigate(`/news/${b.slug}`)}>
           <img src={absUrl(b.image)} alt="" className="thumb" loading="lazy" />
           <span className="min-w-0 flex-1">
             <Text size="small" className="line-clamp-2 font-medium">
@@ -48,10 +49,10 @@ function Jobs() {
         {JOBS.map(j => (
           <List.Item
             key={j.id}
-            prefix={<Icon icon="zi-user-circle" />}
+            prefix={<BriefcaseBusiness size={20} className="text-primary" />}
             title={j.title}
             subTitle={`${j.department} · ${j.location} · ${j.type}`}
-            suffix={<Icon icon="zi-chevron-right" />}
+            suffix={<ChevronRight size={20} className="text-muted" />}
             onClick={() => navigate(`/jobs/${j.id}`)}
           />
         ))}

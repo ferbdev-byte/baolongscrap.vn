@@ -1,4 +1,5 @@
-import { Box, Header, Icon, List, Page, Text, useLocation, useNavigate } from "zmp-ui";
+import { ChevronRight } from "lucide-react";
+import { Box, Header, List, Page, Text, useLocation, useNavigate } from "zmp-ui";
 
 import { CATEGORIES } from "@/data/materials";
 
@@ -12,17 +13,18 @@ export default function MaterialsPage() {
       <Text size="small" className="text-muted px-1 pb-3">
         Chọn loại để gửi yêu cầu. Giá thay đổi theo thị trường, Bảo Long sẽ gọi lại báo giá.
       </Text>
-      {CATEGORIES.map(c => (
-        <Box key={c.id} className={`section-list ${open === c.id ? "highlight" : ""}`}>
-          <Text.Header className="list-title">
-            {c.icon} {c.title}
-          </Text.Header>
+      {CATEGORIES.map(({ id, title, icon: Icon, items }) => (
+        <Box key={id} className={`section-list ${open === id ? "highlight" : ""}`}>
+          <Box className="list-title flex items-center gap-2">
+            <Icon size={18} strokeWidth={1.75} className="text-primary" />
+            <Text.Header>{title}</Text.Header>
+          </Box>
           <List>
-            {c.items.map(m => (
+            {items.map(m => (
               <List.Item
                 key={m.name}
                 title={m.name}
-                suffix={<Icon icon="zi-chevron-right" />}
+                suffix={<ChevronRight size={20} className="text-muted" />}
                 onClick={() => navigate("/request", { state: { material: m.name } })}
               />
             ))}

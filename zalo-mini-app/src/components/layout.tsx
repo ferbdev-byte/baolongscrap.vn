@@ -1,5 +1,6 @@
+import { CirclePlus, House, ListChecks, Newspaper } from "lucide-react";
 import { getSystemInfo } from "zmp-sdk";
-import { AnimationRoutes, App, BottomNavigation, Icon, Route, SnackbarProvider, useLocation, useNavigate, ZMPRouter } from "zmp-ui";
+import { AnimationRoutes, App, BottomNavigation, Route, SnackbarProvider, useLocation, useNavigate, ZMPRouter } from "zmp-ui";
 import { AppProps } from "zmp-ui/app";
 
 import BlogDetailPage from "@/pages/blog-detail";
@@ -10,11 +11,11 @@ import NewsPage from "@/pages/news";
 import RequestPage from "@/pages/request";
 
 const TABS = [
-  { path: "/", label: "Trang chủ", icon: "zi-home" },
-  { path: "/materials", label: "Thu mua", icon: "zi-list-1" },
-  { path: "/request", label: "Bán ngay", icon: "zi-plus-circle" },
-  { path: "/news", label: "Tin tức", icon: "zi-note" },
-] as const;
+  { path: "/", label: "Trang chủ", Icon: House },
+  { path: "/materials", label: "Thu mua", Icon: ListChecks },
+  { path: "/request", label: "Bán ngay", Icon: CirclePlus },
+  { path: "/news", label: "Tin tức", Icon: Newspaper },
+];
 
 function Tabs() {
   const navigate = useNavigate();
@@ -22,8 +23,8 @@ function Tabs() {
   if (!TABS.some(t => t.path === pathname)) return null; // hidden on detail screens
   return (
     <BottomNavigation fixed activeKey={pathname} onChange={key => navigate(key, { animate: false })}>
-      {TABS.map(t => (
-        <BottomNavigation.Item key={t.path} itemKey={t.path} label={t.label} icon={<Icon icon={t.icon} />} />
+      {TABS.map(({ path, label, Icon }) => (
+        <BottomNavigation.Item key={path} itemKey={path} label={label} icon={<Icon size={24} strokeWidth={1.75} />} />
       ))}
     </BottomNavigation>
   );

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Box, Button, Header, Icon, Input, Page, Select, Sheet, Text, useLocation, useSnackbar } from "zmp-ui";
+import { CircleCheck } from "lucide-react";
+import { Box, Button, Header, Input, Page, Select, Sheet, Text, useLocation, useSnackbar } from "zmp-ui";
 
 import { CATEGORIES, MATERIALS, WEIGHTS } from "@/data/materials";
 import { sendContact } from "@/lib/api";
@@ -26,7 +27,13 @@ export default function RequestPage() {
   async function submit() {
     const e = validateRequest(form);
     setErrors(e);
-    if (Object.keys(e).length) return;
+    const count = Object.keys(e).length;
+    if (count) {
+      // Summary for multi-error submits; each field also shows its own error inline
+      openSnackbar({ text: `Còn ${count} mục cần điền, vui lòng kiểm tra các ô báo đỏ`, type: "error" });
+      document.querySelector(".zaui-page .section")?.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
     setSending(true);
     try {
       const service = MATERIALS.find(m => m.name === form.material)?.service ?? "Dịch vụ khác";
@@ -75,7 +82,7 @@ export default function RequestPage() {
           {...field("name")}
           onChange={e => set("name")(e.target.value)}
           suffix={
-            <button type="button" className="whitespace-nowrap px-2 text-sm text-primary" onClick={fillName}>
+            <button type="button" className="pressable min-h-[44px] whitespace-nowrap px-2 text-sm font-medium text-primary" onClick={fillName}>
               Dùng tên Zalo
             </button>
           }
@@ -97,9 +104,7 @@ export default function RequestPage() {
 
       <Sheet visible={done} onClose={() => setDone(false)} autoHeight mask handler swipeToClose>
         <Box className="space-y-4 p-6 text-center">
-          <span className="done-icon">
-            <Icon icon="zi-check-circle-solid" size={48} />
-          </span>
+          <CircleCheck size={56} strokeWidth={1.75} className="text-primary mx-auto" />
           <Text.Title>Đã gửi yêu cầu</Text.Title>
           <Text className="text-muted">Bảo Long sẽ gọi lại báo giá trong 24 giờ.</Text>
           {followBaoLong && (

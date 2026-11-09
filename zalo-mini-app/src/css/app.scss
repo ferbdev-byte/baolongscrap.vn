@@ -1,28 +1,54 @@
 /* ZaUI's standard look (follows Zalo light/dark); Bảo Long green only as the accent. */
+/* Contrast (WCAG AA 4.5:1): white on --brand 5.0:1; --brand-text on surface 5.0:1 light / 9.3:1 dark;
+   --muted on surface 5.1:1 light / 6.5:1 dark. */
 :root {
-  --brand: #16a34a;
-  --brand-pressed: #15803d;
-  --brand-soft: rgba(22, 163, 74, 0.12);
+  --brand: #15803d; /* button fill (white label) */
+  --brand-pressed: #166534;
+  --brand-text: #15803d; /* green text and icons */
+  --brand-soft: rgba(21, 128, 61, 0.1);
   --surface: #ffffff;
   --page-bg: #f4f5f6;
-  --muted: #767a7f;
+  --muted: #6b6f74;
+  --press: rgba(0, 0, 0, 0.06);
 
   --zaui-light-button-primary-background: var(--brand);
   --zaui-light-button-primary-background-pressed: var(--brand-pressed);
   --zaui-dark-button-primary-background: var(--brand);
   --zaui-dark-button-primary-background-pressed: var(--brand-pressed);
-  --zaui-light-bottom-navigation-active-color: var(--brand);
+  --zaui-light-bottom-navigation-active-color: var(--brand-text);
   --zaui-dark-bottom-navigation-active-color: #4ade80;
-  --zaui-light-tabbar-active-line: var(--brand);
-  --zaui-light-tabbar-label-active: var(--brand);
+  --zaui-light-tabbar-active-line: var(--brand-text);
+  --zaui-light-tabbar-label-active: var(--brand-text);
   --zaui-dark-tabbar-active-line: #4ade80;
   --zaui-dark-tabbar-label-active: #4ade80;
 }
 
 [zaui-theme="dark"] {
+  --brand-text: #4ade80;
+  --brand-soft: rgba(74, 222, 128, 0.14);
   --surface: #1f2124;
   --page-bg: #121314;
   --muted: #a1a5aa;
+  --press: rgba(255, 255, 255, 0.08);
+}
+
+/* Visible press feedback for custom tappable elements (ZaUI components have their own) */
+.pressable {
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms ease-out;
+  &:active {
+    background-color: var(--press);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 .page {
@@ -43,10 +69,10 @@
 .section-list {
   overflow: hidden;
   .list-title {
-    padding: 14px 16px 0;
+    padding: 16px 16px 0;
   }
   &.highlight {
-    box-shadow: 0 0 0 2px var(--brand);
+    box-shadow: 0 0 0 2px var(--brand-text);
   }
 }
 
@@ -54,25 +80,31 @@
   color: var(--muted);
 }
 .text-primary {
-  color: var(--brand);
+  color: var(--brand-text);
 }
 
-.action-icon,
+.icon-tile,
 .step {
   display: grid;
   place-items: center;
-  border-radius: 9999px;
+  flex-shrink: 0;
   background: var(--brand-soft);
-  color: var(--brand);
+  color: var(--brand-text);
 }
-.action-icon {
-  width: 48px;
-  height: 48px;
+.icon-tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+.icon-tile-lg {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
 }
 .step {
   width: 28px;
   height: 28px;
-  flex-shrink: 0;
+  border-radius: 9999px;
   font-weight: 600;
   font-size: 14px;
 }
@@ -97,10 +129,6 @@
   object-fit: cover;
 }
 
-.done-icon {
-  color: var(--brand);
-}
-
 .zaui-list-item {
   cursor: pointer;
 }
@@ -114,6 +142,6 @@
   p, ul, ol { margin: 0 0 10px; }
   ul { list-style: disc; padding-left: 20px; }
   ol { list-style: decimal; padding-left: 20px; }
-  a { color: var(--brand); }
+  a { color: var(--brand-text); }
   img { border-radius: 8px; margin: 10px 0; }
 }
