@@ -9,7 +9,7 @@ export const metadata = {
     'Cập nhật những thông tin mới nhất về thị trường phế liệu, môi trường và các kiến thức hữu ích trong lĩnh vực tái chế và bảo vệ môi trường.',
 };
 
-export const revalidate = 0; // Disable cache so new posts show up immediately
+export const revalidate = 300; // Cached 5 min; /api/admin/blogs purges it on publish/delete
 
 export default async function BlogPage() {
   const allBlogs = await getAllBlogs();

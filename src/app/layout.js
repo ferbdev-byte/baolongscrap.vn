@@ -1,6 +1,5 @@
 import './globals.css';
 import '../styles/mobile-optimization.css';
-import 'font-awesome/css/font-awesome.min.css';
 import { cx } from '@/src/utils';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
@@ -29,14 +28,14 @@ import DeferredResources from '../components/Performance/DeferredResources';
 import BackgroundCanvas from '@/src/components/Three/BackgroundCanvas';
 import { criticalStyles } from '../utils/criticalCSS';
 
+// Variable fonts (no `weight` list): one file per subset instead of one per weight.
+// Inter is only used for article prose, so it is not preloaded.
 const inter = Inter({
-  subsets: ['latin'],
+  subsets: ['latin', 'vietnamese'],
   display: 'swap',
   variable: '--font-in',
-  preload: true,
+  preload: false,
   fallback: ['system-ui', 'arial'],
-  adjustFontFallback: false, // Reduce CLS
-  weight: ['400', '500', '600', '700'], // Only load needed weights
 });
 
 const jakarta = Plus_Jakarta_Sans({
@@ -45,8 +44,6 @@ const jakarta = Plus_Jakarta_Sans({
   variable: '--font-jakarta',
   preload: true,
   fallback: ['system-ui', 'arial'],
-  adjustFontFallback: false,
-  weight: ['400', '500', '600', '700', '800'],
 });
 
 export const metadata = {

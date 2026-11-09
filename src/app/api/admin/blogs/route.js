@@ -85,6 +85,8 @@ export const POST = withRoleAuth(
         throw error;
       }
 
+      revalidatePath('/', 'layout'); // show the new post immediately on cached pages
+
       return NextResponse.json({ success: true, blog: data });
     } catch (error) {
       console.error('Error creating blog:', error);

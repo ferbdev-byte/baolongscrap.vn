@@ -35,7 +35,7 @@ const PARTNERS = [
   { name: 'Y DƯỢC CỔ TRUYỀN KG', logo: '/blogs/yduoccotruyenkg.png' },
 ];
 
-export const revalidate = 0; // Disable cache so new posts show up immediately
+export const revalidate = 300; // Cached 5 min; /api/admin/blogs purges it on publish/delete
 
 export default async function Home() {
   const allBlogs = await getAllBlogs();

@@ -29,7 +29,7 @@ export async function generateStaticParams() {
   return allBlogs.map(blog => ({ slug: blog._raw.flattenedPath }));
 }
 
-export const revalidate = 0; // Disable cache so new posts can be resolved
+export const revalidate = 300; // Cached 5 min; /api/admin/blogs purges it on publish/delete
 export const dynamicParams = true;
 
 export async function generateMetadata({ params }) {
