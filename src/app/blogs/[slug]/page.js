@@ -12,6 +12,7 @@ import DynamicSEO from '@/src/components/SEO/DynamicSEO';
 import ScrollProgressIndicator from '@/src/components/UI/ScrollProgressIndicator';
 import { getAllBlogs } from '@/src/utils/getBlogs';
 import dynamic from 'next/dynamic';
+import LivingPhoto from '@/src/components/Three/LivingPhoto';
 import Link from 'next/link';
 import { format, parseISO } from 'date-fns';
 import { CalendarDays, ChevronRight, Clock, Eye, ListTree, Phone, Recycle } from 'lucide-react';
@@ -208,6 +209,7 @@ export default async function BlogPage({ params }) {
                 priority
                 sizes="(min-width: 1152px) 1152px, 100vw"
               />
+              <LivingPhoto src={coverSrc} />
             </div>
           </div>
         </Reveal>

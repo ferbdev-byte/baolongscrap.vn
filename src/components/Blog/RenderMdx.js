@@ -2,10 +2,11 @@ import React from 'react';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
-import MdxImage from './MdxImage';
+import MdxImage, { MdxImg } from './MdxImage';
 
 const mdxComponents = {
   Image: MdxImage,
+  img: MdxImg,
 };
 
 // Long-form reading typography for the dark "Futuristic 3D" theme
