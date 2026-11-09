@@ -3,7 +3,10 @@ import React from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { PhoneCall, CheckCircle2, ArrowRight, ShieldCheck } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import OptimizedImage from '../Shared/OptimizedImage';
+
+const LivingPhoto = dynamic(() => import('../Three/LivingPhoto'), { ssr: false });
 
 const FEATURES = ['Giá cao nhất', 'Thu gom miễn phí', 'Thanh toán nhanh', 'Bảo mật 100%'];
 
@@ -96,8 +99,9 @@ const ModernHeroSection = () => {
                   src="/hero-image.webp"
                   alt="Xe tải thu gom phế liệu chuyên nghiệp"
                   fill
-                  className="object-cover transition-transform duration-1000 hover:scale-105"
+                  className="object-cover"
                 />
+                <LivingPhoto src="/hero-image.webp" />
                 <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
               </div>
             </div>
