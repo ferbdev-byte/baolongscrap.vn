@@ -87,7 +87,7 @@ const Header = () => {
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={cx(
-                    'relative isolate rounded-full px-4 py-2 text-sm font-semibold transition-colors duration-300',
+                    'relative isolate whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold xl:px-4 transition-colors duration-300',
                     active ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
                   )}
                 >
@@ -123,7 +123,7 @@ const Header = () => {
 
             <BlogSearch />
 
-            <a href="tel:0876789252" className="btn btn-cta hidden px-5 py-2.5 lg:inline-flex">
+            <a href="tel:0876789252" className="btn btn-cta hidden whitespace-nowrap px-5 py-2.5 lg:inline-flex">
               <PhoneCall className="h-4 w-4" aria-hidden="true" />
               087.678.9252
             </a>
