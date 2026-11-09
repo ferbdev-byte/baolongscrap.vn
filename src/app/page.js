@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { UltraLazySection } from '../components/UltraLazyLoading';
 import ModernHeroSection from '../components/sections/ModernHeroSection';
 import { Reveal, RevealItem } from '../components/UI/Reveal';
+import Tilt3D from '../components/UI/Tilt3D';
 import dynamic from 'next/dynamic';
 
 const BlogCard = dynamic(() => import('../components/Blog/BlogCard'), {
@@ -64,10 +65,12 @@ export default async function Home() {
           <div className="relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]">
             <ul className="marquee">
               {[...PARTNERS, ...PARTNERS].map((partner, index) => (
-                <li
+                <Tilt3D
+                  as="li"
+                  max={12}
                   key={index}
                   aria-hidden={index >= PARTNERS.length ? 'true' : undefined}
-                  className="glass card-hover group flex w-56 flex-shrink-0 flex-col items-center gap-4 px-6 py-6"
+                  className="glass group flex w-56 flex-shrink-0 flex-col items-center gap-4 px-6 py-6"
                 >
                   <div className="flex h-16 w-full items-center justify-center rounded-2xl bg-white/90 p-2 transition-colors duration-500 group-hover:bg-white">
                     <OptimizedImage
@@ -81,7 +84,7 @@ export default async function Home() {
                   <h3 className="text-center text-[11px] font-semibold uppercase leading-tight tracking-widest text-muted-foreground transition-colors group-hover:text-primary">
                     {partner.name}
                   </h3>
-                </li>
+                </Tilt3D>
               ))}
             </ul>
           </div>

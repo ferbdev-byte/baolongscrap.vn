@@ -2,10 +2,11 @@ import { format } from 'date-fns';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
+import Tilt3D from '../UI/Tilt3D';
 
 const BlogLayoutThree = ({ blog }) => {
   return (
-    <div className="group flex flex-col bg-card h-full rounded-2xl border border-border shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer overflow-hidden hover:-translate-y-1">
+    <Tilt3D className="group flex flex-col bg-card h-full rounded-2xl border border-border shadow-sm hover:shadow-xl transition-shadow duration-300 cursor-pointer overflow-hidden">
       <Link href={blog.url} className="relative w-full aspect-[4/3] overflow-hidden">
         <Image
           src={blog.image.filePath.replace('../public', '')}
@@ -46,7 +47,7 @@ const BlogLayoutThree = ({ blog }) => {
           </span>
         </div>
       </div>
-    </div>
+    </Tilt3D>
   );
 };
 
