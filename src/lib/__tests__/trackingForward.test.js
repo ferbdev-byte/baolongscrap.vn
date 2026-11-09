@@ -1,4 +1,4 @@
-import { forwardToTracking, trackingBody } from '../trackingForward';
+import { afterResponse, forwardToTracking, trackingBody } from '../trackingForward';
 
 const ENV = { TRACKING_API_URL: 'https://tracking.example.com/', TRACKING_SITE_KEY: 'bls_' + 'a'.repeat(48) };
 const visitor = { name: '  Nguyễn  Văn   Mẫu ', email: 'Mau@Example.com', phone: '0901 234 567', service: 'Thu mua phế liệu', message: 'Cần báo giá.', ip: '203.0.113.9, 10.0.0.1' };
@@ -26,6 +26,28 @@ describe('trackingBody', () => {
     expect(trackingBody({ ...visitor, source: 'ZALO' }).source).toBe('ZALO');
     expect(trackingBody({ ...visitor, source: 'anything' }).source).toBe('FORM');
     expect(trackingBody({ ...visitor, ip: 'unknown' })).not.toHaveProperty('clientIp');
+  });
+});
+
+describe('afterResponse', () => {
+  const KEY = Symbol.for('@vercel/request-context');
+
+  afterEach(() => {
+    delete globalThis[KEY];
+  });
+
+  it('hands the promise to the platform so the function stays alive until it settles', () => {
+    const waitUntil = jest.fn();
+    globalThis[KEY] = { get: () => ({ waitUntil }) };
+    const pending = Promise.resolve(1);
+    afterResponse(pending);
+    expect(waitUntil).toHaveBeenCalledWith(pending);
+  });
+
+  it('does nothing, and never throws, without a platform context', () => {
+    expect(() => afterResponse(Promise.resolve(1))).not.toThrow();
+    globalThis[KEY] = { get: () => { throw new Error('boom'); } };
+    expect(() => afterResponse(Promise.resolve(1))).not.toThrow();
   });
 });
 

@@ -3,7 +3,10 @@ import { supabaseAdmin } from '../../../lib/supabase';
 import { sendContactNotification } from '@/src/lib/telegram';
 import xss from 'xss';
 import { checkRateLimit } from '@/src/lib/rateLimit';
-import { forwardToTracking } from '@/src/lib/trackingForward';
+import { afterResponse, forwardToTracking } from '@/src/lib/trackingForward';
+
+// The copy for tracking may need to wake a sleeping server (up to ~55 s) after the answer has been sent
+export const maxDuration = 60;
 
 // The Zalo Mini App (zalo-mini-app/) posts here cross-origin from Zalo's webview, or localhost in `zmp start`
 const CORS_ORIGIN = /^(https:\/\/h5\.zdn\.vn|zbrowser:\/\/h5\.zdn\.vn|http:\/\/localhost(:\d+)?)$/;
@@ -83,7 +86,7 @@ async function handlePost(request) {
       message: body.message,
       ip,
       source: sourceOf(request),
-    });
+    }, { timeoutMs: 55000 });
 
     console.log('📥 Contact form submission:', { name, email, service });
 
@@ -140,7 +143,9 @@ async function handlePost(request) {
     );
 
     // Give the copy a few seconds to land before answering; whatever happens, the visitor's request is already saved above.
+    // A slow copy (a sleeping tracking server) keeps going after the answer, so it is not lost.
     await Promise.race([forwarding, new Promise(resolve => setTimeout(resolve, 4000))]);
+    afterResponse(forwarding);
 
     // 4️⃣ SUCCESS RESPONSE
     return NextResponse.json(

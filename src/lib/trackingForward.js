@@ -34,6 +34,20 @@ export function trackingBody({ name, email, phone, service, message, ip, source 
   return body;
 }
 
+/**
+ * Keeps a serverless function running until `promise` settles, after the response has gone out. Tracking runs on a free server
+ * that sleeps when idle and takes up to a minute to wake: this lets the copy finish without making the visitor wait.
+ * It does nothing outside Vercel, where the promise just runs on its own.
+ */
+export function afterResponse(promise) {
+  try {
+    const context = globalThis[Symbol.for('@vercel/request-context')]?.get?.();
+    context?.waitUntil?.(promise);
+  } catch {
+    // no request context here: nothing to keep alive
+  }
+}
+
 export async function forwardToTracking(
   fields,
   { env = process.env, fetchImpl = globalThis.fetch, timeoutMs = 4000 } = {}
