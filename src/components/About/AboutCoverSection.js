@@ -7,10 +7,10 @@ const IMAGE_SIZES = '(max-width: 768px) 100vw, (max-width: 1180px) 50vw, 50vw';
 
 const AboutCoverSection = () => {
   return (
-    <section className="relative w-full min-h-screen flex flex-col md:flex-row items-center justify-center text-dark dark:text-light overflow-hidden">
+    <section className="relative w-full min-h-screen flex flex-col md:flex-row items-center justify-center text-foreground dark:text-foreground overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900"></div>
-      <div className="absolute top-20 left-20 w-72 h-72 bg-gradient-to-br from-cyan-500/20 to-blue-600/20 rounded-full blur-3xl animate-pulse"></div>
+      <div className="absolute top-20 left-20 w-72 h-72 bg-gradient-to-br from-primary/20 to-primary-hover/20 rounded-full blur-3xl animate-pulse"></div>
       <div
         className="absolute bottom-20 right-20 w-96 h-96 bg-gradient-to-tl from-purple-500/20 to-pink-500/20 rounded-full blur-3xl animate-pulse"
         style={{ animationDelay: '2s' }}
@@ -21,10 +21,10 @@ const AboutCoverSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Image Container */}
           <div className="relative group">
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/30 to-blue-600/30 rounded-3xl blur-xl group-hover:blur-2xl transition-all duration-500"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-primary/30 to-primary-hover/30 rounded-3xl blur-xl group-hover:blur-2xl transition-all duration-500"></div>
             <div className="relative glass-effect-dark rounded-3xl p-8 group-hover:scale-105 transition-all duration-500">
               <div className="relative overflow-hidden rounded-2xl">
-                <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-blue-600/10 z-10"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-primary-hover/10 z-10"></div>
                 <Image
                   src={profileCharacter}
                   alt="Bảo Long Scrap Character"
@@ -63,10 +63,10 @@ const AboutCoverSection = () => {
 
               {/* Accent Line */}
               <div className="flex items-center space-x-4">
-                <div className="h-1 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full flex-1 animate-pulse-border"></div>
-                <div className="w-3 h-3 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full animate-glow"></div>
+                <div className="h-1 bg-gradient-to-r from-primary to-primary-hover rounded-full flex-1 animate-pulse-border"></div>
+                <div className="w-3 h-3 bg-gradient-to-r from-primary to-primary-hover rounded-full animate-glow"></div>
                 <div
-                  className="h-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full w-20 animate-pulse-border"
+                  className="h-1 bg-gradient-to-r from-primary to-primary-hover rounded-full w-20 animate-pulse-border"
                   style={{ animationDelay: '1s' }}
                 ></div>
               </div>
@@ -83,8 +83,8 @@ const AboutCoverSection = () => {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
-                  <div className="relative glass-effect p-4 rounded-xl group hover:scale-105 transition-all duration-500 border-2 border-cyan-500/30 hover:border-cyan-500 hover:shadow-lg hover:shadow-cyan-500/25">
-                    <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/10 to-cyan-600/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  <div className="relative glass-effect p-4 rounded-xl group hover:scale-105 transition-all duration-500 border-2 border-cyan-500/30 hover:border-primary hover:shadow-lg hover:shadow-cyan-500/25">
+                    <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-primary-hover/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div className="relative flex items-center space-x-3">
                       <div className="w-3 h-3 bg-cyan-400 rounded-full animate-bounce"></div>
                       <span className="text-cyan-300 font-semibold group-hover:text-cyan-200 transition-colors duration-300">
@@ -93,10 +93,10 @@ const AboutCoverSection = () => {
                     </div>
                   </div>
                   <div
-                    className="relative glass-effect p-4 rounded-xl group hover:scale-105 transition-all duration-500 border-2 border-blue-500/30 hover:border-blue-500 hover:shadow-lg hover:shadow-blue-500/25"
+                    className="relative glass-effect p-4 rounded-xl group hover:scale-105 transition-all duration-500 border-2 border-blue-500/30 hover:border-primary hover:shadow-lg hover:shadow-primary/20"
                     style={{ animationDelay: '0.1s' }}
                   >
-                    <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-blue-600/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div className="absolute inset-0 bg-gradient-to-r from-primary/10 to-primary-hover/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div className="relative flex items-center space-x-3">
                       <div className="w-3 h-3 bg-blue-400 rounded-full animate-bounce"></div>
                       <span className="text-blue-300 font-semibold group-hover:text-blue-200 transition-colors duration-300">
@@ -108,7 +108,7 @@ const AboutCoverSection = () => {
                     className="relative glass-effect p-4 rounded-xl group hover:scale-105 transition-all duration-500 border-2 border-purple-500/30 hover:border-purple-500 hover:shadow-lg hover:shadow-purple-500/25"
                     style={{ animationDelay: '0.2s' }}
                   >
-                    <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-purple-600/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-primary-hover/10 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                     <div className="relative flex items-center space-x-3">
                       <div className="w-3 h-3 bg-purple-400 rounded-full animate-bounce"></div>
                       <span className="text-purple-300 font-semibold group-hover:text-purple-200 transition-colors duration-300">
@@ -136,7 +136,7 @@ const AboutCoverSection = () => {
                 className="flex flex-col sm:flex-row gap-4 animate-fade-in-up"
                 style={{ animationDelay: '0.4s' }}
               >
-                <button className="glass-effect-dark px-6 py-3 rounded-xl text-slate-300 hover:text-white transition-colors duration-300 group border border-cyan-500/30 hover:border-cyan-500 flex-1">
+                <button className="glass-effect-dark px-6 py-3 rounded-xl text-slate-300 hover:text-white transition-colors duration-300 group border border-cyan-500/30 hover:border-primary flex-1">
                   <span className="flex items-center justify-center space-x-2">
                     <span>Tìm Hiểu Thêm</span>
                     <svg
@@ -155,7 +155,7 @@ const AboutCoverSection = () => {
                   </span>
                 </button>
 
-                <button className="glass-effect-dark px-6 py-3 rounded-xl text-slate-300 hover:text-white transition-colors duration-300 group border border-cyan-500/30 hover:border-cyan-500">
+                <button className="glass-effect-dark px-6 py-3 rounded-xl text-slate-300 hover:text-white transition-colors duration-300 group border border-cyan-500/30 hover:border-primary">
                   <span className="flex items-center justify-center space-x-2">
                     <svg
                       className="w-5 h-5 group-hover:scale-110 transition-transform duration-300"

@@ -83,7 +83,7 @@ export default function ScrapMarketBait() {
     switch (trend) {
       case 'up':
         return (
-          <span className="flex items-center text-green-600 bg-green-100 px-3 py-1 rounded-full text-sm font-bold">
+          <span className="flex items-center text-primary bg-primary-soft px-3 py-1 rounded-full text-sm font-bold">
             <ArrowUpRight className="w-4 h-4 mr-1" /> Tăng mạnh
           </span>
         );
@@ -95,7 +95,7 @@ export default function ScrapMarketBait() {
         );
       default:
         return (
-          <span className="flex items-center text-slate-600 bg-slate-100 px-3 py-1 rounded-full text-sm font-bold">
+          <span className="flex items-center text-muted-foreground bg-muted px-3 py-1 rounded-full text-sm font-bold">
             <Minus className="w-4 h-4 mr-1" /> Ổn định
           </span>
         );
@@ -103,9 +103,9 @@ export default function ScrapMarketBait() {
   };
 
   return (
-    <section className="py-20 bg-slate-50 relative overflow-hidden">
+    <section className="py-20 bg-muted/40 backdrop-blur-sm relative overflow-hidden">
       {/* Background Decor */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-eco-100 rounded-full blur-[100px] opacity-50 -translate-y-1/2 translate-x-1/2"></div>
+      <div className="absolute top-0 right-0 w-96 h-96 bg-primary-soft rounded-full blur-[100px] opacity-50 -translate-y-1/2 translate-x-1/2"></div>
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -113,7 +113,7 @@ export default function ScrapMarketBait() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-eco-50 border border-eco-200 text-eco-700 font-bold text-sm mb-6"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-soft border border-primary/30 text-primary font-bold text-sm mb-6"
           >
             <TrendingUp className="w-4 h-4" /> Báo Giá Cập Nhật Real-time
           </motion.div>
@@ -122,7 +122,7 @@ export default function ScrapMarketBait() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
-            className="text-3xl md:text-5xl font-black text-slate-900 mb-6"
+            className="text-3xl md:text-5xl font-black text-foreground mb-6"
           >
             Thị Trường Phế Liệu Hôm Nay
           </motion.h2>
@@ -131,7 +131,7 @@ export default function ScrapMarketBait() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="text-lg text-slate-600"
+            className="text-lg text-muted-foreground"
           >
             Giá phế liệu luôn thay đổi từng giờ theo thị trường. Xem nhanh xu hướng và nhận báo giá
             VIP nội bộ cao nhất dành cho số lượng lớn.
@@ -144,12 +144,12 @@ export default function ScrapMarketBait() {
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="lg:col-span-3 bg-white rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/50 overflow-hidden"
+            className="lg:col-span-3 bg-card rounded-3xl border border-border shadow-xl shadow-slate-200/50 overflow-hidden"
           >
             <div className="bg-slate-900 p-6 text-white flex justify-between items-center">
               <div>
                 <h3 className="text-xl font-bold">Xu Hướng Giá Thu Mua</h3>
-                <p className="text-slate-400 text-sm mt-1">
+                <p className="text-muted-foreground text-sm mt-1">
                   Cập nhật: {new Date().toLocaleDateString('vi-VN')}{' '}
                   {new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })}
                 </p>
@@ -161,27 +161,27 @@ export default function ScrapMarketBait() {
 
             <div className="p-0">
               {loading ? (
-                <div className="p-10 flex justify-center text-slate-400">
+                <div className="p-10 flex justify-center text-muted-foreground">
                   <Loader2 className="w-8 h-8 animate-spin" />
                 </div>
               ) : trends.length === 0 ? (
-                <div className="p-10 text-center text-slate-500">
+                <div className="p-10 text-center text-muted-foreground">
                   Chưa có dữ liệu thị trường hôm nay.
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100 max-h-[400px] overflow-y-auto">
+                <div className="divide-y divide-border max-h-[400px] overflow-y-auto">
                   {trends.map(item => (
                     <div
                       key={item.id}
-                      className="p-4 hover:bg-slate-50 transition-colors flex items-center justify-between"
+                      className="p-4 hover:bg-muted/60 transition-colors flex items-center justify-between"
                     >
                       <div className="flex items-center gap-4">
-                        <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-500 text-sm">
+                        <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center font-bold text-muted-foreground text-sm">
                           {item.category.substring(0, 1)}
                         </div>
                         <div>
-                          <p className="font-bold text-slate-900">{item.material}</p>
-                          <p className="text-xs text-slate-500">{item.category}</p>
+                          <p className="font-bold text-foreground">{item.material}</p>
+                          <p className="text-xs text-muted-foreground">{item.category}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-4">{renderTrendIcon(item.trend)}</div>
@@ -252,7 +252,7 @@ export default function ScrapMarketBait() {
                     <input
                       type="tel"
                       placeholder="Nhập SĐT để nhận giá..."
-                      className="w-full bg-white border-2 border-transparent rounded-xl px-4 py-3 text-slate-900 font-bold placeholder-slate-400 focus:outline-none focus:border-eco-400 transition-all"
+                      className="w-full bg-card border-2 border-transparent rounded-xl px-4 py-3 text-foreground font-bold placeholder-slate-400 focus:outline-none focus:border-eco-400 transition-all"
                       value={formData.phone}
                       onChange={e => setFormData({ ...formData, phone: e.target.value })}
                       required
@@ -261,7 +261,7 @@ export default function ScrapMarketBait() {
                   <button
                     type="submit"
                     disabled={submitLoading}
-                    className="w-full bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-black rounded-xl px-4 py-4 mt-2 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 flex items-center justify-center gap-2"
+                    className="w-full bg-yellow-400 hover:bg-yellow-300 text-foreground font-black rounded-xl px-4 py-4 mt-2 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 flex items-center justify-center gap-2"
                   >
                     {submitLoading ? (
                       <Loader2 className="w-5 h-5 animate-spin" />

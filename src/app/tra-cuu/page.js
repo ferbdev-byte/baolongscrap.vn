@@ -146,15 +146,15 @@ export default function TrackingPage() {
       <Head>
         <title>Tra cứu Tiến độ Tiêu hủy - Bảo Long Scrap</title>
       </Head>
-      <div className="min-h-screen bg-slate-50 font-jakarta pb-20">
+      <div className="min-h-screen bg-muted/60 font-jakarta pb-20">
         {/* Header Hero */}
-        <div className="bg-white border-b border-slate-200 py-16 lg:py-24 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-green-50 rounded-full blur-[100px] opacity-60 translate-x-1/2 -translate-y-1/2" />
+        <div className="bg-card border-b border-border py-16 lg:py-24 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary-soft rounded-full blur-[100px] opacity-60 translate-x-1/2 -translate-y-1/2" />
           <div className="container mx-auto px-4 max-w-4xl relative z-10 text-center">
             <motion.div
               initial={{ opacity: 0, y: -20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-bold text-sm mb-6"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-soft border border-blue-200 text-primary font-bold text-sm mb-6"
             >
               <ShieldCheck className="w-4 h-4" /> B2B Portal Dành cho Doanh Nghiệp
             </motion.div>
@@ -162,7 +162,7 @@ export default function TrackingPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight mb-6"
+              className="text-4xl md:text-5xl font-black text-foreground tracking-tight mb-6"
             >
               Cổng Tra Cứu Tiến Độ Tiêu Hủy
             </motion.h1>
@@ -170,7 +170,7 @@ export default function TrackingPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="text-lg text-slate-600 max-w-2xl mx-auto mb-10"
+              className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10"
             >
               Nhập Mã Tracking của bạn để theo dõi trực tiếp quy trình xử lý, xem video tiêu hủy bảo
               mật và tải Giấy chứng nhận pháp lý.
@@ -193,13 +193,13 @@ export default function TrackingPage() {
                 value={code}
                 onChange={e => setCode(e.target.value.toUpperCase())}
                 placeholder="Ví dụ: BL-8A2F9"
-                className="w-full pl-14 pr-32 py-5 bg-white border-2 border-slate-200 hover:border-slate-300 focus:border-eco-500 rounded-2xl text-lg font-bold text-slate-900 placeholder-slate-400 outline-none transition-all duration-300 shadow-sm focus:shadow-md uppercase"
+                className="w-full pl-14 pr-32 py-5 bg-card border-2 border-border hover:border-border focus:border-primary rounded-2xl text-lg font-bold text-foreground placeholder-slate-400 outline-none transition-all duration-300 shadow-sm focus:shadow-md uppercase"
                 required
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="absolute inset-y-2 right-2 px-6 bg-eco-600 hover:bg-eco-700 text-white font-bold rounded-xl transition-colors duration-300 flex items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed shadow-sm"
+                className="absolute inset-y-2 right-2 px-6 bg-primary hover:bg-primary-hover text-white font-bold rounded-xl transition-colors duration-300 flex items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed shadow-sm"
               >
                 {loading ? <Clock className="w-5 h-5 animate-spin" /> : 'Tra Cứu'}
               </button>
@@ -223,7 +223,7 @@ export default function TrackingPage() {
                 </div>
                 <h3 className="text-xl font-bold text-red-700 mb-2">Không tìm thấy mã tra cứu</h3>
                 <p className="text-red-600">{error}</p>
-                <p className="text-slate-500 mt-4 text-sm">
+                <p className="text-muted-foreground mt-4 text-sm">
                   Vui lòng kiểm tra lại mã Tracking Code (được gửi qua Email/Zalo) hoặc liên hệ
                   Hotline để được hỗ trợ.
                 </p>
@@ -236,13 +236,13 @@ export default function TrackingPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden"
+                className="bg-card rounded-3xl shadow-xl border border-border overflow-hidden"
               >
                 {/* Header Info */}
                 <div className="bg-slate-900 p-8 text-white">
                   <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
                     <div>
-                      <p className="text-slate-400 text-sm font-medium uppercase tracking-wider mb-1">
+                      <p className="text-muted-foreground text-sm font-medium uppercase tracking-wider mb-1">
                         Doanh nghiệp / Đối tác
                       </p>
                       <h2 className="text-2xl font-bold text-white mb-4">
@@ -258,7 +258,7 @@ export default function TrackingPage() {
                       </div>
                     </div>
                     <div className="text-left md:text-right">
-                      <p className="text-slate-400 text-sm font-medium mb-1">Ngày tiếp nhận</p>
+                      <p className="text-muted-foreground text-sm font-medium mb-1">Ngày tiếp nhận</p>
                       <p className="font-bold">
                         {new Date(trackingData.created_at).toLocaleDateString('vi-VN')}
                       </p>
@@ -267,27 +267,27 @@ export default function TrackingPage() {
                 </div>
 
                 <div className="p-8">
-                  <h3 className="text-xl font-bold text-slate-900 mb-8">Tiến độ Xử lý</h3>
+                  <h3 className="text-xl font-bold text-foreground mb-8">Tiến độ Xử lý</h3>
 
                   {/* Timeline */}
                   <div className="relative">
                     {/* Đường kẻ ngang (Desktop) */}
-                    <div className="hidden md:block absolute top-6 left-0 right-0 h-1 bg-slate-100 rounded-full" />
+                    <div className="hidden md:block absolute top-6 left-0 right-0 h-1 bg-muted rounded-full" />
 
                     {/* Thanh progress ngang */}
                     <div
-                      className="hidden md:block absolute top-6 left-0 h-1 bg-eco-500 rounded-full transition-all duration-1000 ease-out"
+                      className="hidden md:block absolute top-6 left-0 h-1 bg-primary rounded-full transition-all duration-1000 ease-out"
                       style={{
                         width: `${(Math.max(0, getStepIndex(trackingData.status)) / (steps.length - 1)) * 100}%`,
                       }}
                     />
 
                     {/* Đường kẻ dọc (Mobile) */}
-                    <div className="block md:hidden absolute top-0 bottom-0 left-6 w-1 bg-slate-100 rounded-full" />
+                    <div className="block md:hidden absolute top-0 bottom-0 left-6 w-1 bg-muted rounded-full" />
 
                     {/* Thanh progress dọc (Mobile) */}
                     <div
-                      className="block md:hidden absolute top-0 left-6 w-1 bg-eco-500 rounded-full transition-all duration-1000 ease-out"
+                      className="block md:hidden absolute top-0 left-6 w-1 bg-primary rounded-full transition-all duration-1000 ease-out"
                       style={{
                         height: `${(Math.max(0, getStepIndex(trackingData.status)) / (steps.length - 1)) * 100}%`,
                       }}
@@ -306,10 +306,7 @@ export default function TrackingPage() {
                             className="flex md:flex-col items-center md:items-center gap-4 md:gap-0 relative flex-1"
                           >
                             <div
-                              className={`w-12 h-12 rounded-full flex items-center justify-center border-4 border-white shadow-sm transition-all duration-500 relative z-20 shrink-0
-                                ${isCompleted ? 'bg-eco-500 text-white shadow-eco-500/30' : 'bg-slate-100 text-slate-400'}
-                                ${isCurrent ? 'ring-4 ring-eco-100 scale-110' : ''}
-                              `}
+                              className={`w-12 h-12 rounded-full flex items-center justify-center border-4 border-white shadow-sm transition-all duration-500 relative z-20 shrink-0 ${isCompleted ? 'bg-eco-500 text-white shadow-eco-500/30' : 'bg-slate-100 text-slate-400'} ${isCurrent ? 'ring-4 ring-eco-100 scale-110' : ''} `}
                             >
                               <Icon className="w-5 h-5" />
                             </div>
@@ -332,16 +329,16 @@ export default function TrackingPage() {
                   </div>
 
                   {/* Actions & Media */}
-                  <div className="mt-12 pt-8 border-t border-slate-100 grid md:grid-cols-2 gap-6">
+                  <div className="mt-12 pt-8 border-t border-border grid md:grid-cols-2 gap-6">
                     {/* Video Section */}
-                    <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <div className="bg-muted/60 p-6 rounded-2xl border border-border">
                       <div className="flex items-center gap-3 mb-4">
-                        <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+                        <div className="w-10 h-10 bg-primary-soft rounded-full flex items-center justify-center text-primary">
                           <PlayCircle className="w-5 h-5" />
                         </div>
                         <div>
-                          <h4 className="font-bold text-slate-900">Video Tiêu hủy</h4>
-                          <p className="text-sm text-slate-500">Minh chứng bằng hình ảnh</p>
+                          <h4 className="font-bold text-foreground">Video Tiêu hủy</h4>
+                          <p className="text-sm text-muted-foreground">Minh chứng bằng hình ảnh</p>
                         </div>
                       </div>
 
@@ -359,14 +356,14 @@ export default function TrackingPage() {
                             href={trackingData.video_url}
                             target="_blank"
                             rel="noreferrer"
-                            className="flex items-center justify-center gap-2 w-full py-4 bg-white border border-slate-200 rounded-xl font-bold text-blue-600 hover:bg-blue-50 transition-colors"
+                            className="flex items-center justify-center gap-2 w-full py-4 bg-card border border-border rounded-xl font-bold text-primary hover:bg-primary-soft transition-colors"
                           >
                             Xem Video trên Trình duyệt <ArrowRight className="w-4 h-4" />
                           </a>
                         )
                       ) : (
-                        <div className="aspect-video bg-slate-200 rounded-xl flex items-center justify-center border border-dashed border-slate-300">
-                          <p className="text-slate-400 font-medium text-sm">
+                        <div className="aspect-video bg-muted rounded-xl flex items-center justify-center border border-dashed border-border">
+                          <p className="text-muted-foreground font-medium text-sm">
                             Đang cập nhật video...
                           </p>
                         </div>
@@ -374,37 +371,37 @@ export default function TrackingPage() {
                     </div>
 
                     {/* Certificate Section */}
-                    <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <div className="bg-muted/60 p-6 rounded-2xl border border-border">
                       <div className="flex items-center gap-3 mb-4">
-                        <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                        <div className="w-10 h-10 bg-primary-soft rounded-full flex items-center justify-center text-primary">
                           <FileCheck className="w-5 h-5" />
                         </div>
                         <div>
-                          <h4 className="font-bold text-slate-900">Giấy Chứng Nhận</h4>
-                          <p className="text-sm text-slate-500">Bản PDF có chữ ký & Mộc</p>
+                          <h4 className="font-bold text-foreground">Giấy Chứng Nhận</h4>
+                          <p className="text-sm text-muted-foreground">Bản PDF có chữ ký & Mộc</p>
                         </div>
                       </div>
 
                       {trackingData.certificate_url ? (
                         <div className="h-[calc(100%-60px)] flex flex-col justify-center">
                           <div className="text-center mb-6">
-                            <div className="inline-flex w-20 h-20 bg-white shadow-sm border border-slate-200 rounded-2xl items-center justify-center mb-3 text-green-500">
+                            <div className="inline-flex w-20 h-20 bg-card shadow-sm border border-border rounded-2xl items-center justify-center mb-3 text-primary">
                               <ShieldCheck className="w-10 h-10" />
                             </div>
-                            <h5 className="font-bold text-slate-900">Hồ sơ đã sẵn sàng</h5>
+                            <h5 className="font-bold text-foreground">Hồ sơ đã sẵn sàng</h5>
                           </div>
                           <a
                             href={trackingData.certificate_url}
                             target="_blank"
                             rel="noreferrer"
-                            className="flex items-center justify-center gap-2 w-full py-4 bg-eco-600 hover:bg-eco-700 rounded-xl font-bold text-white transition-colors shadow-sm"
+                            className="flex items-center justify-center gap-2 w-full py-4 bg-primary hover:bg-primary-hover rounded-xl font-bold text-white transition-colors shadow-sm"
                           >
                             <Download className="w-5 h-5" /> Tải Xuống Bản PDF
                           </a>
                         </div>
                       ) : (
-                        <div className="h-[calc(100%-60px)] bg-slate-200 rounded-xl flex items-center justify-center border border-dashed border-slate-300">
-                          <p className="text-slate-400 font-medium text-sm">
+                        <div className="h-[calc(100%-60px)] bg-muted rounded-xl flex items-center justify-center border border-dashed border-border">
+                          <p className="text-muted-foreground font-medium text-sm">
                             Chưa có Giấy chứng nhận...
                           </p>
                         </div>

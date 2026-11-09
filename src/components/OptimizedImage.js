@@ -42,10 +42,10 @@ const OptimizedImage = ({
   if (imageError) {
     return (
       <div
-        className={`flex items-center justify-center bg-gray-100 dark:bg-gray-800 ${className}`}
+        className={`flex items-center justify-center bg-muted ${className}`}
         style={{ width, height }}
       >
-        <div className="text-center text-gray-500 dark:text-gray-400">
+        <div className="text-center text-muted-foreground">
           <svg
             className="w-8 h-8 mx-auto mb-2"
             fill="none"
@@ -86,7 +86,7 @@ const OptimizedImage = ({
 
       {/* Loading overlay */}
       {isLoading && (
-        <div className="absolute inset-0 bg-gray-100 dark:bg-gray-800 animate-pulse flex items-center justify-center">
+        <div className="absolute inset-0 bg-muted animate-pulse flex items-center justify-center">
           <div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
         </div>
       )}

@@ -74,7 +74,7 @@ export default function ViewCounter({ slug, title }) {
   }, [slug, title]);
 
   return (
-    <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+    <div className="flex items-center gap-2 text-muted-foreground">
       <div className="flex items-center gap-1.5">
         <Eye className="w-4 h-4" />
         <span className="text-sm font-medium">{views.total_views.toLocaleString()}</span>

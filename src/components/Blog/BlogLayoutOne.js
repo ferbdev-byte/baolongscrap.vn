@@ -11,7 +11,7 @@ const BlogLayoutOne = ({ blog }) => {
       <div className="absolute top-0 left-0 bottom-0 right-0 h-full bg-gradient-to-b from-transparent from-30% to-slate-900/90 rounded-[2rem] z-10" />
 
       {/* Subtle border effect */}
-      <div className="absolute inset-0 rounded-[2rem] border border-slate-200 group-hover:border-eco-200 transition-colors duration-500 z-20 pointer-events-none" />
+      <div className="absolute inset-0 rounded-[2rem] border border-border group-hover:border-primary/30 transition-colors duration-500 z-20 pointer-events-none" />
 
       <Image
         src={blog.image.filePath.replace('../public', '')}
@@ -29,7 +29,7 @@ const BlogLayoutOne = ({ blog }) => {
         <Tag
           link={`/categories/${slug(blog.tags[0])}`}
           name={blog.tags[0]}
-          className="px-6 text-xs sm:text-sm py-2 !border-none bg-white text-slate-800 font-bold shadow-sm hover:bg-eco-50 hover:text-eco-700 transition-all duration-300"
+          className="px-6 text-xs sm:text-sm py-2 !border-none bg-card text-foreground font-bold shadow-sm hover:bg-primary-soft hover:text-primary transition-all duration-300"
         />
         <Link href={blog.url} className="mt-6 block">
           <h2 className="font-black capitalize text-xl sm:text-2xl md:text-3xl text-white mt-4 group-hover:text-eco-300 transition-colors duration-300 leading-tight">

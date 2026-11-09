@@ -72,16 +72,16 @@ const CategoryPage = async ({ params }) => {
   });
 
   return (
-    <article className="mt-12 flex flex-col text-dark dark:text-light">
+    <article className="mt-12 flex flex-col text-foreground dark:text-foreground">
       {/* Enhanced header with modern design */}
       <div className="px-5 sm:px-10 md:px-24 sxl:px-32 flex flex-col">
         <div className="relative">
-          <h1 className="mt-6 font-bold text-3xl md:text-5xl lg:text-6xl bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
+          <h1 className="mt-6 font-bold text-3xl md:text-5xl lg:text-6xl bg-gradient-to-r from-primary to-primary-hover bg-clip-text text-transparent">
             #{currentSlug === 'all' ? 'Tất cả bài viết' : currentSlug.replace(/-/g, ' ')}
           </h1>
-          <div className="absolute -top-2 -left-2 w-16 h-16 bg-gradient-to-br from-cyan-400/20 to-blue-500/20 rounded-full blur-xl"></div>
+          <div className="absolute -top-2 -left-2 w-16 h-16 bg-gradient-to-br from-primary/20 to-primary-hover/20 rounded-full blur-xl"></div>
         </div>
-        <p className="mt-4 text-lg text-gray-600 dark:text-gray-400 max-w-2xl">
+        <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
           Khám phá những bài viết chất lượng về{' '}
           {currentSlug === 'all' ? 'tất cả chủ đề' : currentSlug.replace(/-/g, ' ')} được tuyển chọn
           kỹ lưỡng

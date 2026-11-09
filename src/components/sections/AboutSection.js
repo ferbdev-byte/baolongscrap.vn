@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useAnimation } from 'framer-motion';
 import Link from 'next/link';
+import { Droplets, Globe2, Leaf, Phone, Recycle, ShieldCheck, Sprout, Zap } from 'lucide-react';
 
 const AboutSection = () => {
   const [typedText, setTypedText] = useState('');
@@ -23,10 +24,10 @@ const AboutSection = () => {
   }, []);
 
   const tags = [
-    { icon: '🌿', text: 'Hạn chế ô nhiễm', color: 'from-emerald-500 to-green-500' },
-    { icon: '♻️', text: 'Tiết kiệm tài nguyên', color: 'from-blue-500 to-cyan-500' },
-    { icon: '🛡️', text: 'Bảo vệ môi trường', color: 'from-cyan-500 to-teal-500' },
-    { icon: '🌱', text: 'Tương lai bền vững', color: 'from-teal-500 to-emerald-500' },
+    { icon: Leaf, text: 'Hạn chế ô nhiễm', color: 'from-emerald-500 to-green-500' },
+    { icon: Recycle, text: 'Tiết kiệm tài nguyên', color: 'from-primary to-primary-hover' },
+    { icon: ShieldCheck, text: 'Bảo vệ môi trường', color: 'from-primary to-primary-hover' },
+    { icon: Sprout, text: 'Tương lai bền vững', color: 'from-teal-500 to-emerald-500' },
   ];
 
   const container = {
@@ -55,15 +56,15 @@ const AboutSection = () => {
   };
 
   return (
-    <section className="relative py-20 px-6 overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900">
+    <section className="relative py-20 px-6 overflow-hidden bg-transparent">
       {/* Background Effects */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-10 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute top-1/4 left-10 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
         <div
-          className="absolute bottom-1/4 right-10 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-pulse"
+          className="absolute bottom-1/4 right-10 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse"
           style={{ animationDelay: '1s' }}
         ></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-500/5 rounded-full blur-3xl"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl"></div>
       </div>
 
       {/* Grid Pattern */}
@@ -95,7 +96,7 @@ const AboutSection = () => {
                 {/* Main Circle */}
                 <div className="relative w-full h-full">
                   <motion.div
-                    className="absolute inset-0 rounded-full bg-gradient-to-br from-cyan-500/20 via-blue-500/20 to-purple-500/20 backdrop-blur-sm border-2 border-cyan-400/30"
+                    className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/20 via-primary-hover/20 to-primary-hover/20 backdrop-blur-sm border-2 border-primary/30"
                     animate={{
                       boxShadow: [
                         '0 0 20px rgba(6, 182, 212, 0.3)',
@@ -116,9 +117,9 @@ const AboutSection = () => {
                           rotate: { duration: 20, repeat: Infinity, ease: 'linear' },
                           scale: { duration: 3, repeat: Infinity, ease: 'easeInOut' },
                         }}
-                        className="text-9xl drop-shadow-2xl"
+                        className="text-primary drop-shadow-[0_0_30px_hsl(var(--primary)/0.6)]"
                       >
-                        ♻️
+                        <Recycle className="h-32 w-32" strokeWidth={1.25} aria-hidden="true" />
                       </motion.div>
                       {/* Pulse rings around center */}
                       <motion.div
@@ -131,7 +132,7 @@ const AboutSection = () => {
                           repeat: Infinity,
                           ease: 'easeOut',
                         }}
-                        className="absolute w-32 h-32 rounded-full border-4 border-cyan-400/80"
+                        className="absolute w-32 h-32 rounded-full border-4 border-primary/80"
                       />
                       <motion.div
                         animate={{
@@ -150,12 +151,12 @@ const AboutSection = () => {
 
                     {/* Inner rings */}
                     <motion.div
-                      className="absolute inset-4 rounded-full border border-cyan-400/20"
+                      className="absolute inset-4 rounded-full border border-primary/20"
                       animate={{ rotate: -360 }}
                       transition={{ duration: 15, repeat: Infinity, ease: 'linear' }}
                     />
                     <motion.div
-                      className="absolute inset-8 rounded-full border border-blue-400/20"
+                      className="absolute inset-8 rounded-full border border-primary/20"
                       animate={{ rotate: 360 }}
                       transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
                     />
@@ -165,12 +166,12 @@ const AboutSection = () => {
 
               {/* Orbiting Elements - Environment Icons - Fixed positions like homepage */}
               {[
-                { icon: '🌍', angle: 0, color: 'cyan' },
-                { icon: '🌱', angle: 60, color: 'emerald' },
-                { icon: '💧', angle: 120, color: 'blue' },
-                { icon: '🍃', angle: 180, color: 'teal' },
-                { icon: '⚡', angle: 240, color: 'purple' },
-                { icon: '🌿', angle: 300, color: 'green' },
+                { icon: Globe2, angle: 0, color: 'cyan' },
+                { icon: Sprout, angle: 60, color: 'emerald' },
+                { icon: Droplets, angle: 120, color: 'blue' },
+                { icon: Leaf, angle: 180, color: 'teal' },
+                { icon: Zap, angle: 240, color: 'purple' },
+                { icon: Sprout, angle: 300, color: 'green' },
               ].map((element, index) => {
                 const radius = 180;
                 const x = Math.cos((element.angle * Math.PI) / 180) * radius;
@@ -204,12 +205,12 @@ const AboutSection = () => {
                         },
                         y: { duration: 3, repeat: Infinity, ease: 'easeInOut', delay: index * 0.4 },
                       }}
-                      className={`w-18 h-18 bg-gradient-to-br from-slate-800/90 via-slate-900/95 to-black/90 backdrop-blur-md rounded-full flex items-center justify-center border-3 border-${element.color}-500/50 shadow-2xl shadow-${element.color}-500/40 cursor-pointer`}
+                      className={`w-18 h-18 bg-gradient-to-br from-card/90 via-background/95 to-black/90 backdrop-blur-md rounded-full flex items-center justify-center border-3 border-primary/50 shadow-2xl shadow-primary/30 cursor-pointer`}
                       style={{
-                        boxShadow: `0 8px 32px rgba(6, 182, 212, 0.5), inset 0 2px 8px rgba(255, 255, 255, 0.1)`,
+                        boxShadow: `0 8px 32px hsl(145 100% 62% / 0.35), inset 0 2px 8px rgba(255, 255, 255, 0.1)`,
                       }}
                     >
-                      <span className="text-3xl">{element.icon}</span>
+                      <element.icon className="h-7 w-7 text-primary" strokeWidth={1.75} aria-hidden="true" />
                     </motion.div>
                   </div>
                 );
@@ -219,7 +220,7 @@ const AboutSection = () => {
               {[...Array(12)].map((_, i) => (
                 <motion.div
                   key={`particle-${i}`}
-                  className="absolute w-2 h-2 bg-cyan-400/60 rounded-full"
+                  className="absolute w-2 h-2 bg-primary/60 rounded-full"
                   style={{
                     top: `${20 + Math.random() * 60}%`,
                     left: `${20 + Math.random() * 60}%`,
@@ -239,12 +240,12 @@ const AboutSection = () => {
 
               {/* Outer Glow Rings */}
               <motion.div
-                className="absolute inset-0 rounded-full border-2 border-cyan-500/20"
+                className="absolute inset-0 rounded-full border-2 border-primary/20"
                 animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.6, 0.3] }}
                 transition={{ duration: 3, repeat: Infinity }}
               />
               <motion.div
-                className="absolute inset-8 rounded-full border border-purple-500/20"
+                className="absolute inset-8 rounded-full border border-primary/20"
                 animate={{ scale: [1, 1.15, 1], opacity: [0.2, 0.5, 0.2] }}
                 transition={{ duration: 4, repeat: Infinity, delay: 0.5 }}
               />
@@ -265,10 +266,10 @@ const AboutSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-cyan-500/10 border border-cyan-500/30 rounded-full backdrop-blur-sm"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/30 rounded-full backdrop-blur-sm"
             >
-              <span className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></span>
-              <span className="text-sm text-cyan-300 font-medium">Giới Thiệu</span>
+              <span className="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+              <span className="text-sm text-primary font-medium">Giới Thiệu</span>
             </motion.div>
 
             {/* Main Title with Typewriter Effect */}
@@ -280,13 +281,13 @@ const AboutSection = () => {
               className="space-y-6"
             >
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight min-h-[120px]">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary-hover to-primary-hover">
                   {typedText}
                 </span>
                 <motion.span
                   animate={{ opacity: [1, 0, 1] }}
                   transition={{ duration: 0.8, repeat: Infinity }}
-                  className="text-cyan-400"
+                  className="text-primary"
                 >
                   |
                 </motion.span>
@@ -294,7 +295,7 @@ const AboutSection = () => {
 
               {/* Animated Gradient Line */}
               <motion.div
-                className="relative h-1.5 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-500 rounded-full overflow-hidden"
+                className="relative h-1.5 bg-gradient-to-r from-primary via-primary-hover to-primary-hover rounded-full overflow-hidden"
                 initial={{ width: 0 }}
                 whileInView={{ width: '70%' }}
                 viewport={{ once: true }}
@@ -316,7 +317,7 @@ const AboutSection = () => {
               transition={{ delay: 0.7 }}
               className="text-lg md:text-xl text-slate-300 leading-relaxed"
             >
-              <span className="text-cyan-400 font-semibold">Bảo Long Scrap</span> là đơn vị tiên
+              <span className="text-primary font-semibold">Bảo Long Scrap</span> là đơn vị tiên
               phong trong lĩnh vực thu mua phế liệu và tiêu hủy tài liệu tại An Giang. Chúng tôi cam
               kết mang đến dịch vụ chuyên nghiệp, an toàn và thân thiện với môi trường, góp phần xây
               dựng một tương lai bền vững cho thế hệ mai sau.
@@ -350,7 +351,7 @@ const AboutSection = () => {
 
                   {/* Hover Shimmer Effect */}
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/20 to-transparent"
+                    className="absolute inset-0 bg-gradient-to-r from-transparent via-primary-hover/20 to-transparent"
                     initial={{ x: '-100%', opacity: 0 }}
                     whileHover={{ x: '100%', opacity: 1 }}
                     transition={{ duration: 0.8, ease: 'easeInOut' }}
@@ -362,16 +363,16 @@ const AboutSection = () => {
                       whileHover={{ rotate: [0, -10, 10, -10, 0], scale: 1.2 }}
                       transition={{ duration: 0.5 }}
                     >
-                      {tag.icon}
+                      <tag.icon className="h-5 w-5 text-primary" strokeWidth={1.75} aria-hidden="true" />
                     </motion.span>
-                    <span className="text-sm font-semibold text-slate-300 group-hover:text-cyan-300 transition-colors duration-300">
+                    <span className="text-sm font-semibold text-foreground/90 group-hover:text-primary transition-colors duration-300">
                       {tag.text}
                     </span>
                   </div>
 
                   {/* Corner Glow */}
-                  <div className="absolute top-0 right-0 w-8 h-8 bg-cyan-500/0 group-hover:bg-cyan-500/20 rounded-bl-full transition-all duration-300" />
-                  <div className="absolute bottom-0 left-0 w-8 h-8 bg-cyan-500/0 group-hover:bg-cyan-500/20 rounded-tr-full transition-all duration-300" />
+                  <div className="absolute top-0 right-0 w-8 h-8 bg-primary/0 group-hover:bg-primary/20 rounded-bl-full transition-all duration-300" />
+                  <div className="absolute bottom-0 left-0 w-8 h-8 bg-primary/0 group-hover:bg-primary/20 rounded-tr-full transition-all duration-300" />
                 </motion.div>
               ))}
             </motion.div>
@@ -388,7 +389,7 @@ const AboutSection = () => {
                 <motion.button
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="group relative px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold rounded-xl overflow-hidden shadow-lg shadow-cyan-500/50 transition-all duration-300"
+                  className="group relative px-8 py-4 bg-gradient-to-r from-primary to-primary-hover text-white font-bold rounded-xl overflow-hidden shadow-lg shadow-primary/50 transition-all duration-300"
                 >
                   {/* Sliding Shine Effect */}
                   <motion.div
@@ -417,18 +418,18 @@ const AboutSection = () => {
                     borderColor: 'rgba(6, 182, 212, 1)',
                   }}
                   whileTap={{ scale: 0.95 }}
-                  className="relative px-8 py-4 bg-transparent border-2 border-cyan-500/50 text-cyan-400 font-bold rounded-xl overflow-hidden backdrop-blur-sm transition-all duration-300"
+                  className="relative px-8 py-4 bg-transparent border-2 border-primary/50 text-primary font-bold rounded-xl overflow-hidden backdrop-blur-sm transition-all duration-300"
                 >
                   {/* Hover Fill Effect */}
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 to-blue-500/0"
+                    className="absolute inset-0 bg-gradient-to-r from-primary/0 to-primary-hover/0"
                     whileHover={{
                       background:
                         'linear-gradient(to right, rgba(6, 182, 212, 0.1), rgba(37, 99, 235, 0.1))',
                     }}
                     transition={{ duration: 0.3 }}
                   />
-                  <span className="relative z-10 flex items-center gap-2">📞 Liên Hệ Ngay</span>
+                  <span className="relative z-10 flex items-center gap-2"><Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" /> Liên Hệ Ngay</span>
                 </motion.button>
               </Link>
             </motion.div>
@@ -455,12 +456,12 @@ const AboutSection = () => {
                   className="text-center"
                 >
                   <motion.div
-                    className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400 mb-1"
+                    className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-hover mb-1"
                     whileHover={{ scale: 1.1 }}
                   >
                     {stat.value}
                   </motion.div>
-                  <div className="text-xs text-slate-400">{stat.label}</div>
+                  <div className="text-xs text-muted-foreground">{stat.label}</div>
                 </motion.div>
               ))}
             </motion.div>

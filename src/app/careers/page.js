@@ -95,19 +95,19 @@ const workEnvironment = [
     title: 'Môi trường Xanh',
     description:
       'Cùng chung tay tạo nên những giá trị bền vững và bảo vệ môi trường, mang lại dấu ấn tích cực cho cộng đồng.',
-    icon: <Leaf className="w-8 h-8 text-eco-600" />,
+    icon: <Leaf className="w-8 h-8 text-primary" />,
   },
   {
     title: 'Tôn trọng & Cộng tác',
     description:
       'Văn hóa mở, luôn lắng nghe và khuyến khích mỗi cá nhân đóng góp ý tưởng để đội ngũ cùng tiến lên.',
-    icon: <Users className="w-8 h-8 text-blue-600" />,
+    icon: <Users className="w-8 h-8 text-primary" />,
   },
   {
     title: 'Cơ hội Thăng tiến',
     description:
       'Sự nghiệp gắn liền với sự phát triển mạnh mẽ của công ty, lộ trình thăng tiến minh bạch, công bằng.',
-    icon: <TrendingUp className="w-8 h-8 text-orange-500" />,
+    icon: <TrendingUp className="w-8 h-8 text-cta" />,
   },
 ];
 
@@ -245,7 +245,7 @@ export default function CareersPage() {
   if (!isMounted) return null;
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-800 overflow-hidden font-sans">
+    <main className="min-h-screen text-foreground overflow-hidden font-sans">
       {/* Hero Section */}
       <section className="relative pt-32 lg:pt-40 pb-16 lg:pb-24 px-6 lg:px-8 max-w-7xl mx-auto z-10">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-16">
@@ -253,18 +253,18 @@ export default function CareersPage() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-eco-100 border border-eco-200 text-eco-700 font-bold text-sm mb-2"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-soft border border-primary/30 text-primary font-bold text-sm mb-2"
             >
-              <span className="w-2 h-2 rounded-full bg-eco-500 animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
               Cơ Hội Nghề Nghiệp
             </motion.div>
 
-            <h1 className="text-5xl md:text-6xl lg:text-[70px] font-black tracking-tight leading-[1.1] text-slate-900">
+            <h1 className="text-5xl md:text-6xl lg:text-[70px] font-black tracking-tight leading-[1.1] text-foreground">
               <TypingEffect text="Gia Nhập" speed={50} className="block" showCursor={false} />
               <TypingEffect
                 text="Bảo Long Scrap"
                 speed={50}
-                className="block mt-2 text-eco-700"
+                className="block mt-2 text-primary"
                 showCursor={true}
               />
             </h1>
@@ -273,7 +273,7 @@ export default function CareersPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
-              className="text-lg text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0"
+              className="text-lg text-muted-foreground font-medium leading-relaxed max-w-2xl mx-auto lg:mx-0"
             >
               Chúng tôi tìm kiếm những cá nhân tận tâm, có chung tầm nhìn về một ngành công nghiệp
               tái chế chuyên nghiệp, an toàn và bảo vệ môi trường.
@@ -287,7 +287,7 @@ export default function CareersPage() {
             >
               <a
                 href="#positions"
-                className="group relative overflow-hidden flex items-center justify-center gap-2 px-8 py-4 bg-eco-600 hover:bg-eco-700 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                className="group relative overflow-hidden flex items-center justify-center gap-2 px-8 py-4 bg-primary hover:bg-primary-hover text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
               >
                 <span className="relative z-10 flex items-center gap-2">
                   Xem Vị Trí Hiện Tại
@@ -296,7 +296,7 @@ export default function CareersPage() {
               </a>
               <button
                 onClick={scrollToForm}
-                className="px-8 py-4 bg-white hover:bg-slate-50 border-2 border-slate-200 hover:border-slate-300 text-slate-700 font-bold rounded-xl transition-all duration-300 shadow-sm"
+                className="px-8 py-4 bg-card hover:bg-muted/60 border-2 border-border hover:border-border text-foreground/80 font-bold rounded-xl transition-all duration-300 shadow-sm"
               >
                 Nộp Hồ Sơ Trực Tiếp
               </button>
@@ -310,10 +310,10 @@ export default function CareersPage() {
             className="flex-1 relative hidden lg:flex justify-center items-center"
           >
             {/* Clean illustration replacement */}
-            <div className="w-[450px] h-[450px] relative flex items-center justify-center bg-white rounded-[3rem] shadow-xl border border-slate-100 overflow-hidden">
-              <div className="absolute inset-0 bg-eco-50/50"></div>
-              <Leaf className="w-48 h-48 text-eco-500 relative z-10" strokeWidth={1.5} />
-              <div className="absolute top-12 left-12 w-24 h-24 bg-blue-100 rounded-full mix-blend-multiply opacity-70 blur-2xl"></div>
+            <div className="w-[450px] h-[450px] relative flex items-center justify-center bg-card rounded-[3rem] shadow-xl border border-border overflow-hidden">
+              <div className="absolute inset-0 bg-primary-soft/50"></div>
+              <Leaf className="w-48 h-48 text-primary relative z-10" strokeWidth={1.5} />
+              <div className="absolute top-12 left-12 w-24 h-24 bg-primary-soft rounded-full mix-blend-multiply opacity-70 blur-2xl"></div>
               <div className="absolute bottom-12 right-12 w-32 h-32 bg-orange-100 rounded-full mix-blend-multiply opacity-70 blur-2xl"></div>
             </div>
           </motion.div>
@@ -321,7 +321,7 @@ export default function CareersPage() {
       </section>
 
       {/* Values / Work Environment */}
-      <section className="relative py-20 bg-white border-y border-slate-200 z-10">
+      <section className="relative py-20 bg-card/70 backdrop-blur-sm border-y border-border z-10">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -329,10 +329,10 @@ export default function CareersPage() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4 tracking-tight">
+            <h2 className="text-3xl md:text-4xl font-black text-foreground mb-4 tracking-tight">
               Môi Trường Làm Việc
             </h2>
-            <p className="text-slate-600 font-medium text-lg max-w-2xl mx-auto">
+            <p className="text-muted-foreground font-medium text-lg max-w-2xl mx-auto">
               Đề cao tính thực tế, kỷ luật, an toàn và cơ hội thăng tiến minh bạch cho mọi nhân sự.
             </p>
           </motion.div>
@@ -345,13 +345,13 @@ export default function CareersPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className="bg-slate-50 border border-slate-100 p-8 rounded-2xl hover:shadow-lg hover:border-eco-200 transition-all duration-300"
+                className="bg-muted/60 border border-border p-8 rounded-2xl hover:shadow-lg hover:border-primary/30 transition-all duration-300"
               >
-                <div className="w-16 h-16 rounded-xl bg-white border border-slate-100 flex items-center justify-center shadow-sm mb-6">
+                <div className="w-16 h-16 rounded-xl bg-card border border-border flex items-center justify-center shadow-sm mb-6">
                   {env.icon}
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">{env.title}</h3>
-                <p className="text-slate-600 font-medium leading-relaxed">{env.description}</p>
+                <h3 className="text-xl font-bold text-foreground mb-3">{env.title}</h3>
+                <p className="text-muted-foreground font-medium leading-relaxed">{env.description}</p>
               </motion.div>
             ))}
           </div>
@@ -359,13 +359,13 @@ export default function CareersPage() {
       </section>
 
       {/* Recruitment Timeline */}
-      <section className="relative py-20 bg-slate-50 z-10">
+      <section className="relative py-20 bg-muted/40 backdrop-blur-sm z-10">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4 tracking-tight">
+            <h2 className="text-3xl md:text-4xl font-black text-foreground mb-4 tracking-tight">
               Quy Trình Ứng Tuyển
             </h2>
-            <p className="text-slate-600 font-medium text-lg max-w-2xl mx-auto">
+            <p className="text-muted-foreground font-medium text-lg max-w-2xl mx-auto">
               Nhanh chóng, rõ ràng và tôn trọng thời gian của ứng viên.
             </p>
           </div>
@@ -373,13 +373,13 @@ export default function CareersPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-12 relative z-10">
             {recruitmentProcess.map((proc, idx) => (
               <div key={idx} className="flex flex-col items-center text-center group">
-                <div className="w-16 h-16 rounded-2xl bg-white border border-slate-200 group-hover:border-eco-500 group-hover:bg-eco-50 flex items-center justify-center text-slate-600 group-hover:text-eco-600 shadow-sm transition-all duration-300 mb-6">
+                <div className="w-16 h-16 rounded-2xl bg-card border border-border group-hover:border-primary group-hover:bg-primary-soft flex items-center justify-center text-muted-foreground group-hover:text-primary shadow-sm transition-all duration-300 mb-6">
                   {proc.icon}
                 </div>
-                <h4 className="text-lg font-bold text-slate-900 mb-2">
+                <h4 className="text-lg font-bold text-foreground mb-2">
                   Bước {proc.step}: {proc.title}
                 </h4>
-                <p className="text-slate-500 text-sm font-medium">{proc.description}</p>
+                <p className="text-muted-foreground text-sm font-medium">{proc.description}</p>
               </div>
             ))}
           </div>
@@ -387,10 +387,10 @@ export default function CareersPage() {
       </section>
 
       {/* Job Openings */}
-      <section id="positions" className="relative py-20 bg-white border-t border-slate-200 z-10">
+      <section id="positions" className="relative py-20 bg-card/70 backdrop-blur-sm border-t border-border z-10">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4 tracking-tight">
+            <h2 className="text-3xl md:text-4xl font-black text-foreground mb-4 tracking-tight">
               Vị Trí Đang Mở
             </h2>
           </div>
@@ -400,11 +400,7 @@ export default function CareersPage() {
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-6 py-2.5 rounded-full font-bold transition-all duration-300 text-sm ${
-                  selectedCategory === cat.id
-                    ? 'bg-eco-600 text-white shadow-md'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                }`}
+                className={`px-6 py-2.5 rounded-full font-bold transition-all duration-300 text-sm ${ selectedCategory === cat.id ? 'bg-eco-600 text-white shadow-md' : 'bg-slate-100 text-muted-foreground hover:bg-slate-200' }`}
               >
                 {cat.label}
               </button>
@@ -422,13 +418,13 @@ export default function CareersPage() {
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ duration: 0.2 }}
                     key={job.id}
-                    className="group bg-white border border-slate-200 p-6 md:p-8 rounded-2xl hover:border-eco-500 hover:shadow-lg transition-all duration-300 flex flex-col gap-6 cursor-pointer"
+                    className="group bg-card border border-border p-6 md:p-8 rounded-2xl hover:border-primary hover:shadow-lg transition-all duration-300 flex flex-col gap-6 cursor-pointer"
                     onClick={() => toggleJD(job.id)}
                   >
                     <div className="flex flex-col md:flex-row justify-between gap-6">
                       <div className="flex-1">
                         <div className="flex flex-wrap items-center gap-3 mb-4">
-                          <h3 className="text-2xl font-black text-slate-900 group-hover:text-eco-700 transition-colors tracking-tight">
+                          <h3 className="text-2xl font-black text-foreground group-hover:text-primary transition-colors tracking-tight">
                             {job.title}
                           </h3>
                           {job.urgent && (
@@ -438,17 +434,17 @@ export default function CareersPage() {
                           )}
                         </div>
 
-                        <div className="flex flex-wrap gap-4 text-sm text-slate-600 font-medium">
-                          <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-md border border-slate-100">
-                            <Briefcase className="w-4 h-4 text-slate-400" />
+                        <div className="flex flex-wrap gap-4 text-sm text-muted-foreground font-medium">
+                          <div className="flex items-center gap-1.5 bg-muted/60 px-3 py-1.5 rounded-md border border-border">
+                            <Briefcase className="w-4 h-4 text-muted-foreground" />
                             <span>{job.department}</span>
                           </div>
-                          <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-md border border-slate-100">
-                            <MapPin className="w-4 h-4 text-slate-400" />
+                          <div className="flex items-center gap-1.5 bg-muted/60 px-3 py-1.5 rounded-md border border-border">
+                            <MapPin className="w-4 h-4 text-muted-foreground" />
                             <span>{job.location}</span>
                           </div>
-                          <div className="flex items-center gap-1.5 bg-slate-50 px-3 py-1.5 rounded-md border border-slate-100">
-                            <Clock className="w-4 h-4 text-slate-400" />
+                          <div className="flex items-center gap-1.5 bg-muted/60 px-3 py-1.5 rounded-md border border-border">
+                            <Clock className="w-4 h-4 text-muted-foreground" />
                             <span>{job.type}</span>
                           </div>
                         </div>
@@ -460,13 +456,13 @@ export default function CareersPage() {
                       >
                         <button
                           onClick={() => toggleJD(job.id)}
-                          className="w-full sm:w-auto px-6 py-2.5 bg-slate-100 text-slate-700 font-bold rounded-xl hover:bg-slate-200 transition-colors duration-300"
+                          className="w-full sm:w-auto px-6 py-2.5 bg-muted text-foreground/80 font-bold rounded-xl hover:bg-muted transition-colors duration-300"
                         >
                           {expandedJobId === job.id ? 'Thu gọn' : 'Chi Tiết'}
                         </button>
                         <button
                           onClick={() => scrollToForm(job.title)}
-                          className="w-full sm:w-auto px-6 py-2.5 bg-eco-600 hover:bg-eco-700 text-white font-bold rounded-xl shadow-md transition-all duration-300 flex items-center justify-center gap-2"
+                          className="w-full sm:w-auto px-6 py-2.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-xl shadow-md transition-all duration-300 flex items-center justify-center gap-2"
                         >
                           Ứng Tuyển <ChevronRight className="w-4 h-4" />
                         </button>
@@ -481,10 +477,10 @@ export default function CareersPage() {
                           animate={{ opacity: 1, height: 'auto' }}
                           exit={{ opacity: 0, height: 0 }}
                           transition={{ duration: 0.3 }}
-                          className="border-t border-slate-100 pt-6 mt-2 overflow-hidden"
+                          className="border-t border-border pt-6 mt-2 overflow-hidden"
                         >
                           <div
-                            className="text-sm md:text-base text-slate-600 font-medium leading-relaxed cursor-text"
+                            className="text-sm md:text-base text-muted-foreground font-medium leading-relaxed cursor-text"
                             onClick={e => e.stopPropagation()}
                           >
                             {job.description.split('\n').map((line, idx) => {
@@ -495,11 +491,11 @@ export default function CareersPage() {
                                   className={
                                     isBullet
                                       ? 'ml-4 mb-2 flex items-start gap-2'
-                                      : 'font-bold mt-5 mb-3 text-slate-900'
+                                      : 'font-bold mt-5 mb-3 text-foreground'
                                   }
                                 >
                                   {isBullet && (
-                                    <span className="text-eco-500 mt-1.5 text-xl leading-none">
+                                    <span className="text-primary mt-1.5 text-xl leading-none">
                                       •
                                     </span>
                                   )}
@@ -517,10 +513,10 @@ export default function CareersPage() {
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="py-16 text-center bg-slate-50 rounded-2xl border border-slate-100"
+                  className="py-16 text-center bg-muted/60 rounded-2xl border border-border"
                 >
-                  <AlertCircle className="w-12 h-12 text-slate-400 mx-auto mb-4" />
-                  <p className="text-slate-600 font-medium text-lg">
+                  <AlertCircle className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+                  <p className="text-muted-foreground font-medium text-lg">
                     Hiện chưa có vị trí trống ở danh mục này. Vui lòng quay lại sau.
                   </p>
                 </motion.div>
@@ -538,14 +534,14 @@ export default function CareersPage() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             id="application-form"
-            className="relative py-20 bg-slate-50 border-t border-slate-200 overflow-hidden z-20"
+            className="relative py-20 bg-muted/60 border-t border-border overflow-hidden z-20"
           >
             <div className="max-w-3xl mx-auto px-6 lg:px-8">
               <div className="text-center mb-10">
-                <h2 className="text-3xl md:text-4xl font-black text-slate-900 mb-4 tracking-tight">
+                <h2 className="text-3xl md:text-4xl font-black text-foreground mb-4 tracking-tight">
                   Nộp Hồ Sơ Tự Ứng Tuyển
                 </h2>
-                <p className="text-slate-600 font-medium">
+                <p className="text-muted-foreground font-medium">
                   Điền đầy đủ thông tin bên dưới và đính kèm CV (PDF/DOC/DOCX).
                 </p>
               </div>
@@ -554,11 +550,11 @@ export default function CareersPage() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="bg-emerald-50 border border-emerald-200 rounded-2xl p-10 text-center shadow-sm"
+                  className="bg-primary-soft border border-primary/30 rounded-2xl p-10 text-center shadow-sm"
                 >
-                  <CheckCircle className="w-16 h-16 text-emerald-500 mx-auto mb-4" />
-                  <h3 className="text-2xl font-black text-slate-900 mb-3">Gửi Hồ Sơ Thành Công!</h3>
-                  <p className="text-slate-600 font-medium text-lg">
+                  <CheckCircle className="w-16 h-16 text-primary mx-auto mb-4" />
+                  <h3 className="text-2xl font-black text-foreground mb-3">Gửi Hồ Sơ Thành Công!</h3>
+                  <p className="text-muted-foreground font-medium text-lg">
                     Cảm ơn bạn đã ứng tuyển. Khối nhân sự sẽ xem xét và phản hồi trong thời gian sớm
                     nhất.
                   </p>
@@ -568,11 +564,11 @@ export default function CareersPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   onSubmit={handleSubmit}
-                  className="bg-white p-8 md:p-10 rounded-3xl border border-slate-200 shadow-xl shadow-slate-200/50"
+                  className="bg-card p-8 md:p-10 rounded-3xl border border-border shadow-xl shadow-slate-200/50"
                 >
                   <div className="grid md:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label htmlFor={nameId} className="text-sm font-bold text-slate-700">
+                      <label htmlFor={nameId} className="text-sm font-bold text-foreground/80">
                         Họ và tên <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -582,12 +578,12 @@ export default function CareersPage() {
                         required
                         value={formData.name}
                         onChange={handleInputChange}
-                        className="w-full bg-slate-50 border border-slate-200 text-slate-900 font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-eco-500 focus:ring-1 focus:ring-eco-500 transition-all placeholder:text-slate-400"
+                        className="w-full bg-muted/60 border border-border text-foreground font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-ring transition-all placeholder:text-muted-foreground"
                         placeholder="Vd: Nguyễn Văn A"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label htmlFor={phoneId} className="text-sm font-bold text-slate-700">
+                      <label htmlFor={phoneId} className="text-sm font-bold text-foreground/80">
                         Số điện thoại <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -597,12 +593,12 @@ export default function CareersPage() {
                         required
                         value={formData.phone}
                         onChange={handleInputChange}
-                        className="w-full bg-slate-50 border border-slate-200 text-slate-900 font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-eco-500 focus:ring-1 focus:ring-eco-500 transition-all placeholder:text-slate-400"
+                        className="w-full bg-muted/60 border border-border text-foreground font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-ring transition-all placeholder:text-muted-foreground"
                         placeholder="Vd: 0987 654 321"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label htmlFor={emailId} className="text-sm font-bold text-slate-700">
+                      <label htmlFor={emailId} className="text-sm font-bold text-foreground/80">
                         Email liên hệ <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -612,12 +608,12 @@ export default function CareersPage() {
                         required
                         value={formData.email}
                         onChange={handleInputChange}
-                        className="w-full bg-slate-50 border border-slate-200 text-slate-900 font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-eco-500 focus:ring-1 focus:ring-eco-500 transition-all placeholder:text-slate-400"
+                        className="w-full bg-muted/60 border border-border text-foreground font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-ring transition-all placeholder:text-muted-foreground"
                         placeholder="email@example.com"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label htmlFor={positionId} className="text-sm font-bold text-slate-700">
+                      <label htmlFor={positionId} className="text-sm font-bold text-foreground/80">
                         Vị trí ứng tuyển <span className="text-red-500">*</span>
                       </label>
                       <select
@@ -626,7 +622,7 @@ export default function CareersPage() {
                         required
                         value={formData.position}
                         onChange={handleInputChange}
-                        className="w-full bg-slate-50 border border-slate-200 text-slate-900 font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-eco-500 focus:ring-1 focus:ring-eco-500 transition-all"
+                        className="w-full bg-muted/60 border border-border text-foreground font-medium rounded-xl px-4 py-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-ring transition-all"
                       >
                         <option value="">-- Chọn vị trí --</option>
                         {jobPositions.map(job => (
@@ -640,10 +636,10 @@ export default function CareersPage() {
                   </div>
 
                   <div className="space-y-2 mt-6">
-                    <label htmlFor={cvId} className="text-sm font-bold text-slate-700">
+                    <label htmlFor={cvId} className="text-sm font-bold text-foreground/80">
                       Đính kèm CV <span className="text-red-500">*</span>
                     </label>
-                    <div className="relative w-full border-2 border-dashed border-slate-300 hover:border-eco-500 bg-slate-50 rounded-xl p-8 transition-colors text-center">
+                    <div className="relative w-full border-2 border-dashed border-border hover:border-primary bg-muted/60 rounded-xl p-8 transition-colors text-center">
                       <input
                         id={cvId}
                         name="cv"
@@ -653,15 +649,15 @@ export default function CareersPage() {
                         accept=".pdf,.doc,.docx"
                         className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                       />
-                      <div className="text-slate-500">
+                      <div className="text-muted-foreground">
                         <FileText className="w-10 h-10 mx-auto mb-3 text-slate-300" />
                         <p className="mb-1 font-medium">
-                          <span className="text-eco-600 font-bold">Bấm để chọn</span> hoặc kéo thả
+                          <span className="text-primary font-bold">Bấm để chọn</span> hoặc kéo thả
                           file
                         </p>
-                        <p className="text-xs text-slate-400">Hỗ trợ PDF, DOC, DOCX (Tối đa 5MB)</p>
+                        <p className="text-xs text-muted-foreground">Hỗ trợ PDF, DOC, DOCX (Tối đa 5MB)</p>
                         {formData.cv && (
-                          <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-eco-50 border border-eco-200 rounded-full text-eco-700">
+                          <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 bg-primary-soft border border-primary/30 rounded-full text-primary">
                             <CheckCircle className="w-4 h-4" />
                             <span className="text-sm font-bold">{formData.cv.name}</span>
                           </div>
@@ -681,7 +677,7 @@ export default function CareersPage() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="flex-1 flex items-center justify-center gap-2 px-8 py-3.5 bg-eco-600 hover:bg-eco-700 text-white font-bold rounded-xl transition-all shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="flex-1 flex items-center justify-center gap-2 px-8 py-3.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-xl transition-all shadow-md disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {isSubmitting ? 'Đang gửi...' : 'Nộp Hồ Sơ'}
                       {!isSubmitting && <Send className="w-4 h-4 ml-1" />}
@@ -690,7 +686,7 @@ export default function CareersPage() {
                       type="button"
                       onClick={() => setShowForm(false)}
                       disabled={isSubmitting}
-                      className="px-8 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl transition-all disabled:opacity-50"
+                      className="px-8 py-3.5 bg-muted hover:bg-muted text-foreground/80 font-bold rounded-xl transition-all disabled:opacity-50"
                     >
                       Đóng
                     </button>

@@ -51,7 +51,7 @@ export function ImpactStats() {
               <div className="text-5xl font-bold mb-2" style={{ color: stat.color }}>
                 {counts[index]}+
               </div>
-              <p className="text-slate-400 text-sm">{stat.label}</p>
+              <p className="text-muted-foreground text-sm">{stat.label}</p>
             </div>
           ))}
         </div>

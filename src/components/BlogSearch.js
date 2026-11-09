@@ -102,11 +102,11 @@ export default function BlogSearch() {
       {/* Search Button - tích hợp vào header */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+        className="p-2 rounded-lg hover:bg-muted transition-colors"
         aria-label="Tìm kiếm bài viết"
       >
         <svg
-          className="w-5 h-5 text-gray-600 dark:text-gray-300"
+          className="w-5 h-5 text-muted-foreground"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -122,14 +122,14 @@ export default function BlogSearch() {
 
       {/* Search Dropdown */}
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-80 bg-white dark:bg-gray-800 shadow-lg rounded-lg border border-gray-200 dark:border-gray-700 z-50">
+        <div className="absolute right-0 top-full mt-2 w-80 bg-card shadow-lg rounded-lg border border-border z-50">
           <div className="p-3">
             <input
               type="text"
               placeholder="Tìm kiếm bài viết..."
               value={query}
               onChange={e => setQuery(e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
+              className="w-full px-3 py-2 border border-border rounded-md focus:outline-none focus:ring-2 focus:ring-ring dark:text-white"
               autoFocus
             />
           </div>
@@ -145,7 +145,7 @@ export default function BlogSearch() {
 
             {/* No Results */}
             {!isLoading && query.trim() && results.length === 0 && (
-              <div className="px-3 py-4 text-gray-500 text-center">
+              <div className="px-3 py-4 text-muted-foreground text-center">
                 <svg
                   className="w-12 h-12 mx-auto mb-3 text-gray-300"
                   fill="none"
@@ -160,7 +160,7 @@ export default function BlogSearch() {
                   />
                 </svg>
                 <p className="font-medium">Không tìm thấy kết quả</p>
-                <p className="text-sm text-gray-400 mt-1">Thử từ khóa khác</p>
+                <p className="text-sm text-muted-foreground mt-1">Thử từ khóa khác</p>
               </div>
             )}
 
@@ -170,14 +170,14 @@ export default function BlogSearch() {
                 <a
                   key={blog._id}
                   href={blog.url}
-                  className="block px-3 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 border-t border-gray-100 dark:border-gray-700"
+                  className="block px-3 py-3 hover:bg-muted/60 border-t border-border"
                   onClick={() => setIsOpen(false)}
                 >
-                  <div className="font-medium text-gray-900 dark:text-white text-sm line-clamp-1">
+                  <div className="font-medium text-foreground dark:text-white text-sm line-clamp-1">
                     {blog.title}
                   </div>
                   {blog.description && (
-                    <div className="text-gray-600 dark:text-gray-300 text-xs mt-1 line-clamp-2">
+                    <div className="text-muted-foreground text-xs mt-1 line-clamp-2">
                       {blog.description}
                     </div>
                   )}
@@ -186,7 +186,7 @@ export default function BlogSearch() {
                       {blog.tags.slice(0, 3).map(tag => (
                         <span
                           key={tag}
-                          className="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-xs rounded"
+                          className="px-2 py-1 bg-primary-soft dark:bg-primary/10 text-blue-800 dark:text-primary text-xs rounded"
                         >
                           {tag}
                         </span>
@@ -199,7 +199,7 @@ export default function BlogSearch() {
 
           {/* Search Footer */}
           {!isLoading && query.trim() && results.length > 0 && (
-            <div className="px-3 py-2 border-t border-gray-100 dark:border-gray-700 text-xs text-gray-500 text-center">
+            <div className="px-3 py-2 border-t border-border text-xs text-muted-foreground text-center">
               Nhấn Enter để xem tất cả kết quả
             </div>
           )}

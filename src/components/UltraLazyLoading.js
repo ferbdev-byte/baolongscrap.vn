@@ -42,11 +42,11 @@ export const UltraLazySection = ({
 
   const SkeletonLoader = () => (
     <div className={`animate-pulse ${className}`}>
-      <div className="bg-gray-200 dark:bg-gray-700 h-64 rounded-lg mb-4"></div>
+      <div className="bg-muted h-64 rounded-lg mb-4"></div>
       <div className="space-y-3">
-        <div className="bg-gray-200 dark:bg-gray-700 h-4 rounded w-3/4"></div>
-        <div className="bg-gray-200 dark:bg-gray-700 h-4 rounded w-1/2"></div>
-        <div className="bg-gray-200 dark:bg-gray-700 h-4 rounded w-5/6"></div>
+        <div className="bg-muted h-4 rounded w-3/4"></div>
+        <div className="bg-muted h-4 rounded w-1/2"></div>
+        <div className="bg-muted h-4 rounded w-5/6"></div>
       </div>
     </div>
   );

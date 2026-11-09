@@ -17,7 +17,7 @@ export const DynamicBlogSection = dynamic(() => import('../Home/RecentPosts'), {
   loading: () => (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
       {[...Array(6)].map((_, i) => (
-        <div key={i} className="bg-gray-200 dark:bg-gray-700 h-64 rounded-lg animate-pulse"></div>
+        <div key={i} className="bg-muted h-64 rounded-lg animate-pulse"></div>
       ))}
     </div>
   ),
@@ -25,7 +25,7 @@ export const DynamicBlogSection = dynamic(() => import('../Home/RecentPosts'), {
 });
 
 export const DynamicTestimonialSection = dynamic(() => import('../Home/TestimonialSection'), {
-  loading: () => <div className="bg-gray-200 dark:bg-gray-700 h-48 rounded-lg animate-pulse"></div>,
+  loading: () => <div className="bg-muted h-48 rounded-lg animate-pulse"></div>,
   ssr: false,
 });
 
@@ -33,7 +33,7 @@ export const DynamicServiceSection = dynamic(() => import('../Home/ServiceSectio
   loading: () => (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
       {[...Array(3)].map((_, i) => (
-        <div key={i} className="bg-gray-200 dark:bg-gray-700 h-48 rounded-lg animate-pulse"></div>
+        <div key={i} className="bg-muted h-48 rounded-lg animate-pulse"></div>
       ))}
     </div>
   ),
@@ -41,7 +41,7 @@ export const DynamicServiceSection = dynamic(() => import('../Home/ServiceSectio
 });
 
 export const DynamicContactForm = dynamic(() => import('../Contact/ContactForm'), {
-  loading: () => <div className="bg-gray-200 dark:bg-gray-700 h-96 rounded-lg animate-pulse"></div>,
+  loading: () => <div className="bg-muted h-96 rounded-lg animate-pulse"></div>,
   ssr: false, // Forms thường không cần SSR
 });
 
@@ -52,22 +52,22 @@ export const DynamicAnalytics = dynamic(() => import('../Analytics/GoogleAnalyti
 
 // Lazy load các components blog nặng
 export const DynamicBlogLayoutOne = dynamic(() => import('../Blog/BlogLayoutOne'), {
-  loading: () => <div className="bg-gray-200 dark:bg-gray-700 h-64 rounded-lg animate-pulse"></div>,
+  loading: () => <div className="bg-muted h-64 rounded-lg animate-pulse"></div>,
   ssr: true,
 });
 
 export const DynamicBlogLayoutTwo = dynamic(() => import('../Blog/BlogLayoutTwo'), {
-  loading: () => <div className="bg-gray-200 dark:bg-gray-700 h-48 rounded-lg animate-pulse"></div>,
+  loading: () => <div className="bg-muted h-48 rounded-lg animate-pulse"></div>,
   ssr: true,
 });
 
 export const DynamicMdxContent = dynamic(() => import('../Blog/RenderMdx'), {
   loading: () => (
     <div className="prose max-w-none">
-      <div className="bg-gray-200 dark:bg-gray-700 h-6 rounded animate-pulse mb-4"></div>
-      <div className="bg-gray-200 dark:bg-gray-700 h-4 rounded animate-pulse mb-2"></div>
-      <div className="bg-gray-200 dark:bg-gray-700 h-4 rounded animate-pulse mb-2"></div>
-      <div className="bg-gray-200 dark:bg-gray-700 h-4 rounded animate-pulse mb-4"></div>
+      <div className="bg-muted h-6 rounded animate-pulse mb-4"></div>
+      <div className="bg-muted h-4 rounded animate-pulse mb-2"></div>
+      <div className="bg-muted h-4 rounded animate-pulse mb-2"></div>
+      <div className="bg-muted h-4 rounded animate-pulse mb-4"></div>
     </div>
   ),
   ssr: true, // Content cần SSR cho SEO
@@ -76,7 +76,7 @@ export const DynamicMdxContent = dynamic(() => import('../Blog/RenderMdx'), {
 // Animation component có thể lazy load
 export const DynamicLottieAnimation = dynamic(() => import('../Elements/LottieAnimation'), {
   loading: () => (
-    <div className="w-full h-64 bg-gray-200 dark:bg-gray-700 rounded-lg animate-pulse"></div>
+    <div className="w-full h-64 bg-muted rounded-lg animate-pulse"></div>
   ),
   ssr: false, // Animations không cần SSR
 });

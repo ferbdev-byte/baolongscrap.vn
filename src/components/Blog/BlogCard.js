@@ -1,46 +1,47 @@
 'use client';
 import Link from 'next/link';
+import { ArrowUpRight, CalendarDays } from 'lucide-react';
 
-const BlogCard = ({ blog, index }) => {
+const BlogCard = ({ blog }) => {
   return (
     <Link
       href={blog.url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`flex flex-col h-full bg-white/90 dark:bg-slate-800/90 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-lg backdrop-blur-sm animate-fade-scale delay-${(index + 1) * 200} card-interactive hover-glow focus-ring group transition-all duration-300`}
+      className="glass card-hover group relative flex h-full flex-col overflow-hidden p-6"
     >
-      <div className="mb-4">
-        <span className="inline-block px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-sm rounded-full font-medium transition-colors duration-200 group-hover:bg-blue-200 dark:group-hover:bg-blue-800/70">
-          {blog.tags?.[0] || 'Tin tức'}
-        </span>
-      </div>
+      {/* Neon sweep on hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-0 h-48 w-48 rounded-full bg-primary/0 blur-3xl transition-colors duration-700 group-hover:bg-primary/25"
+      />
 
-      <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-3 transition-colors duration-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 line-clamp-2">
+      <span className="eyebrow mb-5 self-start">{blog.tags?.[0] || 'Tin tức'}</span>
+
+      <h3 className="mb-3 line-clamp-2 font-jakarta text-xl font-bold tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary">
         {blog.title}
       </h3>
 
-      <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4 font-medium line-clamp-3 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors duration-200">
+      <p className="mb-6 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
         {blog.description}
       </p>
 
-      <div className="flex items-center justify-between mt-auto">
-        <div className="flex items-center text-xs text-slate-500 dark:text-slate-400 transition-colors duration-200 group-hover:text-slate-600 dark:group-hover:text-slate-300">
-          <span className="mr-2 group-hover:scale-110 transition-transform duration-200">📅</span>
-          <span className="font-medium" suppressHydrationWarning>
+      <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-4">
+        <span className="flex items-center gap-2 text-xs text-muted-foreground">
+          <CalendarDays className="h-4 w-4 text-primary" strokeWidth={1.75} aria-hidden="true" />
+          <span className="font-mono" suppressHydrationWarning>
             {new Date(blog.publishedAt).toLocaleDateString('vi-VN')}
           </span>
-        </div>
-
-        <div className="flex items-center text-blue-600 dark:text-blue-400 text-sm font-medium group-hover:text-blue-700 dark:group-hover:text-blue-300 transition-all duration-300">
-          <span className="mr-2 group-hover:mr-3 transition-all duration-300">Xem chi tiết</span>
-          <span className="transform group-hover:translate-x-1 group-hover:scale-110 transition-all duration-300">
-            →
-          </span>
-        </div>
+        </span>
+        <span className="flex items-center gap-1 text-sm font-semibold text-primary">
+          Xem chi tiết
+          <ArrowUpRight
+            className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
+        </span>
       </div>
-
-      {/* Subtle gradient overlay on hover */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-purple-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
     </Link>
   );
 };

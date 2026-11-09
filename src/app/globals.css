@@ -2,57 +2,170 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
-  --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
-  --primary: 222.2 47.4% 11.2%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96%;
-  --secondary-foreground: 222.2 84% 4.9%;
-  --muted: 210 40% 96%;
-  --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 210 40% 96%;
-  --accent-foreground: 222.2 84% 4.9%;
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 222.2 84% 4.9%;
-  --radius: 0.5rem;
-}
+/*
+ * Design language: "Futuristic 3D" — deep forest-black space, neon eco green,
+ * frosted glass surfaces over a live Three.js scene.
+ * Tokens are HSL channels, used as hsl(var(--x) / <alpha>) via tailwind.config.js.
+ * The language is dark-only, so .dark mirrors :root.
+ */
+:root,
 .dark {
-  --background: 222.2 84% 4.9%;
-  --foreground: 210 40% 98%;
-  --card: 222.2 84% 4.9%;
-  --card-foreground: 210 40% 98%;
-  --popover: 222.2 84% 4.9%;
-  --popover-foreground: 210 40% 98%;
-  --primary: 210 40% 98%;
-  --primary-foreground: 222.2 47.4% 11.2%;
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-  --accent: 217.2 32.6% 17.5%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 212.7 26.8% 83.9;
+  color-scheme: dark;
+
+  /* Space */
+  --background: 152 58% 4%; /* #05110c */
+  --foreground: 140 30% 96%;
+  --card: 150 45% 8%;
+  --card-foreground: 140 30% 96%;
+  --popover: 150 45% 8%;
+  --popover-foreground: 140 30% 96%;
+  --muted: 150 35% 11%;
+  --muted-foreground: 145 12% 70%;
+  --border: 145 40% 22%;
+  --input: 150 35% 14%;
+
+  /* Neon eco green (#3dff8f) */
+  --primary: 145 100% 62%;
+  --primary-hover: 145 100% 72%;
+  --primary-foreground: 152 58% 4%;
+  --primary-soft: 148 60% 12%;
+  --primary-soft-foreground: 145 100% 72%;
+
+  /* CTA shares the neon, glows harder */
+  --cta: 145 100% 62%;
+  --cta-hover: 145 100% 72%;
+  --cta-foreground: 152 58% 4%;
+
+  /* Secondary neon for gradients (aqua) */
+  --neon-2: 172 100% 55%;
+
+  --inverse: 152 58% 3%;
+  --inverse-foreground: 140 30% 96%;
+  --inverse-muted: 145 12% 70%;
+
+  --secondary: 150 35% 11%;
+  --secondary-foreground: 140 30% 96%;
+  --accent: 148 60% 12%;
+  --accent-foreground: 145 100% 72%;
+  --destructive: 0 90% 64%;
+  --destructive-foreground: 152 58% 4%;
+  --ring: 145 100% 62%;
+
+  --radius: 1.25rem;
+  --glass-bg: 150 40% 10% / 0.45;
+  --glass-border: 145 100% 80% / 0.1;
+  --shadow-card: 0 1px 0 hsl(145 100% 90% / 0.06) inset, 0 20px 50px -20px hsl(0 0% 0% / 0.6);
+  --shadow-card-hover: 0 1px 0 hsl(145 100% 90% / 0.1) inset,
+    0 30px 70px -20px hsl(145 100% 40% / 0.25);
+  --glow: 0 0 24px hsl(145 100% 62% / 0.45), 0 0 64px hsl(145 100% 62% / 0.2);
 }
 * {
   border-color: hsl(var(--border));
 }
-/* Removed forced dark theme overrides for Eco-friendly Light Mode */
+body {
+  background-color: hsl(var(--background));
+  background-image:
+    radial-gradient(60rem 40rem at 85% -10%, hsl(145 100% 40% / 0.12), transparent 60%),
+    radial-gradient(50rem 40rem at -10% 30%, hsl(172 100% 40% / 0.08), transparent 60%);
+  background-attachment: fixed;
+  color: hsl(var(--foreground));
+}
+::selection {
+  background: hsl(var(--primary) / 0.35);
+  color: hsl(var(--foreground));
+}
+
+@layer components {
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-lg {
+    @apply px-8 py-4 text-base;
+  }
+  .btn-primary,
+  .btn-cta {
+    @apply bg-primary text-primary-foreground hover:-translate-y-0.5 hover:bg-primary-hover;
+    box-shadow: var(--glow);
+  }
+  .btn-outline {
+    @apply border border-primary/30 bg-white/5 text-foreground backdrop-blur-md hover:border-primary/70 hover:bg-primary/10 hover:text-primary-hover;
+  }
+  .btn-ghost {
+    @apply text-foreground hover:bg-white/5;
+  }
+  .glass,
+  .card {
+    @apply rounded-[var(--radius)] border text-card-foreground backdrop-blur-xl;
+    background-color: hsl(var(--glass-bg));
+    border-color: hsl(var(--glass-border));
+    box-shadow: var(--shadow-card);
+  }
+  .card-hover {
+    @apply transition-[box-shadow,transform,border-color] duration-500 hover:-translate-y-1;
+  }
+  .card-hover:hover {
+    border-color: hsl(var(--primary) / 0.4);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .section {
+    @apply relative px-4 py-20 md:px-6 md:py-28;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-primary backdrop-blur-md;
+  }
+  .heading-xl {
+    @apply font-jakarta text-5xl font-extrabold leading-[0.95] tracking-[-0.04em] text-foreground md:text-6xl xl:text-7xl;
+  }
+  .heading-lg {
+    @apply font-jakarta text-4xl font-bold leading-tight tracking-[-0.03em] text-foreground md:text-5xl;
+  }
+  .lead {
+    @apply text-lg leading-relaxed text-muted-foreground md:text-xl;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      100deg,
+      hsl(var(--primary)) 0%,
+      hsl(var(--neon-2)) 50%,
+      hsl(var(--primary)) 100%
+    );
+    background-size: 200% auto;
+    animation: gradient-pan 6s linear infinite;
+  }
+  .glow-text {
+    text-shadow: 0 0 30px hsl(var(--primary) / 0.5);
+  }
+  .grid-overlay {
+    background-image:
+      linear-gradient(hsl(var(--primary) / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .marquee {
+    @apply flex w-max gap-6;
+    animation: marquee 40s linear infinite;
+  }
+  .marquee:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes gradient-pan {
+  to {
+    background-position: 200% center;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
 
 /* Focus states */
-*:focus {
-  outline: 2px solid #22d3ee;
+*:focus-visible {
+  outline: 2px solid hsl(var(--ring));
   outline-offset: 2px;
 }
 
@@ -363,4 +476,16 @@
 }
 .editor-toolbar.fullscreen {
   z-index: 1000 !important;
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

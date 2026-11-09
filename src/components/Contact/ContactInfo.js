@@ -19,8 +19,8 @@ export default function ContactInfo() {
       info: '0912 345 678',
       link: 'tel:+84912345678',
       description: 'Tư vấn miễn phí',
-      gradient: 'from-blue-500 to-cyan-500',
-      bgGradient: 'from-blue-500/20 to-cyan-500/20',
+      gradient: 'from-primary to-primary-hover',
+      bgGradient: 'from-primary/20 to-primary-hover/20',
       borderColor: 'border-blue-400/30',
     },
     {
@@ -63,8 +63,8 @@ export default function ContactInfo() {
       info: '123 Đường ABC, Q.1, TP.HCM',
       link: 'https://maps.google.com',
       description: 'Phục vụ toàn quốc',
-      gradient: 'from-emerald-500 to-teal-500',
-      bgGradient: 'from-emerald-500/20 to-teal-500/20',
+      gradient: 'from-emerald-500 to-primary-hover',
+      bgGradient: 'from-emerald-500/20 to-primary-hover/20',
       borderColor: 'border-emerald-400/30',
     },
     {
@@ -95,13 +95,13 @@ export default function ContactInfo() {
         {/* Lottie-style Animation */}
         <div className="relative mx-auto w-32 h-32 lg:w-40 lg:h-40 mb-8">
           {/* Main circle with phone icon */}
-          <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/30 to-purple-600/30 rounded-full animate-pulse"></div>
-          <div className="absolute inset-4 bg-gradient-to-tr from-blue-500/40 to-pink-500/40 rounded-full animate-spin-slow"></div>
-          <div className="absolute inset-8 bg-gradient-to-br from-emerald-400/30 to-cyan-500/30 rounded-full animate-ping"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-primary-hover/30 rounded-full animate-pulse"></div>
+          <div className="absolute inset-4 bg-gradient-to-tr from-primary/40 to-pink-500/40 rounded-full animate-spin-slow"></div>
+          <div className="absolute inset-8 bg-gradient-to-br from-emerald-400/30 to-primary-hover/30 rounded-full animate-ping"></div>
 
           {/* Center icon */}
           <div className="relative w-full h-full flex items-center justify-center">
-            <div className="w-16 h-16 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-full flex items-center justify-center text-white shadow-2xl shadow-cyan-500/50">
+            <div className="w-16 h-16 bg-gradient-to-r from-primary to-primary-hover rounded-full flex items-center justify-center text-white shadow-2xl shadow-cyan-500/50">
               <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   strokeLinecap="round"
@@ -114,13 +114,13 @@ export default function ContactInfo() {
           </div>
 
           {/* Floating particles */}
-          <div className="absolute -top-2 -right-2 w-4 h-4 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-full animate-bounce"></div>
+          <div className="absolute -top-2 -right-2 w-4 h-4 bg-gradient-to-r from-primary to-primary-hover rounded-full animate-bounce"></div>
           <div
             className="absolute -bottom-2 -left-2 w-3 h-3 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full animate-bounce"
             style={{ animationDelay: '0.5s' }}
           ></div>
           <div
-            className="absolute top-1/4 -right-6 w-2 h-2 bg-gradient-to-r from-emerald-400 to-teal-500 rounded-full animate-pulse"
+            className="absolute top-1/4 -right-6 w-2 h-2 bg-gradient-to-r from-emerald-400 to-primary-hover rounded-full animate-pulse"
             style={{ animationDelay: '1s' }}
           ></div>
           <div
@@ -129,7 +129,7 @@ export default function ContactInfo() {
           ></div>
         </div>
 
-        <h3 className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent mb-4">
+        <h3 className="text-3xl lg:text-4xl font-bold bg-gradient-to-r from-primary via-primary-hover to-primary-hover bg-clip-text text-transparent mb-4">
           Thông tin liên hệ
         </h3>
         <p className="text-slate-300 text-base lg:text-lg max-w-2xl mx-auto">
@@ -164,11 +164,7 @@ export default function ContactInfo() {
             {/* Icon với animation */}
             <div className="relative text-center mb-6">
               <div
-                className={`
-                w-16 h-16 mx-auto rounded-2xl bg-gradient-to-r ${item.gradient} 
-                flex items-center justify-center text-white shadow-2xl shadow-cyan-500/20
-                transform group-hover:scale-110 group-hover:rotate-12 transition-all duration-500
-              `}
+                className={` w-16 h-16 mx-auto rounded-2xl bg-gradient-to-r ${item.gradient} flex items-center justify-center text-white shadow-2xl shadow-cyan-500/20 transform group-hover:scale-110 group-hover:rotate-12 transition-all duration-500 `}
               >
                 {item.icon}
               </div>
@@ -209,7 +205,7 @@ export default function ContactInfo() {
                 </p>
               )}
 
-              <p className="text-slate-400 text-xs group-hover:text-slate-300 transition-colors">
+              <p className="text-muted-foreground text-xs group-hover:text-slate-300 transition-colors">
                 {item.description}
               </p>
             </div>
@@ -229,7 +225,7 @@ export default function ContactInfo() {
 
       {/* Bottom CTA */}
       <div className="text-center mt-8 lg:mt-12">
-        <div className="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-full border border-cyan-400/30 backdrop-blur-sm">
+        <div className="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-primary/20 to-primary-hover/20 rounded-full border border-cyan-400/30 backdrop-blur-sm">
           <span className="text-cyan-300 text-sm lg:text-base font-medium">
             🚀 Liên hệ ngay để được tư vấn miễn phí
           </span>

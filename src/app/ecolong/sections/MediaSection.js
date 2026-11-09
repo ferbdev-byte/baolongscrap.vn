@@ -34,7 +34,7 @@ export function MediaSection() {
             >
               <div className="aspect-video bg-slate-700/30 rounded-xl mb-4" />
               <h3 className="text-lg font-semibold text-white mb-2">Item {item}</h3>
-              <p className="text-slate-400 text-sm">Mo ta ngan</p>
+              <p className="text-muted-foreground text-sm">Mo ta ngan</p>
             </div>
           ))}
         </div>

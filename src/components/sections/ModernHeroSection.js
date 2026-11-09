@@ -1,106 +1,137 @@
 'use client';
 import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { PhoneCall, CheckCircle, ArrowRight } from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { PhoneCall, CheckCircle2, ArrowRight, ShieldCheck } from 'lucide-react';
 import OptimizedImage from '../Shared/OptimizedImage';
 
+const FEATURES = ['Giá cao nhất', 'Thu gom miễn phí', 'Thanh toán nhanh', 'Bảo mật 100%'];
+
+const ease = [0.22, 1, 0.36, 1];
+const fadeUp = (delay) => ({
+  initial: { opacity: 0, y: 28, filter: 'blur(8px)' },
+  animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+  transition: { duration: 0.9, ease, delay },
+});
+
 const ModernHeroSection = () => {
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const imageY = useTransform(scrollY, [0, 600], [0, reduce ? 0 : 80]);
+  const imageRotate = useTransform(scrollY, [0, 600], [0, reduce ? 0 : -4]);
+
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-white pt-24 pb-12 lg:pt-32 lg:pb-24">
-      {/* Soft Background Accents */}
-      <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-eco-50 rounded-full blur-[100px] opacity-70 -mr-64 -mt-64 pointer-events-none"></div>
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-green-50 rounded-full blur-[100px] opacity-50 -ml-64 -mb-64 pointer-events-none"></div>
+    <section className="relative flex min-h-[calc(100vh-6rem)] items-center overflow-hidden pb-20 pt-8 lg:pt-12">
+      <div className="grid-overlay pointer-events-none absolute inset-0" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left Column - Content */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-col items-start text-left space-y-8"
-          >
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-green-50 border border-green-200 rounded-full">
-              <span className="w-2.5 h-2.5 bg-eco-500 rounded-full animate-pulse"></span>
-              <span className="text-sm text-eco-700 font-bold uppercase tracking-wide">
-                Uy tín #1 tại An Giang
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-14 lg:grid-cols-12">
+          <div className="flex flex-col items-start space-y-8 lg:col-span-7">
+            <motion.span className="eyebrow" {...fadeUp(0)}>
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
               </span>
-            </div>
+              Uy tín #1 tại An Giang
+            </motion.span>
 
-            {/* Main Title */}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight text-slate-900 tracking-tight">
-              Thu Mua Phế Liệu & <br className="hidden md:block" />
-              <span className="text-eco-700">Tiêu Hủy Tài Liệu Giá Cao</span>
+            <h1 className="heading-xl">
+              <motion.span className="block" {...fadeUp(0.1)}>
+                Thu Mua Phế Liệu &
+              </motion.span>
+              <motion.span className="text-gradient glow-text block pb-2" {...fadeUp(0.25)}>
+                Tiêu Hủy Tài Liệu Giá Cao
+              </motion.span>
             </h1>
 
-            {/* Subtitle */}
-            <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-lg font-medium">
+            <motion.p className="lead max-w-xl" {...fadeUp(0.4)}>
               Dịch vụ thu gom tận nơi, thanh toán nhanh chóng, minh bạch. Cam kết xanh - sạch - uy
               tín.
-            </p>
+            </motion.p>
 
-            {/* Key Features Grid */}
-            <div className="grid grid-cols-2 gap-4 w-full max-w-lg">
-              {['Giá cao nhất', 'Thu gom miễn phí', 'Thanh toán nhanh', 'Bảo mật 100%'].map(
-                (feature, index) => (
-                  <div key={index} className="flex items-center gap-2">
-                    <CheckCircle className="w-5 h-5 text-eco-500 flex-shrink-0" />
-                    <span className="text-slate-700 font-semibold">{feature}</span>
-                  </div>
-                )
-              )}
-            </div>
+            <motion.ul className="flex flex-wrap gap-2" {...fadeUp(0.5)}>
+              {FEATURES.map((feature) => (
+                <li
+                  key={feature}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-foreground/90 backdrop-blur-md"
+                >
+                  <CheckCircle2 className="h-4 w-4 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                  {feature}
+                </li>
+              ))}
+            </motion.ul>
 
-            {/* CTA Group */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mt-4">
-              <Link href="tel:0876789252" className="w-full sm:w-auto">
-                <button className="w-full px-8 py-4 bg-eco-orange hover:bg-eco-orangeHover text-white font-bold rounded-full shadow-lg shadow-orange-500/30 transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-2">
-                  <PhoneCall className="w-5 h-5" />
-                  <span className="text-lg">Gọi ngay: 087.678.9252</span>
-                </button>
+            <motion.div
+              className="flex w-full flex-col items-stretch gap-3 pt-2 sm:w-auto sm:flex-row sm:items-center"
+              {...fadeUp(0.6)}
+            >
+              <Link href="tel:0876789252" className="btn btn-cta btn-lg">
+                <PhoneCall className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                Gọi ngay: 087.678.9252
               </Link>
-
-              <Link href="/contact" className="w-full sm:w-auto">
-                <button className="w-full px-8 py-4 bg-white text-slate-700 border border-slate-200 hover:border-eco-500 hover:text-eco-600 font-bold rounded-full transition-all duration-300 flex items-center justify-center gap-2 group">
-                  <span className="text-lg">Tư Vấn Miễn Phí</span>
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </button>
+              <Link href="/contact" className="btn btn-outline btn-lg group">
+                Tư Vấn Miễn Phí
+                <ArrowRight
+                  className="h-5 w-5 transition-transform group-hover:translate-x-1"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               </Link>
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
 
-          {/* Right Column - Image */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.92 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative lg:ml-auto w-full max-w-lg mx-auto lg:max-w-none"
+            transition={{ duration: 1.1, ease, delay: 0.2 }}
+            style={{ y: imageY, rotate: imageRotate }}
+            className="relative mx-auto w-full max-w-lg lg:col-span-5 lg:max-w-none"
           >
-            {/* Main Image Container */}
-            <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
-              <OptimizedImage
-                src="/hero-image.webp" // We will generate this image
-                alt="Xe tải thu gom phế liệu chuyên nghiệp"
-                fill
-                className="object-cover hover:scale-105 transition-transform duration-700"
-              />
+            {/* Neon halo */}
+            <div className="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-tr from-primary/30 via-transparent to-[hsl(var(--neon-2)/0.25)] blur-2xl" />
+
+            <div className="glass relative aspect-[4/5] w-full overflow-hidden p-2">
+              <div className="relative h-full w-full overflow-hidden rounded-[calc(var(--radius)-0.5rem)]">
+                <OptimizedImage
+                  src="/hero-image.webp"
+                  alt="Xe tải thu gom phế liệu chuyên nghiệp"
+                  fill
+                  className="object-cover transition-transform duration-1000 hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+              </div>
             </div>
 
-            {/* Floating Trust Badge */}
-            <div className="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl border border-slate-100 flex items-center gap-4 animate-bounce-slow">
-              <div className="w-12 h-12 bg-green-50 rounded-full flex items-center justify-center text-eco-600">
-                <CheckCircle className="w-6 h-6" />
-              </div>
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, ease, delay: 0.8 }}
+              className="glass absolute -left-4 bottom-10 flex items-center gap-4 p-4 sm:-left-10"
+            >
+              <span className="flex h-12 w-12 animate-float items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-[var(--glow)]">
+                <ShieldCheck className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
+              </span>
               <div>
-                <p className="text-slate-900 font-bold text-lg">ISO 14001</p>
-                <p className="text-slate-500 text-sm font-medium">Chuẩn Môi Trường</p>
+                <p className="text-lg font-bold text-foreground">ISO 14001</p>
+                <p className="text-sm text-muted-foreground">Chuẩn Môi Trường</p>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>
+
+      {/* Scroll cue */}
+      <motion.div
+        aria-hidden="true"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.4 }}
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 md:block"
+      >
+        <div className="flex h-10 w-6 justify-center rounded-full border border-white/20 pt-2">
+          <span className="h-2 w-1 animate-bounce rounded-full bg-primary" />
+        </div>
+      </motion.div>
     </section>
   );
 };

@@ -108,21 +108,21 @@ export default function CommentSection({ slug }) {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="flex items-center gap-3 mb-8">
-          <MessageCircle className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-          <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100">
+          <MessageCircle className="w-6 h-6 text-primary dark:text-primary" />
+          <h2 className="text-2xl font-bold text-foreground">
             Bình luận ({comments.length})
           </h2>
         </div>
 
         {/* Success message */}
         {showSuccess && (
-          <div className="mb-6 p-4 bg-green-100 dark:bg-green-900/30 border border-green-300 dark:border-green-700 rounded-xl flex items-start gap-3">
-            <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
+          <div className="mb-6 p-4 bg-primary-soft dark:bg-green-900/30 border border-primary/30 dark:border-green-700 rounded-xl flex items-start gap-3">
+            <CheckCircle className="w-5 h-5 text-primary dark:text-green-400 flex-shrink-0 mt-0.5" />
             <div>
-              <p className="text-green-800 dark:text-green-200 font-medium">
+              <p className="text-primary-soft-foreground dark:text-green-200 font-medium">
                 Bình luận của bạn đã được gửi!
               </p>
-              <p className="text-green-700 dark:text-green-300 text-sm mt-1">
+              <p className="text-primary dark:text-green-300 text-sm mt-1">
                 Bình luận sẽ hiển thị sau khi được kiểm duyệt.
               </p>
             </div>
@@ -133,14 +133,14 @@ export default function CommentSection({ slug }) {
         <div className="mb-12">
           <form onSubmit={handleSubmit} className="space-y-4">
             {replyTo && (
-              <div className="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg flex items-center justify-between">
-                <span className="text-sm text-blue-700 dark:text-blue-300">
+              <div className="p-3 bg-primary-soft dark:bg-primary/10 rounded-lg flex items-center justify-between">
+                <span className="text-sm text-primary dark:text-primary">
                   Đang trả lời <strong>{replyTo.author_name}</strong>
                 </span>
                 <button
                   type="button"
                   onClick={() => setReplyTo(null)}
-                  className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 text-sm font-medium"
+                  className="text-primary dark:text-primary hover:text-primary-hover dark:hover:text-primary text-sm font-medium"
                 >
                   Hủy
                 </button>
@@ -154,7 +154,7 @@ export default function CommentSection({ slug }) {
                 value={formData.author_name}
                 onChange={e => setFormData({ ...formData, author_name: e.target.value })}
                 required
-                className="px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="px-4 py-3 rounded-xl border border-border bg-card text-slate-800 focus:outline-none focus:ring-2 focus:ring-ring"
               />
               <input
                 type="email"
@@ -162,7 +162,7 @@ export default function CommentSection({ slug }) {
                 value={formData.author_email}
                 onChange={e => setFormData({ ...formData, author_email: e.target.value })}
                 required
-                className="px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="px-4 py-3 rounded-xl border border-border bg-card text-slate-800 focus:outline-none focus:ring-2 focus:ring-ring"
               />
             </div>
 
@@ -172,18 +172,18 @@ export default function CommentSection({ slug }) {
               onChange={e => setFormData({ ...formData, content: e.target.value })}
               required
               rows={4}
-              className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+              className="w-full px-4 py-3 rounded-xl border border-border bg-card text-slate-800 focus:outline-none focus:ring-2 focus:ring-ring resize-none"
             />
 
             <div className="flex items-center justify-between">
-              <p className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2">
+              <p className="text-sm text-muted-foreground flex items-center gap-2">
                 <AlertCircle className="w-4 h-4" />
                 Bình luận cần được duyệt trước khi hiển thị
               </p>
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-semibold rounded-xl shadow-lg hover:shadow-blue-500/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-primary to-primary-hover hover:from-primary hover:to-primary-hover text-white font-semibold rounded-xl shadow-lg hover:shadow-primary/20 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Send className="w-4 h-4" />
                 {submitting ? 'Đang gửi...' : 'Gửi bình luận'}
@@ -197,12 +197,12 @@ export default function CommentSection({ slug }) {
           {loading ? (
             <div className="text-center py-12">
               <div className="inline-block w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-              <p className="mt-4 text-slate-600 dark:text-slate-400">Đang tải bình luận...</p>
+              <p className="mt-4 text-muted-foreground">Đang tải bình luận...</p>
             </div>
           ) : comments.length === 0 ? (
-            <div className="text-center py-12 bg-slate-50 dark:bg-slate-800/50 rounded-xl">
-              <MessageCircle className="w-12 h-12 text-slate-400 dark:text-slate-600 mx-auto mb-3" />
-              <p className="text-slate-600 dark:text-slate-400">
+            <div className="text-center py-12 bg-muted/60 rounded-xl">
+              <MessageCircle className="w-12 h-12 text-muted-foreground mx-auto mb-3" />
+              <p className="text-muted-foreground">
                 Chưa có bình luận nào. Hãy là người đầu tiên bình luận!
               </p>
             </div>
@@ -281,20 +281,20 @@ function CommentItem({ comment, onReply, slug, isReply = false }) {
 
   return (
     <div
-      className={`${isReply ? 'ml-8 border-l-2 border-slate-200 dark:border-slate-700 pl-4' : ''}`}
+      className={`${isReply ? 'ml-8 border-l-2 border-border pl-4' : ''}`}
     >
-      <div className="bg-white dark:bg-slate-800/50 rounded-xl p-6 shadow-sm">
+      <div className="bg-card rounded-xl p-6 shadow-sm">
         {/* Author info */}
         <div className="flex items-start justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-lg">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-hover flex items-center justify-center text-white font-bold text-lg">
               {comment.author_name.charAt(0).toUpperCase()}
             </div>
             <div>
-              <p className="font-semibold text-slate-800 dark:text-slate-100">
+              <p className="font-semibold text-foreground">
                 {comment.author_name}
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-muted-foreground">
                 {format(new Date(comment.created_at), 'PPp', { locale: vi })}
               </p>
             </div>
@@ -302,7 +302,7 @@ function CommentItem({ comment, onReply, slug, isReply = false }) {
         </div>
 
         {/* Content */}
-        <p className="text-slate-700 dark:text-slate-300 mb-4 whitespace-pre-wrap">
+        <p className="text-foreground/80 mb-4 whitespace-pre-wrap">
           {comment.content}
         </p>
 
@@ -310,14 +310,7 @@ function CommentItem({ comment, onReply, slug, isReply = false }) {
         <div className="flex items-center gap-4">
           <button
             onClick={handleLike}
-            className={`
-              flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors
-              ${
-                isLiked
-                  ? 'bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400'
-                  : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-600'
-              }
-            `}
+            className={` flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${ isLiked ? 'bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400' : 'bg-slate-100 text-slate-600 hover:bg-muted dark:hover:bg-slate-600' } `}
           >
             <Heart className={`w-4 h-4 ${isLiked ? 'fill-current' : ''}`} />
             {likes > 0 && <span>{likes}</span>}
@@ -325,7 +318,7 @@ function CommentItem({ comment, onReply, slug, isReply = false }) {
 
           <button
             onClick={() => onReply(comment)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-muted text-slate-600 hover:bg-muted transition-colors"
           >
             <Reply className="w-4 h-4" />
             Trả lời

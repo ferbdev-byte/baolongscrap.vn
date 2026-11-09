@@ -169,7 +169,7 @@ export default function ContactForm() {
 
         {submitStatus === 'error' && (
           <div className="text-center p-6 bg-red-500/20 border border-red-400/30 text-red-300 rounded-xl mb-6">
-            <div className="text-xl mb-2">❌ Gửi thất bại!</div>
+            <div className="text-xl mb-2">Gửi thất bại!</div>
             <p className="text-sm">Vui lòng thử lại hoặc liên hệ trực tiếp.</p>
           </div>
         )}
@@ -187,7 +187,7 @@ export default function ContactForm() {
                   required: 'Vui lòng nhập họ và tên',
                   minLength: { value: 2, message: 'Tên phải có ít nhất 2 ký tự' },
                 })}
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent"
+                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
                 placeholder="Nhập họ và tên của bạn"
               />
               {errors.name && <p className="text-red-400 text-sm">{errors.name.message}</p>}
@@ -207,7 +207,7 @@ export default function ContactForm() {
                     message: 'Email không hợp lệ',
                   },
                 })}
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent"
+                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
                 placeholder="example@email.com"
               />
               {errors.email && <p className="text-red-400 text-sm">{errors.email.message}</p>}
@@ -227,7 +227,7 @@ export default function ContactForm() {
                     message: 'Số điện thoại không hợp lệ',
                   },
                 })}
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent"
+                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
                 placeholder="0123 456 789"
               />
               {errors.phone && <p className="text-red-400 text-sm">{errors.phone.message}</p>}
@@ -241,7 +241,7 @@ export default function ContactForm() {
                 id="company"
                 type="text"
                 {...register('company')}
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent"
+                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
                 placeholder="Tên công ty hoặc tổ chức"
               />
             </div>
@@ -254,7 +254,7 @@ export default function ContactForm() {
             <select
               id="service"
               {...register('service', { required: 'Vui lòng chọn dịch vụ' })}
-              className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent"
+              className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent"
             >
               <option value="" className="bg-slate-800 text-white">
                 Chọn dịch vụ
@@ -279,7 +279,7 @@ export default function ContactForm() {
                 minLength: { value: 10, message: 'Tin nhắn phải có ít nhất 10 ký tự' },
               })}
               rows={5}
-              className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent resize-none"
+              className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-xl text-white placeholder-slate-300 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent resize-none"
               placeholder="Mô tả chi tiết nhu cầu của bạn..."
             />
             {errors.message && <p className="text-red-400 text-sm">{errors.message.message}</p>}
@@ -289,15 +289,7 @@ export default function ContactForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className={`
-                inline-flex items-center justify-center px-8 py-4 rounded-2xl font-bold text-white text-lg
-                transition-all duration-300 transform hover:scale-105 hover:shadow-2xl min-w-[200px]
-                ${
-                  isSubmitting
-                    ? 'bg-slate-600 cursor-not-allowed'
-                    : 'bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-700 hover:from-cyan-400 hover:via-blue-500 hover:to-purple-600 shadow-xl'
-                }
-              `}
+              className={` inline-flex items-center justify-center px-8 py-4 rounded-2xl font-bold text-white text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-2xl min-w-[200px] ${ isSubmitting ? 'bg-slate-600 cursor-not-allowed' : 'bg-gradient-to-r from-primary via-primary-hover to-purple-700 hover:from-primary hover:via-primary-hover hover:to-primary-hover shadow-xl' } `}
             >
               {isSubmitting ? (
                 <>
@@ -310,9 +302,9 @@ export default function ContactForm() {
             </button>
           </div>
 
-          <div className="text-center text-sm text-slate-400 space-y-2">
+          <div className="text-center text-sm text-muted-foreground space-y-2">
             <p className="flex items-center justify-center space-x-2">
-              <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
                 <path
                   fillRule="evenodd"
                   d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"

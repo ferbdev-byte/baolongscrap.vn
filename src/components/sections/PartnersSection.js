@@ -10,16 +10,16 @@ const PartnersSection = memo(() => {
   ];
 
   return (
-    <section className="py-8 bg-white dark:bg-slate-900">
+    <section className="py-8 bg-card/70 backdrop-blur-sm">
       <div className="max-w-6xl mx-auto px-4">
-        <h2 className="text-xl font-bold text-center text-gray-900 dark:text-white mb-6">
+        <h2 className="text-xl font-bold text-center text-foreground dark:text-white mb-6">
           Đối Tác Tin Cậy
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {partners.map((partner, index) => (
             <div key={index} className="text-center p-4">
               <div className="text-3xl mb-2">{partner.logo}</div>
-              <p className="text-xs text-gray-600 dark:text-gray-400 font-medium">{partner.name}</p>
+              <p className="text-xs text-muted-foreground font-medium">{partner.name}</p>
             </div>
           ))}
         </div>

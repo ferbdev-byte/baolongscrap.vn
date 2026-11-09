@@ -9,7 +9,7 @@ import { getAllBlogs } from '@/src/utils/getBlogs';
 import dynamic from 'next/dynamic';
 
 const CommentSection = dynamic(() => import('@/src/components/Blog/Analytics/CommentSection'), {
-  loading: () => <div className="mt-8 p-6 bg-slate-50 rounded-xl h-64 animate-pulse"></div>,
+  loading: () => <div className="mt-8 p-6 bg-muted/60 rounded-xl h-64 animate-pulse"></div>,
 });
 import { slug } from 'github-slugger';
 import Image from 'next/image';
@@ -145,7 +145,7 @@ export default async function BlogPage({ params }) {
               sizes="100vw"
             />
             {/* Dark overlays to hide AI flaws and ensure text readability */}
-            <div className="absolute inset-0 bg-slate-900/60 dark:bg-slate-900/80 backdrop-blur-[6px] mix-blend-multiply" />
+            <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-[6px] mix-blend-multiply" />
             <div className="absolute inset-0 bg-gradient-to-t from-light via-transparent to-slate-900/40 dark:from-dark" />
           </div>
 
@@ -166,7 +166,7 @@ export default async function BlogPage({ params }) {
               {blog.description}
             </p>
 
-            <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl px-6 md:px-10 py-5 border border-white/50 dark:border-slate-800 shadow-2xl inline-block transform hover:-translate-y-1 transition-transform duration-300">
+            <div className="bg-white/95 backdrop-blur-xl rounded-3xl px-6 md:px-10 py-5 border border-white/50 shadow-2xl inline-block transform hover:-translate-y-1 transition-transform duration-300">
               <BlogDetails blog={blog} slug={params.slug} />
             </div>
           </div>
@@ -175,14 +175,14 @@ export default async function BlogPage({ params }) {
         <div className="grid grid-cols-12 gap-y-12 lg:gap-12 xl:gap-16 mt-8 px-5 md:px-10 max-w-7xl mx-auto">
           <div className="col-span-12 lg:col-span-4 relative">
             <details
-              className="bg-slate-50/80 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800 text-slate-700 dark:text-slate-300 rounded-3xl p-6 lg:p-8 shadow-sm sticky top-24 max-h-[80vh] overflow-hidden overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-slate-200 dark:[&::-webkit-scrollbar-thumb]:bg-slate-700 [&::-webkit-scrollbar-thumb]:rounded-full transition-all"
+              className="bg-muted/60 border border-border text-slate-700 rounded-3xl p-6 lg:p-8 shadow-sm sticky top-24 max-h-[80vh] overflow-hidden overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-slate-200 dark:[&::-webkit-scrollbar-thumb]:bg-slate-700 [&::-webkit-scrollbar-thumb]:rounded-full transition-all"
               open
             >
-              <summary className="text-lg lg:text-xl font-extrabold cursor-pointer mb-2 text-slate-900 dark:text-white pb-4 border-b border-slate-200 dark:border-slate-800/60 list-none flex items-center justify-between">
+              <summary className="text-lg lg:text-xl font-extrabold cursor-pointer mb-2 text-foreground dark:text-white pb-4 border-b border-border list-none flex items-center justify-between">
                 <span>Nội dung chính</span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5 text-slate-400"
+                  className="h-5 w-5 text-muted-foreground"
                   viewBox="0 0 20 20"
                   fill="currentColor"
                 >
@@ -200,14 +200,10 @@ export default async function BlogPage({ params }) {
                       <a
                         href={`#${heading.slug}`}
                         data-level={heading.level}
-                        className="data-[level=two]:pl-0 data-[level=two]:pt-3 data-[level=two]:mt-2
-                                   data-[level=two]:border-t border-dashed border-slate-200 dark:border-slate-800
-                                   data-[level=three]:pl-4
-                                   sm:data-[level=three]:pl-6
-                                   flex items-start justify-start text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 font-medium transition-colors"
+                        className="data-[level=two]:pl-0 data-[level=two]:pt-3 data-[level=two]:mt-2 data-[level=two]:border-t border-dashed border-border data-[level=three]:pl-4 sm:data-[level=three]:pl-6 flex items-start justify-start text-muted-foreground hover:text-primary dark:hover:text-primary font-medium transition-colors"
                       >
                         {heading.level === 'three' ? (
-                          <span className="flex w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 mr-3 mt-2 shrink-0">
+                          <span className="flex w-1.5 h-1.5 rounded-full bg-slate-300 mr-3 mt-2 shrink-0">
                             &nbsp;
                           </span>
                         ) : null}

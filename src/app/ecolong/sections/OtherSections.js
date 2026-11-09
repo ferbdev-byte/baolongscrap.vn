@@ -37,8 +37,8 @@ export function CertificationsSection() {
               key={cert}
               className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-slate-700/50 rounded-2xl p-8 text-center"
             >
-              <div className="w-24 h-24 mx-auto mb-6 bg-white rounded-xl flex items-center justify-center">
-                <span className="text-2xl font-bold text-slate-800">{cert}</span>
+              <div className="w-24 h-24 mx-auto mb-6 bg-card rounded-xl flex items-center justify-center">
+                <span className="text-2xl font-bold text-foreground">{cert}</span>
               </div>
               <h3 className="text-xl font-semibold text-white">{cert}</h3>
             </div>

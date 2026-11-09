@@ -20,9 +20,6 @@ img,svg{display:block;vertical-align:middle;max-width:100%;height:auto}
 @media (max-width:768px){.hero-title{font-size:2rem}}
 .hero-description{font-size:1.25rem;margin-bottom:2rem;opacity:0.9}
 @media (max-width:768px){.hero-description{font-size:1rem}}
-.btn-primary{background:#4f46e5;color:white;padding:0.75rem 2rem;border-radius:0.5rem;font-weight:600;text-decoration:none;display:inline-block;transition:all 0.2s ease}
-.btn-primary:hover{background:#4338ca;transform:translateY(-1px)}
-.dark{background-color:#1f2937;color:#f9fafb}
 `;
 
 export const injectCriticalCSS = () => {

@@ -82,16 +82,7 @@ export default function LikeButton({ slug }) {
     <button
       onClick={handleLike}
       disabled={isLoading}
-      className={`
-        group flex items-center gap-2 px-4 py-2 rounded-xl
-        transition-all duration-300 font-medium
-        ${
-          isLiked
-            ? 'bg-gradient-to-r from-pink-500 to-red-500 text-white shadow-lg shadow-pink-500/30'
-            : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-        }
-        disabled:opacity-50 disabled:cursor-not-allowed
-      `}
+      className={` group flex items-center gap-2 px-4 py-2 rounded-xl transition-all duration-300 font-medium ${ isLiked ? 'bg-gradient-to-r from-pink-500 to-red-500 text-white shadow-lg shadow-pink-500/30' : 'bg-slate-100 text-slate-700 hover:bg-muted dark:hover:bg-card' } disabled:opacity-50 disabled:cursor-not-allowed `}
       title={isLiked ? 'Bỏ thích' : 'Thích bài viết này'}
     >
       <Heart

@@ -37,12 +37,12 @@ export default function ShareButtons({ slug, title, description }) {
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-sm text-slate-600 dark:text-slate-400 font-medium mr-2">Chia sẻ:</span>
+      <span className="text-sm text-muted-foreground font-medium mr-2">Chia sẻ:</span>
 
       {/* Facebook */}
       <button
         onClick={() => openShareWindow(shareLinks.facebook)}
-        className="p-2 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors"
+        className="p-2 rounded-lg bg-blue-100 dark:bg-primary/10 text-blue-600 dark:text-primary hover:bg-blue-200 dark:hover:bg-primary/10 transition-colors"
         title="Chia sẻ lên Facebook"
       >
         <Facebook className="w-4 h-4" />
@@ -51,7 +51,7 @@ export default function ShareButtons({ slug, title, description }) {
       {/* Twitter */}
       <button
         onClick={() => openShareWindow(shareLinks.twitter)}
-        className="p-2 rounded-lg bg-sky-100 dark:bg-sky-900/30 text-sky-600 dark:text-sky-400 hover:bg-sky-200 dark:hover:bg-sky-900/50 transition-colors"
+        className="p-2 rounded-lg bg-sky-100 dark:bg-primary/10 text-sky-600 dark:text-primary hover:bg-sky-200 dark:hover:bg-primary/10 transition-colors"
         title="Chia sẻ lên Twitter"
       >
         <Twitter className="w-4 h-4" />
@@ -60,7 +60,7 @@ export default function ShareButtons({ slug, title, description }) {
       {/* LinkedIn */}
       <button
         onClick={() => openShareWindow(shareLinks.linkedin)}
-        className="p-2 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors"
+        className="p-2 rounded-lg bg-blue-100 dark:bg-primary/10 text-blue-700 dark:text-primary hover:bg-blue-200 dark:hover:bg-primary/10 transition-colors"
         title="Chia sẻ lên LinkedIn"
       >
         <Linkedin className="w-4 h-4" />
@@ -69,7 +69,7 @@ export default function ShareButtons({ slug, title, description }) {
       {/* Zalo */}
       <button
         onClick={() => openShareWindow(shareLinks.zalo)}
-        className="p-2 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-200 dark:hover:bg-blue-900/50 transition-colors"
+        className="p-2 rounded-lg bg-blue-100 dark:bg-primary/10 text-blue-600 dark:text-primary hover:bg-blue-200 dark:hover:bg-primary/10 transition-colors"
         title="Chia sẻ qua Zalo"
       >
         <MessageCircle className="w-4 h-4" />
@@ -78,21 +78,14 @@ export default function ShareButtons({ slug, title, description }) {
       {/* Copy Link */}
       <button
         onClick={handleCopyLink}
-        className={`
-          p-2 rounded-lg transition-all duration-300
-          ${
-            copied
-              ? 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400'
-              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'
-          }
-        `}
+        className={` p-2 rounded-lg transition-all duration-300 ${ copied ? 'bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400' : 'bg-slate-100 text-slate-600 hover:bg-muted dark:hover:bg-card' } `}
         title={copied ? 'Đã sao chép!' : 'Sao chép link'}
       >
         <Link2 className={`w-4 h-4 ${copied ? 'animate-pulse' : ''}`} />
       </button>
 
       {copied && (
-        <span className="text-xs text-green-600 dark:text-green-400 animate-fade-in">
+        <span className="text-xs text-primary dark:text-green-400 animate-fade-in">
           Đã sao chép!
         </span>
       )}
