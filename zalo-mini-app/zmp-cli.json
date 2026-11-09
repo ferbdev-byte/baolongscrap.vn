@@ -1,0 +1,8 @@
+{
+  "name": "baolong-scrap-zalo-mini-app",
+  "framework": "react-typescript",
+  "cssPreProcessor": "scss",
+  "includeTailwind": true,
+  "package": "zmp-ui",
+  "template": "single-view"
+}

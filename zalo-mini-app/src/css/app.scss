@@ -1,0 +1,364 @@
+/* ZaUI's standard look (follows Zalo light/dark); Bảo Long green only as the accent. */
+/* Contrast (WCAG AA 4.5:1): white on --brand 5.0:1; --brand-text on surface 5.0:1 light / 9.3:1 dark;
+   --muted on surface 5.1:1 light / 6.5:1 dark. */
+:root {
+  --brand: #15803d; /* button fill (white label) */
+  --brand-pressed: #166534;
+  --brand-text: #15803d; /* green text and icons */
+  --brand-soft: rgba(21, 128, 61, 0.1);
+  --surface: #ffffff;
+  --page-bg: #f4f5f6;
+  --muted: #6b6f74;
+  --press: rgba(0, 0, 0, 0.06);
+
+  --zaui-light-button-primary-background: var(--brand);
+  --zaui-light-button-primary-background-pressed: var(--brand-pressed);
+  --zaui-dark-button-primary-background: var(--brand);
+  --zaui-dark-button-primary-background-pressed: var(--brand-pressed);
+  --zaui-light-bottom-navigation-active-color: var(--brand-text);
+  --zaui-dark-bottom-navigation-active-color: #4ade80;
+  --zaui-light-tabbar-active-line: var(--brand-text);
+  --zaui-light-tabbar-label-active: var(--brand-text);
+  --zaui-dark-tabbar-active-line: #4ade80;
+  --zaui-dark-tabbar-label-active: #4ade80;
+}
+
+[zaui-theme="dark"] {
+  --brand-text: #4ade80;
+  --brand-soft: rgba(74, 222, 128, 0.14);
+  --surface: #1f2124;
+  --page-bg: #121314;
+  --muted: #a1a5aa;
+  --press: rgba(255, 255, 255, 0.08);
+}
+
+/* Visible press feedback for custom tappable elements (ZaUI components have their own) */
+.pressable {
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms ease-out;
+  &:active {
+    background-color: var(--press);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Screen frame (components/hero-page.tsx): green band, floating white card, content */
+.hero-page {
+  background: var(--page-bg);
+  padding-bottom: 96px; /* room for BottomNavigation */
+}
+.hero-band {
+  background: var(--brand);
+  border-radius: 0 0 24px 24px;
+  padding: calc(var(--zaui-safe-area-inset-top, 24px) + 8px) 16px 72px;
+}
+.hero-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding-right: 96px; /* keep clear of Zalo's ••• / close capsule */
+}
+.hero-back {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -10px;
+  border-radius: 9999px;
+  color: #fff;
+}
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  background: #fff;
+  color: var(--brand);
+  padding: 6px 14px 6px 6px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.hero-card {
+  position: relative;
+  margin: -56px 16px 16px;
+  padding: 20px 12px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.hero-title {
+  text-align: center;
+  color: var(--brand-text);
+}
+.hero-body {
+  padding: 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  > .section,
+  > .section-list {
+    margin-bottom: 0;
+  }
+}
+
+.section,
+.section-list {
+  background: var(--surface);
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.section {
+  padding: 16px;
+}
+.section-list {
+  overflow: hidden;
+  .list-title {
+    padding: 16px 16px 0;
+  }
+  &.highlight {
+    box-shadow: 0 0 0 2px var(--brand-text);
+  }
+}
+
+.text-muted {
+  color: var(--muted);
+}
+.text-primary {
+  color: var(--brand-text);
+}
+
+.icon-tile,
+.step {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--brand-soft);
+  color: var(--brand-text);
+}
+.icon-tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+.icon-tile-lg {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+}
+.chip {
+  border-radius: 9999px;
+  background: var(--brand-soft);
+  color: var(--brand-text);
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-height: 88px;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  padding: 10px 4px;
+}
+
+/* Submit bar pinned to the bottom of the page; ZaUI already ends the Page above BottomNavigation */
+.sticky-cta {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 0 -12px;
+  padding: 12px 12px 8px;
+  background: var(--page-bg);
+}
+
+.section-list[id] {
+  scroll-margin-top: 16px;
+}
+
+/* Home shortcut grid inside the floating card */
+.shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 4px 0;
+}
+.shortcut-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 56px;
+  border-radius: 14px;
+  background: var(--brand);
+  color: #fff;
+}
+
+.oa-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  background: var(--surface);
+}
+.oa-btn,
+.pill-btn {
+  flex-shrink: 0;
+  min-height: 40px;
+  border-radius: 9999px;
+  padding: 0 18px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.oa-btn {
+  background: var(--brand-soft);
+  color: var(--brand-text);
+}
+.pill-btn {
+  background: var(--brand);
+  color: #fff;
+  &:active {
+    background: var(--brand-pressed);
+  }
+}
+
+.banner {
+  border-radius: 16px;
+  overflow: hidden;
+}
+.banner-slide {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+.banner-text {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 32px 14px 22px;
+  text-align: left;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.72));
+  strong {
+    font-size: 18px;
+  }
+  span {
+    font-size: 13px;
+  }
+}
+
+.service-card {
+  display: flex;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--surface);
+}
+.service-img {
+  width: 40%;
+  min-height: 132px;
+  object-fit: cover;
+}
+
+.news-card {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--surface);
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 12px 0;
+  border-radius: 16px;
+  background: var(--surface);
+}
+.partner {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: #fff; /* logos are made for white backgrounds, also in dark mode */
+  padding: 6px;
+  img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+.step {
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.post-row {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  text-align: left;
+  & + & {
+    border-top: 1px solid rgba(128, 128, 128, 0.15);
+  }
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 88px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.zaui-list-item {
+  cursor: pointer;
+}
+
+/* Markdown body of blog posts */
+.prose {
+  line-height: 1.65;
+  font-size: 15px;
+  h2 { font-size: 18px; font-weight: 700; margin: 20px 0 8px; }
+  h3 { font-size: 16px; font-weight: 700; margin: 16px 0 6px; }
+  p, ul, ol { margin: 0 0 10px; }
+  ul { list-style: disc; padding-left: 20px; }
+  ol { list-style: decimal; padding-left: 20px; }
+  a { color: var(--brand-text); }
+  img { border-radius: 8px; margin: 10px 0; }
+}

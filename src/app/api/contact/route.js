@@ -4,7 +4,34 @@ import { sendContactNotification } from '@/src/lib/telegram';
 import xss from 'xss';
 import { checkRateLimit } from '@/src/lib/rateLimit';
 
+// The Zalo Mini App (zalo-mini-app/) posts here cross-origin from Zalo's webview, or localhost in `zmp start`
+const CORS_ORIGIN = /^(https:\/\/h5\.zdn\.vn|zbrowser:\/\/h5\.zdn\.vn|http:\/\/localhost(:\d+)?)$/;
+const corsHeaders = request => {
+  const origin = request.headers.get('origin');
+  return origin && CORS_ORIGIN.test(origin)
+    ? { 'Access-Control-Allow-Origin': origin, Vary: 'Origin' }
+    : {};
+};
+
+export function OPTIONS(request) {
+  return new NextResponse(null, {
+    status: 204,
+    headers: {
+      ...corsHeaders(request),
+      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Max-Age': '86400',
+    },
+  });
+}
+
 export async function POST(request) {
+  const response = await handlePost(request);
+  Object.entries(corsHeaders(request)).forEach(([k, v]) => response.headers.set(k, v));
+  return response;
+}
+
+async function handlePost(request) {
   try {
     const body = await request.json();
 
@@ -15,18 +42,21 @@ export async function POST(request) {
     const service = xss(body.service || '');
     const message = xss(body.message || '');
 
-    // Validation
-    if (!name || !email || !message) {
+    // Validation: the Zalo Mini App sends a phone instead of an email, so one of the two is enough
+    if (!name || !message || (!email && !phone)) {
       return NextResponse.json(
-        { error: 'Vui lòng điền đầy đủ thông tin bắt buộc (Họ tên, Email, Nội dung)' },
+        { error: 'Vui lòng điền đầy đủ thông tin bắt buộc (Họ tên, Email hoặc SĐT, Nội dung)' },
         { status: 400 }
       );
     }
 
     // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    if (email && !emailRegex.test(email)) {
       return NextResponse.json({ error: 'Email không hợp lệ' }, { status: 400 });
+    }
+    if (phone && !/^[0-9+\s.()-]{8,15}$/.test(phone)) {
+      return NextResponse.json({ error: 'Số điện thoại không hợp lệ' }, { status: 400 });
     }
 
     // Get request metadata

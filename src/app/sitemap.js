@@ -12,7 +12,7 @@ export default async function sitemap() {
       priority: 0.8,
     }));
 
-  const routes = ['', '/blog', '/about', '/careers', '/ecolong'].map(route => ({
+  const routes = ['', '/blog', '/about', '/careers', '/ecolong', '/chinh-sach-bao-mat'].map(route => ({
     url: `${siteMetadata.siteUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: 'monthly',
