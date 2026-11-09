@@ -69,8 +69,14 @@ Ghi chú: `zmp build` cũng cần đã `zmp login`. Để build thử không c�
 
 ## Gửi duyệt và xuất bản
 
+Bước "Thiết lập chung" của form xét duyệt bắt buộc:
+
+- **Xác thực Mini App (KYB)** và **xác thực email**: chủ tài khoản tự làm trên trang quản lý.
+- **Webhook URL**: `https://baolongscrap.vn/api/zalo/webhook` (website, `src/app/api/zalo/webhook/route.js`). Đặt biến `ZALO_MINIAPP_API_KEY` trên Vercel bằng API key của Mini App (trang quản lý → Open APIs) để kiểm tra chữ ký `X-ZEvent-Signature`; thiếu biến này webhook trả 503.
+- **Điều khoản sử dụng**: `https://baolongscrap.vn/chinh-sach-bao-mat`. Sửa trang này nếu app bắt đầu dùng thêm quyền hoặc dữ liệu mới.
+
 1. Trên <https://mini.zalo.me> → Mini App → **Quản lý phiên bản**, chọn phiên bản vừa deploy.
-2. Điền thông tin xét duyệt (mô tả, ảnh chụp màn hình, chính sách quyền riêng tư – có thể dùng trang trên baolongscrap.vn) và bấm **Gửi duyệt**.
+2. Điền thông tin xét duyệt và bấm **Gửi duyệt**.
 3. Khi được duyệt, bấm **Xuất bản**. Người dùng mở app qua link/QR hoặc tìm "Bảo Long Scrap" trong Zalo.
 
 ## Cấu trúc

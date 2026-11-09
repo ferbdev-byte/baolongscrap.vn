@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Send } from "lucide-react";
+import { openWebview } from "zmp-sdk";
 import { Header, Page, useLocation, useSnackbar } from "zmp-ui";
 
 import Actions from "@/components/actions";
 import { sendContact } from "@/lib/api";
-import { SERVICES } from "@/lib/config";
+import { SERVICES, SITE_URL } from "@/lib/config";
 import { ContactForm, validateContact } from "@/lib/validate";
 
 const EMPTY: ContactForm = { name: "", email: "", phone: "", service: "", message: "" };
@@ -63,6 +64,12 @@ export default function ContactPage() {
         <button type="submit" className="btn btn-primary w-full" disabled={sending}>
           <Send size={18} /> {sending ? "Đang gửi..." : "Gửi yêu cầu"}
         </button>
+        <p className="text-center text-xs text-muted-foreground">
+          Bằng việc gửi, bạn đồng ý với{" "}
+          <button type="button" className="text-primary underline" onClick={() => openWebview({ url: `${SITE_URL}/chinh-sach-bao-mat` })}>
+            điều khoản & chính sách bảo mật
+          </button>
+        </p>
       </form>
 
       <Actions />
