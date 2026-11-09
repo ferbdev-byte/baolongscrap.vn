@@ -58,12 +58,13 @@ export async function generateMetadata({ params }) {
   return {
     title: blog.title,
     description: blog.description,
+    alternates: { canonical: blog.url },
     openGraph: {
       title: blog.title,
       description: blog.description,
       url: siteMetadata.siteUrl + blog.url,
       siteName: siteMetadata.title,
-      locale: 'en_US',
+      locale: 'vi_VN',
       type: 'article',
       publishedTime: publishedAt,
       modifiedTime: modifiedAt,

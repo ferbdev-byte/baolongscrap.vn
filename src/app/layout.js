@@ -52,7 +52,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
   title: {
-    template: `%s | ${siteMetadata.title}`,
+    template: '%s | Bảo Long Scrap',
     default: siteMetadata.title,
   },
   description: siteMetadata.description,
@@ -103,9 +103,6 @@ export const metadata = {
   },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION,
-  },
-  alternates: {
-    canonical: siteMetadata.siteUrl,
   },
 };
 

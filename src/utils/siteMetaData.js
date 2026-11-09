@@ -1,10 +1,11 @@
 // please update required information
 const siteMetadata = {
-  title: 'Bảo Long Scrap - Act locally, impact globally',
+  title: 'Bảo Long Scrap - Thu Mua Phế Liệu & Tiêu Hủy Tài Liệu An Giang',
   author: 'Bảo Long Scrap',
   headerTitle: 'Next.js Blog',
-  description: 'A blog created with Next.js, Tailwind.css and contentlayer.',
-  language: 'en-us',
+  description:
+    'Thu mua phế liệu giá cao, tiêu hủy tài liệu bảo mật có biên bản tại An Giang, Kiên Giang. Thu gom tận nơi miễn phí, thanh toán nhanh. Gọi 087.678.9252.',
+  language: 'vi',
   theme: 'system', // system, dark or light
   siteUrl: 'https://baolongscrap.vn', // your website URL
   siteLogo: '/logo.png',
@@ -13,7 +14,7 @@ const siteMetadata = {
   facebook: 'https://facebook.com',
   zalo: 'https://zalo.me/0876789252',
   tiktok: 'https://www.tiktok.com/@baolongscrap.vn',
-  locale: 'en-US',
+  locale: 'vi_VN',
 };
 
 module.exports = siteMetadata;

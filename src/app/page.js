@@ -9,6 +9,9 @@ import { Reveal, RevealItem } from '../components/UI/Reveal';
 import Tilt3D from '../components/UI/Tilt3D';
 import dynamic from 'next/dynamic';
 
+// Canonical is set per page: a root-layout canonical would point every route at the home page
+export const metadata = { alternates: { canonical: '/' } };
+
 const BlogCard = dynamic(() => import('../components/Blog/BlogCard'), {
   loading: () => <div className="h-[400px] bg-muted rounded-2xl animate-pulse"></div>,
   ssr: true,

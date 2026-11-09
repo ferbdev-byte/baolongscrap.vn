@@ -3,7 +3,8 @@ import FeaturedPosts from '../../components/Home/FeaturedPosts';
 import RecentPosts from '../../components/Home/RecentPosts';
 
 export const metadata = {
-  title: 'Tư Vấn',
+  title: 'Tư Vấn Tiêu Hủy Tài Liệu & Phế Liệu',
+  alternates: { canonical: '/blog' },
   description:
     'Cập nhật những thông tin mới nhất về thị trường phế liệu, môi trường và các kiến thức hữu ích trong lĩnh vực tái chế và bảo vệ môi trường.',
 };

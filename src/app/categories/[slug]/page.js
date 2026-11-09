@@ -33,8 +33,9 @@ export async function generateMetadata({ params }) {
   const currentSlug = decodeURIComponent(params.slug);
   const allBlogs = await getAllBlogs();
   return {
-    title: `${currentSlug.replaceAll('-', ' ')} Blogs`,
-    description: `Learn more about ${currentSlug === 'all' ? 'web development' : currentSlug} through our collection of expert blogs and tutorials`,
+    title: currentSlug === 'all' ? 'Tất Cả Bài Viết' : `Chủ Đề: ${currentSlug.replaceAll('-', ' ')}`,
+    description: `Bài viết của Bảo Long Scrap về ${currentSlug === 'all' ? 'thu mua phế liệu, tiêu hủy tài liệu và tái chế' : currentSlug.replaceAll('-', ' ')}.`,
+    alternates: { canonical: `/categories/${params.slug}` },
   };
 }
 
