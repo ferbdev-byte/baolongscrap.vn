@@ -1,10 +1,32 @@
-// Mirrors the checks in the website's /api/contact so users see errors before sending.
-export type ContactForm = { name: string; email: string; phone: string; service: string; message: string };
+// Sell/destroy request from the Mini App. Mirrors /api/contact's checks so errors show before sending.
+export type RequestForm = {
+  material: string;
+  weight: string;
+  address: string;
+  note: string;
+  name: string;
+  phone: string;
+};
 
-export function validateContact(f: ContactForm): string | null {
-  if (!f.name.trim() || !f.email.trim() || !f.message.trim())
-    return "Vui lòng điền đầy đủ Họ tên, Email và Nội dung";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.trim())) return "Email không hợp lệ";
-  if (f.phone.trim() && !/^[0-9+\s.()-]{8,15}$/.test(f.phone.trim())) return "Số điện thoại không hợp lệ";
-  return null;
+export type RequestErrors = Partial<Record<keyof RequestForm, string>>;
+
+export function validateRequest(f: RequestForm): RequestErrors {
+  const e: RequestErrors = {};
+  if (!f.material) e.material = "Chọn loại phế liệu / dịch vụ";
+  if (!f.address.trim()) e.address = "Nhập địa chỉ thu gom";
+  if (!f.name.trim()) e.name = "Nhập họ tên";
+  if (!/^[0-9+\s.()-]{8,15}$/.test(f.phone.trim())) e.phone = "Số điện thoại không hợp lệ";
+  return e;
 }
+
+// /api/contact stores one free-text message; keep it readable for staff in Telegram/admin.
+export const toMessage = (f: RequestForm) =>
+  [
+    `Loại: ${f.material}`,
+    f.weight && `Khối lượng: ${f.weight}`,
+    `Địa chỉ thu gom: ${f.address.trim()}`,
+    f.note.trim() && `Ghi chú: ${f.note.trim()}`,
+    "(Gửi từ Zalo Mini App)",
+  ]
+    .filter(Boolean)
+    .join("\n");

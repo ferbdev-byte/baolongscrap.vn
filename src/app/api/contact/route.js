@@ -42,18 +42,21 @@ async function handlePost(request) {
     const service = xss(body.service || '');
     const message = xss(body.message || '');
 
-    // Validation
-    if (!name || !email || !message) {
+    // Validation: the Zalo Mini App sends a phone instead of an email, so one of the two is enough
+    if (!name || !message || (!email && !phone)) {
       return NextResponse.json(
-        { error: 'Vui lòng điền đầy đủ thông tin bắt buộc (Họ tên, Email, Nội dung)' },
+        { error: 'Vui lòng điền đầy đủ thông tin bắt buộc (Họ tên, Email hoặc SĐT, Nội dung)' },
         { status: 400 }
       );
     }
 
     // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
+    if (email && !emailRegex.test(email)) {
       return NextResponse.json({ error: 'Email không hợp lệ' }, { status: 400 });
+    }
+    if (phone && !/^[0-9+\s.()-]{8,15}$/.test(phone)) {
+      return NextResponse.json({ error: 'Số điện thoại không hợp lệ' }, { status: 400 });
     }
 
     // Get request metadata

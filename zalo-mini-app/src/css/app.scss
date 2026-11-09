@@ -1,124 +1,119 @@
-/* Tokens copied from the website (src/app/globals.css): dark "Futuristic 3D", neon eco green. */
+/* ZaUI's standard look (follows Zalo light/dark); Bảo Long green only as the accent. */
 :root {
-  --background: 152 58% 4%;
-  --foreground: 140 30% 96%;
-  --muted: 150 35% 11%;
-  --muted-foreground: 145 12% 70%;
-  --border: 145 40% 22%;
-  --input: 150 35% 14%;
-  --primary: 145 100% 62%;
-  --primary-hover: 145 100% 72%;
-  --primary-foreground: 152 58% 4%;
-  --neon-2: 172 100% 55%;
-  --destructive: 0 90% 64%;
-  --radius: 1.25rem;
-  --glass-bg: 150 40% 10% / 0.45;
-  --glass-border: 145 100% 80% / 0.1;
-  --glow: 0 0 24px hsl(145 100% 62% / 0.45), 0 0 64px hsl(145 100% 62% / 0.2);
+  --brand: #16a34a;
+  --brand-pressed: #15803d;
+  --brand-soft: rgba(22, 163, 74, 0.12);
+  --surface: #ffffff;
+  --page-bg: #f4f5f6;
+  --muted: #767a7f;
 
-  /* ZaUI (dark theme is forced in layout.tsx) */
-  --zaui-dark-body-background-color: hsl(var(--background));
-  --zaui-dark-text-color: hsl(var(--foreground));
-  --zaui-dark-header-background-color: hsl(var(--background));
-  --zaui-dark-header-title-color: hsl(var(--foreground));
-  --zaui-dark-bottom-navigation-background-color: hsl(150 45% 6%);
-  --zaui-dark-bottom-navigation-color: hsl(var(--muted-foreground));
-  --zaui-dark-bottom-navigation-active-color: hsl(var(--primary));
-  --zaui-dark-bottom-navigation-divider-color: hsl(var(--glass-border));
+  --zaui-light-button-primary-background: var(--brand);
+  --zaui-light-button-primary-background-pressed: var(--brand-pressed);
+  --zaui-dark-button-primary-background: var(--brand);
+  --zaui-dark-button-primary-background-pressed: var(--brand-pressed);
+  --zaui-light-bottom-navigation-active-color: var(--brand);
+  --zaui-dark-bottom-navigation-active-color: #4ade80;
+  --zaui-light-tabbar-active-line: var(--brand);
+  --zaui-light-tabbar-label-active: var(--brand);
+  --zaui-dark-tabbar-active-line: #4ade80;
+  --zaui-dark-tabbar-label-active: #4ade80;
 }
 
-body,
-.zaui-page {
-  background-color: hsl(var(--background));
-  background-image:
-    radial-gradient(40rem 30rem at 90% -10%, hsl(145 100% 40% / 0.14), transparent 60%),
-    radial-gradient(30rem 30rem at -20% 40%, hsl(172 100% 40% / 0.08), transparent 60%);
-  color: hsl(var(--foreground));
+[zaui-theme="dark"] {
+  --surface: #1f2124;
+  --page-bg: #121314;
+  --muted: #a1a5aa;
 }
 
 .page {
-  padding: 16px 16px 96px;
+  /* room for the fixed ZaUI Header (below the status bar) and BottomNavigation */
+  padding: calc(var(--zaui-safe-area-inset-top, 0px) + 60px) 12px 96px;
+  background: var(--page-bg);
 }
 
-.glass {
-  border-radius: var(--radius);
-  border: 1px solid hsl(var(--glass-border));
-  background-color: hsl(var(--glass-bg));
-  backdrop-filter: blur(20px);
-  box-shadow: 0 1px 0 hsl(145 100% 90% / 0.06) inset, 0 20px 50px -20px hsl(0 0% 0% / 0.6);
+.section,
+.section-list {
+  background: var(--surface);
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.section {
+  padding: 16px;
+}
+.section-list {
+  overflow: hidden;
+  .list-title {
+    padding: 14px 16px 0;
+  }
+  &.highlight {
+    box-shadow: 0 0 0 2px var(--brand);
+  }
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+.text-muted {
+  color: var(--muted);
+}
+.text-primary {
+  color: var(--brand);
+}
+
+.action-icon,
+.step {
+  display: grid;
+  place-items: center;
   border-radius: 9999px;
-  padding: 12px 20px;
-  font-size: 14px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+.action-icon {
+  width: 48px;
+  height: 48px;
+}
+.step {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
   font-weight: 600;
-  transition: transform 0.15s, background-color 0.15s;
-  &:active { transform: scale(0.97); }
-  &:disabled { opacity: 0.5; }
-}
-.btn-primary,
-.btn-cta {
-  background: hsl(var(--primary));
-  color: hsl(var(--primary-foreground));
-  box-shadow: var(--glow);
-}
-.btn-outline {
-  border: 1px solid hsl(var(--primary) / 0.3);
-  background: hsl(0 0% 100% / 0.05);
-  color: hsl(var(--foreground));
+  font-size: 14px;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border-radius: 9999px;
-  border: 1px solid hsl(var(--primary) / 0.3);
-  background: hsl(var(--primary) / 0.1);
-  padding: 4px 12px;
-  font-family: "Roboto Mono", monospace;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: hsl(var(--primary));
-}
-
-.text-gradient {
-  background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--neon-2)));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.field {
+.post-row {
+  display: flex;
   width: 100%;
-  border-radius: 14px;
-  border: 1px solid hsl(var(--border));
-  background: hsl(var(--input));
-  padding: 12px 14px;
-  font-size: 15px;
-  color: hsl(var(--foreground));
-  outline: none;
-  &:focus { border-color: hsl(var(--primary)); }
-  &::placeholder { color: hsl(var(--muted-foreground)); }
+  gap: 12px;
+  align-items: center;
+  padding: 12px 16px;
+  text-align: left;
+  & + & {
+    border-top: 1px solid rgba(128, 128, 128, 0.15);
+  }
+}
+
+.thumb {
+  flex-shrink: 0;
+  width: 88px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.done-icon {
+  color: var(--brand);
+}
+
+.zaui-list-item {
+  cursor: pointer;
 }
 
 /* Markdown body of blog posts */
 .prose {
-  line-height: 1.7;
+  line-height: 1.65;
   font-size: 15px;
-  h2 { font-size: 20px; font-weight: 700; margin: 24px 0 8px; }
-  h3 { font-size: 17px; font-weight: 700; margin: 20px 0 8px; }
-  p, ul, ol { margin: 0 0 12px; }
+  h2 { font-size: 18px; font-weight: 700; margin: 20px 0 8px; }
+  h3 { font-size: 16px; font-weight: 700; margin: 16px 0 6px; }
+  p, ul, ol { margin: 0 0 10px; }
   ul { list-style: disc; padding-left: 20px; }
   ol { list-style: decimal; padding-left: 20px; }
-  a { color: hsl(var(--primary)); }
-  img { border-radius: 12px; margin: 12px 0; }
-  blockquote { border-left: 3px solid hsl(var(--primary)); padding-left: 12px; color: hsl(var(--muted-foreground)); }
+  a { color: var(--brand); }
+  img { border-radius: 8px; margin: 10px 0; }
 }

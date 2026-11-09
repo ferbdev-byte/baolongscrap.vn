@@ -1,12 +1,9 @@
 import { useEffect, useState } from "react";
 import Markdown from "react-markdown";
-import { Share2 } from "lucide-react";
-import { Header, Page, Spinner, useParams } from "zmp-ui";
+import { Box, Button, Header, Page, Spinner, Text, useParams } from "zmp-ui";
 
-import Actions from "@/components/actions";
-import { absUrl, Blog, getBlog } from "@/lib/api";
+import { absUrl, Blog, formatDate, getBlog } from "@/lib/api";
 import { share } from "@/lib/zalo";
-import { formatDate } from "./blog";
 
 export default function BlogDetailPage() {
   const { slug = "" } = useParams();
@@ -19,32 +16,30 @@ export default function BlogDetailPage() {
   }, [slug]);
 
   return (
-    <Page className="page space-y-4">
-      <Header title="Tin tức" />
-      <div className="pt-12" />
+    <Page className="page">
+      <Header title="Bài viết" />
       {blog === undefined && (
-        <div className="flex justify-center py-10">
+        <Box className="flex justify-center py-10">
           <Spinner />
-        </div>
+        </Box>
       )}
-      {blog === null && <p className="text-center text-sm text-muted-foreground">Không tìm thấy bài viết.</p>}
+      {blog === null && <Text className="text-muted p-4 text-center">Không tìm thấy bài viết.</Text>}
       {blog && (
-        <article className="space-y-4">
-          <img src={absUrl(blog.image)} alt="" className="aspect-[1200/630] w-full rounded-2xl object-cover" />
-          <div className="text-xs text-primary">
-            {formatDate(blog.published_at || blog.created_at)} · {blog.author || "Admin"}
-          </div>
-          <h1 className="text-2xl font-extrabold leading-tight">{blog.title}</h1>
-          <button className="btn btn-outline" onClick={() => share(blog.title, blog.description || "", absUrl(blog.image), `/blog/${blog.slug}`)}>
-            <Share2 size={18} /> Chia sẻ
-          </button>
+        <Box className="section space-y-3">
+          <img src={absUrl(blog.image)} alt="" className="w-full rounded-lg" />
+          <Text.Title size="large">{blog.title}</Text.Title>
+          <Text size="xSmall" className="text-muted">
+            {formatDate(blog.published_at || blog.created_at)}
+          </Text>
           {/* react-markdown does not render raw HTML, so post content cannot inject markup */}
           <div className="prose">
             <Markdown urlTransform={url => (url.startsWith("/") ? absUrl(url) : url)}>{blog.content || ""}</Markdown>
           </div>
-        </article>
+          <Button fullWidth variant="secondary" onClick={() => share(blog.title, blog.description || "", absUrl(blog.image), `/news/${blog.slug}`)}>
+            Chia sẻ bài viết
+          </Button>
+        </Box>
       )}
-      <Actions />
     </Page>
   );
 }

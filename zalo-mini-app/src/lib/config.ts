@@ -10,14 +10,4 @@ export const HOTLINE_DISPLAY = "087.678.9252";
 export const ZALO_URL = "https://zalo.me/0876789252";
 export const EMAIL = "info@baolongscrap.vn";
 export const ADDRESS = "A17-36A Khu Nam An Hòa, Phường Rạch Giá, Tỉnh An Giang";
-
-// Same list as the website's contact form (src/components/Contact/ContactForm.js)
-export const SERVICES = [
-  "Tiêu hủy tài liệu văn phòng",
-  "Tiêu hủy tài liệu mật",
-  "Thu mua phế liệu",
-  "Tiêu hủy thuốc hết hạn",
-  "Tiêu hủy vật tư y tế",
-  "Thu mua tài sản thanh lý",
-  "Dịch vụ khác",
-];
+export const POLICY_URL = `${SITE_URL}/chinh-sach-bao-mat`;

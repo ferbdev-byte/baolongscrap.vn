@@ -1,16 +1,16 @@
 # Bảo Long Scrap – Zalo Mini App
 
-Phiên bản Zalo Mini App của [baolongscrap.vn](https://baolongscrap.vn), cùng giao diện tối "Futuristic" xanh neon với website.
+Mini App riêng cho khách bán phế liệu / cần tiêu hủy tài liệu, không phải bản sao của [baolongscrap.vn](https://baolongscrap.vn): giao diện chuẩn ZaUI (sáng/tối theo Zalo, xanh Bảo Long làm màu nhấn), mỗi màn hình phục vụ một việc.
 Dựng từ template chính thức [`zmp-blank-templates`](https://github.com/Zalo-MiniApp/zmp-blank-templates) (React + TypeScript + Vite, `zmp-sdk`, `zmp-ui`).
 
-| Màn hình | Nội dung | Nguồn dữ liệu |
+| Tab | Nội dung | Nguồn dữ liệu |
 |---|---|---|
-| Trang chủ | Hero, dịch vụ (thu mua phế liệu, tiêu hủy tài liệu), số liệu, địa chỉ | tĩnh |
-| Tin tức | Danh sách + chi tiết bài viết đã xuất bản | Supabase bảng `blogs` (anon key, chỉ đọc) |
-| Tuyển dụng | Vị trí đang tuyển, nút Ứng tuyển (mở form báo giá đã điền sẵn) | `src/data/jobs.ts` (chép từ `src/app/careers/page.js`, nhớ cập nhật cả hai) |
-| Báo giá | Form liên hệ | `POST https://baolongscrap.vn/api/contact` |
+| Trang chủ | Logo, nút Quan tâm OA, 4 thao tác nhanh (Bán phế liệu, Tiêu hủy tài liệu, Gọi, Chat), danh mục thu mua, 3 bước, liên hệ, chia sẻ | tĩnh |
+| Thu mua | Danh mục vật liệu / dịch vụ; chạm một mục để mở form đã chọn sẵn | `src/data/materials.ts` |
+| Bán ngay | Form: loại, khối lượng, địa chỉ thu gom, ghi chú, họ tên ("Dùng tên Zalo"), SĐT → màn hình xác nhận | `POST https://baolongscrap.vn/api/contact` (gửi SĐT thay email) |
+| Tin tức | Tab Bài viết (Supabase `blogs`, anon key, chỉ bài đã xuất bản) và Tuyển dụng (`src/data/jobs.ts`, chép từ `src/app/careers/page.js`) | |
 
-Nút Zalo-native (zmp-sdk): **Gọi ngay** `openPhone` → 087.678.9252, **Chat Zalo** `openChat` (OA), **Chia sẻ** `openShareSheet` (deep link về Mini App).
+API Zalo dùng (zmp-sdk): `openPhone`, `openChat` (OA), `followOA`, `openShareSheet` (deep link), `getUserInfo` (chỉ tên, sau khi người dùng đồng ý), `openWebview` (điều khoản).
 
 ## Chạy local
 

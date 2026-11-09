@@ -25,7 +25,8 @@ const SECTIONS = [
   {
     title: '3. Quyền Zalo Mini App sử dụng',
     body: [
-      'Mini App KHÔNG yêu cầu và KHÔNG truy cập thông tin tài khoản Zalo, số điện thoại Zalo, vị trí, camera, danh bạ hay thư viện ảnh của bạn.',
+      'Tên hiển thị Zalo: chỉ khi bạn bấm "Dùng tên Zalo" trong form và đồng ý trên hộp thoại xin phép của Zalo, tên này được điền sẵn vào ô Họ tên. Mini App không lưu ID hay ảnh đại diện Zalo của bạn.',
+      'Mini App KHÔNG truy cập số điện thoại Zalo, vị trí, camera, danh bạ hay thư viện ảnh của bạn; số điện thoại trong form là do bạn tự nhập.',
       'Các nút "Gọi ngay", "Chat Zalo" và "Chia sẻ" chỉ mở màn hình gọi điện, cửa sổ chat với Bảo Long Scrap hoặc bảng chia sẻ của Zalo khi bạn bấm; Mini App không đọc nội dung các thao tác đó.',
     ],
   },
