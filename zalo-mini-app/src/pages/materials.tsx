@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { ChevronRight } from "lucide-react";
 import { Box, Header, List, Page, Text, useLocation, useNavigate } from "zmp-ui";
 
@@ -7,14 +8,18 @@ export default function MaterialsPage() {
   const navigate = useNavigate();
   const open = (useLocation().state as { open?: string } | null)?.open; // category tapped on Home
 
+  useEffect(() => {
+    if (open) document.getElementById(`cat-${open}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [open]);
+
   return (
     <Page className="page">
-      <Header title="Thu mua & tiêu hủy" showBackIcon={false} />
+      <Header title="Thu mua" showBackIcon={false} />
       <Text size="small" className="text-muted px-1 pb-3">
         Chọn loại để gửi yêu cầu. Giá thay đổi theo thị trường, Bảo Long sẽ gọi lại báo giá.
       </Text>
       {CATEGORIES.map(({ id, title, icon: Icon, items }) => (
-        <Box key={id} className={`section-list ${open === id ? "highlight" : ""}`}>
+        <Box key={id} id={`cat-${id}`} className={`section-list ${open === id ? "highlight" : ""}`}>
           <Box className="list-title flex items-center gap-2">
             <Icon size={18} strokeWidth={1.75} className="text-primary" />
             <Text.Header>{title}</Text.Header>

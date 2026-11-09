@@ -54,7 +54,7 @@ export default function RequestPage() {
 
   return (
     <Page className="page">
-      <Header title="Gửi yêu cầu thu mua" showBackIcon={false} />
+      <Header title="Yêu cầu báo giá" showBackIcon={false} />
 
       <Box className="section space-y-4">
         <Select label="Loại phế liệu / dịch vụ" placeholder="Chọn loại" closeOnSelect {...field("material")} onChange={v => set("material")(String(v))}>
@@ -66,13 +66,13 @@ export default function RequestPage() {
             </Select.OtpGroup>
           ))}
         </Select>
-        <Select label="Khối lượng ước tính" placeholder="Không bắt buộc" closeOnSelect value={form.weight} onChange={v => set("weight")(String(v))}>
+        <Select label="Khối lượng ước tính (không bắt buộc)" placeholder="Chọn khoảng" closeOnSelect value={form.weight} onChange={v => set("weight")(String(v))}>
           {WEIGHTS.map(w => (
             <Select.Option key={w} value={w} title={w} />
           ))}
         </Select>
         <Input label="Địa chỉ thu gom" placeholder="Số nhà, đường, phường/xã" {...field("address")} onChange={e => set("address")(e.target.value)} />
-        <Input.TextArea label="Ghi chú" placeholder="Tình trạng hàng, thời gian thuận tiện..." value={form.note} onChange={e => set("note")(e.target.value)} />
+        <Input.TextArea label="Ghi chú (không bắt buộc)" placeholder="Tình trạng hàng, thời gian thuận tiện..." value={form.note} onChange={e => set("note")(e.target.value)} />
       </Box>
 
       <Box className="section space-y-4">
@@ -90,11 +90,12 @@ export default function RequestPage() {
         <Input label="Số điện thoại" type="text" inputMode="tel" placeholder="Để Bảo Long gọi báo giá" {...field("phone")} onChange={e => set("phone")(e.target.value)} />
       </Box>
 
-      <Box className="px-1 pb-4">
+      {/* Pinned above the tab bar so the submit button is always reachable */}
+      <Box className="sticky-cta">
         <Button fullWidth loading={sending} onClick={submit}>
-          Gửi yêu cầu
+          Gửi yêu cầu báo giá
         </Button>
-        <Text size="xxSmall" className="text-muted mt-3 text-center">
+        <Text size="xxSmall" className="text-muted mt-2 text-center">
           Bằng việc gửi, bạn đồng ý với{" "}
           <button type="button" className="text-primary underline" onClick={openPolicy}>
             điều khoản & chính sách bảo mật

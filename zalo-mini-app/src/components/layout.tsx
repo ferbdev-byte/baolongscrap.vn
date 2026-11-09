@@ -13,7 +13,7 @@ import RequestPage from "@/pages/request";
 const TABS = [
   { path: "/", label: "Trang chủ", Icon: House },
   { path: "/materials", label: "Thu mua", Icon: ListChecks },
-  { path: "/request", label: "Bán ngay", Icon: CirclePlus },
+  { path: "/request", label: "Báo giá", Icon: CirclePlus },
   { path: "/news", label: "Tin tức", Icon: Newspaper },
 ];
 

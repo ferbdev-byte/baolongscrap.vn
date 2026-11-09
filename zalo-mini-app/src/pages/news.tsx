@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { BriefcaseBusiness, ChevronRight } from "lucide-react";
-import { Box, Header, List, Page, Spinner, Tabs, Text, useNavigate } from "zmp-ui";
+import { Box, Header, List, Page, Spinner, Tabs, Text, useLocation, useNavigate } from "zmp-ui";
 
 import { JOBS } from "@/data/jobs";
 import { absUrl, Blog, formatDate, getBlogs } from "@/lib/api";
@@ -65,7 +65,7 @@ export default function NewsPage() {
   return (
     <Page className="page">
       <Header title="Tin tức" showBackIcon={false} />
-      <Tabs id="news-tabs">
+      <Tabs id="news-tabs" defaultActiveKey={(useLocation().state as { tab?: string } | null)?.tab ?? "posts"}>
         <Tabs.Tab key="posts" label="Bài viết">
           <Posts />
         </Tabs.Tab>

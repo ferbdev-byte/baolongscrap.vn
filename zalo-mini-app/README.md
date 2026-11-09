@@ -5,9 +5,9 @@ Dựng từ template chính thức [`zmp-blank-templates`](https://github.com/Za
 
 | Tab | Nội dung | Nguồn dữ liệu |
 |---|---|---|
-| Trang chủ | Logo, nút Quan tâm OA, 4 thao tác nhanh (Bán phế liệu, Tiêu hủy tài liệu, Gọi, Chat), danh mục thu mua, 3 bước, liên hệ, chia sẻ | tĩnh |
+| Trang chủ | Thẻ "Báo giá trong 24 giờ" + nút Gửi yêu cầu báo giá (+ Quan tâm OA), 4 tiện ích (Gọi, Chat, Tuyển dụng, Chia sẻ), lưới danh mục, 3 bước, liên hệ | tĩnh |
 | Thu mua | Danh mục vật liệu / dịch vụ; chạm một mục để mở form đã chọn sẵn | `src/data/materials.ts` |
-| Bán ngay | Form: loại, khối lượng, địa chỉ thu gom, ghi chú, họ tên ("Dùng tên Zalo"), SĐT → màn hình xác nhận | `POST https://baolongscrap.vn/api/contact` (gửi SĐT thay email) |
+| Báo giá | Form (nút gửi ghim ở đáy): loại, khối lượng, địa chỉ thu gom, ghi chú, họ tên ("Dùng tên Zalo"), SĐT → màn hình xác nhận | `POST https://baolongscrap.vn/api/contact` (gửi SĐT thay email) |
 | Tin tức | Tab Bài viết (Supabase `blogs`, anon key, chỉ bài đã xuất bản) và Tuyển dụng (`src/data/jobs.ts`, chép từ `src/app/careers/page.js`) | |
 
 API Zalo dùng (zmp-sdk): `openPhone`, `openChat` (OA), `followOA`, `openShareSheet` (deep link), `getUserInfo` (chỉ tên, sau khi người dùng đồng ý), `openWebview` (điều khoản).
