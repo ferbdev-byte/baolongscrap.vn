@@ -29,12 +29,11 @@ Các API yêu cầu xác thực qua Supabase Session/JWT. Phục vụ Dashboard 
 | Endpoint                     | Method                         | Description                                                                 |
 | ---------------------------- | ------------------------------ | --------------------------------------------------------------------------- |
 | `/api/admin/dashboard-stats` | `GET`                          | Lấy các chỉ số thống kê tổng quan (Thống kê số lượng, Analytics).           |
-| `/api/admin/waypoints`       | `GET`                          | Lấy lịch trình/vị trí tracking của xe.                                      |
-| `/api/admin/attendance`      | `GET`                          | Quản lý bảng chấm công nhân sự.                                             |
-| `/api/admin/leaves`          | `GET`, `POST`                  | Quản lý lịch nghỉ phép.                                                     |
 | `/api/admin/prices`          | `GET`, `POST`, `PUT`, `DELETE` | Quản lý bảng giá thu mua.                                                   |
 | `/api/admin/ai-brief`        | `GET`                          | Tổng hợp báo cáo nhanh sử dụng AI.                                          |
 | `/api/admin/gemini-generate` | `POST`                         | Cổng tương tác với Gemini AI để tạo content (ví dụ: tạo metadata, tóm tắt). |
+
+> Chấm công, theo dõi tài xế và nghỉ phép không còn ở web này: hệ thống tracking quản lý các việc đó (các API `/api/admin/waypoints`, `/attendance`, `/leaves` đã được gỡ).
 
 ### 3. 📡 Integrations & System
 
