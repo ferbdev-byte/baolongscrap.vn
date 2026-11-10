@@ -8,6 +8,7 @@ import { Reveal, RevealItem } from '@/src/components/UI/Reveal';
 import IconTile from '@/src/components/UI/IconTile';
 import siteMetadata from '@/src/utils/siteMetaData';
 import { BlogStructuredData } from '@/src/components/SEO/StructuredData';
+import { LOCAL_PAGES } from '@/src/data/localPages';
 import ScrollProgressIndicator from '@/src/components/UI/ScrollProgressIndicator';
 import { getAllBlogs } from '@/src/utils/getBlogs';
 import LivingPhoto from '@/src/components/Three/LivingPhoto';
@@ -293,6 +294,17 @@ export default async function BlogPage({ params }) {
                 </h2>
                 <p className="mt-2 text-muted-foreground">
                   Liên hệ ngay để được tư vấn miễn phí và nhận báo giá tốt nhất.
+                </p>
+                <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+                  {LOCAL_PAGES.map(page => (
+                    <Link
+                      key={page.slug}
+                      href={`/${page.slug}`}
+                      className="text-primary underline-offset-4 hover:underline"
+                    >
+                      {page.footerLabel}
+                    </Link>
+                  ))}
                 </p>
               </div>
             </div>

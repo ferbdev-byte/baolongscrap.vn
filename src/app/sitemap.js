@@ -1,5 +1,6 @@
 import { getAllBlogs } from '@/src/utils/getBlogs';
 import siteMetadata from '@/src/utils/siteMetaData';
+import { LOCAL_PAGES } from '@/src/data/localPages';
 
 export default async function sitemap() {
   const allBlogs = await getAllBlogs();
@@ -19,5 +20,12 @@ export default async function sitemap() {
     priority: route === '' ? 1.0 : 0.7,
   }));
 
-  return [...routes, ...blogUrls];
+  const localUrls = LOCAL_PAGES.map(page => ({
+    url: `${siteMetadata.siteUrl}/${page.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.9,
+  }));
+
+  return [...routes, ...localUrls, ...blogUrls];
 }

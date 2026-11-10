@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone, Clock } from 'lucide-react';
 import { Reveal, RevealItem } from '../UI/Reveal';
+import { LOCAL_PAGES } from '@/src/data/localPages';
 
 const SOCIALS = [
   {
@@ -25,6 +26,7 @@ const NAV = [
   { href: '/blog', label: 'Blog' },
   { href: '/careers', label: 'Tuyển Dụng' },
   { href: '/contact', label: 'Liên Hệ' },
+  ...LOCAL_PAGES.map(page => ({ href: '/' + page.slug, label: page.footerLabel })),
 ];
 
 const CONTACTS = [

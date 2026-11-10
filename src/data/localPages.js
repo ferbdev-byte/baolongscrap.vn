@@ -1,0 +1,195 @@
+/**
+ * Local service pages (one per real service and area, not one clone per town).
+ * Every fact here comes from this site's own pages: the address, hotline, services, "thu gom tận nơi miễn phí",
+ * "thanh toán nhanh", "tiêu hủy có biên bản" and the process in the blog. No prices, hours, certificates or client names:
+ * those are not stated the same way everywhere on the site, so they are left out until the owner confirms them.
+ */
+
+export const COMPANY = {
+  name: 'Bảo Long Scrap',
+  legalName: 'Công ty TNHH Bảo Long Scrap',
+  phoneDisplay: '087.678.9252',
+  phoneTel: '0876789252',
+  phoneIntl: '+84876789252',
+  zalo: 'https://zalo.me/0876789252',
+  email: 'info@baolongscrap.vn',
+  streetAddress: 'A17-36A Khu Nam An Hòa, phường Rạch Giá, tỉnh An Giang',
+  lat: 9.9787181,
+  lng: 105.1032723,
+  siteUrl: 'https://baolongscrap.vn',
+};
+
+export const AREAS_NOTE =
+  'Chúng tôi phục vụ các địa phương thuộc tỉnh An Giang, kể cả khu vực Kiên Giang cũ (Kiên Giang đã hợp nhất vào tỉnh An Giang). Với địa điểm xa trung tâm, hãy gọi để hẹn lịch thu gom phù hợp.';
+
+export const LOCAL_PAGES = [
+  {
+    slug: 'thu-mua-phe-lieu-rach-gia',
+    footerLabel: 'Thu Mua Phế Liệu Rạch Giá',
+    title: 'Thu Mua Phế Liệu Rạch Giá Giá Cao',
+    description:
+      'Thu mua phế liệu tại Rạch Giá, An Giang: sắt, thép, đồng, nhôm, inox và hàng thanh lý. Thu gom tận nơi miễn phí, thanh toán nhanh. Gọi 087.678.9252.',
+    eyebrow: 'Thu mua phế liệu',
+    h1: 'Thu mua phế liệu tại Rạch Giá',
+    lead: 'Bảo Long Scrap có văn phòng tại Khu Nam An Hòa, phường Rạch Giá. Chúng tôi thu mua phế liệu của hộ kinh doanh, xưởng, công trình và doanh nghiệp tại Rạch Giá, thu gom tận nơi miễn phí và thanh toán nhanh, minh bạch.',
+    serviceName: 'Thu mua phế liệu',
+    areaServed: ['Rạch Giá', 'An Giang', 'Kiên Giang'],
+    highlights: [
+      { title: 'Thu gom tận nơi', text: 'Không thu phí vận chuyển khi chúng tôi đến thu gom tại Rạch Giá và các khu vực phục vụ.' },
+      { title: 'Thanh toán nhanh', text: 'Chốt khối lượng và giá rõ ràng, thanh toán nhanh chóng và minh bạch.' },
+      { title: 'Báo giá miễn phí', text: 'Giá phế liệu thay đổi theo thị trường nên chúng tôi báo giá trực tiếp theo loại và khối lượng.' },
+      { title: 'Văn phòng tại Rạch Giá', text: 'Địa chỉ cố định tại Khu Nam An Hòa. Gọi trước để hẹn lịch làm việc hoặc thu gom.' },
+    ],
+    listTitle: 'Chúng tôi thu mua những loại phế liệu nào',
+    list: ['Sắt, thép phế liệu', 'Đồng, nhôm', 'Inox', 'Hàng thanh lý của doanh nghiệp và xưởng sản xuất'],
+    listNote: 'Không thấy loại bạn cần trong danh sách? Gọi hoặc nhắn Zalo, chúng tôi cho biết ngay có nhận hay không.',
+    stepsTitle: 'Quy trình thu mua',
+    steps: [
+      { title: 'Liên hệ', text: 'Gọi 087.678.9252 hoặc nhắn Zalo, cho biết loại phế liệu, khối lượng ước tính và địa điểm.' },
+      { title: 'Báo giá', text: 'Chúng tôi báo giá miễn phí theo loại và khối lượng.' },
+      { title: 'Thu gom', text: 'Hẹn lịch và đến thu gom tận nơi, không thu phí vận chuyển.' },
+      { title: 'Thanh toán', text: 'Chốt khối lượng và thanh toán nhanh, minh bạch.' },
+    ],
+    faq: [
+      {
+        q: 'Bảo Long Scrap có đến tận nơi thu mua phế liệu không?',
+        a: 'Có. Chúng tôi thu gom tận nơi miễn phí tại Rạch Giá và các địa phương thuộc An Giang, kể cả Kiên Giang cũ. Gọi hoặc nhắn Zalo 087.678.9252 để hẹn lịch.',
+      },
+      {
+        q: 'Giá thu mua phế liệu hôm nay là bao nhiêu?',
+        a: 'Giá thay đổi theo thị trường, loại phế liệu và khối lượng nên chúng tôi không niêm yết một mức cố định. Bạn gọi hoặc nhắn Zalo, chúng tôi báo giá miễn phí ngay.',
+      },
+      {
+        q: 'Thanh toán như thế nào?',
+        a: 'Sau khi hai bên thống nhất khối lượng và giá, chúng tôi thanh toán nhanh và minh bạch. Hình thức thanh toán được trao đổi khi báo giá.',
+      },
+      {
+        q: 'Ngoài phế liệu, công ty còn làm dịch vụ nào?',
+        a: 'Chúng tôi còn tiêu hủy tài liệu bảo mật có biên bản, thu mua phá dỡ công trình và hàng thanh lý. Xem các trang dịch vụ liên quan bên dưới.',
+      },
+    ],
+    relatedPosts: [
+      'toi-uu-chi-phi-van-hanh-xanh-bien-phe-lieu-thanh-loi-nhuan',
+      'toi-uu-chi-phi-van-hanh-xanh-giai-phap-tu-bao-long-scrap',
+      'chuyen-ly-ky-vat-pham-gia-tri-thoat-khoi-bai-phe-lieu-tai-viet-nam',
+    ],
+    relatedPages: ['tieu-huy-tai-lieu-an-giang', 'thu-mua-pha-do-thanh-ly-an-giang'],
+  },
+  {
+    slug: 'tieu-huy-tai-lieu-an-giang',
+    footerLabel: 'Tiêu Hủy Tài Liệu An Giang',
+    title: 'Tiêu Hủy Tài Liệu Bảo Mật An Giang',
+    description:
+      'Dịch vụ tiêu hủy tài liệu, hồ sơ giấy bảo mật tại An Giang và Kiên Giang: thu gom tận nơi, tiêu hủy có biên bản. Gọi Bảo Long Scrap 087.678.9252.',
+    eyebrow: 'Tiêu hủy tài liệu',
+    h1: 'Tiêu hủy tài liệu bảo mật tại An Giang',
+    lead: 'Hồ sơ hết hạn lưu trữ, chứng từ cũ hay tài liệu mật nếu bỏ đi không đúng cách có thể làm lộ thông tin. Bảo Long Scrap thu gom tận nơi, tiêu hủy tài liệu bảo mật và lập biên bản tiêu hủy cho cơ quan, bệnh viện, trường học và doanh nghiệp tại An Giang và Kiên Giang.',
+    serviceName: 'Tiêu hủy tài liệu bảo mật',
+    areaServed: ['An Giang', 'Kiên Giang'],
+    highlights: [
+      { title: 'Có biên bản tiêu hủy', text: 'Mỗi lần tiêu hủy đều có biên bản để đơn vị lưu hồ sơ.' },
+      { title: 'Niêm phong và giám sát', text: 'Tài liệu được niêm phong, tiêu hủy dưới giám sát camera tại nhà máy.' },
+      { title: 'Thu gom tận nơi', text: 'Chúng tôi đến tận cơ quan hoặc kho của bạn, không thu phí thu gom.' },
+      { title: 'Bảo mật thông tin', text: 'Cam kết bảo mật thông tin khách hàng trong suốt quá trình xử lý.' },
+    ],
+    listTitle: 'Ai thường cần tiêu hủy tài liệu',
+    list: [
+      'Cơ quan, đơn vị nhà nước: hồ sơ hết thời hạn lưu trữ',
+      'Bệnh viện, cơ sở y tế: hồ sơ bệnh án hết giá trị',
+      'Trường học: hồ sơ, sổ sách cũ',
+      'Doanh nghiệp, ngân hàng: chứng từ kế toán và hồ sơ tài chính hết hạn',
+    ],
+    listNote: 'Nếu bạn chưa chắc tài liệu nào được phép tiêu hủy, hãy xem phần lưu ý bên dưới hoặc gọi để chúng tôi tư vấn.',
+    stepsTitle: 'Quy trình tiêu hủy',
+    steps: [
+      { title: 'Liên hệ', text: 'Gọi 087.678.9252 hoặc nhắn Zalo, cho biết loại tài liệu, khối lượng ước tính và địa điểm.' },
+      { title: 'Thu gom tận nơi', text: 'Hẹn lịch và đến nhận tài liệu tại đơn vị của bạn.' },
+      { title: 'Niêm phong', text: 'Tài liệu được niêm phong trước khi đưa về nhà máy.' },
+      { title: 'Tiêu hủy', text: 'Tài liệu được băm nhỏ dưới giám sát camera.' },
+      { title: 'Lập biên bản', text: 'Chúng tôi lập biên bản tiêu hủy để bạn lưu hồ sơ.' },
+    ],
+    noteTitle: 'Lưu ý trước khi tiêu hủy',
+    note: 'Tài liệu còn thời hạn lưu trữ không nên tiêu hủy. Cơ quan, tổ chức cần hoàn tất thủ tục xác định giá trị tài liệu và có quyết định tiêu hủy của người có thẩm quyền theo quy định pháp luật về lưu trữ trước khi giao cho đơn vị tiêu hủy.',
+    faq: [
+      {
+        q: 'Tiêu hủy tài liệu có biên bản không?',
+        a: 'Có. Chúng tôi lập biên bản tiêu hủy cho mỗi lần thực hiện để đơn vị bạn lưu hồ sơ. Xem thêm bài hướng dẫn về mẫu biên bản bên dưới.',
+      },
+      {
+        q: 'Thông tin trong tài liệu có bị lộ không?',
+        a: 'Tài liệu được niêm phong, tiêu hủy bằng cách băm nhỏ dưới giám sát camera, và chúng tôi cam kết bảo mật thông tin khách hàng.',
+      },
+      {
+        q: 'Chi phí tiêu hủy tài liệu là bao nhiêu?',
+        a: 'Chi phí phụ thuộc loại tài liệu, khối lượng và địa điểm thu gom nên chúng tôi báo giá trực tiếp, miễn phí. Gọi hoặc nhắn Zalo 087.678.9252.',
+      },
+      {
+        q: 'Tài liệu nào được phép tiêu hủy?',
+        a: 'Chỉ tài liệu đã hết giá trị và đã qua thủ tục xác định giá trị theo quy định. Xem bài về quy định tiêu hủy hồ sơ bên dưới hoặc gọi để được tư vấn.',
+      },
+    ],
+    relatedPosts: [
+      'mau-bien-ban-tieu-huy-tai-lieu-het-gia-tri-moi-nhat-2025',
+      'quy-dinh-ve-tieu-huy-ho-so-cap-nhat-moi-nhat-huong-dan-thuc-hien',
+      'hau-truong-tieu-huy-tai-lieu-mat-bao-ve-du-lieu-toi-uu',
+    ],
+    relatedPages: ['thu-mua-phe-lieu-rach-gia', 'thu-mua-pha-do-thanh-ly-an-giang'],
+  },
+  {
+    slug: 'thu-mua-pha-do-thanh-ly-an-giang',
+    footerLabel: 'Thu Mua Phá Dỡ, Thanh Lý',
+    title: 'Thu Mua Phá Dỡ, Thanh Lý Tại An Giang',
+    description:
+      'Thu mua phá dỡ nhà cũ, công trình xây dựng và hàng thanh lý, tài sản ngân hàng thanh lý tại An Giang, Kiên Giang. Gọi Bảo Long Scrap 087.678.9252.',
+    eyebrow: 'Phá dỡ và thanh lý',
+    h1: 'Thu mua phá dỡ và hàng thanh lý tại An Giang',
+    lead: 'Công trình cũ xuống cấp, nhà cần giải phóng mặt bằng hay lô hàng thanh lý cần xử lý nhanh? Bảo Long Scrap nhận phá dỡ, thu mua xác nhà, công trình xây dựng và hàng thanh lý cho cá nhân, doanh nghiệp và đối tác ngân hàng tại An Giang và Kiên Giang.',
+    serviceName: 'Thu mua phá dỡ và hàng thanh lý',
+    areaServed: ['An Giang', 'Kiên Giang'],
+    highlights: [
+      { title: 'Phá dỡ trọn gói', text: 'Giải pháp phá dỡ toàn diện cho công trình cần giải phóng mặt bằng.' },
+      { title: 'Thu mua xác nhà', text: 'Thu mua vật liệu từ nhà và công trình cũ sau khi phá dỡ.' },
+      { title: 'Hàng thanh lý', text: 'Thu mua hàng thanh lý của doanh nghiệp và tài sản ngân hàng thanh lý.' },
+      { title: 'Báo giá miễn phí', text: 'Trao đổi và báo giá trực tiếp theo hiện trạng công trình hoặc lô hàng.' },
+    ],
+    listTitle: 'Chúng tôi nhận những việc nào',
+    list: [
+      'Phá dỡ toàn bộ hoặc một phần công trình cũ, xuống cấp, mất an toàn hoặc không còn phù hợp mục đích sử dụng',
+      'Thu mua xác nhà và vật liệu từ công trình phá dỡ',
+      'Thu mua hàng thanh lý của doanh nghiệp',
+      'Thu mua tài sản ngân hàng thanh lý',
+    ],
+    listNote: 'Mô tả ngắn công trình hoặc lô hàng của bạn qua Zalo, chúng tôi phản hồi hướng xử lý và báo giá.',
+    stepsTitle: 'Cách làm việc',
+    steps: [
+      { title: 'Liên hệ', text: 'Gọi 087.678.9252 hoặc nhắn Zalo, cho biết vị trí, quy mô và hiện trạng công trình hoặc hàng thanh lý.' },
+      { title: 'Tư vấn và báo giá', text: 'Chúng tôi trao đổi phương án xử lý và báo giá miễn phí.' },
+      { title: 'Thực hiện', text: 'Phá dỡ hoặc thu gom theo phương án đã thống nhất, chú ý an toàn và môi trường xung quanh.' },
+      { title: 'Bàn giao', text: 'Hoàn tất, thanh toán và bàn giao mặt bằng hoặc kho hàng.' },
+    ],
+    faq: [
+      {
+        q: 'Bảo Long Scrap có nhận phá dỡ trọn gói không?',
+        a: 'Có. Chúng tôi cung cấp giải pháp phá dỡ toàn diện cho công trình xây dựng cũ. Liên hệ để được tư vấn phương án phù hợp với công trình của bạn.',
+      },
+      {
+        q: 'Công ty có thu mua tài sản ngân hàng thanh lý không?',
+        a: 'Có. Chúng tôi thu mua tài sản thanh lý của đối tác ngân hàng và hàng thanh lý của doanh nghiệp. Gọi để trao đổi về danh mục tài sản.',
+      },
+      {
+        q: 'Báo giá phá dỡ và thu mua thanh lý như thế nào?',
+        a: 'Mỗi công trình và lô hàng có hiện trạng khác nhau nên chúng tôi trao đổi trực tiếp rồi báo giá, miễn phí.',
+      },
+      {
+        q: 'Công ty phục vụ những khu vực nào?',
+        a: 'Các địa phương thuộc tỉnh An Giang, kể cả Kiên Giang cũ. Với địa điểm xa trung tâm, gọi để hẹn lịch phù hợp.',
+      },
+    ],
+    relatedPosts: ['pha-do-cong-trinh', 'hotel-anhdao', 'thu-mua-tai-san-thanh-ly-tai-san-ngan-hang'],
+    relatedPages: ['thu-mua-phe-lieu-rach-gia', 'tieu-huy-tai-lieu-an-giang'],
+  },
+];
+
+export function getLocalPage(slug) {
+  return LOCAL_PAGES.find(page => page.slug === slug) || null;
+}
