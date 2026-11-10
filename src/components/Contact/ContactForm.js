@@ -11,7 +11,6 @@ export default function ContactForm() {
     'Thu mua phế liệu',
     'Tiêu hủy thuốc hết hạn',
     'Tiêu hủy vật tư y tế',
-    'Thu mua tài sản thanh lý',
     'Dịch vụ khác',
   ];
 

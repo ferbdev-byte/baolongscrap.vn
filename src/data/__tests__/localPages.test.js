@@ -52,6 +52,11 @@ describe('local service pages', () => {
     // the owner removed bank-asset buying from the pages (10/11/2026)
     expect(everything).not.toMatch(/tài sản ngân hàng|ngân hàng thanh lý/i);
     expect(JSON.stringify(LOCAL_PAGES.map(page => page.relatedPosts))).not.toContain('ngan-hang');
+    // ...and from the two contact forms
+    for (const file of ['ContactForm.js', 'ContactFormSimple.js']) {
+      const form = fs.readFileSync(path.join(APP, '..', 'components', 'Contact', file), 'utf8');
+      expect(form).not.toMatch(/tài sản thanh lý/i);
+    }
   });
 
   it('use the company details the whole site uses', () => {
