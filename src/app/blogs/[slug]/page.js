@@ -11,15 +11,11 @@ import { BlogStructuredData } from '@/src/components/SEO/StructuredData';
 import DynamicSEO from '@/src/components/SEO/DynamicSEO';
 import ScrollProgressIndicator from '@/src/components/UI/ScrollProgressIndicator';
 import { getAllBlogs } from '@/src/utils/getBlogs';
-import dynamic from 'next/dynamic';
 import LivingPhoto from '@/src/components/Three/LivingPhoto';
 import Link from 'next/link';
 import { format, parseISO } from 'date-fns';
 import { CalendarDays, ChevronRight, Clock, Eye, ListTree, Phone, Recycle } from 'lucide-react';
 
-const CommentSection = dynamic(() => import('@/src/components/Blog/Analytics/CommentSection'), {
-  loading: () => <div className="glass mt-8 h-64 animate-pulse"></div>,
-});
 import { slug } from 'github-slugger';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -29,7 +25,7 @@ export async function generateStaticParams() {
   return allBlogs.map(blog => ({ slug: blog._raw.flattenedPath }));
 }
 
-export const revalidate = 300; // Cached 5 min; /api/admin/blogs purges it on publish/delete
+export const revalidate = 300; // Cached 5 min: a change made in tracking reaches the page within that time
 export const dynamicParams = true;
 
 export async function generateMetadata({ params }) {
@@ -342,10 +338,6 @@ export default async function BlogPage({ params }) {
             </Reveal>
           </section>
         )}
-
-        <div className="mx-auto mt-24 max-w-4xl px-4 sm:px-6">
-          <CommentSection slug={params.slug} />
-        </div>
       </article>
     </>
   );

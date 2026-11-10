@@ -26,7 +26,7 @@ export async function generateStaticParams() {
   return paths;
 }
 
-export const revalidate = 300; // Cached 5 min; /api/admin/blogs purges it on publish/delete
+export const revalidate = 300; // Cached 5 min: a change made in tracking reaches the page within that time
 export const dynamicParams = true;
 
 export async function generateMetadata({ params }) {

@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import { createServerClient } from '@supabase/ssr';
 
 // Simple in-memory rate limiter
 const rateLimit = new Map();
@@ -8,93 +7,15 @@ const rateLimit = new Map();
 const RATE_LIMIT_WINDOW_MS = 60 * 1000; // 1 minute
 const MAX_REQUESTS_PER_WINDOW = 10; // max requests per window
 const CONTACT_FORM_MAX_REQUESTS = 3; // stricter for contact form
-const AI_GENERATE_MAX_REQUESTS = 5; // AI generation (expensive, but allow reasonable use)
-const ADMIN_MAX_REQUESTS = 120; // authenticated back-office APIs
+const SERVICE_MAX_REQUESTS = 120; // server-to-server notification calls
 
 /**
- * Combined middleware for rate limiting AND admin protection
+ * Middleware: rate limiting for the API routes
  * @param {Request} request
  * @returns {NextResponse}
  */
 export async function middleware(request) {
   const { pathname } = request.nextUrl;
-
-  // Admin route protection
-  if (pathname.startsWith('/admin')) {
-    let response = NextResponse.next({
-      request: {
-        headers: request.headers,
-      },
-    });
-
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-      {
-        cookies: {
-          get(name) {
-            return request.cookies.get(name)?.value;
-          },
-          set(name, value, options) {
-            request.cookies.set({
-              name,
-              value,
-              ...options,
-            });
-            response = NextResponse.next({
-              request: {
-                headers: request.headers,
-              },
-            });
-            response.cookies.set({
-              name,
-              value,
-              ...options,
-            });
-          },
-          remove(name, options) {
-            request.cookies.set({
-              name,
-              value: '',
-              ...options,
-            });
-            response = NextResponse.next({
-              request: {
-                headers: request.headers,
-              },
-            });
-            response.cookies.set({
-              name,
-              value: '',
-              ...options,
-            });
-          },
-        },
-      }
-    );
-
-    // getUser() verifies the token with Supabase Auth (getSession() trusts the cookie)
-    const {
-      data: { user: session },
-    } = await supabase.auth.getUser();
-
-    // If not authenticated and not on login page, redirect to login
-    if (!session && pathname !== '/admin/login') {
-      const redirectUrl = request.nextUrl.clone();
-      redirectUrl.pathname = '/admin/login';
-      redirectUrl.searchParams.set('redirectTo', pathname);
-      return NextResponse.redirect(redirectUrl);
-    }
-
-    // If authenticated and on login page, redirect to dashboard
-    if (session && pathname === '/admin/login') {
-      const redirectUrl = request.nextUrl.clone();
-      redirectUrl.pathname = '/admin';
-      return NextResponse.redirect(redirectUrl);
-    }
-
-    return response;
-  }
 
   // Apply rate limiting only to API routes
   if (pathname.startsWith('/api/')) {
@@ -102,19 +23,11 @@ export async function middleware(request) {
     const now = Date.now();
 
     // Get rate limit config based on endpoint
-    // Back-office APIs are auth-guarded and used interactively (CRM drag & drop),
-    // so they get a roomier limit; '/api/contact' must not match '/api/contacts'.
-    const isBackOffice =
-      pathname.startsWith('/api/admin/') ||
-      pathname === '/api/contacts' ||
-      pathname.startsWith('/api/tracking/') ||
-      pathname.startsWith('/api/notifications');
-    const limit = pathname.includes('/gemini-generate')
-      ? AI_GENERATE_MAX_REQUESTS
-      : pathname === '/api/contact'
+    const limit =
+      pathname === '/api/contact'
         ? CONTACT_FORM_MAX_REQUESTS
-        : isBackOffice
-          ? ADMIN_MAX_REQUESTS
+        : pathname.startsWith('/api/notifications')
+          ? SERVICE_MAX_REQUESTS
           : MAX_REQUESTS_PER_WINDOW;
 
     // Get user's request history
