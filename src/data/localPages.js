@@ -140,16 +140,16 @@ export const LOCAL_PAGES = [
     footerLabel: 'Thu Mua Phá Dỡ, Thanh Lý',
     title: 'Thu Mua Phá Dỡ, Thanh Lý Tại An Giang',
     description:
-      'Thu mua phá dỡ nhà cũ, công trình xây dựng và hàng thanh lý, tài sản ngân hàng thanh lý tại An Giang, Kiên Giang. Gọi Bảo Long Scrap 087.678.9252.',
+      'Thu mua phá dỡ nhà cũ, công trình xây dựng và hàng thanh lý của doanh nghiệp tại An Giang, Kiên Giang. Gọi Bảo Long Scrap 087.678.9252.',
     eyebrow: 'Phá dỡ và thanh lý',
     h1: 'Thu mua phá dỡ và hàng thanh lý tại An Giang',
-    lead: 'Công trình cũ xuống cấp, nhà cần giải phóng mặt bằng hay lô hàng thanh lý cần xử lý nhanh? Bảo Long Scrap nhận phá dỡ, thu mua xác nhà, công trình xây dựng và hàng thanh lý cho cá nhân, doanh nghiệp và đối tác ngân hàng tại An Giang và Kiên Giang.',
+    lead: 'Công trình cũ xuống cấp, nhà cần giải phóng mặt bằng hay lô hàng thanh lý cần xử lý nhanh? Bảo Long Scrap nhận phá dỡ, thu mua xác nhà, công trình xây dựng và hàng thanh lý cho cá nhân và doanh nghiệp tại An Giang và Kiên Giang.',
     serviceName: 'Thu mua phá dỡ và hàng thanh lý',
     areaServed: ['An Giang', 'Kiên Giang'],
     highlights: [
       { title: 'Phá dỡ trọn gói', text: 'Giải pháp phá dỡ toàn diện cho công trình cần giải phóng mặt bằng.' },
       { title: 'Thu mua xác nhà', text: 'Thu mua vật liệu từ nhà và công trình cũ sau khi phá dỡ.' },
-      { title: 'Hàng thanh lý', text: 'Thu mua hàng thanh lý của doanh nghiệp và tài sản ngân hàng thanh lý.' },
+      { title: 'Hàng thanh lý', text: 'Thu mua hàng thanh lý của doanh nghiệp.' },
       { title: 'Báo giá miễn phí', text: 'Trao đổi và báo giá trực tiếp theo hiện trạng công trình hoặc lô hàng.' },
     ],
     listTitle: 'Chúng tôi nhận những việc nào',
@@ -157,7 +157,6 @@ export const LOCAL_PAGES = [
       'Phá dỡ toàn bộ hoặc một phần công trình cũ, xuống cấp, mất an toàn hoặc không còn phù hợp mục đích sử dụng',
       'Thu mua xác nhà và vật liệu từ công trình phá dỡ',
       'Thu mua hàng thanh lý của doanh nghiệp',
-      'Thu mua tài sản ngân hàng thanh lý',
     ],
     listNote: 'Mô tả ngắn công trình hoặc lô hàng của bạn qua Zalo, chúng tôi phản hồi hướng xử lý và báo giá.',
     stepsTitle: 'Cách làm việc',
@@ -173,10 +172,6 @@ export const LOCAL_PAGES = [
         a: 'Có. Chúng tôi cung cấp giải pháp phá dỡ toàn diện cho công trình xây dựng cũ. Liên hệ để được tư vấn phương án phù hợp với công trình của bạn.',
       },
       {
-        q: 'Công ty có thu mua tài sản ngân hàng thanh lý không?',
-        a: 'Có. Chúng tôi thu mua tài sản thanh lý của đối tác ngân hàng và hàng thanh lý của doanh nghiệp. Gọi để trao đổi về danh mục tài sản.',
-      },
-      {
         q: 'Báo giá phá dỡ và thu mua thanh lý như thế nào?',
         a: 'Mỗi công trình và lô hàng có hiện trạng khác nhau nên chúng tôi trao đổi trực tiếp rồi báo giá, miễn phí.',
       },
@@ -185,7 +180,7 @@ export const LOCAL_PAGES = [
         a: 'Các địa phương thuộc tỉnh An Giang, kể cả Kiên Giang cũ. Với địa điểm xa trung tâm, gọi để hẹn lịch phù hợp.',
       },
     ],
-    relatedPosts: ['pha-do-cong-trinh', 'hotel-anhdao', 'thu-mua-tai-san-thanh-ly-tai-san-ngan-hang'],
+    relatedPosts: ['pha-do-cong-trinh', 'hotel-anhdao'],
     relatedPages: ['thu-mua-phe-lieu-rach-gia', 'tieu-huy-tai-lieu-an-giang'],
   },
 ];

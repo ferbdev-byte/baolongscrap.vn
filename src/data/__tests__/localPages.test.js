@@ -49,6 +49,9 @@ describe('local service pages', () => {
   it('say nothing the site does not state the same way everywhere (no prices, hours or certificates)', () => {
     const everything = JSON.stringify(LOCAL_PAGES) + AREAS_NOTE;
     expect(everything).not.toMatch(/ISO|giờ làm việc|\d+\s?(đ|đồng|k\/kg|VNĐ|vnđ)\b|24\/7|chứng nhận|giấy phép/i);
+    // the owner removed bank-asset buying from the pages (10/11/2026)
+    expect(everything).not.toMatch(/tài sản ngân hàng|ngân hàng thanh lý/i);
+    expect(JSON.stringify(LOCAL_PAGES.map(page => page.relatedPosts))).not.toContain('ngan-hang');
   });
 
   it('use the company details the whole site uses', () => {
