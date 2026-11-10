@@ -227,7 +227,7 @@ export default function NotFound() {
 }
 
 export const metadata = {
-  title: '404 - Trang không tồn tại | Bảo Long Scrap',
+  title: '404 - Trang không tồn tại',
   description:
     'Trang bạn đang tìm kiếm không tồn tại. Khám phá các dịch vụ thu mua phế liệu, tiêu hủy tài liệu chuyên nghiệp của Bảo Long Scrap.',
 };

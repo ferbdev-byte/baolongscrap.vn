@@ -7,12 +7,13 @@ import MdxImage, { MdxImg } from './MdxImage';
 const mdxComponents = {
   Image: MdxImage,
   img: MdxImg,
+  // The page already has one H1 (the post title), so a "# heading" typed inside a post is a section heading.
+  h1: props => <h2 {...props} />,
 };
 
 // Long-form reading typography for the dark "Futuristic 3D" theme
 const CONTENT_CLASSES = [
   'prose prose-invert md:prose-lg max-w-none font-in',
-  'prose-h1:hidden',
   'prose-p:leading-[1.85] prose-p:text-foreground/85',
   'prose-headings:font-jakarta prose-headings:tracking-tight prose-headings:text-foreground prose-headings:scroll-mt-28',
   'prose-h2:mt-16 prose-h2:mb-6 prose-h2:border-t prose-h2:border-white/10 prose-h2:pt-10 prose-h2:text-3xl',
