@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
 import { checkRateLimit } from '@/src/lib/rateLimit';
+import { fetchTrackingContent } from '@/src/lib/trackingContent';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
@@ -13,6 +14,13 @@ export async function GET(request) {
     // Áp dụng Rate Limiting (Tối đa 60 requests / phút / IP)
     const rateLimitResponse = checkRateLimit(request, 'prices_view', 60, 60000);
     if (rateLimitResponse) return rateLimitResponse;
+
+    // Tracking is the system of record for the list; Supabase stays the fallback while the two run side by side.
+    // It sends only the non-sensitive columns already (never the prices).
+    const tracked = await fetchTrackingContent();
+    if (tracked && tracked.prices.length > 0) {
+      return NextResponse.json(tracked.prices.map(price => ({ ...price, is_active: true })));
+    }
 
     // Chỉ lấy những cột không nhạy cảm (category, material, trend)
     // KHÔNG LẤY price_min, price_max để bảo mật giá nội bộ

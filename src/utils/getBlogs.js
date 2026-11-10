@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import GithubSlugger from 'github-slugger';
+import { fetchTrackingContent } from '@/src/lib/trackingContent';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
@@ -28,16 +29,27 @@ function extractTOC(content) {
  * Lấy tất cả bài viết từ Supabase và format về chuẩn giống Contentlayer cũ
  * để tránh việc phải sửa lại các component UI cũ.
  */
-export async function getAllBlogs() {
-  const { data: blogs, error } = await supabase
+async function readBlogRows() {
+  // tracking is the system of record for the posts; Supabase stays the fallback while the two run side by side.
+  // An empty answer counts as a failed one for now, so a mistake over there can never blank the blog.
+  const tracked = await fetchTrackingContent();
+  if (tracked && tracked.posts.length > 0) return tracked.posts;
+
+  const { data, error } = await supabase
     .from('blogs')
     .select('*')
     .order('created_at', { ascending: false });
 
   if (error) {
     console.error('Error fetching blogs from Supabase:', error);
-    return [];
+    return null;
   }
+  return data;
+}
+
+export async function getAllBlogs() {
+  const blogs = await readBlogRows();
+  if (!blogs) return [];
 
   return blogs.map(blog => {
     // Xử lý ảnh vì Contentlayer cũ trả về object image { filePath, blurhashDataUrl, width, height }

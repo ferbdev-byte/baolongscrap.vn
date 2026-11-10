@@ -1,7 +1,6 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import LoadingSpinner from '@/src/components/Loading/LoadingSpinner';
-import { supabase } from '@/src/lib/supabase';
 
 export default function BlogSearch() {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,11 +15,10 @@ export default function BlogSearch() {
     // Fetch all blogs for searching when component mounts
     const fetchBlogs = async () => {
       try {
-        const { data, error } = await supabase
-          .from('blogs')
-          .select('title, slug, description, tags')
-          .eq('is_published', true);
-        if (!error && data) {
+        // the same source as the pages (see /api/blogs/search-index), not the database straight from the browser
+        const response = await fetch('/api/blogs/search-index');
+        const data = response.ok ? await response.json() : null;
+        if (Array.isArray(data)) {
           setAllBlogs(
             data.map(b => ({
               ...b,
