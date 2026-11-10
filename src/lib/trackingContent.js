@@ -49,3 +49,45 @@ export async function fetchTrackingContent({ env = process.env, fetchImpl = glob
     return null;
   }
 }
+
+const STATUS_FOR_SITE = { RECEIVED: 'received', PROCESSING: 'processing', DESTROYED: 'destroyed', COMPLETED: 'completed' };
+
+/**
+ * A document-destruction job in the shape the lookup API has always answered with (old status words, snake_case).
+ * The client's name is NOT part of it: tracking does not send it, so a code alone never reveals who the customer is.
+ */
+export function jobToTracking(job) {
+  return {
+    tracking_code: job.code,
+    service_type: job.serviceType,
+    status: STATUS_FOR_SITE[job.status] || 'received',
+    video_url: job.videoUrl || null,
+    certificate_url: job.certificateUrl || null,
+    created_at: job.createdAt,
+    updated_at: job.updatedAt,
+  };
+}
+
+/**
+ * Asks tracking about one code. null = switched off (use the old source); { found:true, job }, { found:false }, or { error:true }
+ * when tracking could not answer. A code made in tracking exists only there, so an error is never answered from the old source:
+ * the caller tells the customer to try again (the free tracking server needs up to a minute to wake).
+ */
+export async function fetchTrackingLookup(code, { env = process.env, fetchImpl = globalThis.fetch, timeoutMs = 25000 } = {}) {
+  if (!trackingContentEnabled(env)) return null;
+  try {
+    const response = await fetchImpl(`${String(env.TRACKING_API_URL).replace(/\/+$/, '')}/api/v1/public/site/destruction/${encodeURIComponent(String(code).trim().slice(0, 40))}`, {
+      headers: { 'X-Site-Key': env.TRACKING_SITE_KEY },
+      signal: AbortSignal.timeout(timeoutMs),
+      cache: 'no-store',
+    });
+    if (!response.ok) return { error: true };
+    const data = await response.json();
+    if (data && data.found === true && data.job) return { found: true, job: data.job };
+    if (data && data.found === false) return { found: false };
+    return { error: true };
+  } catch (error) {
+    console.error('Tracking lookup failed:', error && error.name ? error.name : 'error');
+    return { error: true };
+  }
+}

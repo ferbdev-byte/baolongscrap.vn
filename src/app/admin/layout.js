@@ -20,7 +20,6 @@ import {
   MessageSquareText,
   Inbox,
   BadgeDollarSign,
-  ScanSearch,
   UsersRound,
   Settings2,
 } from 'lucide-react';
@@ -137,13 +136,6 @@ export default function AdminLayout({ children }) {
       roles: ['admin', 'employee'],
     },
     {
-      name: 'Mã Tra Cứu',
-      href: '/admin/tracking',
-      icon: ScanSearch,
-      badge: null,
-      roles: ['admin', 'employee'],
-    },
-    {
       name: 'Quản lý Tài khoản',
       href: '/admin/users',
       icon: UsersRound,
@@ -209,14 +201,6 @@ export default function AdminLayout({ children }) {
       icon: SquarePen,
       keywords: 'blog tao bai viet',
       run: () => router.push('/admin/blogs/create'),
-    },
-    {
-      id: 'new-tracking',
-      label: 'Tạo mã tra cứu B2B',
-      group: 'Thao tác',
-      icon: ScanSearch,
-      keywords: 'tracking ma tieu huy',
-      run: () => router.push('/admin/tracking'),
     },
     {
       id: 'view-site',

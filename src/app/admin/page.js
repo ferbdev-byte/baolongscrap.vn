@@ -463,19 +463,6 @@ export default function AdminDashboard() {
                 <p className="text-[11px] text-muted-foreground font-medium">Biểu đồ & thống kê</p>
               </div>
             </Link>
-
-            <Link
-              href="/admin/tracking"
-              className="flex items-center gap-3 p-3 rounded-xl bg-muted/60 hover:bg-muted border border-border transition-all group"
-            >
-              <div className="w-9 h-9 bg-slate-700 rounded-lg flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
-                <Eye className="w-5 h-5 text-white" />
-              </div>
-              <div>
-                <p className="text-sm font-bold text-foreground">Mã Tra Cứu</p>
-                <p className="text-[11px] text-muted-foreground font-medium">Quản lý tracking</p>
-              </div>
-            </Link>
           </div>
         </div>
       </div>
