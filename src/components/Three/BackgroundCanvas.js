@@ -1,21 +1,14 @@
 'use client';
-import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
+import useHeavyReady from '@/src/hooks/useHeavyReady';
 
-// three.js stays out of the initial bundle; it loads once the browser is idle.
+// three.js stays out of the initial bundle; see useHeavyReady for when it loads.
 const SceneBackground = dynamic(() => import('./SceneBackground'), { ssr: false });
 
 export default function BackgroundCanvas() {
   const pathname = usePathname();
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1200));
-    const cancel = window.cancelIdleCallback || clearTimeout;
-    const id = idle(() => setReady(true), { timeout: 2500 });
-    return () => cancel(id);
-  }, []);
+  const ready = useHeavyReady();
 
   if (!ready || pathname?.startsWith('/admin')) return null;
   return <SceneBackground />;
