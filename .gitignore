@@ -64,3 +64,6 @@ markdown/private/
 
 # Sentry Config File
 .env.sentry-build-plugin
+
+# Agent harness working files (.claude/skills/baolong-web)
+/_workspace*/
