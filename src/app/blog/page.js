@@ -24,6 +24,7 @@ export default async function BlogPage() {
           <div className="bg-card p-10 md:p-14 rounded-[2rem] border border-border shadow-sm">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black mb-6 tracking-tight">
               <span className="text-primary uppercase">TƯ VẤN</span>
+              <span className="sr-only"> thu mua phế liệu và tiêu hủy tài liệu</span>
             </h1>
             <h2 className="text-xl md:text-2xl font-bold text-foreground mb-6">
               Tin tức & Kiến thức chuyên ngành
