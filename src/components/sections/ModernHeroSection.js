@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { PhoneCall, CheckCircle2, ArrowRight, ShieldCheck } from 'lucide-react';
 import dynamic from 'next/dynamic';
+import useHeavyReady from '@/src/hooks/useHeavyReady';
 const RecyclingYard3D = dynamic(() => import('../Three/RecyclingYard3D'), { ssr: false });
 
 const FEATURES = ['Giá cao nhất', 'Thu gom miễn phí', 'Thanh toán nhanh', 'Bảo mật 100%'];
@@ -17,6 +18,7 @@ const fadeUp = (delay) => ({
 
 const ModernHeroSection = () => {
   const reduce = useReducedMotion();
+  const sceneReady = useHeavyReady();
   const { scrollY } = useScroll();
   const imageY = useTransform(scrollY, [0, 600], [0, reduce ? 0 : 80]);
   const imageRotate = useTransform(scrollY, [0, 600], [0, reduce ? 0 : -4]);
@@ -92,7 +94,7 @@ const ModernHeroSection = () => {
 
             <div className="glass relative aspect-[4/5] w-full overflow-hidden p-2">
               <div className="relative h-full w-full overflow-hidden rounded-[calc(var(--radius)-0.5rem)]">
-                <RecyclingYard3D />
+                {sceneReady && <RecyclingYard3D />}
                 <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
               </div>
             </div>

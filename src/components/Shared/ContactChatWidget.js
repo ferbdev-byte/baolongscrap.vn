@@ -5,14 +5,18 @@ import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Bot, Mail, MessageCircle, Phone, X } from 'lucide-react';
 import { trackPhoneClick, trackButtonClick, trackEmailClick } from '@/src/lib/analytics.ts';
+import useHeavyReady from '@/src/hooks/useHeavyReady';
+
+// Shown while the 3D mascot is loading, and on phones until the visitor first touches the page
+const MascotPlaceholder = () => (
+  <span className="flex h-full w-full items-center justify-center text-primary">
+    <Bot className="h-9 w-9" strokeWidth={1.75} />
+  </span>
+);
 
 const RobotMascot = dynamic(() => import('../Mascot/RobotMascot'), {
   ssr: false,
-  loading: () => (
-    <span className="flex h-full w-full items-center justify-center text-primary">
-      <Bot className="h-9 w-9" strokeWidth={1.75} />
-    </span>
-  ),
+  loading: MascotPlaceholder,
 });
 
 const MASCOT_NAME = 'Bot Bảo Long';
@@ -41,6 +45,7 @@ const GREETING = `Xin chào! Mình là ${MASCOT_NAME}. Bạn cần bán phế li
 
 const ContactChatWidget = () => {
   const pathname = usePathname();
+  const mascotReady = useHeavyReady();
   const [open, setOpen] = useState(false);
   const [bubble, setBubble] = useState(false);
   const [mood, setMood] = useState('idle');
@@ -229,7 +234,7 @@ const ContactChatWidget = () => {
         {/* Neon pedestal */}
         <span className="absolute bottom-1 h-5 w-20 rounded-[50%] bg-primary/40 blur-md transition-all duration-500 group-hover:w-24 group-hover:bg-primary/60" />
         <span className="absolute bottom-2 h-2 w-16 rounded-[50%] border border-primary/60" />
-        <RobotMascot mood={mood} size={112} />
+        {mascotReady ? <RobotMascot mood={mood} size={112} /> : <MascotPlaceholder />}
       </motion.button>
     </div>
   );
