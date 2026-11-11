@@ -2,6 +2,9 @@ import { getAllBlogs } from '@/src/utils/getBlogs';
 import siteMetadata from '@/src/utils/siteMetaData';
 import { LOCAL_PAGES } from '@/src/data/localPages';
 
+// Rebuilt every 5 minutes, like the blog pages: a post published in tracking reaches the sitemap without a deploy
+export const revalidate = 300;
+
 export default async function sitemap() {
   const allBlogs = await getAllBlogs();
   const blogUrls = allBlogs
