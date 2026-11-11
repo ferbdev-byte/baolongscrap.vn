@@ -103,15 +103,14 @@ export const metadata = {
   },
 };
 
+// One viewport tag, from Next; pinch zoom stays allowed (user-scalable=no is an accessibility failure)
+export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+
 export default function RootLayout({ children }) {
   return (
     <html lang="vi" className="dark scroll-smooth">
       <head>
         <meta charSet="utf-8" />
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
-        />
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
 
