@@ -2,7 +2,7 @@ import { sortBlogs } from '@/src/utils';
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import LivingPhoto from '../Three/LivingPhoto';
+import LivingPhoto from '../Three/LivingPhotoLazy';
 import Tag from '../Elements/Tag';
 import { slug } from 'github-slugger';
 import { format } from 'date-fns';

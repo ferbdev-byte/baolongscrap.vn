@@ -12,7 +12,7 @@ import { LOCAL_PAGES } from '@/src/data/localPages';
 import ScrollProgressIndicator from '@/src/components/UI/ScrollProgressIndicator';
 import { getAllBlogs } from '@/src/utils/getBlogs';
 import { postMetaDescription, postMetaTitle } from '@/src/utils/seoMeta';
-import LivingPhoto from '@/src/components/Three/LivingPhoto';
+import LivingPhoto from '@/src/components/Three/LivingPhotoLazy';
 import Link from 'next/link';
 import { format, parseISO } from 'date-fns';
 import { CalendarDays, ChevronRight, Clock, Eye, ListTree, Phone, Recycle } from 'lucide-react';
