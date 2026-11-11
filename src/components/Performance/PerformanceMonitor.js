@@ -79,8 +79,9 @@ const PerformanceMonitor = () => {
     }
 
     // Track navigation performance (for SPA navigations)
-    const trackNavigation = entries => {
-      entries.forEach(entry => {
+    // The observer hands over an entry list, not an array
+    const trackNavigation = list => {
+      list.getEntries().forEach(entry => {
         if (entry.entryType === 'navigation') {
           const navEntry = entry;
           console.log('🧭 Navigation Performance:', {
