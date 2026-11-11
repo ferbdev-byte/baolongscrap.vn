@@ -171,6 +171,10 @@ export const LOCAL_PAGES = [
     listTitle: 'Chúng tôi nhận những việc nào',
     list: [
       'Phá dỡ toàn bộ hoặc một phần công trình cũ, xuống cấp, mất an toàn hoặc không còn phù hợp mục đích sử dụng',
+      'Phá dỡ nhà ở: nhà mặt phố, nhà liền kề, nhà trong hẻm nhỏ',
+      'Phá dỡ nhà kho, nhà xưởng, trường học và bệnh viện cũ',
+      'Phá dỡ đường bê tông, khoan cắt bê tông, đập đầu cọc',
+      'Giải phóng mặt bằng cho dự án xây dựng',
       'Thu mua xác nhà và vật liệu từ công trình phá dỡ',
       'Thu mua hàng thanh lý của doanh nghiệp',
     ],
@@ -198,6 +202,14 @@ export const LOCAL_PAGES = [
       {
         q: 'Sau khi phá dỡ, xác nhà và vật liệu được xử lý thế nào?',
         a: 'Chúng tôi thu mua xác nhà và vật liệu từ công trình sau khi phá dỡ, rồi bàn giao mặt bằng cho bạn theo phương án đã thống nhất.',
+      },
+      {
+        q: 'Nhà trong hẻm nhỏ, xe cơ giới không vào được thì có phá dỡ được không?',
+        a: 'Được. Với công trình nằm sâu trong hẻm mà xe cơ giới không vào được, chúng tôi phá dỡ thủ công. Công trình ngoài mặt đường thì dùng máy móc, thiết bị chuyên dụng.',
+      },
+      {
+        q: 'Phá dỡ có ảnh hưởng đến nhà bên cạnh không?',
+        a: 'Chúng tôi đặt an toàn lên hàng đầu: công trình được che chắn bằng bạt và lưới để vật liệu không văng sang nhà xung quanh, đồng thời hạn chế tiếng ồn và bụi trong lúc thi công.',
       },
       {
         q: 'Công ty phục vụ những khu vực nào?',
