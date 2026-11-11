@@ -21,8 +21,12 @@ const ModernContactSection = dynamic(() => import('../components/sections/Modern
   ssr: true,
 });
 
-import { ArrowUpRight, BookOpen, Phone, Recycle } from 'lucide-react';
+import { ArrowUpRight, BookOpen, FileLock2, Hammer, Phone, Recycle } from 'lucide-react';
 import IconTile from '../components/UI/IconTile';
+import { LOCAL_PAGES } from '../data/localPages';
+
+// One icon per local service page, in the order of LOCAL_PAGES
+const SERVICE_ICONS = [Recycle, FileLock2, Hammer];
 
 const PARTNERS = [
   { name: 'BV ĐA KHOA AN GIANG', logo: '/blogs/dakhoalogo.png' },
@@ -89,6 +93,50 @@ export default async function Home() {
                 </Tilt3D>
               ))}
             </ul>
+          </div>
+        </section>
+
+        {/* Services: body links from the home page to each local service page */}
+        <section className="section">
+          <div className="mx-auto max-w-7xl">
+            <Reveal className="mb-14 max-w-2xl space-y-5 md:mb-16">
+              <span className="eyebrow">
+                <Recycle className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                Dịch vụ
+              </span>
+              <h2 className="heading-lg">
+                Dịch vụ tại <span className="text-gradient">Rạch Giá, An Giang</span>
+              </h2>
+              <p className="lead">
+                Thu gom tận nơi, báo giá miễn phí cho hộ kinh doanh, cơ quan và doanh nghiệp tại An
+                Giang, kể cả khu vực Kiên Giang cũ.
+              </p>
+            </Reveal>
+
+            <Reveal stagger className="grid gap-6 md:grid-cols-3">
+              {LOCAL_PAGES.map((page, index) => (
+                <RevealItem key={page.slug}>
+                  <Link
+                    href={`/${page.slug}`}
+                    className="glass group flex h-full flex-col gap-5 p-7 transition-colors hover:border-primary/50"
+                  >
+                    <IconTile icon={SERVICE_ICONS.at(index) ?? Recycle} />
+                    <h3 className="font-jakarta text-xl font-bold tracking-tight text-foreground">
+                      {page.h1}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">{page.lead}</p>
+                    <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                      Xem dịch vụ {page.serviceName.toLowerCase()}
+                      <ArrowUpRight
+                        className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                </RevealItem>
+              ))}
+            </Reveal>
           </div>
         </section>
 
