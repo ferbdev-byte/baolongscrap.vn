@@ -64,6 +64,14 @@ export const LOCAL_PAGES = [
         a: 'Sau khi hai bên thống nhất khối lượng và giá, chúng tôi thanh toán nhanh và minh bạch. Hình thức thanh toán được trao đổi khi báo giá.',
       },
       {
+        q: 'Tôi ở Kiên Giang cũ thì Bảo Long Scrap có thu mua không?',
+        a: 'Có. Tỉnh Kiên Giang đã hợp nhất vào tỉnh An Giang và văn phòng của chúng tôi nằm tại phường Rạch Giá. Chúng tôi thu gom tại các địa phương thuộc Kiên Giang cũ; nơi xa trung tâm thì gọi trước để hẹn lịch.',
+      },
+      {
+        q: 'Cần chuẩn bị thông tin gì để được báo giá phế liệu?',
+        a: 'Bạn cho biết loại phế liệu, khối lượng ước tính và địa điểm. Có thể gọi hoặc mô tả qua Zalo 087.678.9252, chúng tôi báo giá miễn phí.',
+      },
+      {
         q: 'Ngoài phế liệu, công ty còn làm dịch vụ nào?',
         a: 'Chúng tôi còn tiêu hủy tài liệu bảo mật có biên bản, thu mua phá dỡ công trình và hàng thanh lý. Xem các trang dịch vụ liên quan bên dưới.',
       },
@@ -120,6 +128,14 @@ export const LOCAL_PAGES = [
         a: 'Tài liệu được niêm phong, tiêu hủy bằng cách băm nhỏ dưới giám sát camera, và chúng tôi cam kết bảo mật thông tin khách hàng.',
       },
       {
+        q: 'Bảo Long Scrap có đến tận cơ quan nhận tài liệu không?',
+        a: 'Có. Chúng tôi hẹn lịch và đến nhận tài liệu tại cơ quan hoặc kho của bạn ở An Giang và Kiên Giang cũ, không thu phí thu gom.',
+      },
+      {
+        q: 'Tài liệu được tiêu hủy bằng cách nào?',
+        a: 'Tài liệu được niêm phong trước khi đưa về nhà máy, sau đó băm nhỏ dưới giám sát camera. Xong việc, chúng tôi lập biên bản tiêu hủy để đơn vị bạn lưu hồ sơ.',
+      },
+      {
         q: 'Chi phí tiêu hủy tài liệu là bao nhiêu?',
         a: 'Chi phí phụ thuộc loại tài liệu, khối lượng và địa điểm thu gom nên chúng tôi báo giá trực tiếp, miễn phí. Gọi hoặc nhắn Zalo 087.678.9252.',
       },
@@ -174,6 +190,14 @@ export const LOCAL_PAGES = [
       {
         q: 'Báo giá phá dỡ và thu mua thanh lý như thế nào?',
         a: 'Mỗi công trình và lô hàng có hiện trạng khác nhau nên chúng tôi trao đổi trực tiếp rồi báo giá, miễn phí.',
+      },
+      {
+        q: 'Cần cung cấp thông tin gì để được báo giá phá dỡ hoặc thanh lý?',
+        a: 'Vị trí, quy mô và hiện trạng công trình hoặc lô hàng thanh lý. Bạn có thể mô tả ngắn qua Zalo 087.678.9252, chúng tôi phản hồi hướng xử lý và báo giá miễn phí.',
+      },
+      {
+        q: 'Sau khi phá dỡ, xác nhà và vật liệu được xử lý thế nào?',
+        a: 'Chúng tôi thu mua xác nhà và vật liệu từ công trình sau khi phá dỡ, rồi bàn giao mặt bằng cho bạn theo phương án đã thống nhất.',
       },
       {
         q: 'Công ty phục vụ những khu vực nào?',
