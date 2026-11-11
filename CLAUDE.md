@@ -63,3 +63,17 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 ---
 
 **These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
+
+---
+
+## Harness: website Bảo Long và SEO địa phương
+
+**Mục tiêu:** phát triển website baolongscrap.vn có kiểm thử, và đưa các trang dịch vụ lên đầu kết quả tìm kiếm ở Rạch Giá, An Giang.
+
+**Khi nào dùng:** khi được yêu cầu làm SEO, lên top, nghiên cứu từ khóa, thêm hoặc sửa trang dịch vụ, thêm tính năng hay sửa lỗi website, dùng skill `baolong-web`. Câu hỏi đơn giản hoặc sửa một dòng thì làm trực tiếp.
+
+**Lịch sử thay đổi:**
+
+| Ngày       | Thay đổi                       | Đối tượng | Lý do |
+| ---------- | ------------------------------ | --------- | ----- |
+| 2026-11-11 | Dựng lần đầu bằng Harness v2.1 | Toàn bộ   | -     |
