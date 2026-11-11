@@ -77,31 +77,8 @@ const nextConfig = {
       level: 'error',
     };
 
-    // Security: Code Obfuscation in production
-    if (!dev && !isServer) {
-      const WebpackObfuscator = require('webpack-obfuscator');
-      config.plugins.push(
-        new WebpackObfuscator(
-          {
-            rotateStringArray: true,
-            stringArray: true,
-            stringArrayThreshold: 0.75,
-            compact: true,
-            controlFlowFlattening: true,
-            controlFlowFlatteningThreshold: 0.5,
-            deadCodeInjection: false,
-            debugProtection: false,
-            disableConsoleOutput: false,
-            identifierNamesGenerator: 'hexadecimal',
-            log: false,
-            renameGlobals: false,
-            selfDefending: false,
-            unicodeEscapeSequence: false,
-          },
-          ['**/*.css', 'node_modules/**/*', '.next/**/*', 'webpack/**/*']
-        )
-      );
-    }
+    // No client-side obfuscation: it ran over every chunk (React, Next, three.js, Sentry) and its control-flow
+    // flattening made that code several times slower on phones. Nothing secret ships to the browser anyway.
 
     // Performance optimizations
     if (!isServer) {
