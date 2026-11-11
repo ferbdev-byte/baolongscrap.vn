@@ -16,12 +16,12 @@ const BlogStructuredData = ({ blog }) => {
     dateModified: blog.updatedAt || blog.publishedAt,
     author: {
       '@type': 'Organization',
-      name: 'Bao Long Scrap',
+      name: 'Bảo Long Scrap',
       url: 'https://baolongscrap.vn',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Bao Long Scrap',
+      name: 'Bảo Long Scrap',
       logo: {
         '@type': 'ImageObject',
         url: 'https://baolongscrap.vn/logo.png',
@@ -38,11 +38,22 @@ const BlogStructuredData = ({ blog }) => {
     structuredData.keywords = blog.tags.join(', ');
   }
 
+  // Trang chủ > Blog > bài viết: the same trail the visible breadcrumb shows
+  const breadcrumbData = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: 'https://baolongscrap.vn' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://baolongscrap.vn/blog' },
+      { '@type': 'ListItem', position: 3, name: blog.title },
+    ],
+  };
+
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(structuredData),
+        __html: JSON.stringify([structuredData, breadcrumbData]),
       }}
     />
   );
@@ -52,8 +63,8 @@ const OrganizationStructuredData = () => {
   const organizationData = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Bao Long Scrap',
-    alternateName: ['Công ty TNHH Bao Long Scrap', 'Bảo Long Scrap'],
+    name: 'Bảo Long Scrap',
+    alternateName: ['Công ty TNHH Bảo Long Scrap', 'Bao Long Scrap'],
     url: 'https://baolongscrap.vn',
     logo: 'https://baolongscrap.vn/logo.png',
     description: 'Dịch vụ tiêu hủy tài liệu, thu mua phế liệu chuyên nghiệp tại An Giang',
@@ -76,7 +87,7 @@ const OrganizationStructuredData = () => {
     },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Dịch vụ Bao Long Scrap',
+      name: 'Dịch vụ Bảo Long Scrap',
       itemListElement: [
         {
           '@type': 'Offer',
@@ -112,13 +123,13 @@ const WebsiteStructuredData = () => {
   const websiteData = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Bao Long Scrap',
-    alternateName: 'Công ty TNHH Bao Long Scrap',
+    name: 'Bảo Long Scrap',
+    alternateName: ['Công ty TNHH Bảo Long Scrap', 'Bao Long Scrap'],
     url: 'https://baolongscrap.vn',
     description: 'Dịch vụ tiêu hủy tài liệu và thu mua phế liệu chuyên nghiệp tại An Giang',
     publisher: {
       '@type': 'Organization',
-      name: 'Bao Long Scrap',
+      name: 'Bảo Long Scrap',
     },
     potentialAction: {
       '@type': 'SearchAction',

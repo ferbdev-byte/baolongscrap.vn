@@ -54,9 +54,9 @@ export const metadata = {
   },
   description: siteMetadata.description,
   keywords: ['tieu huy tai lieu', 'bao long scrap', 'huy tai lieu', 'thu mua phe lieu', 'tai che'],
-  authors: [{ name: 'Bao Long Scrap' }],
-  creator: 'Bao Long Scrap',
-  publisher: 'Bao Long Scrap',
+  authors: [{ name: 'Bảo Long Scrap' }],
+  creator: 'Bảo Long Scrap',
+  publisher: 'Bảo Long Scrap',
   formatDetection: {
     email: false,
     address: false,
@@ -133,13 +133,7 @@ export default function RootLayout({ children }) {
         <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
 
         {/* Aggressive preloading for critical resources */}
-        <link
-          rel="preload"
-          href="/logo-baolongscrap.png"
-          as="image"
-          type="image/png"
-          fetchPriority="high"
-        />
+        <link rel="preload" href="/logo.png" as="image" type="image/png" fetchPriority="high" />
 
         {/* Font optimization is handled by next/font/google */}
 
@@ -167,7 +161,7 @@ export default function RootLayout({ children }) {
         <ResourcePreloader
           heroImage="/hero-baolongscrap.jpg"
           priorityImages={[
-            { src: '/logo-baolongscrap.png', type: 'image/png' },
+            { src: '/logo.png', type: 'image/png' },
             { src: '/favicon.ico', type: 'image/x-icon' },
           ]}
         />
