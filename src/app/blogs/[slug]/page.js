@@ -11,6 +11,7 @@ import { BlogStructuredData } from '@/src/components/SEO/StructuredData';
 import { LOCAL_PAGES } from '@/src/data/localPages';
 import ScrollProgressIndicator from '@/src/components/UI/ScrollProgressIndicator';
 import { getAllBlogs } from '@/src/utils/getBlogs';
+import { postMetaDescription, postMetaTitle } from '@/src/utils/seoMeta';
 import LivingPhoto from '@/src/components/Three/LivingPhoto';
 import Link from 'next/link';
 import { format, parseISO } from 'date-fns';
@@ -52,8 +53,8 @@ export async function generateMetadata({ params }) {
   const authors = blog?.author ? [blog.author] : siteMetadata.author;
 
   return {
-    title: blog.title,
-    description: blog.description,
+    title: postMetaTitle(blog.title),
+    description: postMetaDescription(blog.description),
     alternates: { canonical: blog.url },
     openGraph: {
       title: blog.title,
@@ -159,7 +160,11 @@ export default async function BlogPage({ params }) {
                 <span className="font-semibold text-foreground">{blog.author || 'Admin'}</span>
               </span>
               <span className="glass inline-flex items-center gap-2 !rounded-full px-4 py-2 text-muted-foreground">
-                <CalendarDays className="h-4 w-4 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                <CalendarDays
+                  className="h-4 w-4 text-primary"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
                 <time dateTime={blog.publishedAt} className="font-mono text-xs">
                   {format(parseISO(blog.publishedAt), 'dd/MM/yyyy')}
                 </time>
@@ -201,7 +206,12 @@ export default async function BlogPage({ params }) {
         <div className="mx-auto mt-14 grid max-w-7xl gap-10 px-4 sm:px-6 lg:mt-20 lg:grid-cols-[3.5rem_minmax(0,1fr)_17rem] lg:px-8 xl:gap-14">
           <aside className="hidden lg:block">
             <div className="sticky top-32">
-              <ShareButtons slug={params.slug} title={blog.title} description={blog.description} vertical />
+              <ShareButtons
+                slug={params.slug}
+                title={blog.title}
+                description={blog.description}
+                vertical
+              />
             </div>
           </aside>
 
@@ -252,7 +262,11 @@ export default async function BlogPage({ params }) {
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <LikeButton slug={params.slug} />
                   <div className="lg:hidden">
-                    <ShareButtons slug={params.slug} title={blog.title} description={blog.description} />
+                    <ShareButtons
+                      slug={params.slug}
+                      title={blog.title}
+                      description={blog.description}
+                    />
                   </div>
                 </div>
               </div>
@@ -308,7 +322,10 @@ export default async function BlogPage({ params }) {
                 </p>
               </div>
             </div>
-            <a href="tel:0876789252" className="btn btn-cta btn-lg relative mt-6 w-full md:mt-0 md:w-auto">
+            <a
+              href="tel:0876789252"
+              className="btn btn-cta btn-lg relative mt-6 w-full md:mt-0 md:w-auto"
+            >
               <Phone className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
               087.678.9252
             </a>
