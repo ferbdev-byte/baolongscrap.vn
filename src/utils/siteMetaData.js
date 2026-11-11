@@ -1,6 +1,6 @@
 // please update required information
 const siteMetadata = {
-  title: 'Thu Mua Phế Liệu, Tiêu Hủy Tài Liệu An Giang | Bảo Long Scrap',
+  title: 'Thu Mua Phế Liệu Tiêu Hủy Tài Liệu An Giang | Bảo Long Scrap',
   author: 'Bảo Long Scrap',
   headerTitle: 'Next.js Blog',
   description:

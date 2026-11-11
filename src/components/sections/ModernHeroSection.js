@@ -39,7 +39,9 @@ const ModernHeroSection = () => {
             {/* Rendered visible from the server: it is the LCP element, so no JS-driven fade-in */}
             <h1 className="heading-xl">
               <span className="block">Thu Mua Phế Liệu &</span>
-              <span className="text-gradient glow-text block pb-2">Tiêu Hủy Tài Liệu Giá Cao</span>
+              <span className="text-gradient glow-text block pb-2">
+                Tiêu Hủy Tài Liệu Giá Cao tại An Giang
+              </span>
             </h1>
 
             <motion.p className="lead max-w-xl" {...fadeUp(0.4)}>

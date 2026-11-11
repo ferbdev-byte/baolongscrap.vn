@@ -26,7 +26,7 @@ export const LOCAL_PAGES = [
   {
     slug: 'thu-mua-phe-lieu-rach-gia',
     footerLabel: 'Thu Mua Phế Liệu Rạch Giá',
-    title: 'Thu Mua Phế Liệu Rạch Giá Giá Cao',
+    title: 'Thu Mua Phế Liệu Rạch Giá, Kiên Giang',
     description:
       'Thu mua phế liệu tại Rạch Giá, An Giang: sắt, thép, đồng, nhôm, inox và hàng thanh lý. Thu gom tận nơi miễn phí, thanh toán nhanh. Gọi 087.678.9252.',
     eyebrow: 'Thu mua phế liệu',
@@ -78,7 +78,7 @@ export const LOCAL_PAGES = [
   {
     slug: 'tieu-huy-tai-lieu-an-giang',
     footerLabel: 'Tiêu Hủy Tài Liệu An Giang',
-    title: 'Tiêu Hủy Tài Liệu Bảo Mật An Giang',
+    title: 'Tiêu Hủy Tài Liệu An Giang, Kiên Giang',
     description:
       'Dịch vụ tiêu hủy tài liệu, hồ sơ giấy bảo mật tại An Giang và Kiên Giang: thu gom tận nơi, tiêu hủy có biên bản. Gọi Bảo Long Scrap 087.678.9252.',
     eyebrow: 'Tiêu hủy tài liệu',
@@ -138,7 +138,7 @@ export const LOCAL_PAGES = [
   {
     slug: 'thu-mua-pha-do-thanh-ly-an-giang',
     footerLabel: 'Thu Mua Phá Dỡ, Thanh Lý',
-    title: 'Thu Mua Phá Dỡ, Thanh Lý Tại An Giang',
+    title: 'Thu Mua Phá Dỡ An Giang, Kiên Giang',
     description:
       'Thu mua phá dỡ nhà cũ, công trình xây dựng và hàng thanh lý của doanh nghiệp tại An Giang, Kiên Giang. Gọi Bảo Long Scrap 087.678.9252.',
     eyebrow: 'Phá dỡ và thanh lý',
