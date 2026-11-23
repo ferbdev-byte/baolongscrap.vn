@@ -25,13 +25,13 @@ export const AREAS_NOTE =
 export const LOCAL_PAGES = [
   {
     slug: 'thu-mua-phe-lieu-rach-gia',
-    footerLabel: 'Thu Mua Phế Liệu Rạch Giá',
+    footerLabel: 'Thu Mua Phế Liệu Rạch Giá, Kiên Giang',
     title: 'Thu Mua Phế Liệu Rạch Giá, Kiên Giang',
     description:
-      'Thu mua phế liệu tại Rạch Giá, An Giang: sắt, thép, đồng, nhôm, inox và hàng thanh lý. Thu gom tận nơi miễn phí, thanh toán nhanh. Gọi 087.678.9252.',
+      'Thu mua phế liệu tại Rạch Giá, Kiên Giang (nay thuộc An Giang): sắt, thép, đồng, nhôm, inox. Thu gom tận nơi miễn phí, thanh toán nhanh. Gọi 087.678.9252.',
     eyebrow: 'Thu mua phế liệu',
-    h1: 'Thu mua phế liệu tại Rạch Giá',
-    lead: 'Bảo Long Scrap có văn phòng tại Khu Nam An Hòa, phường Rạch Giá. Chúng tôi thu mua phế liệu của hộ kinh doanh, xưởng, công trình và doanh nghiệp tại Rạch Giá, thu gom tận nơi miễn phí và thanh toán nhanh, minh bạch.',
+    h1: 'Thu mua phế liệu tại Rạch Giá, Kiên Giang',
+    lead: 'Bảo Long Scrap có văn phòng tại Khu Nam An Hòa, phường Rạch Giá. Chúng tôi thu mua phế liệu của hộ kinh doanh, xưởng, công trình và doanh nghiệp tại Rạch Giá và khu vực Kiên Giang cũ (nay thuộc tỉnh An Giang), thu gom tận nơi miễn phí và thanh toán nhanh, minh bạch.',
     serviceName: 'Thu mua phế liệu',
     areaServed: ['Rạch Giá', 'An Giang', 'Kiên Giang'],
     highlights: [
