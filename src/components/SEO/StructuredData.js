@@ -1,3 +1,5 @@
+import { absoluteImageUrl } from '@/src/utils/seoMeta';
+
 /**
  * Structured Data Component for SEO
  * Chỉ thêm metadata JSON-LD, KHÔNG ảnh hưởng thiết kế
@@ -9,9 +11,7 @@ const BlogStructuredData = ({ blog }) => {
     '@type': 'BlogPosting',
     headline: blog.title,
     description: blog.description,
-    image: blog.image?.filePath
-      ? `https://baolongscrap.vn${blog.image.filePath.replace('../public', '')}`
-      : null,
+    image: absoluteImageUrl(blog.image?.filePath),
     datePublished: blog.publishedAt,
     dateModified: blog.updatedAt || blog.publishedAt,
     author: {

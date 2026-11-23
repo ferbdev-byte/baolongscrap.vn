@@ -16,3 +16,13 @@ export function postMetaDescription(text, max = DESCRIPTION_MAX) {
   const cut = clean.slice(0, max - 1);
   return cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,.;:–-]+$/, '') + '…';
 }
+
+/** Absolute URL for a cover image: tracking stores either a site path (/blogs/x.jpg) or a full https URL. */
+export function absoluteImageUrl(src, siteUrl = 'https://baolongscrap.vn') {
+  const clean = String(src || '')
+    .replace('../public', '')
+    .trim();
+  if (!clean) return null;
+  if (/^https?:\/\//i.test(clean)) return clean;
+  return siteUrl + (clean.startsWith('/') ? clean : '/' + clean);
+}

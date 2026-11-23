@@ -11,7 +11,7 @@ import { BlogStructuredData } from '@/src/components/SEO/StructuredData';
 import { LOCAL_PAGES } from '@/src/data/localPages';
 import ScrollProgressIndicator from '@/src/components/UI/ScrollProgressIndicator';
 import { getAllBlogs } from '@/src/utils/getBlogs';
-import { postMetaDescription, postMetaTitle } from '@/src/utils/seoMeta';
+import { absoluteImageUrl, postMetaDescription, postMetaTitle } from '@/src/utils/seoMeta';
 import LivingPhoto from '@/src/components/Three/LivingPhotoLazy';
 import Link from 'next/link';
 import { format, parseISO } from 'date-fns';
@@ -32,23 +32,19 @@ export const dynamicParams = true;
 export async function generateMetadata({ params }) {
   const allBlogs = await getAllBlogs();
   const blog = allBlogs.find(blog => blog._raw.flattenedPath === params.slug);
-  if (!blog) {
-    return;
-  }
+  // Throwing here, before the page streams, gives a real 404 status instead of a 200 'not found' page
+  if (!blog) notFound();
 
   const publishedAt = new Date(blog.publishedAt).toISOString();
   const modifiedAt = new Date(blog.updatedAt || blog.publishedAt).toISOString();
 
-  let imageList = [siteMetadata.socialBanner];
-  if (blog.image) {
-    imageList =
-      typeof blog.image.filePath === 'string'
-        ? [siteMetadata.siteUrl + blog.image.filePath.replace('../public', '')]
-        : blog.image;
-  }
-  const ogImages = imageList.map(img => {
-    return { url: img.includes('http') ? img : siteMetadata.siteUrl + img };
-  });
+  const ogImages = [
+    {
+      url:
+        absoluteImageUrl(blog.image?.filePath, siteMetadata.siteUrl) ||
+        absoluteImageUrl(siteMetadata.socialBanner, siteMetadata.siteUrl),
+    },
+  ];
 
   const authors = blog?.author ? [blog.author] : siteMetadata.author;
 
