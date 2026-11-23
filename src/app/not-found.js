@@ -168,12 +168,12 @@ export default function NotFound() {
                   </svg>
                 </div>
                 <h4 className="font-semibold text-foreground dark:text-white mb-2">Gọi điện</h4>
-                <p className="text-muted-foreground text-sm mb-2">Hotline 24/7</p>
+                <p className="text-muted-foreground text-sm mb-2">Gọi hoặc nhắn Zalo</p>
                 <a
-                  href="tel:0909123456"
+                  href="tel:0876789252"
                   className="text-primary dark:text-primary font-medium hover:text-primary dark:hover:text-primary"
                 >
-                  0909 123 456
+                  087.678.9252
                 </a>
               </div>
 
