@@ -1,4 +1,4 @@
-import { postMetaDescription, postMetaTitle } from '../seoMeta';
+import { absoluteImageUrl, postMetaDescription, postMetaTitle } from '../seoMeta';
 
 describe('postMetaTitle', () => {
   it('keeps a short title so the layout adds the site suffix', () => {
@@ -29,5 +29,25 @@ describe('postMetaDescription', () => {
 
   it('handles a missing description', () => {
     expect(postMetaDescription(undefined)).toBe('');
+  });
+});
+
+describe('absoluteImageUrl', () => {
+  it('prefixes a site path', () => {
+    expect(absoluteImageUrl('/blogs/a.jpg')).toBe('https://baolongscrap.vn/blogs/a.jpg');
+  });
+
+  it('keeps a full URL as it is', () => {
+    expect(absoluteImageUrl('https://image.example.com/p?w=1')).toBe(
+      'https://image.example.com/p?w=1'
+    );
+  });
+
+  it('strips the old ../public prefix', () => {
+    expect(absoluteImageUrl('../public/blogs/a.jpg')).toBe('https://baolongscrap.vn/blogs/a.jpg');
+  });
+
+  it('returns null for an empty value', () => {
+    expect(absoluteImageUrl('')).toBeNull();
   });
 });

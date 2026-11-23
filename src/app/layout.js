@@ -194,7 +194,8 @@ export default function RootLayout({ children }) {
           role="main"
           aria-label="Nội dung chính"
         >
-          <Suspense fallback={<LoadingSpinner />}>{children}</Suspense>
+          {/* No Suspense here: it made every page stream, so a missing post answered 200 instead of 404 */}
+          {children}
         </main>
 
         <Suspense fallback={null}>
