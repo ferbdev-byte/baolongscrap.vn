@@ -9,7 +9,6 @@ on:
       - master
 
 # A newer push cancels the run still going for an older commit.
-# Without this, two merges in a row raced and the older build won production.
 concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: true
@@ -64,13 +63,10 @@ jobs:
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
 
-      - name: 🚀 Deploy to Vercel (Production)
-        if: github.ref == 'refs/heads/master' && github.event_name == 'push'
-        run: |
-          npm install --global vercel@latest
-          vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
-          vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
-          vercel deploy --prebuilt --prod --archive=tgz --token=${{ secrets.VERCEL_TOKEN }}
+      # Production is deployed by Vercel's Git integration on every push to master, not from here.
+      # A second production deploy from this job finished minutes later and replaced it with a build that
+      # did not get the posts from tracking (only the Supabase fallback), so new posts vanished from the
+      # sitemap and blog list until those pages were rebuilt.
 
       - name: 🔍 Deploy to Vercel (Preview)
         if: github.event_name == 'pull_request'
