@@ -8,6 +8,12 @@ on:
     branches:
       - master
 
+# A newer push cancels the run still going for an older commit.
+# Without this, two merges in a row raced and the older build won production.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
   VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
