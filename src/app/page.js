@@ -64,7 +64,7 @@ export default async function Home() {
         <section className="relative border-y border-white/10 py-14 md:py-16">
           <Reveal className="mx-auto mb-10 max-w-7xl px-4 text-center">
             <h2 className="font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
-              Đối tác tin cậy của các doanh nghiệp hàng đầu
+              Một số khách hàng và đối tác
             </h2>
           </Reveal>
 
@@ -81,7 +81,7 @@ export default async function Home() {
                   <div className="flex h-16 w-full items-center justify-center rounded-2xl bg-white/90 p-2 transition-colors duration-500 group-hover:bg-white">
                     <OptimizedImage
                       src={partner.logo}
-                      alt={index >= PARTNERS.length ? '' : partner.name}
+                      alt={partner.name}
                       width={120}
                       height={60}
                       className="max-h-full object-contain opacity-80 grayscale transition-all duration-500 group-hover:opacity-100 group-hover:grayscale-0"

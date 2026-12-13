@@ -73,7 +73,11 @@ const fieldState = (invalid, focused) =>
 
 function FieldError({ id, children }) {
   return (
-    <p id={id} role="alert" className="flex items-center gap-1.5 pl-1 text-sm font-medium text-destructive">
+    <p
+      id={id}
+      role="alert"
+      className="flex items-center gap-1.5 pl-1 text-sm font-medium text-destructive"
+    >
       <TriangleAlert className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
       {children}
     </p>
@@ -254,7 +258,10 @@ export default function ModernContactSection() {
   const selectedService = SERVICES.find(s => s.label === formData.service);
 
   return (
-    <section id="contact-section" className="section relative w-full overflow-hidden text-foreground">
+    <section
+      id="contact-section"
+      className="section relative w-full overflow-hidden text-foreground"
+    >
       <div className="grid-overlay pointer-events-none absolute inset-0 opacity-70" />
 
       <div className="relative z-10 mx-auto max-w-7xl">
@@ -317,11 +324,17 @@ export default function ModernContactSection() {
                         <span className="mt-1 block truncate font-semibold text-foreground">
                           {info.content}
                         </span>
-                        <span className="block text-sm text-muted-foreground">{info.subContent}</span>
+                        <span className="block text-sm text-muted-foreground">
+                          {info.subContent}
+                        </span>
                       </span>
                       {info.action && (
                         <span className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border border-primary/30 px-3 py-1.5 text-xs font-semibold text-primary opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:flex lg:flex">
-                          <ActionIcon className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+                          <ActionIcon
+                            className="h-3.5 w-3.5"
+                            strokeWidth={1.75}
+                            aria-hidden="true"
+                          />
                           {info.action}
                         </span>
                       )}
@@ -334,11 +347,13 @@ export default function ModernContactSection() {
             <Reveal className="relative overflow-hidden rounded-[var(--radius)] border border-primary/30 bg-primary/10 p-6">
               <div className="mb-3 flex items-center gap-4">
                 <IconTile icon={LockKeyhole} size="sm" solid />
-                <h4 className="font-jakarta text-lg font-bold text-foreground">Cam kết từ Bảo Long</h4>
+                <h4 className="font-jakarta text-lg font-bold text-foreground">
+                  Cam kết từ Bảo Long
+                </h4>
               </div>
               <p className="text-sm leading-relaxed text-foreground/80">
-                Bảo mật tuyệt đối thông tin khách hàng. Hệ thống của chúng tôi đạt chuẩn ISO 14001
-                về quy trình bảo vệ môi trường.
+                Bảo mật tuyệt đối thông tin khách hàng. Thu mua phế liệu, tiêu hủy tài liệu, phá dỡ
+                và hàng thanh lý tại An Giang.
               </p>
             </Reveal>
           </div>
@@ -370,7 +385,10 @@ export default function ModernContactSection() {
                     exit={{ opacity: 0, y: -10, height: 0 }}
                     className="relative mb-8 flex items-start gap-4 overflow-hidden rounded-2xl border border-primary/40 bg-primary/10 p-5"
                   >
-                    <CircleCheckBig className="mt-0.5 h-6 w-6 flex-shrink-0 text-primary" strokeWidth={1.75} />
+                    <CircleCheckBig
+                      className="mt-0.5 h-6 w-6 flex-shrink-0 text-primary"
+                      strokeWidth={1.75}
+                    />
                     <div>
                       <h4 className="mb-1 font-bold text-foreground">Gửi thành công!</h4>
                       <p className="text-sm text-foreground/80">
@@ -388,7 +406,10 @@ export default function ModernContactSection() {
                     exit={{ opacity: 0, y: -10, height: 0 }}
                     className="relative mb-8 flex items-start gap-4 overflow-hidden rounded-2xl border border-destructive/40 bg-destructive/10 p-5"
                   >
-                    <TriangleAlert className="mt-0.5 h-6 w-6 flex-shrink-0 text-destructive" strokeWidth={1.75} />
+                    <TriangleAlert
+                      className="mt-0.5 h-6 w-6 flex-shrink-0 text-destructive"
+                      strokeWidth={1.75}
+                    />
                     <div>
                       <h4 className="mb-1 font-bold text-foreground">Đã có lỗi xảy ra</h4>
                       <p className="text-sm text-destructive">{status.error}</p>
@@ -404,11 +425,21 @@ export default function ModernContactSection() {
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-2">
-                  {textField('email', emailId, 'email', 'Địa chỉ Email', 'example@email.com', 'email')}
+                  {textField(
+                    'email',
+                    emailId,
+                    'email',
+                    'Địa chỉ Email',
+                    'example@email.com',
+                    'email'
+                  )}
 
                   {/* Service picker */}
                   <div className="space-y-2">
-                    <label id={`${serviceId}-label`} className="block pl-1 text-sm font-semibold text-foreground/85">
+                    <label
+                      id={`${serviceId}-label`}
+                      className="block pl-1 text-sm font-semibold text-foreground/85"
+                    >
                       Dịch vụ quan tâm <span className="text-destructive">*</span>
                     </label>
                     <div className="relative" ref={dropdownRef}>
@@ -435,11 +466,19 @@ export default function ModernContactSection() {
                       >
                         <span className="flex min-w-0 items-center gap-2.5">
                           {selectedService && (
-                            <selectedService.icon className="h-4 w-4 flex-shrink-0 text-primary" strokeWidth={1.75} />
+                            <selectedService.icon
+                              className="h-4 w-4 flex-shrink-0 text-primary"
+                              strokeWidth={1.75}
+                            />
                           )}
-                          <span className="truncate">{formData.service || '-- Chọn dịch vụ --'}</span>
+                          <span className="truncate">
+                            {formData.service || '-- Chọn dịch vụ --'}
+                          </span>
                         </span>
-                        <ChevronsUpDown className="h-4 w-4 flex-shrink-0 text-muted-foreground" strokeWidth={1.75} />
+                        <ChevronsUpDown
+                          className="h-4 w-4 flex-shrink-0 text-muted-foreground"
+                          strokeWidth={1.75}
+                        />
                       </button>
 
                       <AnimatePresence>
@@ -460,7 +499,9 @@ export default function ModernContactSection() {
                                   <button
                                     type="button"
                                     onClick={() => {
-                                      handleChange({ target: { name: 'service', value: service.label } });
+                                      handleChange({
+                                        target: { name: 'service', value: service.label },
+                                      });
                                       setIsServiceDropdownOpen(false);
                                     }}
                                     className={cx(
@@ -481,13 +522,18 @@ export default function ModernContactSection() {
                         )}
                       </AnimatePresence>
                     </div>
-                    {invalid('service') && <FieldError id={`${serviceId}-error`}>{fieldErrors.service}</FieldError>}
+                    {invalid('service') && (
+                      <FieldError id={`${serviceId}-error`}>{fieldErrors.service}</FieldError>
+                    )}
                   </div>
                 </div>
 
                 {/* Message */}
                 <div className="space-y-2">
-                  <label htmlFor={messageId} className="block pl-1 text-sm font-semibold text-foreground/85">
+                  <label
+                    htmlFor={messageId}
+                    className="block pl-1 text-sm font-semibold text-foreground/85"
+                  >
                     Chi tiết yêu cầu <span className="text-destructive">*</span>
                   </label>
                   <textarea
@@ -501,7 +547,11 @@ export default function ModernContactSection() {
                     onFocus={() => setFocusedField('message')}
                     aria-invalid={invalid('message')}
                     aria-describedby={invalid('message') ? `${messageId}-error` : undefined}
-                    className={cx(FIELD, 'resize-none', fieldState(invalid('message'), focusedField === 'message'))}
+                    className={cx(
+                      FIELD,
+                      'resize-none',
+                      fieldState(invalid('message'), focusedField === 'message')
+                    )}
                     placeholder="Hãy mô tả rõ hơn về nhu cầu của bạn (số lượng, địa điểm, loại tài liệu...)"
                   />
                   <div className="flex items-center justify-between px-1">
@@ -524,7 +574,11 @@ export default function ModernContactSection() {
                   >
                     {status.loading ? (
                       <>
-                        <LoaderCircle className="h-5 w-5 animate-spin" strokeWidth={1.75} aria-hidden="true" />
+                        <LoaderCircle
+                          className="h-5 w-5 animate-spin"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
                         Đang xử lý...
                       </>
                     ) : (

@@ -6,7 +6,7 @@ export const metadata = {
   title: 'Tư Vấn Tiêu Hủy Tài Liệu & Phế Liệu',
   alternates: { canonical: '/blog' },
   description:
-    'Cập nhật những thông tin mới nhất về thị trường phế liệu, môi trường và các kiến thức hữu ích trong lĩnh vực tái chế và bảo vệ môi trường.',
+    'Kiến thức thu mua phế liệu, tiêu hủy tài liệu bảo mật và phá dỡ công trình tại Rạch Giá, An Giang: quy trình, quy định, cách phân loại từ Bảo Long Scrap.',
 };
 
 export const revalidate = 300; // Cached 5 min: a change made in tracking reaches the page within that time

@@ -1,4 +1,5 @@
 const siteMetadata = require('./src/utils/siteMetaData');
+const { isHiddenPost } = require('./src/data/hiddenPosts');
 
 // Define static URLs from the provided sitemap.xml content
 const staticUrls = [
@@ -332,11 +333,13 @@ module.exports = {
   },
   // Provide the list of URLs to include in the sitemap
   additionalPaths: async config => {
-    return staticUrls.map(url => ({
-      loc: url.loc,
-      lastmod: url.lastmod,
-      priority: url.priority,
-    }));
+    return staticUrls
+      .filter(url => !isHiddenPost(url.loc.split('/blogs/')[1]))
+      .map(url => ({
+        loc: url.loc,
+        lastmod: url.lastmod,
+        priority: url.priority,
+      }));
   },
   // Explicitly set the sitemap file name
   sitemapBaseFileName: 'sitemap',
