@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import GithubSlugger from 'github-slugger';
 import { fetchTrackingContent } from '@/src/lib/trackingContent';
+import { isHiddenPost } from '@/src/data/hiddenPosts';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
@@ -48,7 +49,8 @@ async function readBlogRows() {
 }
 
 export async function getAllBlogs() {
-  const blogs = await readBlogRows();
+  // Hidden here, once, so every page, the sitemap and rss leave them out whichever source answered
+  const blogs = (await readBlogRows())?.filter(blog => !isHiddenPost(blog.slug));
   if (!blogs) return [];
 
   return blogs.map(blog => {

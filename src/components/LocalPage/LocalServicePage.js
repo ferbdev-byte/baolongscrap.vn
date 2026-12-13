@@ -1,9 +1,24 @@
 import Link from 'next/link';
-import { ArrowUpRight, CheckCircle2, ChevronDown, MapPin, MessageCircle, Phone } from 'lucide-react';
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronDown,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from 'lucide-react';
 import { Reveal, RevealItem } from '@/src/components/UI/Reveal';
 import IconTile from '@/src/components/UI/IconTile';
 import { getAllBlogs } from '@/src/utils/getBlogs';
 import { AREAS_NOTE, COMPANY, getLocalPage } from '@/src/data/localPages';
+
+// A page's own openGraph replaces the site-wide one, so the share image is repeated here (same image and size as layout.js)
+const SHARE_IMAGE = {
+  url: `${COMPANY.siteUrl}/social-banner.png`,
+  width: 1200,
+  height: 630,
+  alt: COMPANY.name,
+};
 
 /** Next metadata for a local page: the title template adds " | Bảo Long Scrap", so the title here stays short. */
 export function localMetadata(page) {
@@ -19,8 +34,14 @@ export function localMetadata(page) {
       siteName: COMPANY.name,
       locale: 'vi_VN',
       type: 'website',
+      images: [SHARE_IMAGE],
     },
-    twitter: { card: 'summary_large_image', title: page.title, description: page.description },
+    twitter: {
+      card: 'summary_large_image',
+      title: page.title,
+      description: page.description,
+      images: [SHARE_IMAGE],
+    },
   };
 }
 
@@ -48,7 +69,11 @@ function structuredData(page) {
           telephone: COMPANY.phoneIntl,
           email: COMPANY.email,
           url: COMPANY.siteUrl,
-          address: { '@type': 'PostalAddress', streetAddress: COMPANY.streetAddress, addressCountry: 'VN' },
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: COMPANY.streetAddress,
+            addressCountry: 'VN',
+          },
           geo: { '@type': 'GeoCoordinates', latitude: COMPANY.lat, longitude: COMPANY.lng },
         },
       },
@@ -91,7 +116,12 @@ export default async function LocalServicePage({ page }) {
                 <Phone className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                 Gọi ngay: {COMPANY.phoneDisplay}
               </a>
-              <a href={COMPANY.zalo} className="btn btn-outline btn-lg" rel="noopener noreferrer" target="_blank">
+              <a
+                href={COMPANY.zalo}
+                className="btn btn-outline btn-lg"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
                 <MessageCircle className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                 Nhắn Zalo
               </a>
@@ -121,7 +151,11 @@ export default async function LocalServicePage({ page }) {
             <ul className="space-y-3">
               {page.list.map(item => (
                 <li key={item} className="flex items-start gap-3 text-foreground/85">
-                  <CheckCircle2 className="mt-1 h-5 w-5 flex-shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                  <CheckCircle2
+                    className="mt-1 h-5 w-5 flex-shrink-0 text-primary"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                   <span className="leading-relaxed">{item}</span>
                 </li>
               ))}
@@ -162,7 +196,11 @@ export default async function LocalServicePage({ page }) {
             <h2 className="heading-lg !text-3xl md:!text-4xl">Khu vực phục vụ và văn phòng</h2>
             <p className="leading-relaxed text-foreground/85">{AREAS_NOTE}</p>
             <address className="flex items-start gap-3 not-italic text-foreground/85">
-              <MapPin className="mt-1 h-5 w-5 flex-shrink-0 text-primary" strokeWidth={1.75} aria-hidden="true" />
+              <MapPin
+                className="mt-1 h-5 w-5 flex-shrink-0 text-primary"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
               <span>
                 <strong className="text-foreground">{COMPANY.legalName}</strong>
                 <br />
@@ -217,7 +255,10 @@ export default async function LocalServicePage({ page }) {
                   <ul className="space-y-2">
                     {posts.map(blog => (
                       <li key={blog._raw.flattenedPath}>
-                        <Link href={`/blogs/${blog._raw.flattenedPath}`} className="text-primary underline-offset-4 hover:underline">
+                        <Link
+                          href={`/blogs/${blog._raw.flattenedPath}`}
+                          className="text-primary underline-offset-4 hover:underline"
+                        >
                           {blog.title}
                         </Link>
                       </li>
@@ -227,7 +268,9 @@ export default async function LocalServicePage({ page }) {
               )}
               {otherPages.length > 0 && (
                 <div className="space-y-4">
-                  <h2 className="font-jakarta text-xl font-bold text-foreground">Dịch vụ khác của Bảo Long Scrap</h2>
+                  <h2 className="font-jakarta text-xl font-bold text-foreground">
+                    Dịch vụ khác của Bảo Long Scrap
+                  </h2>
                   <ul className="flex flex-wrap gap-3">
                     {otherPages.map(other => (
                       <li key={other.slug}>
@@ -249,7 +292,9 @@ export default async function LocalServicePage({ page }) {
           <Reveal className="glass relative mx-auto max-w-5xl overflow-hidden px-6 py-12 text-center md:px-12">
             <div className="pointer-events-none absolute left-1/2 top-0 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/30 blur-[90px]" />
             <div className="relative space-y-5">
-              <h2 className="heading-lg !text-3xl md:!text-4xl">Cần báo giá {page.serviceName.toLowerCase()}?</h2>
+              <h2 className="heading-lg !text-3xl md:!text-4xl">
+                Cần báo giá {page.serviceName.toLowerCase()}?
+              </h2>
               <p className="lead">Gọi hoặc nhắn Zalo, chúng tôi tư vấn và báo giá miễn phí.</p>
               <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <a href={`tel:${COMPANY.phoneTel}`} className="btn btn-cta btn-lg">

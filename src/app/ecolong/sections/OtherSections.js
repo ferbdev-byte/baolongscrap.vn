@@ -23,32 +23,6 @@ export function PartnersSection() {
   );
 }
 
-export function CertificationsSection() {
-  return (
-    <section className="py-24 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">Chung nhan</h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#00E0B8] to-[#6E56CF] mx-auto rounded-full" />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {['ISO 27001', 'ISO 14001'].map(cert => (
-            <div
-              key={cert}
-              className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-slate-700/50 rounded-2xl p-8 text-center"
-            >
-              <div className="w-24 h-24 mx-auto mb-6 bg-card rounded-xl flex items-center justify-center">
-                <span className="text-2xl font-bold text-foreground">{cert}</span>
-              </div>
-              <h3 className="text-xl font-semibold text-white">{cert}</h3>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function ServiceAreasSection() {
   const areas = [
     'Trung tam Y te Chau Thanh',

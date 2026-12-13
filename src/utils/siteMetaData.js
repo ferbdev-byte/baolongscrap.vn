@@ -10,8 +10,8 @@ const siteMetadata = {
   siteUrl: 'https://baolongscrap.vn', // your website URL
   siteLogo: '/logo.png',
   socialBanner: '/social-banner.png',
-  email: 'baolongscrap.vn',
-  facebook: 'https://facebook.com',
+  email: 'info@baolongscrap.vn',
+  facebook: 'https://www.facebook.com/106204665577354',
   zalo: 'https://zalo.me/0876789252',
   tiktok: 'https://www.tiktok.com/@baolongscrap.vn',
   locale: 'vi_VN',

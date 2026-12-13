@@ -84,7 +84,7 @@ const OrganizationStructuredData = () => {
       areaServed: 'VN',
       availableLanguage: 'Vietnamese',
     },
-    sameAs: ['https://www.facebook.com/baolongscrap'],
+    sameAs: ['https://www.facebook.com/106204665577354'],
     serviceArea: {
       '@type': 'Place',
       name: 'An Giang, Việt Nam',
@@ -98,7 +98,7 @@ const OrganizationStructuredData = () => {
           itemOffered: {
             '@type': 'Service',
             name: 'Tiêu hủy tài liệu',
-            description: 'Dịch vụ tiêu hủy tài liệu bảo mật theo chuẩn ISO',
+            description: 'Dịch vụ tiêu hủy tài liệu bảo mật tại An Giang',
           },
         },
         {

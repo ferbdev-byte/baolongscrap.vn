@@ -7,10 +7,10 @@ import dynamic from 'next/dynamic';
 import useHeavyReady from '@/src/hooks/useHeavyReady';
 const RecyclingYard3D = dynamic(() => import('../Three/RecyclingYard3D'), { ssr: false });
 
-const FEATURES = ['Giá cao nhất', 'Thu gom miễn phí', 'Thanh toán nhanh', 'Bảo mật 100%'];
+const FEATURES = ['Báo giá miễn phí', 'Thu gom miễn phí', 'Thanh toán nhanh', 'Bảo mật 100%'];
 
 const ease = [0.22, 1, 0.36, 1];
-const fadeUp = (delay) => ({
+const fadeUp = delay => ({
   initial: { opacity: 0, y: 28, filter: 'blur(8px)' },
   animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
   transition: { duration: 0.9, ease, delay },
@@ -35,7 +35,7 @@ const ModernHeroSection = () => {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
               </span>
-              Uy tín #1 tại An Giang
+              Thu mua phế liệu, tiêu hủy tài liệu, phá dỡ và hàng thanh lý tại An Giang
             </motion.span>
 
             {/* Rendered visible from the server: it is the LCP element, so no JS-driven fade-in */}
@@ -52,12 +52,16 @@ const ModernHeroSection = () => {
             </motion.p>
 
             <motion.ul className="flex flex-wrap gap-2" {...fadeUp(0.5)}>
-              {FEATURES.map((feature) => (
+              {FEATURES.map(feature => (
                 <li
                   key={feature}
                   className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-foreground/90 backdrop-blur-md"
                 >
-                  <CheckCircle2 className="h-4 w-4 text-primary" strokeWidth={1.75} aria-hidden="true" />
+                  <CheckCircle2
+                    className="h-4 w-4 text-primary"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                   {feature}
                 </li>
               ))}
@@ -109,8 +113,8 @@ const ModernHeroSection = () => {
                 <ShieldCheck className="h-6 w-6" strokeWidth={1.75} aria-hidden="true" />
               </span>
               <div>
-                <p className="text-lg font-bold text-foreground">ISO 14001</p>
-                <p className="text-sm text-muted-foreground">Chuẩn Môi Trường</p>
+                <p className="text-lg font-bold text-foreground">Rạch Giá, An Giang</p>
+                <p className="text-sm text-muted-foreground">Thu gom tận nơi</p>
               </div>
             </motion.div>
           </motion.div>
