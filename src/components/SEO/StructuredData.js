@@ -1,4 +1,5 @@
 import { absoluteImageUrl } from '@/src/utils/seoMeta';
+import { COMPANY } from '@/src/data/localPages';
 
 /**
  * Structured Data Component for SEO
@@ -70,12 +71,15 @@ const OrganizationStructuredData = () => {
     description: 'Dịch vụ tiêu hủy tài liệu, thu mua phế liệu chuyên nghiệp tại An Giang',
     address: {
       '@type': 'PostalAddress',
+      streetAddress: COMPANY.streetAddress,
       addressLocality: 'Rạch Giá',
       addressRegion: 'An Giang',
       addressCountry: 'VN',
     },
     contactPoint: {
       '@type': 'ContactPoint',
+      telephone: COMPANY.phoneIntl,
+      email: COMPANY.email,
       contactType: 'customer service',
       areaServed: 'VN',
       availableLanguage: 'Vietnamese',
@@ -131,14 +135,7 @@ const WebsiteStructuredData = () => {
       '@type': 'Organization',
       name: 'Bảo Long Scrap',
     },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: 'https://baolongscrap.vn/search?q={search_term_string}',
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    // No SearchAction: the site has no /search page, so the template pointed at a 404
   };
 
   return (

@@ -2,13 +2,14 @@
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Bảo Long Scrap",
-  "image": "https://baolongscrap.vn/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fprofile-img.ef981a63.png&w=384&q=75",
+  "image": "https://baolongscrap.vn/logo.png",
   "telephone": "+84876789252",
   "email": "info@baolongscrap.vn",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "A17-36A Khu Nam An Hòa, Rạch Giá, An Giang",
-    "addressRegion": " Tỉnh An Giang.",
+    "streetAddress": "A17-36A Khu Nam An Hòa, phường Rạch Giá, tỉnh An Giang",
+    "addressLocality": "Rạch Giá",
+    "addressRegion": "An Giang",
     "postalCode": "920000",
     "addressCountry": "VN"
   },
