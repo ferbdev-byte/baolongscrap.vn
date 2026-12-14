@@ -14,12 +14,12 @@ const MascotPlaceholder = () => (
   </span>
 );
 
-const RobotMascot = dynamic(() => import('../Mascot/RobotMascot'), {
+const ScrapooMascot = dynamic(() => import('../Mascot/ScrapooMascot'), {
   ssr: false,
   loading: MascotPlaceholder,
 });
 
-const MASCOT_NAME = 'Bot Bảo Long';
+const MASCOT_NAME = 'Scrapoo';
 
 // Canned answers, built only from information already published on the site.
 const QUICK_QUESTIONS = [
@@ -100,8 +100,8 @@ const ContactChatWidget = () => {
   const asked = new Set(messages.filter((m) => m.from === 'user').map((m) => m.text));
 
   return (
-    // Bottom-left on phones/tablets; from lg the hero CTAs sit bottom-left, so move above the scroll-to-top button
-    <div className="fixed bottom-3 left-2 z-50 origin-bottom-left scale-75 sm:bottom-5 sm:left-6 sm:scale-100 lg:bottom-24 lg:left-auto lg:right-6 lg:origin-bottom-right">
+    // Always bottom-left; from lg lifted above the hero CTAs
+    <div className="fixed bottom-3 left-2 z-50 origin-bottom-left scale-75 sm:bottom-5 sm:left-6 sm:scale-100 lg:bottom-24">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -112,7 +112,7 @@ const ContactChatWidget = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-            className="glass absolute bottom-[8.5rem] left-0 flex origin-bottom-left lg:left-auto lg:right-0 lg:origin-bottom-right w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden !bg-[hsl(var(--background)/0.85)]"
+            className="glass absolute bottom-[8.5rem] left-0 flex origin-bottom-left w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden !bg-[hsl(var(--background)/0.85)]"
           >
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
               <div>
@@ -213,7 +213,7 @@ const ContactChatWidget = () => {
             initial={{ opacity: 0, y: 8, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="glass absolute bottom-[7.5rem] left-2 w-60 rounded-2xl rounded-bl-sm lg:left-auto lg:right-2 lg:rounded-bl-2xl lg:rounded-br-sm px-4 py-3 text-left text-sm text-foreground"
+            className="glass absolute bottom-[7.5rem] left-2 w-60 rounded-2xl rounded-bl-sm px-4 py-3 text-left text-sm text-foreground"
           >
             {GREETING}
           </motion.button>
@@ -234,7 +234,7 @@ const ContactChatWidget = () => {
         {/* Neon pedestal */}
         <span className="absolute bottom-1 h-5 w-20 rounded-[50%] bg-primary/40 blur-md transition-all duration-500 group-hover:w-24 group-hover:bg-primary/60" />
         <span className="absolute bottom-2 h-2 w-16 rounded-[50%] border border-primary/60" />
-        {mascotReady ? <RobotMascot mood={mood} size={112} /> : <MascotPlaceholder />}
+        {mascotReady ? <ScrapooMascot mood={mood} size={112} /> : <MascotPlaceholder />}
       </motion.button>
     </div>
   );
