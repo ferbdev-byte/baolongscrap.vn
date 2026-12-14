@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { Reveal, RevealItem } from '@/src/components/UI/Reveal';
 import IconTile from '@/src/components/UI/IconTile';
+import BaoGiaForm from '@/src/components/LocalPage/BaoGiaForm';
 import { getAllBlogs } from '@/src/utils/getBlogs';
 import { AREAS_NOTE, COMPANY, getLocalPage } from '@/src/data/localPages';
 
@@ -295,16 +296,18 @@ export default async function LocalServicePage({ page }) {
               <h2 className="heading-lg !text-3xl md:!text-4xl">
                 Cần báo giá {page.serviceName.toLowerCase()}?
               </h2>
-              <p className="lead">Gọi hoặc nhắn Zalo, chúng tôi tư vấn và báo giá miễn phí.</p>
+              <p className="lead">Gọi, nhắn Zalo hoặc gửi form bên dưới. Chúng tôi báo giá theo khối lượng.</p>
               <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <a href={`tel:${COMPANY.phoneTel}`} className="btn btn-cta btn-lg">
                   <Phone className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                  {COMPANY.phoneDisplay}
+                  Gọi {COMPANY.phoneDisplay}
                 </a>
-                <Link href="/contact" className="btn btn-outline btn-lg">
-                  Gửi yêu cầu tư vấn
-                </Link>
+                <a href={COMPANY.zalo} className="btn btn-outline btn-lg" rel="noopener noreferrer" target="_blank">
+                  <MessageCircle className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                  Nhắn Zalo
+                </a>
               </div>
+              <BaoGiaForm serviceName={page.serviceName} slug={page.slug} types={page.formTypes || []} phone={COMPANY.phoneDisplay} />
             </div>
           </Reveal>
         </section>
