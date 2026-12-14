@@ -1,4 +1,4 @@
-import { baoGiaBody } from '../baoGia';
+import { baoGiaBody, xacNhan } from '../baoGia';
 
 describe('Nhận báo giá form', () => {
   const ok = { coSo: 'Nha khoa Ví Dụ', loaiHinh: 'Nha khoa', diaChi: 'Phường Rạch Giá, An Giang', khoiLuong: 'khoảng 5 kg mỗi tháng', sdt: '0900 000 001' };
@@ -23,5 +23,13 @@ describe('Nhận báo giá form', () => {
     const b = baoGiaBody({ ...ok, coSo: 'A'.repeat(500), khoiLuong: 'x\n\ny' }, 'x', 'y');
     expect(b.name.length).toBe(120);
     expect(b.message).toContain('Khối lượng ước tính: x y');
+  });
+
+  it('confirms in plain words: received, call back in office hours, Zalo for urgent, no price', () => {
+    const t = xacNhan('Nha khoa Ví Dụ', '087.678.9252').join(' ');
+    expect(t).toContain('Đã nhận yêu cầu báo giá của Nha khoa Ví Dụ.');
+    expect(t).toContain('giờ hành chính');
+    expect(t).toContain('nhắn Zalo hoặc gọi 087.678.9252');
+    expect(t).not.toMatch(/\d\s*(?:đ|đồng|nghìn|triệu)/);
   });
 });

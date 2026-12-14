@@ -22,3 +22,13 @@ export function baoGiaBody(fields, serviceName, slug) {
   ].filter(Boolean).join('\n');
   return { name: coSo, phone: sdt, service: line(serviceName, 80), message };
 }
+
+/** What the visitor sees once the request went through (B102): received, a call back in office hours, Zalo for anything urgent. No price. */
+export function xacNhan(coSo, phone) {
+  const ten = line(coSo, 120);
+  return [
+    `Đã nhận yêu cầu báo giá${ten ? ' của ' + ten : ''}.`,
+    'Chúng tôi sẽ gọi lại trong giờ hành chính để hỏi thêm loại chất thải, khối lượng và lịch thu gom, rồi báo giá theo khối lượng.',
+    `Cần gấp, nhắn Zalo hoặc gọi ${line(phone, 20) || 'cho chúng tôi'}.`,
+  ];
+}
