@@ -219,6 +219,69 @@ export const LOCAL_PAGES = [
     relatedPosts: ['pha-do-cong-trinh', 'hotel-anhdao'],
     relatedPages: ['thu-mua-phe-lieu-rach-gia', 'tieu-huy-tai-lieu-an-giang'],
   },
+  {
+    slug: 'thu-gom-chat-thai-y-te-an-giang',
+    footerLabel: 'Thu Gom Chất Thải Y Tế',
+    title: 'Thu Gom Chất Thải Y Tế An Giang, Kiên Giang',
+    description:
+      'Thu gom chất thải y tế theo hợp đồng cho phòng khám, nha khoa, nhà thuốc, spa tại An Giang, Kiên Giang. Báo giá theo khối lượng. Gọi 087.678.9252.',
+    eyebrow: 'Chất thải y tế',
+    h1: 'Thu gom chất thải y tế cho phòng khám, nha khoa tại An Giang',
+    lead: 'Bảo Long Scrap thu gom chất thải y tế theo hợp đồng cho phòng khám, nha khoa, bệnh viện, nhà thuốc có tiêm chích và spa thẩm mỹ tại An Giang, kể cả khu vực Kiên Giang cũ. Lịch thu gom định kỳ, có biên bản bàn giao mỗi lần, báo giá theo khối lượng.',
+    serviceName: 'Thu gom chất thải y tế',
+    areaServed: ['An Giang', 'Kiên Giang', 'Rạch Giá'],
+    formTypes: ['Phòng khám', 'Nha khoa', 'Bệnh viện, trạm y tế', 'Nhà thuốc có tiêm chích', 'Spa, thẩm mỹ viện', 'Khác'],
+    highlights: [
+      { title: 'Hợp đồng rõ ràng', text: 'Hai bên ký hợp đồng thu gom, ghi rõ loại chất thải, lịch thu gom và cách bàn giao.' },
+      { title: 'Lịch định kỳ', text: 'Thu gom theo lịch đã thống nhất. Cần thu thêm thì gọi để hẹn.' },
+      { title: 'Biên bản mỗi lần', text: 'Mỗi lần thu gom có biên bản bàn giao ghi loại và khối lượng chất thải.' },
+      { title: 'Báo giá theo khối lượng', text: 'Không áp một mức chung: báo giá theo khối lượng ước tính và lịch thu gom của cơ sở.' },
+    ],
+    listTitle: 'Cơ sở nào cần hợp đồng thu gom chất thải y tế',
+    list: [
+      'Phòng khám đa khoa, phòng khám chuyên khoa',
+      'Nha khoa',
+      'Bệnh viện, trạm y tế, phòng xét nghiệm',
+      'Nhà thuốc có tiêm chích',
+      'Spa, thẩm mỹ viện có dùng kim tiêm, ống thuốc, chai lọ y tế',
+    ],
+    listNote: 'Kim tiêm, bông băng dính máu, chai lọ thuốc cần được thu gom riêng, không bỏ chung rác sinh hoạt. Cơ sở phát sinh loại chất thải này nên có đơn vị thu gom theo hợp đồng.',
+    stepsTitle: 'Quy trình thu gom',
+    steps: [
+      { title: 'Liên hệ', text: 'Gọi 087.678.9252, nhắn Zalo hoặc gửi form Nhận báo giá: loại hình cơ sở, địa chỉ, khối lượng ước tính.' },
+      { title: 'Báo giá', text: 'Chúng tôi báo giá theo khối lượng và lịch thu gom phù hợp với cơ sở.' },
+      { title: 'Ký hợp đồng', text: 'Hai bên ký hợp đồng thu gom và thống nhất lịch định kỳ.' },
+      { title: 'Thu gom và bàn giao', text: 'Đến thu gom theo lịch, mỗi lần có biên bản bàn giao ghi loại và khối lượng chất thải.' },
+    ],
+    faq: [
+      {
+        q: 'Phòng khám nhỏ, nha khoa một ghế có cần hợp đồng thu gom không?',
+        a: 'Có. Cơ sở nào phát sinh chất thải y tế như kim tiêm, bông băng, chai lọ thuốc cũng nên thu gom riêng qua đơn vị có hợp đồng, dù khối lượng ít. Gọi hoặc nhắn Zalo 087.678.9252 để được tư vấn.',
+      },
+      {
+        q: 'Giá thu gom chất thải y tế là bao nhiêu?',
+        a: 'Chúng tôi báo giá theo khối lượng ước tính và lịch thu gom của từng cơ sở, không áp một mức chung. Gửi form Nhận báo giá hoặc gọi để được báo giá.',
+      },
+      {
+        q: 'Sau mỗi lần thu gom, cơ sở nhận được giấy tờ gì?',
+        a: 'Mỗi lần thu gom có biên bản bàn giao ghi loại và khối lượng chất thải. Hợp đồng và các chứng từ khác được trao đổi cụ thể khi ký.',
+      },
+      {
+        q: 'Bao lâu thu gom một lần?',
+        a: 'Tùy khối lượng phát sinh của cơ sở. Hai bên thống nhất lịch định kỳ trong hợp đồng; khi cần thu gom thêm, cơ sở gọi để hẹn.',
+      },
+      {
+        q: 'Spa, thẩm mỹ viện có cần thu gom chất thải y tế không?',
+        a: 'Có, nếu cơ sở dùng kim tiêm, ống thuốc, chai lọ y tế hay bông băng dính máu. Những thứ này cần thu gom riêng như ở phòng khám.',
+      },
+      {
+        q: 'Công ty thu gom ở những khu vực nào?',
+        a: 'Các địa phương thuộc tỉnh An Giang, kể cả Kiên Giang cũ. Nơi xa trung tâm thì gọi trước để hẹn lịch phù hợp.',
+      },
+    ],
+    relatedPosts: [],
+    relatedPages: ['tieu-huy-tai-lieu-an-giang', 'thu-mua-phe-lieu-rach-gia'],
+  },
 ];
 
 export function getLocalPage(slug) {
