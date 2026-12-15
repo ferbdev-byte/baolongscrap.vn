@@ -1,6 +1,17 @@
 export const metadata = {
   title: 'Điều Khoản Sử Dụng & Chính Sách Bảo Mật',
   alternates: { canonical: '/chinh-sach-bao-mat' },
+  // og:url must point at this page (the root layout sets it to the home page); Meta's app
+  // review rejects a privacy policy URL whose og:url is the home page.
+  openGraph: {
+    title: 'Điều Khoản Sử Dụng & Chính Sách Bảo Mật | Bảo Long Scrap',
+    description:
+      'Điều khoản sử dụng và chính sách bảo mật dữ liệu cá nhân của website baolongscrap.vn và Zalo Mini App Bảo Long Scrap.',
+    url: '/chinh-sach-bao-mat',
+    siteName: 'Bảo Long Scrap',
+    locale: 'vi_VN',
+    type: 'website',
+  },
   description:
     'Điều khoản sử dụng và chính sách bảo mật dữ liệu cá nhân của website baolongscrap.vn và Zalo Mini App Bảo Long Scrap.',
 };
