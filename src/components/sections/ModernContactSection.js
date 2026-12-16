@@ -48,9 +48,10 @@ const CONTACT_INFO = [
   },
   {
     icon: PhoneCall,
-    title: 'Hotline 24/7',
+    // no "24/7": the card beside it says T2-T7 8:00-17:00, and nothing on the site backs round-the-clock service
+    title: 'Hotline & Zalo',
     content: '(+84) 876 789 252',
-    subContent: 'Hỗ trợ khách hàng liên tục',
+    subContent: 'Gọi hoặc nhắn Zalo để được báo giá',
     href: 'tel:0876789252',
     action: 'Gọi ngay',
   },
