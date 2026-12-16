@@ -32,10 +32,16 @@ export const dynamicParams = true;
 export async function generateMetadata({ params }) {
   const currentSlug = decodeURIComponent(params.slug);
   const allBlogs = await getAllBlogs();
+  // The tag as written on the posts (with diacritics), not the slug
+  const tag =
+    allBlogs.flatMap(blog => blog.tags || []).find(t => slug(t) === currentSlug) ||
+    currentSlug.replaceAll('-', ' ');
   return {
-    title: currentSlug === 'all' ? 'Tất Cả Bài Viết' : `Chủ Đề: ${currentSlug.replaceAll('-', ' ')}`,
-    description: `Bài viết của Bảo Long Scrap về ${currentSlug === 'all' ? 'thu mua phế liệu, tiêu hủy tài liệu và tái chế' : currentSlug.replaceAll('-', ' ')}.`,
+    title: currentSlug === 'all' ? 'Tất Cả Bài Viết' : `Chủ Đề: ${tag}`,
+    description: `Bài viết của Bảo Long Scrap về ${currentSlug === 'all' ? 'thu mua phế liệu, tiêu hủy tài liệu và tái chế' : tag}.`,
     alternates: { canonical: `/categories/${params.slug}` },
+    // Tag pages are short lists of links: keep them out of the index, let crawlers follow to the posts
+    robots: { index: false, follow: true },
   };
 }
 
