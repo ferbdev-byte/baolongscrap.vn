@@ -38,7 +38,11 @@ export async function generateMetadata({ params }) {
     currentSlug.replaceAll('-', ' ');
   return {
     title: currentSlug === 'all' ? 'Tất Cả Bài Viết' : `Chủ Đề: ${tag}`,
-    description: `Bài viết của Bảo Long Scrap về ${currentSlug === 'all' ? 'thu mua phế liệu, tiêu hủy tài liệu và tái chế' : tag}.`,
+    description: `${
+      currentSlug === 'all'
+        ? 'Tất cả bài viết'
+        : `${allBlogs.filter(blog => (blog.tags || []).some(t => slug(t) === currentSlug)).length} bài viết về ${tag}`
+    } của Bảo Long Scrap, đơn vị thu mua phế liệu và tiêu hủy tài liệu tại Rạch Giá, An Giang.`,
     alternates: { canonical: `/categories/${params.slug}` },
     // Tag pages are short lists of links: keep them out of the index, let crawlers follow to the posts
     robots: { index: false, follow: true },
