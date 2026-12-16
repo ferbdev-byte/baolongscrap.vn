@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 
-const { HIDDEN_POSTS } = require('./src/data/hiddenPosts');
+const { HIDDEN_POSTS, REMOVED_POSTS } = require('./src/data/hiddenPosts');
 
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true',
@@ -110,7 +110,7 @@ const nextConfig = {
   },
 
   async redirects() {
-    return HIDDEN_POSTS.map(post => ({
+    return [...HIDDEN_POSTS, ...REMOVED_POSTS].map(post => ({
       source: `/blogs/${post.slug}`,
       destination: post.to,
       statusCode: 301,

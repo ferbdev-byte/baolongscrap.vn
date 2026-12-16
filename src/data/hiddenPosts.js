@@ -10,6 +10,18 @@ const HIDDEN_POSTS = [
   { slug: 'tieu-huy-thuoc-va-duoc-pham-het-han', to: '/tieu-huy-tai-lieu-an-giang', reason: 'medicine destruction may need a licence the company may not hold' },
 ];
 
+// Old post URLs that no longer exist in any source but are still linked from other posts: 301 to the closest live page.
+// prettier-ignore
+const REMOVED_POSTS = [
+  { slug: 'cac-buoc-can-thiet-trong-quy-trinh-tieu-huy-tai-lieu-bao-mat', to: '/blogs/quy-trinh-tieu-huy-ho-so-tai-lieu-dung-chuan-huong-dan-chi-tiet-tu-a-den-z' },
+  { slug: 'gioi-thieu-ve-quy-trinh-tieu-huy-tai-lieu', to: '/blogs/quy-trinh-tieu-huy-ho-so-tai-lieu-dung-chuan-huong-dan-chi-tiet-tu-a-den-z' },
+  { slug: 'quy-trinh-tieu-huy-ho-so-tai-lieu-nhan-su-dung-cach', to: '/blogs/quy-trinh-tieu-huy-ho-so-tai-lieu-dung-chuan-huong-dan-chi-tiet-tu-a-den-z' },
+  { slug: 'quy-dinh-ve-tieu-huy-tai-lieu', to: '/blogs/quy-dinh-ve-tieu-huy-ho-so-cap-nhat-moi-nhat-huong-dan-thuc-hien' },
+  { slug: 'huong-dan-tieu-huy-tai-lieu-het-gia-tri-bao-ve-thong-tin-hieu-qua', to: '/blogs/huy-tai-lieu-het-han-luu-tru-theo-quy-dinh-cua-bo-noi-vu' },
+  { slug: 'cong-ty-tieu-huy-tai-lieu-uy-tin-tai-kien-giang', to: '/tieu-huy-tai-lieu-an-giang' },
+  { slug: 'dich-vu-tieu-huy-tai-lieu-chuyen-nghiep-tai-kien-giang-bao-long-scrap', to: '/tieu-huy-tai-lieu-an-giang' },
+];
+
 const isHiddenPost = slug => HIDDEN_POSTS.some(post => post.slug === slug);
 
-module.exports = { HIDDEN_POSTS, isHiddenPost };
+module.exports = { HIDDEN_POSTS, REMOVED_POSTS, isHiddenPost };
