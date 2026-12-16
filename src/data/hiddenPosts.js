@@ -36,6 +36,11 @@ const POST_META_FIXES = {
     description:
       'Mỗi năm con người tạo ra khoảng 300 triệu tấn nhựa nhưng chỉ khoảng 5% được tái chế hiệu quả. Rác thải nhựa ảnh hưởng môi trường ra sao.',
   },
+  // the stored one promised "giá cao hơn 10-30%, dọn dẹp miễn phí", which nothing on the site backs
+  'toi-uu-chi-phi-van-hanh-xanh-bien-phe-lieu-thanh-loi-nhuan': {
+    description:
+      'Phế liệu nằm im là chi phí: sắt vụn, đồng, giấy báo cũ có thể bán lại. Cách doanh nghiệp ĐBSCL và TP.HCM giảm chi phí vận hành cùng Bảo Long Scrap.',
+  },
   // the old title repeated the brand the layout template already appends
   'bao-long-scrap-tuyen-dung': { title: 'Tuyển Lao Động Phổ Thông Và Kế Toán Hành Chính' },
 };

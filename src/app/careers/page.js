@@ -279,7 +279,7 @@ export default function CareersPage() {
                 transition={{ duration: 0.9, ease, delay: 0.1 }}
               >
                 Gia Nhập
-              </motion.span>
+              </motion.span>{' '}
               <motion.span
                 className="text-gradient glow-text block pb-2"
                 initial={{ opacity: 0, y: 28, filter: 'blur(8px)' }}

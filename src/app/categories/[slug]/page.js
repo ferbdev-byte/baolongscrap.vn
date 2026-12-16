@@ -29,13 +29,15 @@ export async function generateStaticParams() {
 export const revalidate = 300; // Cached 5 min: a change made in tracking reaches the page within that time
 export const dynamicParams = true;
 
+// The tag as written on the posts (with diacritics), not the slug
+const tagName = (allBlogs, currentSlug) =>
+  allBlogs.flatMap(blog => blog.tags || []).find(t => slug(t) === currentSlug) ||
+  currentSlug.replaceAll('-', ' ');
+
 export async function generateMetadata({ params }) {
   const currentSlug = decodeURIComponent(params.slug);
   const allBlogs = await getAllBlogs();
-  // The tag as written on the posts (with diacritics), not the slug
-  const tag =
-    allBlogs.flatMap(blog => blog.tags || []).find(t => slug(t) === currentSlug) ||
-    currentSlug.replaceAll('-', ' ');
+  const tag = tagName(allBlogs, currentSlug);
   return {
     title: currentSlug === 'all' ? 'Tất Cả Bài Viết' : `Chủ Đề: ${tag}`,
     description: `${
@@ -88,7 +90,9 @@ const CategoryPage = async ({ params }) => {
       <div className="px-5 sm:px-10 md:px-24 sxl:px-32 flex flex-col">
         <div className="relative">
           <h1 className="mt-6 font-bold text-3xl md:text-5xl lg:text-6xl bg-gradient-to-r from-primary to-primary-hover bg-clip-text text-transparent">
-            #{currentSlug === 'all' ? 'Tất cả bài viết' : currentSlug.replace(/-/g, ' ')}
+            {/* the # is decoration: keep it out of the heading text that search and screen readers read */}
+            <span aria-hidden="true">#</span>
+            {currentSlug === 'all' ? 'Tất cả bài viết' : tagName(allBlogs, currentSlug)}
           </h1>
           <div className="absolute -top-2 -left-2 w-16 h-16 bg-gradient-to-br from-primary/20 to-primary-hover/20 rounded-full blur-xl"></div>
         </div>

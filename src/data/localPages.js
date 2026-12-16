@@ -1,8 +1,8 @@
 /**
  * Local service pages (one per real service and area, not one clone per town).
  * Every fact here comes from this site's own pages: the address, hotline, services, "thu gom tận nơi miễn phí",
- * "thanh toán nhanh", "tiêu hủy có biên bản" and the process in the blog. No prices, hours, certificates or client names:
- * those are not stated the same way everywhere on the site, so they are left out until the owner confirms them.
+ * "thanh toán nhanh", "tiêu hủy có biên bản" and the process in the blog. Hours follow the footer shown on every page.
+ * No prices, certificates or client names: the site does not state them, so they stay out until the owner confirms them.
  */
 
 export const COMPANY = {
