@@ -484,7 +484,7 @@ export default function ContactForm() {
               />
             </svg>
             <span className="text-sm text-muted-foreground">Hotline</span>
-            <span className="font-medium text-foreground dark:text-white">0909 123 456</span>
+            <span className="font-medium text-foreground dark:text-white">087.678.9252</span>
           </div>
 
           <div className="flex flex-col items-center">

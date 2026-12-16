@@ -1,6 +1,7 @@
 import { getAllBlogs } from '../../utils/getBlogs';
 import FeaturedPosts from '../../components/Home/FeaturedPosts';
 import RecentPosts from '../../components/Home/RecentPosts';
+import { PageStructuredData } from '@/src/components/SEO/StructuredData';
 
 export const metadata = {
   title: 'Tư Vấn Tiêu Hủy Tài Liệu & Phế Liệu',
@@ -17,7 +18,15 @@ export default async function BlogPage() {
   const publishedBlogs = allBlogs.filter(b => b.isPublished);
 
   return (
-    <main className="min-h-screen">
+    // div, not main: the root layout already has the page's one <main>
+    <div className="min-h-screen">
+      <PageStructuredData
+        type="CollectionPage"
+        path="/blog"
+        name="Tư Vấn Tiêu Hủy Tài Liệu & Phế Liệu | Bảo Long Scrap"
+        description={metadata.description}
+        crumb="Tư vấn"
+      />
       {/* Blog Hero Section */}
       <section className="relative pt-32 lg:pt-40 pb-16 lg:pb-24 px-6 overflow-hidden">
         <div className="relative z-10 max-w-4xl mx-auto text-center">
@@ -57,6 +66,6 @@ export default async function BlogPage() {
 
       {/* Recent Posts */}
       <RecentPosts blogs={publishedBlogs} />
-    </main>
+    </div>
   );
 }

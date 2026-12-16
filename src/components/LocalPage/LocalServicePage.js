@@ -66,6 +66,7 @@ function structuredData(page) {
         areaServed: page.areaServed.map(name => ({ '@type': 'AdministrativeArea', name })),
         provider: {
           '@type': 'LocalBusiness',
+          '@id': COMPANY.orgId,
           name: COMPANY.name,
           telephone: COMPANY.phoneIntl,
           email: COMPANY.email,
@@ -105,7 +106,7 @@ export default async function LocalServicePage({ page }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(page)) }}
       />
 
-      <main className="min-h-screen">
+      <div className="min-h-screen">
         {/* Hero */}
         <section className="section pb-10">
           <Reveal className="mx-auto max-w-4xl space-y-6 pt-10 text-center md:pt-16">
@@ -311,7 +312,7 @@ export default async function LocalServicePage({ page }) {
             </div>
           </Reveal>
         </section>
-      </main>
+      </div>
     </>
   );
 }

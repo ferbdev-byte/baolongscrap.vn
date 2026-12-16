@@ -17,6 +17,20 @@ export const COMPANY = {
   lat: 9.9787181,
   lng: 105.1032723,
   siteUrl: 'https://baolongscrap.vn',
+  // One id for the company in every JSON-LD block, so Google reads one entity, not three
+  orgId: 'https://baolongscrap.vn/#organization',
+  // Opening hours as the footer shows them on every page
+  hours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '08:00', closes: '17:00' },
+  sameAs: [
+    'https://www.facebook.com/106204665577354',
+    'https://www.tiktok.com/@baolongscrap.vn',
+    'https://www.pinterest.com/baolongscrapvn',
+    'https://www.threads.net/@_baolongscrap_',
+    'https://x.com/BaoLongScrap',
+    'https://baolongscrap.blogspot.com/',
+    'https://www.plurk.com/BaoLongScrap',
+    'https://www.tumblr.com/baolongscrap/',
+  ],
 };
 
 export const AREAS_NOTE =
@@ -25,12 +39,13 @@ export const AREAS_NOTE =
 export const LOCAL_PAGES = [
   {
     slug: 'thu-mua-phe-lieu-rach-gia',
-    footerLabel: 'Thu Mua Phế Liệu Rạch Giá, Kiên Giang',
-    title: 'Thu Mua Phế Liệu Rạch Giá, Kiên Giang',
+    footerLabel: 'Thu Mua Phế Liệu Rạch Giá',
+    // Rạch Giá is in An Giang since the 2025 merger (the H1 says so); the old name stays: people still search "Kiên Giang"
+    title: 'Thu Mua Phế Liệu Rạch Giá (Kiên Giang cũ)',
     description:
       'Thu mua phế liệu tại Rạch Giá, Kiên Giang (nay thuộc An Giang): sắt, thép, đồng, nhôm, inox. Thu gom tận nơi miễn phí, thanh toán nhanh. Gọi 087.678.9252.',
     eyebrow: 'Thu mua phế liệu',
-    h1: 'Thu mua phế liệu tại Rạch Giá, Kiên Giang',
+    h1: 'Thu mua phế liệu tại Rạch Giá, An Giang (Kiên Giang cũ)',
     lead: 'Bảo Long Scrap có văn phòng tại Khu Nam An Hòa, phường Rạch Giá. Chúng tôi thu mua phế liệu của hộ kinh doanh, xưởng, công trình và doanh nghiệp tại Rạch Giá và khu vực Kiên Giang cũ (nay thuộc tỉnh An Giang), thu gom tận nơi miễn phí và thanh toán nhanh, minh bạch.',
     serviceName: 'Thu mua phế liệu',
     areaServed: ['Rạch Giá', 'An Giang', 'Kiên Giang'],
@@ -86,7 +101,7 @@ export const LOCAL_PAGES = [
   {
     slug: 'tieu-huy-tai-lieu-an-giang',
     footerLabel: 'Tiêu Hủy Tài Liệu An Giang',
-    title: 'Tiêu Hủy Tài Liệu An Giang, Kiên Giang',
+    title: 'Tiêu Hủy Tài Liệu An Giang (Kiên Giang cũ)',
     description:
       'Dịch vụ tiêu hủy tài liệu, hồ sơ giấy bảo mật tại An Giang và Kiên Giang: thu gom tận nơi, tiêu hủy có biên bản. Gọi Bảo Long Scrap 087.678.9252.',
     eyebrow: 'Tiêu hủy tài liệu',
@@ -154,7 +169,7 @@ export const LOCAL_PAGES = [
   {
     slug: 'thu-mua-pha-do-thanh-ly-an-giang',
     footerLabel: 'Thu Mua Phá Dỡ, Thanh Lý',
-    title: 'Thu Mua Phá Dỡ An Giang, Kiên Giang',
+    title: 'Thu Mua Phá Dỡ An Giang (Kiên Giang cũ)',
     description:
       'Thu mua phá dỡ nhà cũ, công trình xây dựng và hàng thanh lý của doanh nghiệp tại An Giang, Kiên Giang. Gọi Bảo Long Scrap 087.678.9252.',
     eyebrow: 'Phá dỡ và thanh lý',

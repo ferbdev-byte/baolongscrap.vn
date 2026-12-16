@@ -20,10 +20,8 @@ import {
   OrganizationStructuredData,
   WebsiteStructuredData,
 } from '@/src/components/SEO/StructuredData';
-import ResourcePreloader from '@/src/components/SEO/ResourcePreloader';
 import PerformanceMonitor from '@/src/components/Performance/PerformanceMonitor';
 import ServiceWorkerRegistration from '@/src/components/ServiceWorkerRegistration';
-import { criticalCSS } from '../styles/critical';
 import DeferredResources from '../components/Performance/DeferredResources';
 import BackgroundCanvas from '@/src/components/Three/BackgroundCanvas';
 import { criticalStyles } from '../utils/criticalCSS';
@@ -110,12 +108,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="vi" className="dark scroll-smooth">
       <head>
-        <meta charSet="utf-8" />
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
 
-        {/* Mobile optimization meta tags */}
-        <meta name="format-detection" content="telephone=yes" />
+        {/* Mobile optimization meta tags (format-detection comes from metadata.formatDetection) */}
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -124,15 +120,13 @@ export default function RootLayout({ children }) {
         {/* Preconnect for critical external origins */}
         <link rel="preconnect" href="https://www.google-analytics.com" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
-        <link rel="preconnect" href="https://api.emailjs.com" />
 
         {/* DNS prefetch for additional performance */}
         <link rel="dns-prefetch" href="https://www.facebook.com" />
         <link rel="dns-prefetch" href="https://connect.facebook.net" />
         <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
 
-        {/* Aggressive preloading for critical resources */}
-        <link rel="preload" href="/logo.png" as="image" type="image/png" fetchPriority="high" />
+        {/* The header logo is next/image with priority, which preloads it once */}
 
         {/* Font optimization is handled by next/font/google */}
 
@@ -140,9 +134,6 @@ export default function RootLayout({ children }) {
         <link rel="prefetch" href="/contact" />
         <link rel="prefetch" href="/about" />
         <link rel="prefetch" href="/blog" />
-
-        {/* Critical CSS for faster above-the-fold rendering */}
-        <style dangerouslySetInnerHTML={{ __html: criticalCSS }} />
 
         {/* Mobile-specific critical CSS should be imported in JS */}
 
@@ -155,15 +146,6 @@ export default function RootLayout({ children }) {
         {/* Enhanced Structured Data for SEO - KHÔNG ảnh hưởng thiết kế */}
         <OrganizationStructuredData />
         <WebsiteStructuredData />
-
-        {/* Resource Preloader for Performance - KHÔNG ảnh hưởng thiết kế */}
-        <ResourcePreloader
-          heroImage="/hero-baolongscrap.jpg"
-          priorityImages={[
-            { src: '/logo.png', type: 'image/png' },
-            { src: '/favicon.ico', type: 'image/x-icon' },
-          ]}
-        />
 
         {/* Google Analytics - moved to head for better detection */}
         {/* Temporarily commented out due to import issues

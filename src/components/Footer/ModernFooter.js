@@ -23,6 +23,7 @@ const SOCIALS = [
 
 const NAV = [
   { href: '/', label: 'Trang Chủ' },
+  { href: '/about', label: 'Giới Thiệu' },
   { href: '/blog', label: 'Blog' },
   { href: '/careers', label: 'Tuyển Dụng' },
   { href: '/contact', label: 'Liên Hệ' },
