@@ -252,7 +252,7 @@ export default function CareersPage() {
   const toggleJD = id => setExpandedJobId(current => (current === id ? null : id));
 
   return (
-    <main className="min-h-screen overflow-hidden text-foreground">
+    <div className="min-h-screen overflow-hidden text-foreground">
       {/* Hero */}
       <section className="relative px-4 pb-20 pt-10 sm:px-6 lg:px-8 lg:pb-28 lg:pt-16">
         <div className="grid-overlay pointer-events-none absolute inset-0" />
@@ -791,6 +791,6 @@ export default function CareersPage() {
           </motion.section>
         )}
       </AnimatePresence>
-    </main>
+    </div>
   );
 }

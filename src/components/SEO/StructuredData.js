@@ -64,6 +64,7 @@ const OrganizationStructuredData = () => {
   const organizationData = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': COMPANY.orgId,
     name: 'Bảo Long Scrap',
     alternateName: ['Công ty TNHH Bảo Long Scrap', 'Bao Long Scrap'],
     url: 'https://baolongscrap.vn',
@@ -81,14 +82,11 @@ const OrganizationStructuredData = () => {
       telephone: COMPANY.phoneIntl,
       email: COMPANY.email,
       contactType: 'customer service',
-      areaServed: 'VN',
+      areaServed: { '@type': 'AdministrativeArea', name: 'An Giang' },
       availableLanguage: 'Vietnamese',
     },
-    sameAs: ['https://www.facebook.com/106204665577354'],
-    serviceArea: {
-      '@type': 'Place',
-      name: 'An Giang, Việt Nam',
-    },
+    sameAs: COMPANY.sameAs,
+    areaServed: { '@type': 'AdministrativeArea', name: 'An Giang (gồm Kiên Giang cũ)' },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Dịch vụ Bảo Long Scrap',
@@ -131,10 +129,7 @@ const WebsiteStructuredData = () => {
     alternateName: ['Công ty TNHH Bảo Long Scrap', 'Bao Long Scrap'],
     url: 'https://baolongscrap.vn',
     description: 'Dịch vụ tiêu hủy tài liệu và thu mua phế liệu chuyên nghiệp tại An Giang',
-    publisher: {
-      '@type': 'Organization',
-      name: 'Bảo Long Scrap',
-    },
+    publisher: { '@id': COMPANY.orgId },
     // No SearchAction: the site has no /search page, so the template pointed at a 404
   };
 
@@ -148,4 +143,41 @@ const WebsiteStructuredData = () => {
   );
 };
 
-export { BlogStructuredData, OrganizationStructuredData, WebsiteStructuredData };
+// One page node plus its "Trang chủ > crumb" trail, for top-level pages such as /contact and /blog
+const PageStructuredData = ({ type, path, name, description, crumb }) => {
+  const url = `${COMPANY.siteUrl}${path}`;
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': type,
+        '@id': `${url}#webpage`,
+        url,
+        name,
+        description,
+        inLanguage: 'vi-VN',
+        isPartOf: { '@type': 'WebSite', url: `${COMPANY.siteUrl}/` },
+        about: { '@id': COMPANY.orgId },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${COMPANY.siteUrl}/` },
+          { '@type': 'ListItem', position: 2, name: crumb, item: url },
+        ],
+      },
+    ],
+  };
+  return (
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
+  );
+};
+
+export {
+  BlogStructuredData,
+  OrganizationStructuredData,
+  PageStructuredData,
+  WebsiteStructuredData,
+};

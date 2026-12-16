@@ -57,7 +57,7 @@ export default async function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(businessData) }}
       />
 
-      <main className="min-h-screen">
+      <div className="min-h-screen">
         <ModernHeroSection />
 
         {/* Trusted partners: infinite glass marquee */}
@@ -200,7 +200,7 @@ export default async function Home() {
             </div>
           </Reveal>
         </section>
-      </main>
+      </div>
     </>
   );
 }

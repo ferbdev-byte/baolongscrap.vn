@@ -81,7 +81,7 @@ export default function ContactInfo() {
       title: 'Giờ làm việc',
       info: '8:00 - 17:00',
       link: '#',
-      description: 'Thứ 2 - Thứ 6',
+      description: 'Thứ 2 - Thứ 7',
       gradient: 'from-orange-500 to-red-500',
       bgGradient: 'from-orange-500/20 to-red-500/20',
       borderColor: 'border-orange-400/30',

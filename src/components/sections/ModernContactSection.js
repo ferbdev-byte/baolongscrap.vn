@@ -57,7 +57,7 @@ const CONTACT_INFO = [
   {
     icon: CalendarClock,
     title: 'Giờ làm việc',
-    content: 'Thứ 2 - Thứ 6',
+    content: 'Thứ 2 - Thứ 7',
     subContent: '8:00 Sáng - 5:00 Chiều',
   },
 ];

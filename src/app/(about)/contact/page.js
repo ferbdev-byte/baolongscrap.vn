@@ -1,4 +1,5 @@
 import ModernContactSection from '@/src/components/sections/ModernContactSection';
+import { PageStructuredData } from '@/src/components/SEO/StructuredData';
 
 export const metadata = {
   title: 'Liên Hệ & Báo Giá',
@@ -10,6 +11,13 @@ export const metadata = {
 export default function Contact() {
   return (
     <>
+      <PageStructuredData
+        type="ContactPage"
+        path="/contact"
+        name="Liên Hệ & Báo Giá | Bảo Long Scrap"
+        description={metadata.description}
+        crumb="Liên hệ"
+      />
       <h1 className="sr-only">
         Liên hệ Bảo Long Scrap - báo giá thu mua phế liệu và tiêu hủy tài liệu
       </h1>

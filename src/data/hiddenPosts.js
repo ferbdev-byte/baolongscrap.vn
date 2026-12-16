@@ -24,4 +24,20 @@ const REMOVED_POSTS = [
 
 const isHiddenPost = slug => HIDDEN_POSTS.some(post => post.slug === slug);
 
-module.exports = { HIDDEN_POSTS, REMOVED_POSTS, isHiddenPost };
+// Title/description fixes for posts whose stored ones are wrong; the site never writes back to tracking.
+// Every word comes from the post body itself.
+const POST_META_FIXES = {
+  'quy-trinh-xu-ly-chat-thai-nguy-hai': {
+    description:
+      'Quy trình xử lý chất thải nguy hại: ổn định hóa rắn, xử lý nước thải theo mẻ, tách dầu bằng tuyển nổi và tái chế. Bài viết của Bảo Long Scrap.',
+  },
+  'rac-thai-nhua': {
+    title: 'Rác Thải Nhựa Tăng Cao Đến Năm 2050',
+    description:
+      'Mỗi năm con người tạo ra khoảng 300 triệu tấn nhựa nhưng chỉ khoảng 5% được tái chế hiệu quả. Rác thải nhựa ảnh hưởng môi trường ra sao.',
+  },
+  // the old title repeated the brand the layout template already appends
+  'bao-long-scrap-tuyen-dung': { title: 'Tuyển Lao Động Phổ Thông Và Kế Toán Hành Chính' },
+};
+
+module.exports = { HIDDEN_POSTS, REMOVED_POSTS, POST_META_FIXES, isHiddenPost };

@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import GithubSlugger from 'github-slugger';
 import { fetchTrackingContent } from '@/src/lib/trackingContent';
-import { isHiddenPost } from '@/src/data/hiddenPosts';
+import { isHiddenPost, POST_META_FIXES } from '@/src/data/hiddenPosts';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
@@ -66,6 +66,7 @@ export async function getAllBlogs() {
       _id: blog.id,
       title: blog.title,
       description: blog.description,
+      ...POST_META_FIXES[blog.slug],
       content: blog.content,
       toc: extractTOC(blog.content),
       body: {
