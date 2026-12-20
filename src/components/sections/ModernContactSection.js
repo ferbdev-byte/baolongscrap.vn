@@ -9,6 +9,7 @@ import {
   ChevronsUpDown,
   CircleCheckBig,
   FileX2,
+  Hammer,
   Headset,
   LoaderCircle,
   LockKeyhole,
@@ -16,6 +17,7 @@ import {
   MessagesSquare,
   Navigation,
   PhoneCall,
+  Recycle,
   SendHorizontal,
   TriangleAlert,
 } from 'lucide-react';
@@ -23,8 +25,12 @@ import { Reveal, RevealItem } from '../UI/Reveal';
 import IconTile from '../UI/IconTile';
 import { cx } from '@/src/utils';
 
+// The four services with their own page come first, so a visitor can ask a quote for any of them
 const SERVICES = [
+  { label: 'Thu mua phế liệu', icon: Recycle },
   { label: 'Tiêu hủy giấy', icon: FileX2 },
+  { label: 'Phá dỡ, hàng thanh lý', icon: Hammer },
+  { label: 'Thu gom chất thải y tế', icon: Biohazard },
   { label: 'Xử lý chất thải nguy hại', icon: Biohazard },
 ];
 
