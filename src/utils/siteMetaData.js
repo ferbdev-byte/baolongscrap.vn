@@ -4,7 +4,7 @@ const siteMetadata = {
   author: 'Bảo Long Scrap',
   headerTitle: 'Next.js Blog',
   description:
-    'Thu mua phế liệu giá cao, tiêu hủy tài liệu bảo mật có biên bản tại An Giang, Kiên Giang. Thu gom tận nơi miễn phí, thanh toán nhanh. Gọi 087.678.9252.',
+    'Bán phế liệu hay cần hủy tài liệu ở An Giang, Rạch Giá, Kiên Giang cũ? Bảo Long Scrap thu gom tận nơi miễn phí, hủy có biên bản. Gọi 087.678.9252.',
   language: 'vi',
   theme: 'system', // system, dark or light
   siteUrl: 'https://baolongscrap.vn', // your website URL
