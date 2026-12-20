@@ -56,7 +56,7 @@ export async function generateMetadata({ params }) {
       title: blog.title,
       description: blog.description,
       url: siteMetadata.siteUrl + blog.url,
-      siteName: siteMetadata.title,
+      siteName: 'Bảo Long Scrap',
       locale: 'vi_VN',
       type: 'article',
       publishedTime: publishedAt,

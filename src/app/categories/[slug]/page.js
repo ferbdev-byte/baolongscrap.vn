@@ -98,7 +98,7 @@ const CategoryPage = async ({ params }) => {
         </div>
         <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
           Khám phá những bài viết chất lượng về{' '}
-          {currentSlug === 'all' ? 'tất cả chủ đề' : currentSlug.replace(/-/g, ' ')} được tuyển chọn
+          {currentSlug === 'all' ? 'tất cả chủ đề' : tagName(allBlogs, currentSlug)} được tuyển chọn
           kỹ lưỡng
         </p>
       </div>

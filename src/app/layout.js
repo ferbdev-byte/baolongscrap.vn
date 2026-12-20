@@ -64,7 +64,7 @@ export const metadata = {
     title: siteMetadata.title,
     description: siteMetadata.description,
     url: siteMetadata.siteUrl,
-    siteName: siteMetadata.title,
+    siteName: 'Bảo Long Scrap',
     images: [
       {
         url: siteMetadata.socialBanner,
@@ -117,31 +117,24 @@ export default function RootLayout({ children }) {
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="Bảo Long Scrap" />
 
-        {/* Preconnect for critical external origins */}
-        <link rel="preconnect" href="https://www.google-analytics.com" />
-        <link rel="preconnect" href="https://www.googletagmanager.com" />
-
-        {/* DNS prefetch for additional performance */}
-        <link rel="dns-prefetch" href="https://www.facebook.com" />
-        <link rel="dns-prefetch" href="https://connect.facebook.net" />
-        <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+        {/* Preconnect only when the GA scripts below are actually loaded; no page loads Facebook or cdnjs scripts */}
+        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
+          <>
+            <link rel="preconnect" href="https://www.google-analytics.com" />
+            <link rel="preconnect" href="https://www.googletagmanager.com" />
+          </>
+        )}
 
         {/* The header logo is next/image with priority, which preloads it once */}
 
         {/* Font optimization is handled by next/font/google */}
 
-        {/* Resource hints for better mobile performance */}
-        <link rel="prefetch" href="/contact" />
-        <link rel="prefetch" href="/about" />
-        <link rel="prefetch" href="/blog" />
+        {/* No rel=prefetch of whole pages here: next/link already prefetches the links in view */}
 
         {/* Mobile-specific critical CSS should be imported in JS */}
 
         {/* Ultra-performance critical styles injection */}
         <style dangerouslySetInnerHTML={{ __html: criticalStyles }} />
-
-        {/* Meta tag for Google Analytics verification */}
-        <meta name="google-analytics" content={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
 
         {/* Enhanced Structured Data for SEO - KHÔNG ảnh hưởng thiết kế */}
         <OrganizationStructuredData />
