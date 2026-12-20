@@ -43,6 +43,16 @@ const POST_META_FIXES = {
   },
   // the old title repeated the brand the layout template already appends
   'bao-long-scrap-tuyen-dung': { title: 'Tuyển Lao Động Phổ Thông Và Kế Toán Hành Chính' },
+  // B144: the stored titles aimed at "thu mua phế liệu Kiên Giang / An Giang", the head terms of the local pages; a question angle
+  // stops the post competing with /thu-mua-phe-lieu-rach-gia and the home page (slug and content unchanged)
+  'thu-mua-phe-lieu-kien-giang-nay-thuoc-an-giang': { title: 'Kiên Giang Nay Thuộc An Giang: Bán Phế Liệu Gọi Ai?' },
+  'phe-lieu-co-can-phan-loai-truoc-khi-ban-an-giang': { title: 'Phế Liệu Có Cần Phân Loại Trước Khi Bán?' },
+  // B144: position ~8.7 but 2.6% CTR; title and snippet now say what the post holds (legal basis, steps, the form)
+  'mau-bien-ban-tieu-huy-tai-lieu-het-gia-tri-moi-nhat-2025': {
+    title: 'Mẫu Biên Bản Tiêu Hủy Tài Liệu Hết Giá Trị Và 4 Bước Làm',
+    description:
+      'Mẫu biên bản tiêu hủy tài liệu hết giá trị, các nội dung bắt buộc, cơ sở pháp lý và 4 bước từ lập hội đồng tới tổ chức tiêu hủy. Gọi 087.678.9252.',
+  },
 };
 
 module.exports = { HIDDEN_POSTS, REMOVED_POSTS, POST_META_FIXES, isHiddenPost };
