@@ -111,7 +111,8 @@ export default async function BlogPage({ params }) {
 
         {/* Header */}
         <header className="relative mx-auto max-w-4xl px-4 pt-10 text-center sm:px-6 lg:pt-16">
-          <Reveal>
+          {/* Shown from the server, no JS fade-in: the title and cover are what the visitor waits for (LCP) */}
+          <div>
             <nav
               aria-label="Breadcrumb"
               className="mb-8 flex items-center justify-center gap-1.5 text-xs text-muted-foreground"
@@ -175,11 +176,11 @@ export default async function BlogPage({ params }) {
                 <ViewCounter slug={params.slug} title={blog.title} />
               </span>
             </div>
-          </Reveal>
+          </div>
         </header>
 
         {/* Cover */}
-        <Reveal className="relative mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:mt-16">
+        <div className="relative mx-auto mt-12 max-w-6xl px-4 sm:px-6 lg:mt-16">
           <div className="absolute -inset-x-2 -inset-y-6 -z-10 rounded-[3rem] bg-gradient-to-tr from-primary/25 via-transparent to-[hsl(var(--neon-2)/0.2)] blur-3xl" />
           <div className="glass p-2">
             <div className="relative aspect-[16/9] overflow-hidden rounded-[calc(var(--radius)-0.5rem)] md:aspect-[21/9]">
@@ -197,7 +198,7 @@ export default async function BlogPage({ params }) {
               <LivingPhoto src={coverSrc} />
             </div>
           </div>
-        </Reveal>
+        </div>
 
         {/* Body: share rail | content | table of contents */}
         <div className="mx-auto mt-14 grid max-w-7xl gap-10 px-4 sm:px-6 lg:mt-20 lg:grid-cols-[3.5rem_minmax(0,1fr)_17rem] lg:px-8 xl:gap-14">

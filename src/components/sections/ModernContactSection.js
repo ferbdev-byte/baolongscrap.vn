@@ -273,7 +273,8 @@ export default function ModernContactSection() {
 
       <div className="relative z-10 mx-auto max-w-7xl">
         {/* Header */}
-        <Reveal className="mx-auto mb-16 max-w-3xl space-y-5 text-center lg:mb-20">
+        {/* Shown from the server, no JS fade-in: it is the first thing on /contact (LCP) */}
+        <div className="mx-auto mb-16 max-w-3xl space-y-5 text-center lg:mb-20">
           <span className="eyebrow">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
@@ -288,7 +289,7 @@ export default function ModernContactSection() {
             Đội ngũ chuyên gia của Bảo Long Scrap luôn sẵn sàng lắng nghe và cung cấp giải pháp thu
             gom, tiêu hủy tối ưu nhất cho bạn.
           </p>
-        </Reveal>
+        </div>
 
         <div className="grid items-start gap-8 lg:grid-cols-12">
           {/* Left: contact channels */}
