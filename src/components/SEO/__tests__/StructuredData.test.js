@@ -44,6 +44,25 @@ describe('structured data', () => {
     expect([hours.opens, hours.closes]).toEqual([COMPANY.hours.opens, COMPANY.hours.closes]);
   });
 
+  it('Organization states only the sourced company facts: founded 2022 and the tax id', () => {
+    const org = jsonLd(OrganizationStructuredData);
+    expect(org.foundingDate).toBe('2022');
+    expect(org.taxID).toBe('1702260628');
+  });
+
+  // Owner 22/12/2026: 15+ years, 500+ tonnes/year, 1000+ customers were never true; no unsourced counts on the site
+  it('site text carries no experience, tonnage or customer-count claims', () => {
+    const SRC = path.join(__dirname, '..', '..', '..');
+    const files = [path.join(PUBLIC, 'llms.txt')];
+    const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).forEach(e => {
+      const f = path.join(dir, e.name);
+      if (e.isDirectory()) { if (e.name !== '__tests__') walk(f); } else if (/\.(js|jsx|json|md|mdx)$/.test(e.name)) files.push(f);
+    });
+    walk(SRC);
+    const bad = /\b\d[\d.,]*\+\s*['"]?[^\n]{0,40}(năm kinh nghiệm|tấn|khách hàng)|(hơn|trên)\s+\d+\s+(năm kinh nghiệm|tấn|khách hàng)/i;
+    expect(files.filter(f => bad.test(fs.readFileSync(f, 'utf8'))).map(f => path.relative(SRC, f))).toEqual([]);
+  });
+
   it('page markup links the page to its breadcrumb under the home page', () => {
     const props = {
       type: 'ContactPage',

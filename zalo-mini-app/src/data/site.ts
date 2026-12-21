@@ -49,9 +49,9 @@ export const PARTNERS = [
   { name: "Y dược cổ truyền KG", logo: img128("/blogs/yduoccotruyenkg.png") },
 ];
 
-// From src/components/sections/StatsSection.js on the website
+// Same facts as the website About section; no unsourced counts (owner 22/12/2026)
 export const STATS = [
-  { value: "15+", label: "năm kinh nghiệm" },
-  { value: "500+", label: "tấn/năm" },
-  { value: "1000+", label: "khách hàng" },
+  { value: "2022", label: "năm thành lập" },
+  { value: "T2 - T7", label: "8:00 - 17:00" },
+  { value: "An Giang", label: "gồm Kiên Giang cũ" },
 ];

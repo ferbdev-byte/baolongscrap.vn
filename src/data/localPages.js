@@ -8,6 +8,8 @@
 export const COMPANY = {
   name: 'Bảo Long Scrap',
   legalName: 'Công ty TNHH Bảo Long Scrap',
+  taxId: '1702260628',
+  foundingYear: '2022',
   phoneDisplay: '087.678.9252',
   phoneTel: '0876789252',
   phoneIntl: '+84876789252',
