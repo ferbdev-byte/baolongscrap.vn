@@ -69,6 +69,9 @@ const OrganizationStructuredData = () => {
   const organizationData = {
     ...businessData,
     alternateName: ['Công ty TNHH Bảo Long Scrap', 'Bao Long Scrap'],
+    legalName: COMPANY.legalName,
+    taxID: COMPANY.taxId,
+    foundingDate: COMPANY.foundingYear,
     logo: 'https://baolongscrap.vn/logo.png',
     contactPoint: {
       '@type': 'ContactPoint',

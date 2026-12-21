@@ -73,8 +73,8 @@ export default function ModernFooter() {
                 <span className="text-gradient">giá trị bền vững.</span>
               </p>
               <p className="max-w-sm leading-relaxed text-muted-foreground">
-                Đơn vị tiên phong cung cấp các giải pháp thu gom, xử lý, và tái chế phế liệu toàn
-                diện, hướng tới một môi trường xanh và bền vững tại Đồng Bằng Sông Cửu Long.
+                Thành lập năm 2022. Thu gom, xử lý và tái chế phế liệu tại An Giang, gồm cả Kiên
+                Giang cũ.
               </p>
             </div>
             <div className="flex items-center gap-3">

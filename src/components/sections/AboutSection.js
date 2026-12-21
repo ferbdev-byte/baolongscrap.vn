@@ -317,8 +317,8 @@ const AboutSection = () => {
               transition={{ delay: 0.7 }}
               className="text-lg md:text-xl text-slate-300 leading-relaxed"
             >
-              <span className="text-primary font-semibold">Bảo Long Scrap</span> là đơn vị tiên
-              phong trong lĩnh vực thu mua phế liệu và tiêu hủy tài liệu tại An Giang. Chúng tôi cam
+              <span className="text-primary font-semibold">Bảo Long Scrap</span> thành lập năm
+              2022, thu mua phế liệu và tiêu hủy tài liệu tại An Giang. Chúng tôi cam
               kết mang đến dịch vụ chuyên nghiệp, an toàn và thân thiện với môi trường, góp phần xây
               dựng một tương lai bền vững cho thế hệ mai sau.
             </motion.p>
@@ -443,9 +443,9 @@ const AboutSection = () => {
               className="grid grid-cols-3 gap-6 pt-6 border-t border-slate-700/50"
             >
               {[
-                { value: '15+', label: 'Năm kinh nghiệm' },
-                { value: '500+', label: 'Tấn phế liệu/năm' },
-                { value: '1000+', label: 'Khách hàng' },
+                { value: '2022', label: 'Năm thành lập' },
+                { value: 'T2 - T7', label: '8:00 - 17:00' },
+                { value: 'An Giang', label: 'Gồm Kiên Giang cũ' },
               ].map((stat, index) => (
                 <motion.div
                   key={index}

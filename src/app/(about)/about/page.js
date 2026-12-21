@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import AboutSection from '@/src/components/sections/AboutSection';
 import { AREAS_NOTE, COMPANY, LOCAL_PAGES } from '@/src/data/localPages';
-import businessData from '@/src/data/businessData.json';
 
 export const metadata = {
   title: 'Giới Thiệu Công Ty Phế Liệu Tại An Giang',
@@ -11,15 +10,15 @@ export const metadata = {
 };
 
 // Facts the site already states elsewhere (company data, footer hours, the four service pages): nothing new is claimed here
-const TAX_ID = businessData.description.match(/Mã số thuế[^:]*:\s*(\d+)/)?.[1];
 const FACTS = [
   ['Tên công ty', COMPANY.legalName],
-  TAX_ID && ['Mã số thuế', TAX_ID],
+  ['Mã số thuế', COMPANY.taxId],
+  ['Năm thành lập', COMPANY.foundingYear],
   ['Địa chỉ', COMPANY.streetAddress],
   ['Điện thoại, Zalo', COMPANY.phoneDisplay],
   ['Email', COMPANY.email],
   ['Giờ làm việc', 'Thứ 2 - Thứ 7, 8:00 - 17:00'],
-].filter(Boolean);
+];
 
 export default function About() {
   return (
