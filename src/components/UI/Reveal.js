@@ -1,5 +1,6 @@
 'use client';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
+import useReducedMotionSafe from '@/src/hooks/useReducedMotionSafe';
 
 const OFFSETS = {
   up: { y: 24 },
@@ -22,7 +23,7 @@ export function Reveal({
   children,
   ...rest
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const Tag = motion[as];
 
   if (reduce) {
@@ -62,7 +63,7 @@ export function Reveal({
 }
 
 export function RevealItem({ as = 'div', className, children, ...rest }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const Tag = reduce ? as : motion[as];
   const motionProps = reduce
     ? {}
