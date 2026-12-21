@@ -1,5 +1,6 @@
 import { absoluteImageUrl } from '@/src/utils/seoMeta';
-import { COMPANY } from '@/src/data/localPages';
+import { COMPANY, LOCAL_PAGES } from '@/src/data/localPages';
+import businessData from '@/src/data/businessData.json';
 
 /**
  * Structured Data Component for SEO
@@ -17,11 +18,13 @@ const BlogStructuredData = ({ blog }) => {
     dateModified: blog.updatedAt || blog.publishedAt,
     author: {
       '@type': 'Organization',
+      '@id': COMPANY.orgId,
       name: 'Bảo Long Scrap',
       url: 'https://baolongscrap.vn',
     },
     publisher: {
       '@type': 'Organization',
+      '@id': COMPANY.orgId,
       name: 'Bảo Long Scrap',
       logo: {
         '@type': 'ImageObject',
@@ -61,25 +64,15 @@ const BlogStructuredData = ({ blog }) => {
 };
 
 const OrganizationStructuredData = () => {
+  // The one node for the company on every page. Hours, geo and phone come from businessData.json, which the
+  // home page used to print as a second node (LocalBusiness) under the same @id as this one (Organization).
   const organizationData = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': COMPANY.orgId,
-    name: 'Bảo Long Scrap',
+    ...businessData,
     alternateName: ['Công ty TNHH Bảo Long Scrap', 'Bao Long Scrap'],
     legalName: COMPANY.legalName,
     taxID: COMPANY.taxId,
     foundingDate: COMPANY.foundingYear,
-    url: 'https://baolongscrap.vn',
     logo: 'https://baolongscrap.vn/logo.png',
-    description: 'Dịch vụ tiêu hủy tài liệu, thu mua phế liệu chuyên nghiệp tại An Giang',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: COMPANY.streetAddress,
-      addressLocality: 'Rạch Giá',
-      addressRegion: 'An Giang',
-      addressCountry: 'VN',
-    },
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: COMPANY.phoneIntl,
@@ -88,29 +81,18 @@ const OrganizationStructuredData = () => {
       areaServed: { '@type': 'AdministrativeArea', name: 'An Giang' },
       availableLanguage: 'Vietnamese',
     },
-    sameAs: COMPANY.sameAs,
     areaServed: { '@type': 'AdministrativeArea', name: 'An Giang (gồm Kiên Giang cũ)' },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Dịch vụ Bảo Long Scrap',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Tiêu hủy tài liệu',
-            description: 'Dịch vụ tiêu hủy tài liệu bảo mật tại An Giang',
-          },
+      itemListElement: LOCAL_PAGES.map(page => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: page.serviceName,
+          url: `${COMPANY.siteUrl}/${page.slug}`,
         },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Thu mua phế liệu',
-            description: 'Thu mua phế liệu sắt, thép, đồng, nhôm, inox',
-          },
-        },
-      ],
+      })),
     },
   };
 

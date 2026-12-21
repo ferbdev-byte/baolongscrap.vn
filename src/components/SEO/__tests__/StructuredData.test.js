@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import businessData from '../../../data/businessData.json';
-import { COMPANY } from '../../../data/localPages';
+import { COMPANY, LOCAL_PAGES } from '../../../data/localPages';
 import {
   OrganizationStructuredData,
   PageStructuredData,
@@ -39,6 +39,7 @@ describe('structured data', () => {
     expect(businessData['@id']).toBe(COMPANY.orgId);
     expect(jsonLd(WebsiteStructuredData).publisher['@id']).toBe(COMPANY.orgId);
     expect(org.sameAs).toEqual(businessData.sameAs);
+    expect(businessData.sameAs).toEqual(COMPANY.sameAs);
     const [hours] = businessData.openingHoursSpecification;
     expect(hours.dayOfWeek).toEqual(COMPANY.hours.days);
     expect([hours.opens, hours.closes]).toEqual([COMPANY.hours.opens, COMPANY.hours.closes]);
@@ -61,6 +62,23 @@ describe('structured data', () => {
     walk(SRC);
     const bad = /\b\d[\d.,]*\+\s*['"]?[^\n]{0,40}(năm kinh nghiệm|tấn|khách hàng)|(hơn|trên)\s+\d+\s+(năm kinh nghiệm|tấn|khách hàng)/i;
     expect(files.filter(f => bad.test(fs.readFileSync(f, 'utf8'))).map(f => path.relative(SRC, f))).toEqual([]);
+  });
+
+  it('site-wide company node is a LocalBusiness with hours, geo and every service page', () => {
+    // one node on every page; the home page no longer prints a second one under the same @id
+    const org = jsonLd(OrganizationStructuredData);
+    expect(org['@type']).toBe('LocalBusiness');
+    expect(org.openingHoursSpecification).toEqual(businessData.openingHoursSpecification);
+    expect(org.geo).toEqual({
+      '@type': 'GeoCoordinates',
+      latitude: COMPANY.lat,
+      longitude: COMPANY.lng,
+    });
+    expect(org.hasOfferCatalog.itemListElement.map(offer => offer.itemOffered.url)).toEqual(
+      LOCAL_PAGES.map(page => `${COMPANY.siteUrl}/${page.slug}`)
+    );
+    const home = fs.readFileSync(path.join(__dirname, '..', '..', '..', 'app', 'page.js'), 'utf8');
+    expect(home).not.toContain('application/ld+json');
   });
 
   it('page markup links the page to its breadcrumb under the home page', () => {

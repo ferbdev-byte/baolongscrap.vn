@@ -109,7 +109,8 @@ export default async function LocalServicePage({ page }) {
       <div className="min-h-screen">
         {/* Hero */}
         <section className="section pb-10">
-          <Reveal className="mx-auto max-w-4xl space-y-6 pt-10 text-center md:pt-16">
+          {/* Shown from the server, no JS fade-in: the H1 is the LCP element */}
+          <div className="mx-auto max-w-4xl space-y-6 pt-10 text-center md:pt-16">
             <span className="eyebrow">{page.eyebrow}</span>
             <h1 className="heading-lg md:text-6xl">{page.h1}</h1>
             <p className="lead mx-auto max-w-3xl">{page.lead}</p>
@@ -128,7 +129,7 @@ export default async function LocalServicePage({ page }) {
                 Nhắn Zalo
               </a>
             </div>
-          </Reveal>
+          </div>
         </section>
 
         {/* Highlights */}
@@ -297,18 +298,30 @@ export default async function LocalServicePage({ page }) {
               <h2 className="heading-lg !text-3xl md:!text-4xl">
                 Cần báo giá {page.serviceName.toLowerCase()}?
               </h2>
-              <p className="lead">Gọi, nhắn Zalo hoặc gửi form bên dưới. Chúng tôi báo giá theo khối lượng.</p>
+              <p className="lead">
+                Gọi, nhắn Zalo hoặc gửi form bên dưới. Chúng tôi báo giá theo khối lượng.
+              </p>
               <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <a href={`tel:${COMPANY.phoneTel}`} className="btn btn-cta btn-lg">
                   <Phone className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                   Gọi {COMPANY.phoneDisplay}
                 </a>
-                <a href={COMPANY.zalo} className="btn btn-outline btn-lg" rel="noopener noreferrer" target="_blank">
+                <a
+                  href={COMPANY.zalo}
+                  className="btn btn-outline btn-lg"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
                   <MessageCircle className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                   Nhắn Zalo
                 </a>
               </div>
-              <BaoGiaForm serviceName={page.serviceName} slug={page.slug} types={page.formTypes || []} phone={COMPANY.phoneDisplay} />
+              <BaoGiaForm
+                serviceName={page.serviceName}
+                slug={page.slug}
+                types={page.formTypes || []}
+                phone={COMPANY.phoneDisplay}
+              />
             </div>
           </Reveal>
         </section>

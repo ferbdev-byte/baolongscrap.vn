@@ -16,16 +16,23 @@ export default async function sitemap() {
       priority: 0.8,
     }));
 
-  const routes = ['', '/blog', '/about', '/contact', '/careers', '/chinh-sach-bao-mat'].map(route => ({
-    url: `${siteMetadata.siteUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly',
-    priority: route === '' ? 1.0 : 0.7,
-  }));
+  // lastmod must be a real change date or Google stops trusting it: home and /blog change when a post does,
+  // the other pages have no stored edit date, so they send none instead of "now" (which moved every 5 minutes)
+  const newestPost = blogUrls.reduce(
+    (max, item) => (!max || item.lastModified > max ? item.lastModified : max),
+    undefined
+  );
+  const routes = ['', '/blog', '/about', '/contact', '/careers', '/chinh-sach-bao-mat'].map(
+    route => ({
+      url: `${siteMetadata.siteUrl}${route}`,
+      ...(newestPost && (route === '' || route === '/blog') && { lastModified: newestPost }),
+      changeFrequency: 'monthly',
+      priority: route === '' ? 1.0 : 0.7,
+    })
+  );
 
   const localUrls = LOCAL_PAGES.map(page => ({
     url: `${siteMetadata.siteUrl}/${page.slug}`,
-    lastModified: new Date(),
     changeFrequency: 'monthly',
     priority: 0.9,
   }));
