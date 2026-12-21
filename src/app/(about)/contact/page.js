@@ -2,6 +2,7 @@ import Link from 'next/link';
 import ModernContactSection from '@/src/components/sections/ModernContactSection';
 import { PageStructuredData } from '@/src/components/SEO/StructuredData';
 import { AREAS_NOTE, COMPANY, LOCAL_PAGES } from '@/src/data/localPages';
+import GoogleReviewButton from '@/src/components/UI/GoogleReviewButton';
 
 export const metadata = {
   title: 'Liên Hệ & Báo Giá',
@@ -56,6 +57,7 @@ export default function Contact() {
           nhắn Zalo <a href={`tel:${COMPANY.phoneTel}`}>{COMPANY.phoneDisplay}</a>, email{' '}
           <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.
         </p>
+        <GoogleReviewButton className="mt-10" />
       </section>
     </>
   );

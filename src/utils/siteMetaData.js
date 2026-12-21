@@ -13,6 +13,9 @@ const siteMetadata = {
   email: 'info@baolongscrap.vn',
   facebook: 'https://www.facebook.com/106204665577354',
   zalo: 'https://zalo.me/0876789252',
+  // link viết đánh giá trên hồ sơ Google Maps (mã nơi của hồ sơ đã xác minh)
+  googleReview:
+    'https://www.google.com/search?q=C%C3%B4ng+Ty+TNHH+B%E1%BA%A3o+Long+Scrap#lrd=0x31a0b554b75f0c41:0xbd4d768eeec11fb3,3,,,,',
   tiktok: 'https://www.tiktok.com/@baolongscrap.vn',
   locale: 'vi_VN',
 };

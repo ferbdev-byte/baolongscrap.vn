@@ -6,6 +6,7 @@ import LikeButton from '@/src/components/Blog/Analytics/LikeButton';
 import ShareButtons from '@/src/components/Blog/Analytics/ShareButtons';
 import { Reveal, RevealItem } from '@/src/components/UI/Reveal';
 import IconTile from '@/src/components/UI/IconTile';
+import GoogleReviewButton from '@/src/components/UI/GoogleReviewButton';
 import siteMetadata from '@/src/utils/siteMetaData';
 import { BlogStructuredData } from '@/src/components/SEO/StructuredData';
 import { LOCAL_PAGES } from '@/src/data/localPages';
@@ -282,6 +283,7 @@ export default async function BlogPage({ params }) {
                   </p>
                 </div>
               </div>
+              <GoogleReviewButton className="mt-6" />
             </div>
           </div>
 
