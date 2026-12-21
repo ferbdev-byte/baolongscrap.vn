@@ -3,18 +3,18 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
 } from 'framer-motion';
 import { cx } from '@/src/utils';
+import useReducedMotionSafe from '@/src/hooks/useReducedMotionSafe';
 
 /**
  * Mouse-driven 3D tilt with a neon glare. Touch and reduced-motion users get a static box.
  * `as` lets the wrapper keep the caller's semantics (li, article...).
  */
 export default function Tilt3D({ children, className, max = 8, glare = true, as = 'div' }) {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionSafe();
   const x = useMotionValue(0.5);
   const y = useMotionValue(0.5);
   const sx = useSpring(x, { stiffness: 180, damping: 18 });
