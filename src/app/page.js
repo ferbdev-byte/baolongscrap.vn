@@ -1,6 +1,5 @@
 import { getAllBlogs } from '../utils/getBlogs';
 import Head from 'next/head';
-import businessData from '../data/businessData.json';
 import OptimizedImage from '../components/Shared/OptimizedImage';
 import Link from 'next/link';
 import ModernHeroSection from '../components/sections/ModernHeroSection';
@@ -51,12 +50,6 @@ export default async function Home() {
 
   return (
     <>
-      <script
-        id="json-ld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessData) }}
-      />
-
       <div className="min-h-screen">
         <ModernHeroSection />
 
