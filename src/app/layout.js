@@ -1,20 +1,17 @@
 import './globals.css';
 import '../styles/mobile-optimization.css';
-import { cx } from '@/src/utils';
-import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import '../styles/site.css';
+import '../styles/fx.css';
+import { Be_Vietnam_Pro } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import AnalyticsProvider from '@/src/components/Analytics/AnalyticsProvider';
-import dynamic from 'next/dynamic';
-
-const ContactChatWidget = dynamic(() => import('@/src/components/Shared/ContactChatWidget'), {
-  ssr: false, // Widget chat không cần load trên server
-});
-import Header from '@/src/components/Header';
-import Footer from '../components/Footer';
+import SiteHeader from '@/src/components/Site/SiteHeader';
+import SiteFooter from '@/src/components/Site/SiteFooter';
+import CallBar from '@/src/components/Site/CallBar';
+import ConTro from '@/src/components/Site/fx/ConTro';
+import ChuyenTrang from '@/src/components/Site/fx/ChuyenTrang';
 import siteMetadata from '../utils/siteMetaData';
-import { Suspense } from 'react';
-import LoadingSpinner from '@/src/components/LoadingSpinner';
 import LazyScriptLoader from '@/src/components/Shared/LazyScriptLoader';
 import {
   OrganizationStructuredData,
@@ -23,24 +20,13 @@ import {
 import PerformanceMonitor from '@/src/components/Performance/PerformanceMonitor';
 import ServiceWorkerRegistration from '@/src/components/ServiceWorkerRegistration';
 import DeferredResources from '../components/Performance/DeferredResources';
-import BackgroundCanvas from '@/src/components/Three/BackgroundCanvas';
-import { criticalStyles } from '../utils/criticalCSS';
 
-// Variable fonts (no `weight` list): one file per subset instead of one per weight.
-// Inter is only used for article prose, so it is not preloaded.
-const inter = Inter({
+// The one typeface of the site: three weights, full Vietnamese marks
+const font = Be_Vietnam_Pro({
   subsets: ['latin', 'vietnamese'],
+  weight: ['400', '600', '800'],
   display: 'swap',
-  variable: '--font-in',
-  preload: false,
-  fallback: ['system-ui', 'arial'],
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin', 'vietnamese'],
-  display: 'swap',
-  variable: '--font-jakarta',
-  preload: true,
+  variable: '--font-bvp',
   fallback: ['system-ui', 'arial'],
 });
 
@@ -102,15 +88,17 @@ export const metadata = {
 };
 
 // One viewport tag, from Next; pinch zoom stays allowed (user-scalable=no is an accessibility failure)
-export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' };
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#104028',
+};
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="vi" className="dark scroll-smooth">
+    <html lang="vi" className={`${font.variable} scroll-smooth`}>
       <head>
-        <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-
         {/* Mobile optimization meta tags (format-detection comes from metadata.formatDetection) */}
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -125,71 +113,60 @@ export default function RootLayout({ children }) {
           </>
         )}
 
-        {/* The header logo is next/image with priority, which preloads it once */}
-
-        {/* Font optimization is handled by next/font/google */}
-
-        {/* No rel=prefetch of whole pages here: next/link already prefetches the links in view */}
-
-        {/* Mobile-specific critical CSS should be imported in JS */}
-
-        {/* Ultra-performance critical styles injection */}
-        <style dangerouslySetInnerHTML={{ __html: criticalStyles }} />
-
-        {/* Enhanced Structured Data for SEO - KHÔNG ảnh hưởng thiết kế */}
         <OrganizationStructuredData />
         <WebsiteStructuredData />
-
-        {/* Google Analytics - moved to head for better detection */}
-        {/* Temporarily commented out due to import issues
-        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
-          <GoogleAnalytics GA_MEASUREMENT_ID={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
-        )}
-        */}
       </head>
-      <body
-        className={cx(
-          inter.variable,
-          jakarta.variable,
-          'font-jakarta bg-background',
-          'antialiased text-rendering-optimizelegibility text-foreground',
-          'min-h-screen flex flex-col'
-        )}
-        suppressHydrationWarning={true}
-      >
-        <BackgroundCanvas />
-
-        <Suspense fallback={<LoadingSpinner />}>
-          <Header />
-        </Suspense>
-
-        <main
-          id="main-content"
-          className="flex-1 relative pt-16 sm:pt-20 md:pt-24 lg:pt-28 [&:has(.admin-root)]:pt-0"
-          role="main"
-          aria-label="Nội dung chính"
+      <body suppressHydrationWarning={true}>
+        <a className="bo-qua" href="#noi-dung">
+          Chuyển đến nội dung chính
+        </a>
+        {/* Two-tone photo filters of the big BAO LONG SCRAP words (.chu-anh): home hero and every page's footer */}
+        <svg
+          width="0"
+          height="0"
+          style={{ position: 'absolute' }}
+          aria-hidden="true"
+          focusable="false"
         >
-          {/* No Suspense here: it made every page stream, so a missing post answered 200 instead of 404 */}
-          {children}
-        </main>
+          <filter id="hai-tong" colorInterpolationFilters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0"
+            />
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues="0.043 0.063 0.32 0.831" />
+              <feFuncG type="table" tableValues="0.184 0.251 0.52 0.937" />
+              <feFuncB type="table" tableValues="0.114 0.157 0.25 0.361" />
+            </feComponentTransfer>
+          </filter>
+          {/* the same on the footer's dark band: #1C5A38 to #E3F58A */}
+          <filter id="hai-tong-toi" colorInterpolationFilters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0"
+            />
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues="0.110 0.247 0.553 0.890" />
+              <feFuncG type="table" tableValues="0.353 0.490 0.725 0.961" />
+              <feFuncB type="table" tableValues="0.220 0.290 0.333 0.541" />
+            </feComponentTransfer>
+          </filter>
+        </svg>
+        <SiteHeader />
 
-        <Suspense fallback={null}>
-          <Footer />
-        </Suspense>
+        {/* No Suspense here: it made every page stream, so a missing post answered 200 instead of 404 */}
+        <main id="noi-dung">{children}</main>
 
-        {/* Performance Monitoring - KHÔNG ảnh hưởng UI */}
+        <SiteFooter />
+        <CallBar />
+        <ConTro />
+        <ChuyenTrang />
+
         <PerformanceMonitor />
-
-        {/* Service Worker Registration - KHÔNG ảnh hưởng UI */}
         <ServiceWorkerRegistration />
-
-        {/* Deferred Resources Loading - KHÔNG ảnh hưởng UI */}
         <DeferredResources />
-
-        {/* Lazy load all scripts for better performance */}
         <LazyScriptLoader />
 
-        {/* Google Analytics 4 - Track user behavior and performance */}
         {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
           <>
             <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID} />
@@ -197,11 +174,7 @@ export default function RootLayout({ children }) {
           </>
         )}
 
-        {/* Vercel Speed Insights - Real User Monitoring */}
         <SpeedInsights />
-
-        {/* Contact & Chat Widget with Tawk.to AI */}
-        <ContactChatWidget />
       </body>
     </html>
   );

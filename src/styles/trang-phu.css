@@ -1,0 +1,52 @@
+/*
+ * Privacy policy and 404: only what these two pages need beyond site.css.
+ * Every rule sits under .tp, the root element of each of the two pages, so nothing here reaches another page.
+ */
+
+/* room for the marks above Ể and the dot under Ụ in the big word */
+.tp .ten-lon {
+  margin-top: 0.3em;
+  padding-bottom: 0.12em;
+}
+/* a page ending on the light background gets the same air before the footer as one ending on a green band */
+.tp > .khu:last-child {
+  padding-bottom: clamp(72px, 11vh, 128px);
+}
+.tp .bai-phu p + p {
+  margin-top: 10px;
+}
+
+/* Privacy policy: one ruled row per section, its title in the first column */
+.tp .muc-ds {
+  border-top: 1px solid var(--xanh);
+}
+.tp .muc {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 10px var(--le);
+  padding: 24px 0 28px;
+  border-bottom: 1px solid var(--ke);
+}
+.tp .muc h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.tp .muc ul {
+  max-width: 68ch;
+}
+.tp .muc li + li {
+  margin-top: 12px;
+}
+
+@media (max-width: 860px) {
+  /* these buttons are not the call bar's Call and Zalo, so phones keep them */
+  .tp .bai .nut-hang {
+    display: flex;
+    grid-column: 1 / -1;
+  }
+  .tp .muc {
+    grid-template-columns: 1fr;
+  }
+}

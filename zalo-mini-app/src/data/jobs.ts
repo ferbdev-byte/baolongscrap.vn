@@ -18,7 +18,7 @@ Yêu cầu ứng viên:
 
 Quyền lợi:
 - Lương thỏa thuận xứng đáng với năng suất.
-- Hỗ trợ ăn trưa và cấp phát đầy đủ đồ bảo hộ lao động.
+- Cấp phát đầy đủ đồ bảo hộ lao động.
 - Môi trường làm việc thoải mái, anh em đồng nghiệp hòa đồng.`,
   },
   {

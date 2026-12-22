@@ -1,0 +1,50 @@
+/* DaiLogo: one looping row of partner logos above the named list (demo h4.css .doi-chay, h4-v2.css (6)). */
+.doi-chay {
+  overflow: hidden;
+  margin: 0 0 40px;
+  padding: 18px 0;
+  border-block: 1px solid var(--ke);
+}
+.doi-chay-day {
+  display: flex;
+  width: max-content;
+}
+.doi-chay-bo {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: clamp(40px, 5vw, 88px);
+  margin: 0;
+  padding-right: clamp(40px, 5vw, 88px);
+}
+.doi-chay img {
+  height: clamp(44px, 4.4vw, 64px);
+  width: auto;
+  max-width: none;
+}
+/* Grey and faded until the mouse rests on the strip; touch screens and reduced motion keep the colour */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .doi-chay img {
+    filter: grayscale(1) opacity(0.55);
+    transition: filter 0.45s ease;
+  }
+  .doi-chay:hover img {
+    filter: none;
+  }
+}
+/* Reduced motion: one still copy, centred, wrapping on narrow screens so all logos show */
+@media (prefers-reduced-motion: reduce) {
+  .doi-chay-day {
+    width: auto;
+  }
+  .doi-chay-bo {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 18px;
+    padding-right: 0;
+  }
+  .doi-chay-bo + .doi-chay-bo {
+    display: none;
+  }
+}

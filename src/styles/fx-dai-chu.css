@@ -1,0 +1,37 @@
+/* DaiChu: lime strip of service words between the hero and the green band (demo h4.css .chay). */
+.chay {
+  overflow: hidden;
+  background: var(--chanh);
+  color: var(--xanh);
+  padding: clamp(14px, 1.6vw, 22px) 0;
+}
+.chay-day {
+  display: flex;
+  width: max-content;
+}
+.chay-bo {
+  display: flex;
+  flex: 0 0 auto;
+  margin: 0;
+  white-space: nowrap;
+  font-weight: 800;
+  font-size: clamp(1.25rem, 0.85rem + 1.6vw, 2.5rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+.chay-bo span {
+  display: flex;
+  align-items: center;
+}
+/* Hex nut with a hole: same glyph between every word and at each copy's end, so the loop seam is invisible */
+.chay-bo i {
+  flex: 0 0 auto;
+  width: 0.6em;
+  height: 0.6em;
+  margin: 0 0.6em;
+  background: currentColor;
+  clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%);
+  -webkit-mask: radial-gradient(circle, transparent 0.13em, #000 0.14em);
+  mask: radial-gradient(circle, transparent 0.13em, #000 0.14em);
+}

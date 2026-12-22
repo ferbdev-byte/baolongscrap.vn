@@ -1,0 +1,890 @@
+/*
+ * Capability profile page (/ho-so-nang-luc). Every rule sits under .hs so nothing reaches other pages.
+ * Colours, buttons (.nut), the stamp (.tem), the big name (.ten-lon), the green band (.xanh) and .trong come from
+ * site.css; this file adds the profile's own layout.
+ */
+.hs {
+  --xam: #e2e4de;
+  --ngoc2: #f1f8f6;
+  --ngoc-dam: #0f4743;
+  --ke-sang: rgba(232, 239, 233, 0.22);
+}
+.hs h1,
+.hs h2,
+.hs h3 {
+  text-wrap: balance;
+}
+.hs figcaption {
+  font-size: 0.8125rem;
+  color: var(--mo);
+}
+/* sections that are not a full-width band keep to the site's width */
+.hs .khung,
+.hs .mo-dau,
+.hs .so-lieu,
+.hs .gioi-thieu {
+  max-width: var(--max);
+  margin-inline: auto;
+}
+
+/* Label over a section: number, dot, name */
+.hs .nhan {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--xanh);
+}
+.hs .nhan::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  background: var(--chanh);
+}
+.hs .xanh .nhan,
+.hs .doi-ngu .nhan {
+  color: var(--chanh);
+}
+
+/* First screen: the name very large on the left, the 3D stage on the right, in two cells so they never overlap */
+.hs .mo-dau {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100svh - 84px); /* the site header is 84 px */
+  border-bottom: 1px solid var(--ke);
+}
+.hs .mo-chu {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.5vw, 22px);
+  min-width: 0;
+  padding: clamp(18px, 2vw, 28px) var(--le) clamp(22px, 2.6vw, 36px);
+  border-right: 1px solid var(--ke);
+}
+.hs .mo-ten {
+  position: relative;
+}
+/* SCRAP is about 3.5 em wide: as wide as the column, and low enough for the whole column to fit one screen */
+.hs .ten-lon {
+  margin-top: 0.2em;
+  color: var(--xanh);
+  line-height: 0.86;
+  font-size: clamp(
+    4.5rem,
+    min((min(100vw, var(--max)) / 2 - 2 * var(--le)) / 3.55, (100svh - 26rem) / 2.8),
+    13.5rem
+  );
+}
+.hs .ten-lon span {
+  display: block;
+  white-space: nowrap;
+}
+.hs .tem {
+  position: absolute;
+  z-index: 2; /* over the name, which site.css lifts to z-index 1 */
+  top: 0;
+  right: 0;
+  width: clamp(86px, 10vw, 150px);
+}
+.hs .tem-quay {
+  transform-origin: 100px 100px;
+  animation: hs-quay 26s linear infinite;
+}
+@keyframes hs-quay {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.hs .mo-dau h1 {
+  max-width: 30ch;
+  font-size: clamp(19px, 2vw, 29px);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+.hs .mo-chu .nut-hang {
+  margin-top: auto;
+}
+.hs .san-khau {
+  position: relative;
+  min-height: 440px;
+  overflow: hidden;
+  background:
+    radial-gradient(58% 52% at 50% 50%, var(--giay) 0%, rgba(248, 248, 244, 0) 72%),
+    linear-gradient(180deg, #e9eae4 0%, #d9dbd3 100%);
+}
+.hs .san-khau canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/* the photo that stands in for the coil; hidden (also from screen readers) once the coil is drawn */
+.hs .du-phong {
+  position: absolute;
+  inset: 14% 12%;
+  width: 76%;
+  height: 72%;
+  object-fit: cover;
+  border-radius: 6px;
+  transition:
+    opacity 0.6s,
+    visibility 0s 0.6s;
+}
+.hs .co-3d .du-phong {
+  opacity: 0;
+  visibility: hidden;
+}
+.hs .goc {
+  position: absolute;
+  z-index: 1;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--xanh);
+}
+.hs .goc-tl {
+  top: 20px;
+  left: 24px;
+}
+.hs .goc-tr {
+  top: 20px;
+  right: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.hs .goc-bl {
+  bottom: 20px;
+  left: 24px;
+}
+.hs .goc-br {
+  bottom: 20px;
+  right: 24px;
+}
+/* the caption names the coil, not the photo */
+.hs .san-khau:not(.co-3d) .goc-bl {
+  visibility: hidden;
+}
+
+/* Five facts; the strip is opaque so the page's column rules do not cross its own */
+.hs .so-lieu {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-auto-rows: 1fr auto auto;
+  border-bottom: 1px solid var(--ke);
+  background: var(--nen);
+}
+.hs .o-so {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 6px;
+  min-width: 0;
+  min-height: 270px;
+  padding: clamp(24px, 3vw, 44px) var(--le);
+  border-right: 1px solid var(--ke);
+}
+.hs .o-so:last-child {
+  border-right: 0;
+}
+.hs .so {
+  overflow: hidden;
+  margin-bottom: auto;
+  padding-bottom: 0.08em;
+  color: var(--xanh);
+  font-size: clamp(52px, 6vw, 92px); /* 2022 is 2.47 em: it must fit a 240 px cell at full width */
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.hs .so-chu {
+  font-size: clamp(30px, 3.4vw, 56px);
+  letter-spacing: -0.04em;
+}
+.hs .so span {
+  display: inline-block;
+}
+.hs .so-ten {
+  margin-top: 28px;
+  font-weight: 600;
+}
+.hs .so-phu {
+  color: var(--mo);
+  font-size: 15px;
+}
+
+/* Introduction */
+.hs .gioi-thieu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--ke);
+}
+.hs .gt-chu {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: clamp(48px, 6vw, 96px) var(--le);
+  border-right: 1px solid var(--ke);
+}
+.hs .gt-lon {
+  max-width: 25em;
+  font-size: clamp(23px, 2.5vw, 38px);
+  font-weight: 500;
+  line-height: 1.26;
+  letter-spacing: -0.025em;
+}
+.hs .gt-nho {
+  max-width: 36em;
+  color: var(--mo);
+  font-size: 18px;
+}
+.hs .gt-anh {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: clamp(24px, 3vw, 40px);
+}
+.hs .gt-anh img {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: 62% 50%;
+  border-radius: 4px;
+}
+
+/* Strengths on the green band */
+.hs .dm-luoi {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: clamp(24px, 4vw, 64px);
+}
+.hs .dm-dau {
+  position: sticky;
+  top: 32px;
+  align-self: start;
+}
+.hs .dm-dau h2,
+.hs .phan-dau h2 {
+  max-width: 15em;
+  margin-top: 20px;
+  font-size: clamp(30px, 3.6vw, 56px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+.hs .dm-hang li {
+  display: grid;
+  grid-template-columns: 64px 1fr 1.25fr;
+  gap: 20px;
+  align-items: baseline;
+  padding: 26px 0;
+  border-top: 1px solid var(--ke-sang);
+}
+.hs .dm-hang li:last-child {
+  border-bottom: 1px solid var(--ke-sang);
+}
+.hs .dm-so {
+  color: var(--chanh);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.hs .dm-hang h3 {
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.hs .dm-hang p {
+  color: rgba(232, 239, 233, 0.8);
+  font-size: 16px;
+}
+
+/* Head of a section: label and a large title */
+.hs .phan-dau {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 24px;
+  align-items: end;
+  padding: clamp(56px, 7vw, 110px) var(--le) clamp(28px, 3vw, 44px);
+}
+.hs .phan-dau h2 {
+  margin-top: 0;
+}
+
+/* Services in ruled rows: number, name, text, photo */
+.hs .dv {
+  display: grid;
+  grid-template-columns: 72px 4fr 4fr 3fr;
+  gap: clamp(16px, 2.4vw, 40px);
+  align-items: start;
+  padding: clamp(24px, 3vw, 40px) var(--le);
+  border-top: 1px solid var(--ke);
+  transition: background-color 0.35s;
+}
+.hs .dv:first-of-type {
+  border-top-color: var(--xanh);
+}
+.hs .dv:last-child {
+  border-bottom: 1px solid var(--ke);
+}
+.hs .dv:hover {
+  background: var(--giay);
+}
+.hs .dv-so {
+  padding-top: 0.6em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.hs .dv-ten a {
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.14em;
+  text-decoration-color: var(--ke);
+}
+.hs .dv-ten a:hover {
+  text-decoration-color: currentColor;
+}
+.hs .dv-chu p {
+  margin-bottom: 14px;
+}
+.hs .dv-chu li {
+  display: flex;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--ke);
+  font-size: 15px;
+}
+.hs .dv-chu li::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: 0.62em;
+  background: var(--xanh);
+}
+.hs .dv-anh {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.hs .dv-yte,
+.hs .dv-yte:hover {
+  background: linear-gradient(90deg, var(--ngoc2), var(--ngoc));
+}
+.hs .dv-yte .dv-ten,
+.hs .dv-yte .dv-so {
+  color: var(--ngoc-dam);
+}
+
+/* Four steps on a grey band */
+.hs .quy-trinh {
+  background: var(--xam);
+}
+.hs .qt-hang {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--xanh);
+}
+.hs .qt-hang li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 290px;
+  padding: clamp(24px, 3vw, 40px) var(--le);
+  border-right: 1px solid var(--ke);
+}
+.hs .qt-hang li:last-child {
+  border-right: 0;
+}
+.hs .qt-so {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: auto;
+  border-radius: 50%;
+  background: var(--chanh);
+  color: var(--xanh);
+  font-size: 20px;
+  font-weight: 800;
+}
+.hs .qt-hang h3 {
+  margin-top: 40px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.hs .qt-hang p {
+  color: var(--mo);
+  font-size: 15px;
+}
+
+/* Yard and vehicles: a grid of real photos */
+.hs .nl-luoi {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: clamp(190px, 19vw, 290px);
+  grid-auto-flow: dense;
+  gap: clamp(10px, 1.2vw, 18px);
+  padding: 0 var(--le) clamp(56px, 7vw, 110px);
+}
+.hs .nl-luoi figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--xam);
+}
+.hs .nl-luoi img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.hs .nl-luoi figure:hover img {
+  transform: scale(1.03);
+}
+.hs .nl-luoi figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  padding: 6px 10px;
+  border-radius: 2px;
+  background: var(--nen);
+  color: var(--xanh);
+}
+.hs .nl-rong {
+  grid-column: span 2;
+}
+.hs .nl-doc {
+  grid-row: span 2;
+}
+
+/* Medical waste: soft jade, one sentence, a lot of room */
+.hs .y-te {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 0%, #f4faf8 0%, var(--ngoc) 58%, #c4ded8 100%);
+  color: var(--ngoc-dam);
+}
+.hs .y-te::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -34%;
+  width: min(1180px, 150vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  border: 1px solid rgba(15, 71, 67, 0.14);
+  box-shadow: inset 0 0 140px rgba(255, 255, 255, 0.65);
+}
+.hs .yt-trong {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(32px, 4vw, 56px);
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(96px, 12vw, 200px) var(--le);
+  text-align: center;
+}
+.hs .y-te .nhan {
+  color: var(--ngoc-dam);
+}
+.hs .y-te .nhan::before {
+  background: #5fb3a6;
+  border-radius: 50%;
+}
+.hs .y-te h2 {
+  max-width: 17em;
+  font-size: clamp(30px, 4.1vw, 62px);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: -0.035em;
+}
+.hs .yt-y {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  width: 100%;
+  margin-top: 16px;
+  text-align: left;
+}
+.hs .yt-y li {
+  padding-top: 16px;
+  border-top: 1px solid rgba(15, 71, 67, 0.25);
+}
+.hs .yt-y h3 {
+  margin-bottom: 6px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.hs .yt-y p {
+  color: rgba(15, 71, 67, 0.82);
+  font-size: 15px;
+}
+.hs .yt-anh {
+  width: 100%;
+  max-width: 900px;
+}
+.hs .yt-anh img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 28px;
+}
+
+/* Clients in rows: name, sector, their logo on white */
+.hs .kh-hang {
+  margin-bottom: clamp(56px, 7vw, 110px);
+  border-top: 1px solid var(--xanh);
+}
+.hs .kh-hang li {
+  display: grid;
+  grid-template-columns: 1fr 220px 104px;
+  gap: 24px;
+  align-items: center;
+  padding: 16px var(--le);
+  border-bottom: 1px solid var(--ke);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.hs .kh-ten {
+  font-size: clamp(22px, 2.5vw, 40px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.hs .kh-nganh {
+  color: var(--mo);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hs .kh-hang img {
+  width: 104px;
+  height: 68px;
+  padding: 6px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 4px;
+}
+.hs .kh-hang li:hover {
+  background: var(--xanh);
+  color: var(--nen);
+}
+.hs .kh-hang li:hover .kh-nganh {
+  color: var(--chanh);
+}
+
+/* Commitments on paper */
+.hs .cam-ket {
+  background: var(--giay);
+}
+.hs .ck-luoi {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--xanh);
+}
+.hs .ck-luoi li {
+  min-height: 200px;
+  padding: clamp(24px, 3vw, 40px) var(--le);
+  border-right: 1px solid var(--ke);
+  border-bottom: 1px solid var(--ke);
+}
+.hs .ck-luoi li:nth-child(3n) {
+  border-right: 0;
+}
+.hs .ck-luoi h3 {
+  margin-bottom: 10px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.hs .ck-luoi p {
+  color: var(--mo);
+  font-size: 15px;
+}
+
+/* Team: green band, photo edge to edge */
+.hs .doi-ngu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--xanh);
+  color: var(--nen);
+}
+.hs .dn-anh img {
+  width: 100%;
+  height: 100%;
+  min-height: 540px;
+  object-fit: cover;
+}
+.hs .dn-chu {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: clamp(48px, 6vw, 96px) var(--le);
+}
+.hs .dn-chu h2 {
+  font-size: clamp(26px, 2.7vw, 42px);
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+.hs .dn-y li {
+  padding: 16px 0;
+  border-top: 1px solid var(--ke-sang);
+}
+.hs .dn-y h3 {
+  margin-bottom: 4px;
+  font-size: 19px;
+  font-weight: 600;
+}
+.hs .dn-y p {
+  color: rgba(232, 239, 233, 0.8);
+  font-size: 15px;
+}
+
+/* Contact: the phone number very large */
+.hs .lien-he {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(56px, 8vw, 120px) var(--le);
+}
+.hs .lh-so {
+  align-self: flex-start;
+  color: var(--xanh);
+  font-size: clamp(40px, 12.4vw, 200px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.hs .lh-so:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.08em;
+}
+.hs .lh-goi {
+  font-size: 20px;
+}
+.hs .lh-luoi {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 20px 0 8px;
+  border-top: 1px solid var(--xanh);
+}
+.hs .lh-luoi div {
+  padding: 20px 20px 20px 0;
+  border-bottom: 1px solid var(--ke);
+}
+.hs .lh-luoi dt {
+  margin-bottom: 6px;
+  color: var(--mo);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Blocks below the screen rise in once (classes set by the page's script; never without it) */
+.hs .cho {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.hs .cho.vao {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.hs .o-so.cho .so span {
+  transform: translateY(108%);
+}
+.hs .o-so.cho.vao .so span {
+  transform: none;
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.1, 1) 0.1s;
+}
+
+@media (max-width: 860px) {
+  .hs .mo-dau {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .hs .mo-chu {
+    gap: 16px;
+    padding-bottom: 20px;
+    border-right: 0;
+  }
+  /* the call bar at the bottom of the screen has the call button */
+  .hs .mo-chu .nut-hang {
+    display: none;
+  }
+  .hs .ten-lon {
+    font-size: calc((100vw - 2 * var(--le)) / 3.55);
+  }
+  .hs .tem {
+    width: 84px;
+  }
+  .hs .san-khau {
+    min-height: 0;
+    height: clamp(290px, 84vw, 560px);
+    border-top: 1px solid var(--ke);
+  }
+  .hs .goc-tr,
+  .hs .goc-br {
+    display: none;
+  }
+  .hs .goc-tl {
+    top: 14px;
+    left: 16px;
+  }
+  .hs .goc-bl {
+    bottom: 14px;
+    left: 16px;
+  }
+  .hs .so-lieu {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hs .o-so {
+    min-height: 190px;
+  }
+  .hs .o-so:nth-child(2n) {
+    border-right: 0;
+  }
+  .hs .o-so:nth-child(-n + 4) {
+    border-bottom: 1px solid var(--ke);
+  }
+  .hs .o-so:last-child {
+    grid-column: 1 / -1;
+  }
+  .hs .so-ten {
+    margin-top: 18px;
+  }
+  .hs .gioi-thieu,
+  .hs .dm-luoi,
+  .hs .doi-ngu {
+    grid-template-columns: 1fr;
+  }
+  .hs .gt-chu {
+    border-right: 0;
+    border-bottom: 1px solid var(--ke);
+  }
+  .hs .gt-anh img {
+    aspect-ratio: 16 / 10;
+  }
+  .hs .dm-dau {
+    position: static;
+  }
+  .hs .dm-hang li {
+    grid-template-columns: 44px 1fr;
+    gap: 6px 14px;
+  }
+  .hs .dm-hang p {
+    grid-column: 2;
+  }
+  .hs .phan-dau {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .hs .dv {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .hs .dv-so {
+    padding-top: 0;
+  }
+  .hs .qt-hang {
+    grid-template-columns: 1fr;
+  }
+  .hs .qt-hang li {
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--ke);
+  }
+  .hs .qt-so {
+    margin-bottom: 0;
+  }
+  .hs .qt-hang h3 {
+    margin-top: 8px;
+  }
+  .hs .nl-luoi {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 44vw;
+  }
+  .hs .yt-y {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hs .yt-anh img {
+    border-radius: 18px;
+  }
+  .hs .kh-hang li {
+    grid-template-columns: 1fr 72px;
+    gap: 4px 14px;
+  }
+  .hs .kh-nganh {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .hs .kh-hang img {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+    width: 72px;
+    height: 52px;
+  }
+  .hs .ck-luoi {
+    grid-template-columns: 1fr;
+  }
+  .hs .ck-luoi li {
+    min-height: 0;
+    border-right: 0;
+  }
+  .hs .dn-anh img {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+  .hs .lh-luoi {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .hs .yt-y,
+  .hs .lh-luoi {
+    grid-template-columns: 1fr;
+  }
+  .hs .nl-luoi figcaption {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs .tem-quay {
+    animation: none;
+  }
+  .hs .nl-luoi figure:hover img {
+    transform: none;
+  }
+}
+/* a printed profile shows every block, even those never scrolled to */
+@media print {
+  .hs .cho,
+  .hs .o-so.cho .so span {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -133,7 +133,7 @@ export async function POST(request) {
     // File size validation (max 5MB)
     if (cvFile && cvFile.size > 5 * 1024 * 1024) {
       return NextResponse.json(
-        { error: 'File CV quá lớn. Vui lòng chọn file dưới 5MB.' },
+        { error: 'File CV quá lớn. Vui lòng chọn file dưới 5 MB.' },
         { status: 400 }
       );
     }
@@ -183,7 +183,7 @@ export async function POST(request) {
     if (error) {
       console.error('❌ Resend error:', error);
       return NextResponse.json(
-        { error: 'Gửi email thất bại. Vui lòng thử lại hoặc liên hệ trực tiếp: 087.6789.252' },
+        { error: 'Gửi email thất bại. Vui lòng thử lại hoặc liên hệ trực tiếp: 087.678.9252' },
         { status: 500 }
       );
     }
@@ -200,7 +200,7 @@ export async function POST(request) {
   } catch (error) {
     console.error('❌ Unexpected error in careers API:', error);
     return NextResponse.json(
-      { error: 'Có lỗi xảy ra. Vui lòng thử lại sau hoặc liên hệ: 087.6789.252' },
+      { error: 'Có lỗi xảy ra. Vui lòng thử lại sau hoặc liên hệ: 087.678.9252' },
       { status: 500 }
     );
   }

@@ -1,0 +1,123 @@
+/* Magnet buttons and custom cursor (fx/ConTro.js), real mouse only. ConTro.js puts tro-con on <html> while its cursor shows. */
+
+/* Magnet: the separate translate property, so .nut:hover transform still works and the focus outline moves with the button */
+.tro-con .nut {
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s,
+    translate 0.65s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.tro-con .nut.hut {
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s,
+    translate 0.14s ease-out;
+}
+
+/* System cursor hidden only while ours shows; text fields keep it */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tro-con,
+  .tro-con * {
+    cursor: none !important;
+  }
+  .tro-con :is(input, select, textarea, [contenteditable]) {
+    cursor: auto !important;
+  }
+}
+
+.tro-cham,
+.tro-vong {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 0.2s;
+}
+/* light and dark edges keep them visible on paper, green and lime */
+.tro-cham {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--xanh);
+  box-shadow: 0 0 0 1.5px rgba(248, 248, 244, 0.9);
+}
+.tro-vong i {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--chanh);
+  box-shadow: 0 0 0 1px rgba(16, 64, 40, 0.4);
+  transition: transform 0.4s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.tro-vong i::before {
+  content: '';
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 50%;
+  background: var(--chanh);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.tro-vong b {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font:
+    600 13px/1 var(--font-bvp),
+    system-ui,
+    sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--xanh);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  transition:
+    opacity 0.2s,
+    transform 0.4s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.tro-vong.lk i {
+  transform: scale(1.55);
+}
+.tro-vong.lk i::before {
+  opacity: 0.22;
+}
+.tro-vong.dv i {
+  transform: scale(2);
+}
+.tro-vong.dv i::before {
+  opacity: 1;
+}
+.tro-vong.dv b {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+.tro-vong.bam i {
+  transform: scale(0.72);
+}
+.tro-vong.lk.bam i {
+  transform: scale(1.3);
+}
+.tro-vong.dv.bam i {
+  transform: scale(1.75);
+}
+.tro-cham.dv,
+.tro-cham.an,
+.tro-vong.an,
+.tro-cham.o,
+.tro-vong.o {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tro-cham,
+  .tro-vong {
+    display: none;
+  }
+}

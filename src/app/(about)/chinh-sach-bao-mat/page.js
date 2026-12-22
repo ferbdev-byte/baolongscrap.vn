@@ -1,10 +1,13 @@
+import Link from 'next/link';
+import '@/src/styles/trang-phu.css';
+
 export const metadata = {
-  title: 'Điều Khoản Sử Dụng & Chính Sách Bảo Mật',
+  title: 'Điều khoản sử dụng và chính sách bảo mật',
   alternates: { canonical: '/chinh-sach-bao-mat' },
   // og:url must point at this page (the root layout sets it to the home page); Meta's app
   // review rejects a privacy policy URL whose og:url is the home page.
   openGraph: {
-    title: 'Điều Khoản Sử Dụng & Chính Sách Bảo Mật | Bảo Long Scrap',
+    title: 'Điều khoản sử dụng và chính sách bảo mật | Bảo Long Scrap',
     description:
       'Điều khoản sử dụng và chính sách bảo mật dữ liệu cá nhân của website baolongscrap.vn và Zalo Mini App Bảo Long Scrap.',
     url: '/chinh-sach-bao-mat',
@@ -76,31 +79,41 @@ const SECTIONS = [
     title: '8. Liên hệ',
     body: [
       'Bảo Long Scrap — A17-36A Khu Nam An Hòa, Phường Rạch Giá, Tỉnh An Giang.',
-      'Hotline: 087.678.9252 · Email: info@baolongscrap.vn',
+      'Điện thoại: 087.678.9252 · Email: info@baolongscrap.vn',
     ],
   },
 ];
 
 export default function PrivacyPolicy() {
   return (
-    <section className="section w-full">
-      <div className="mx-auto max-w-3xl space-y-10">
-        <header className="space-y-4">
-          <span className="eyebrow">Cập nhật 09/11/2026</span>
-          <h1 className="heading-lg">Điều khoản sử dụng & Chính sách bảo mật</h1>
-          <p className="lead">Áp dụng cho website baolongscrap.vn và Zalo Mini App Bảo Long Scrap.</p>
-        </header>
-        {SECTIONS.map(({ title, body }) => (
-          <div key={title} className="glass space-y-3 p-6 md:p-8">
-            <h2 className="font-jakarta text-xl font-bold text-foreground">{title}</h2>
-            <ul className="list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
-              {body.map(line => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
+    <div className="tp">
+      <section className="bai gon">
+        <nav className="vet" aria-label="Đường dẫn">
+          <Link href="/">Trang chủ</Link> / <span aria-current="page">Chính sách bảo mật</span>
+        </nav>
+        <div className="bai-tren">
+          <h1>Điều khoản sử dụng & Chính sách bảo mật</h1>
+          <div className="bai-phu">
+            <p>Áp dụng cho website baolongscrap.vn và Zalo Mini App Bảo Long Scrap.</p>
+            <p>Cập nhật 09/11/2026</p>
           </div>
-        ))}
-      </div>
-    </section>
+        </div>
+      </section>
+
+      <section className="khu">
+        <div className="muc-ds">
+          {SECTIONS.map(({ title, body }) => (
+            <div key={title} className="muc">
+              <h2>{title}</h2>
+              <ul>
+                {body.map(line => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }

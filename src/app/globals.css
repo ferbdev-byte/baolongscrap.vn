@@ -3,71 +3,62 @@
 @tailwind utilities;
 
 /*
- * Design language: "Futuristic 3D" — deep forest-black space, neon eco green,
- * frosted glass surfaces over a live Three.js scene.
+ * Design language: light stone page, the logo's deep green for text and full-width
+ * bands, one lime accent. Page styles live in src/styles/site.css; these tokens keep the older
+ * Tailwind components (blog, careers, profile) in the same palette.
  * Tokens are HSL channels, used as hsl(var(--x) / <alpha>) via tailwind.config.js.
- * The language is dark-only, so .dark mirrors :root.
  */
-:root,
-.dark {
-  color-scheme: dark;
+:root {
+  color-scheme: light;
 
-  /* Space */
-  --background: 152 58% 4%; /* #05110c */
-  --foreground: 140 30% 96%;
-  --card: 150 45% 8%;
-  --card-foreground: 140 30% 96%;
-  --popover: 150 45% 8%;
-  --popover-foreground: 140 30% 96%;
-  --muted: 150 35% 11%;
-  --muted-foreground: 145 12% 70%;
-  --border: 145 40% 22%;
-  --input: 150 35% 14%;
+  --background: 72 13% 92%; /* #edeee9 */
+  --foreground: 150 60% 16%; /* #104028 */
+  --card: 60 22% 96%; /* #f8f8f4 */
+  --card-foreground: 150 60% 16%;
+  --popover: 60 22% 96%;
+  --popover-foreground: 150 60% 16%;
+  --muted: 72 12% 88%;
+  --muted-foreground: 148 9% 32%; /* #4b5a52 */
+  --border: 120 8% 83%; /* rgba(16,64,40,.13) over the page */
+  --input: 120 8% 83%;
 
-  /* Neon eco green (#3dff8f) */
-  --primary: 145 100% 62%;
-  --primary-hover: 145 100% 72%;
-  --primary-foreground: 152 58% 4%;
-  --primary-soft: 148 60% 12%;
-  --primary-soft-foreground: 145 100% 72%;
+  --primary: 150 60% 16%;
+  --primary-hover: 150 60% 22%;
+  --primary-foreground: 60 22% 96%;
+  --primary-soft: 162 32% 90%; /* #dcede8 */
+  --primary-soft-foreground: 150 60% 16%;
 
-  /* CTA shares the neon, glows harder */
-  --cta: 145 100% 62%;
-  --cta-hover: 145 100% 72%;
-  --cta-foreground: 152 58% 4%;
+  /* the lime accent (#d4ef5c), always with green text */
+  --cta: 71 82% 65%;
+  --cta-hover: 71 82% 58%;
+  --cta-foreground: 150 60% 16%;
 
-  /* Secondary neon for gradients (aqua) */
-  --neon-2: 172 100% 55%;
+  --neon-2: 150 45% 30%;
 
-  --inverse: 152 58% 3%;
-  --inverse-foreground: 140 30% 96%;
-  --inverse-muted: 145 12% 70%;
+  --inverse: 150 60% 16%;
+  --inverse-foreground: 60 22% 96%;
+  --inverse-muted: 140 14% 79%; /* #c3d2c8 */
 
-  --secondary: 150 35% 11%;
-  --secondary-foreground: 140 30% 96%;
-  --accent: 148 60% 12%;
-  --accent-foreground: 145 100% 72%;
-  --destructive: 0 90% 64%;
-  --destructive-foreground: 152 58% 4%;
-  --ring: 145 100% 62%;
+  --secondary: 72 12% 88%;
+  --secondary-foreground: 150 60% 16%;
+  --accent: 162 32% 90%;
+  --accent-foreground: 150 60% 16%;
+  --destructive: 0 70% 42%;
+  --destructive-foreground: 0 0% 100%;
+  --ring: 150 60% 16%;
 
-  --radius: 1.25rem;
-  --glass-bg: 150 40% 10% / 0.45;
-  --glass-border: 145 100% 80% / 0.1;
-  --shadow-card: 0 1px 0 hsl(145 100% 90% / 0.06) inset, 0 20px 50px -20px hsl(0 0% 0% / 0.6);
-  --shadow-card-hover: 0 1px 0 hsl(145 100% 90% / 0.1) inset,
-    0 30px 70px -20px hsl(145 100% 40% / 0.25);
-  --glow: 0 0 24px hsl(145 100% 62% / 0.45), 0 0 64px hsl(145 100% 62% / 0.2);
+  --radius: 0.4375rem;
+  --glass-bg: 60 22% 96% / 0.9;
+  --glass-border: 150 60% 16% / 0.13;
+  --shadow-card: 0 1px 0 hsl(150 60% 16% / 0.08);
+  --shadow-card-hover: 0 1px 0 hsl(150 60% 16% / 0.16);
+  --glow: none;
 }
 * {
   border-color: hsl(var(--border));
 }
 body {
   background-color: hsl(var(--background));
-  background-image:
-    radial-gradient(60rem 40rem at 85% -10%, hsl(145 100% 40% / 0.12), transparent 60%),
-    radial-gradient(50rem 40rem at -10% 30%, hsl(172 100% 40% / 0.08), transparent 60%);
-  background-attachment: fixed;
   color: hsl(var(--foreground));
 }
 ::selection {

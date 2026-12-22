@@ -22,7 +22,11 @@ export const COMPANY = {
   // One id for the company in every JSON-LD block, so Google reads one entity, not three
   orgId: 'https://baolongscrap.vn/#organization',
   // Opening hours as the footer shows them on every page
-  hours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '08:00', closes: '17:00' },
+  hours: {
+    days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '08:00',
+    closes: '17:00',
+  },
   sameAs: [
     'https://www.facebook.com/106204665577354',
     'https://www.tiktok.com/@baolongscrap.vn',
@@ -41,9 +45,9 @@ export const AREAS_NOTE =
 export const LOCAL_PAGES = [
   {
     slug: 'thu-mua-phe-lieu-rach-gia',
-    footerLabel: 'Thu Mua Phế Liệu Rạch Giá',
+    footerLabel: 'Thu mua phế liệu Rạch Giá',
     // Rạch Giá is in An Giang since the 2025 merger (the H1 says so); the old name stays: people still search "Kiên Giang"
-    title: 'Thu Mua Phế Liệu Rạch Giá (Kiên Giang cũ)',
+    title: 'Thu mua phế liệu Rạch Giá (Kiên Giang cũ)',
     description:
       'Thu mua phế liệu tại Rạch Giá, Kiên Giang (nay thuộc An Giang): sắt, thép, đồng, nhôm, inox. Thu gom tận nơi miễn phí, thanh toán nhanh. Gọi 087.678.9252.',
     eyebrow: 'Thu mua phế liệu',
@@ -52,17 +56,38 @@ export const LOCAL_PAGES = [
     serviceName: 'Thu mua phế liệu',
     areaServed: ['Rạch Giá', 'An Giang', 'Kiên Giang'],
     highlights: [
-      { title: 'Thu gom tận nơi', text: 'Không thu phí vận chuyển khi chúng tôi đến thu gom tại Rạch Giá và các khu vực phục vụ.' },
-      { title: 'Thanh toán nhanh', text: 'Chốt khối lượng và giá rõ ràng, thanh toán nhanh chóng và minh bạch.' },
-      { title: 'Báo giá miễn phí', text: 'Giá phế liệu thay đổi theo thị trường nên chúng tôi báo giá trực tiếp theo loại và khối lượng.' },
-      { title: 'Văn phòng tại Rạch Giá', text: 'Địa chỉ cố định tại Khu Nam An Hòa. Gọi trước để hẹn lịch làm việc hoặc thu gom.' },
+      {
+        title: 'Thu gom tận nơi',
+        text: 'Không thu phí vận chuyển khi chúng tôi đến thu gom tại Rạch Giá và các khu vực phục vụ.',
+      },
+      {
+        title: 'Thanh toán nhanh',
+        text: 'Chốt khối lượng và giá rõ ràng, thanh toán nhanh chóng và minh bạch.',
+      },
+      {
+        title: 'Báo giá miễn phí',
+        text: 'Giá phế liệu thay đổi theo thị trường nên chúng tôi báo giá trực tiếp theo loại và khối lượng.',
+      },
+      {
+        title: 'Văn phòng tại Rạch Giá',
+        text: 'Địa chỉ cố định tại Khu Nam An Hòa. Gọi trước để hẹn lịch làm việc hoặc thu gom.',
+      },
     ],
-    listTitle: 'Chúng tôi thu mua những loại phế liệu nào',
-    list: ['Sắt, thép phế liệu', 'Đồng, nhôm', 'Inox', 'Hàng thanh lý của doanh nghiệp và xưởng sản xuất'],
-    listNote: 'Không thấy loại bạn cần trong danh sách? Gọi hoặc nhắn Zalo, chúng tôi cho biết ngay có nhận hay không.',
+    listTitle: 'Chúng tôi thu mua những loại phế liệu nào?',
+    list: [
+      'Sắt, thép phế liệu',
+      'Đồng, nhôm',
+      'Inox',
+      'Hàng thanh lý của doanh nghiệp và xưởng sản xuất',
+    ],
+    listNote:
+      'Không thấy loại bạn muốn bán trong danh sách? Gọi hoặc nhắn Zalo, chúng tôi cho biết ngay có nhận hay không.',
     stepsTitle: 'Quy trình thu mua',
     steps: [
-      { title: 'Liên hệ', text: 'Gọi 087.678.9252 hoặc nhắn Zalo, cho biết loại phế liệu, khối lượng ước tính và địa điểm.' },
+      {
+        title: 'Liên hệ',
+        text: 'Gọi 087.678.9252 hoặc nhắn Zalo, cho biết loại phế liệu, khối lượng ước tính và địa điểm.',
+      },
       { title: 'Báo giá', text: 'Chúng tôi báo giá miễn phí theo loại và khối lượng.' },
       { title: 'Thu gom', text: 'Hẹn lịch và đến thu gom tận nơi, không thu phí vận chuyển.' },
       { title: 'Thanh toán', text: 'Chốt khối lượng và thanh toán nhanh, minh bạch.' },
@@ -102,8 +127,8 @@ export const LOCAL_PAGES = [
   },
   {
     slug: 'tieu-huy-tai-lieu-an-giang',
-    footerLabel: 'Tiêu Hủy Tài Liệu An Giang',
-    title: 'Tiêu Hủy Tài Liệu An Giang (Kiên Giang cũ)',
+    footerLabel: 'Tiêu hủy tài liệu An Giang',
+    title: 'Tiêu hủy tài liệu An Giang (Kiên Giang cũ)',
     description:
       'Dịch vụ tiêu hủy tài liệu, hồ sơ giấy bảo mật tại An Giang và Kiên Giang: thu gom tận nơi, tiêu hủy có biên bản. Gọi Bảo Long Scrap 087.678.9252.',
     eyebrow: 'Tiêu hủy tài liệu',
@@ -112,22 +137,38 @@ export const LOCAL_PAGES = [
     serviceName: 'Tiêu hủy tài liệu bảo mật',
     areaServed: ['An Giang', 'Kiên Giang'],
     highlights: [
-      { title: 'Có biên bản tiêu hủy', text: 'Mỗi lần tiêu hủy đều có biên bản để đơn vị lưu hồ sơ.' },
-      { title: 'Niêm phong và giám sát', text: 'Tài liệu được niêm phong, tiêu hủy dưới giám sát camera tại nhà máy.' },
-      { title: 'Thu gom tận nơi', text: 'Chúng tôi đến tận cơ quan hoặc kho của bạn, không thu phí thu gom.' },
-      { title: 'Bảo mật thông tin', text: 'Cam kết bảo mật thông tin khách hàng trong suốt quá trình xử lý.' },
+      {
+        title: 'Có biên bản tiêu hủy',
+        text: 'Mỗi lần tiêu hủy đều có biên bản để đơn vị lưu hồ sơ.',
+      },
+      {
+        title: 'Niêm phong và giám sát',
+        text: 'Tài liệu được niêm phong, tiêu hủy dưới giám sát camera tại nhà máy.',
+      },
+      {
+        title: 'Thu gom tận nơi',
+        text: 'Chúng tôi đến tận cơ quan hoặc kho của bạn, không thu phí thu gom.',
+      },
+      {
+        title: 'Bảo mật thông tin',
+        text: 'Cam kết bảo mật thông tin khách hàng trong suốt quá trình xử lý.',
+      },
     ],
-    listTitle: 'Ai thường cần tiêu hủy tài liệu',
+    listTitle: 'Ai thường cần tiêu hủy tài liệu?',
     list: [
       'Cơ quan, đơn vị nhà nước: hồ sơ hết thời hạn lưu trữ',
       'Bệnh viện, cơ sở y tế: hồ sơ bệnh án hết giá trị',
       'Trường học: hồ sơ, sổ sách cũ',
       'Doanh nghiệp, ngân hàng: chứng từ kế toán và hồ sơ tài chính hết hạn',
     ],
-    listNote: 'Nếu bạn chưa chắc tài liệu nào được phép tiêu hủy, hãy xem phần lưu ý bên dưới hoặc gọi để chúng tôi tư vấn.',
+    listNote:
+      'Nếu bạn chưa chắc tài liệu nào được phép tiêu hủy, hãy xem phần lưu ý bên dưới hoặc gọi để chúng tôi tư vấn.',
     stepsTitle: 'Quy trình tiêu hủy',
     steps: [
-      { title: 'Liên hệ', text: 'Gọi 087.678.9252 hoặc nhắn Zalo, cho biết loại tài liệu, khối lượng ước tính và địa điểm.' },
+      {
+        title: 'Liên hệ',
+        text: 'Gọi 087.678.9252 hoặc nhắn Zalo, cho biết loại tài liệu, khối lượng ước tính và địa điểm.',
+      },
       { title: 'Thu gom tận nơi', text: 'Hẹn lịch và đến nhận tài liệu tại đơn vị của bạn.' },
       { title: 'Niêm phong', text: 'Tài liệu được niêm phong trước khi đưa về nhà máy.' },
       { title: 'Tiêu hủy', text: 'Tài liệu được băm nhỏ dưới giám sát camera.' },
@@ -170,8 +211,8 @@ export const LOCAL_PAGES = [
   },
   {
     slug: 'thu-mua-pha-do-thanh-ly-an-giang',
-    footerLabel: 'Thu Mua Phá Dỡ, Thanh Lý',
-    title: 'Thu Mua Phá Dỡ An Giang (Kiên Giang cũ)',
+    footerLabel: 'Thu mua phá dỡ, thanh lý',
+    title: 'Thu mua phá dỡ An Giang (Kiên Giang cũ)',
     description:
       'Thu mua phá dỡ nhà cũ, công trình xây dựng và hàng thanh lý của doanh nghiệp tại An Giang, Kiên Giang. Gọi Bảo Long Scrap 087.678.9252.',
     eyebrow: 'Phá dỡ và thanh lý',
@@ -180,12 +221,21 @@ export const LOCAL_PAGES = [
     serviceName: 'Thu mua phá dỡ và hàng thanh lý',
     areaServed: ['An Giang', 'Kiên Giang'],
     highlights: [
-      { title: 'Phá dỡ trọn gói', text: 'Giải pháp phá dỡ toàn diện cho công trình cần giải phóng mặt bằng.' },
-      { title: 'Thu mua xác nhà', text: 'Thu mua vật liệu từ nhà và công trình cũ sau khi phá dỡ.' },
+      {
+        title: 'Phá dỡ trọn gói',
+        text: 'Giải pháp phá dỡ toàn diện cho công trình cần giải phóng mặt bằng.',
+      },
+      {
+        title: 'Thu mua xác nhà',
+        text: 'Thu mua vật liệu từ nhà và công trình cũ sau khi phá dỡ.',
+      },
       { title: 'Hàng thanh lý', text: 'Thu mua hàng thanh lý của doanh nghiệp.' },
-      { title: 'Báo giá miễn phí', text: 'Trao đổi và báo giá trực tiếp theo hiện trạng công trình hoặc lô hàng.' },
+      {
+        title: 'Báo giá miễn phí',
+        text: 'Trao đổi và báo giá trực tiếp theo hiện trạng công trình hoặc lô hàng.',
+      },
     ],
-    listTitle: 'Chúng tôi nhận những việc nào',
+    listTitle: 'Chúng tôi nhận những việc nào?',
     list: [
       'Phá dỡ toàn bộ hoặc một phần công trình cũ, xuống cấp, mất an toàn hoặc không còn phù hợp mục đích sử dụng',
       'Phá dỡ nhà ở: nhà mặt phố, nhà liền kề, nhà trong hẻm nhỏ',
@@ -195,12 +245,22 @@ export const LOCAL_PAGES = [
       'Thu mua xác nhà và vật liệu từ công trình phá dỡ',
       'Thu mua hàng thanh lý của doanh nghiệp',
     ],
-    listNote: 'Mô tả ngắn công trình hoặc lô hàng của bạn qua Zalo, chúng tôi phản hồi hướng xử lý và báo giá.',
+    listNote:
+      'Mô tả ngắn công trình hoặc lô hàng của bạn qua Zalo, chúng tôi phản hồi hướng xử lý và báo giá.',
     stepsTitle: 'Cách làm việc',
     steps: [
-      { title: 'Liên hệ', text: 'Gọi 087.678.9252 hoặc nhắn Zalo, cho biết vị trí, quy mô và hiện trạng công trình hoặc hàng thanh lý.' },
-      { title: 'Tư vấn và báo giá', text: 'Chúng tôi trao đổi phương án xử lý và báo giá miễn phí.' },
-      { title: 'Thực hiện', text: 'Phá dỡ hoặc thu gom theo phương án đã thống nhất, chú ý an toàn và môi trường xung quanh.' },
+      {
+        title: 'Liên hệ',
+        text: 'Gọi 087.678.9252 hoặc nhắn Zalo, cho biết vị trí, quy mô và hiện trạng công trình hoặc hàng thanh lý.',
+      },
+      {
+        title: 'Tư vấn và báo giá',
+        text: 'Chúng tôi trao đổi phương án xử lý và báo giá miễn phí.',
+      },
+      {
+        title: 'Thực hiện',
+        text: 'Phá dỡ hoặc thu gom theo phương án đã thống nhất, chú ý an toàn và môi trường xung quanh.',
+      },
       { title: 'Bàn giao', text: 'Hoàn tất, thanh toán và bàn giao mặt bằng hoặc kho hàng.' },
     ],
     faq: [
@@ -238,8 +298,8 @@ export const LOCAL_PAGES = [
   },
   {
     slug: 'thu-gom-chat-thai-y-te-an-giang',
-    footerLabel: 'Thu Gom Chất Thải Y Tế',
-    title: 'Thu Gom Chất Thải Y Tế An Giang, Kiên Giang',
+    footerLabel: 'Thu gom chất thải y tế',
+    title: 'Thu gom chất thải y tế An Giang, Kiên Giang',
     description:
       'Thu gom chất thải y tế theo hợp đồng cho phòng khám, nha khoa, nhà thuốc, spa tại An Giang, Kiên Giang. Báo giá theo khối lượng. Gọi 087.678.9252.',
     eyebrow: 'Chất thải y tế',
@@ -247,14 +307,33 @@ export const LOCAL_PAGES = [
     lead: 'Bảo Long Scrap thu gom chất thải y tế theo hợp đồng cho phòng khám, nha khoa, bệnh viện, nhà thuốc có tiêm chích và spa thẩm mỹ tại An Giang, kể cả khu vực Kiên Giang cũ. Lịch thu gom định kỳ, có biên bản bàn giao mỗi lần, báo giá theo khối lượng.',
     serviceName: 'Thu gom chất thải y tế',
     areaServed: ['An Giang', 'Kiên Giang', 'Rạch Giá'],
-    formTypes: ['Phòng khám', 'Nha khoa', 'Bệnh viện, trạm y tế', 'Nhà thuốc có tiêm chích', 'Spa, thẩm mỹ viện', 'Khác'],
-    highlights: [
-      { title: 'Hợp đồng rõ ràng', text: 'Hai bên ký hợp đồng thu gom, ghi rõ loại chất thải, lịch thu gom và cách bàn giao.' },
-      { title: 'Lịch định kỳ', text: 'Thu gom theo lịch đã thống nhất. Cần thu thêm thì gọi để hẹn.' },
-      { title: 'Biên bản mỗi lần', text: 'Mỗi lần thu gom có biên bản bàn giao ghi loại và khối lượng chất thải.' },
-      { title: 'Báo giá theo khối lượng', text: 'Không áp một mức chung: báo giá theo khối lượng ước tính và lịch thu gom của cơ sở.' },
+    formTypes: [
+      'Phòng khám',
+      'Nha khoa',
+      'Bệnh viện, trạm y tế',
+      'Nhà thuốc có tiêm chích',
+      'Spa, thẩm mỹ viện',
+      'Khác',
     ],
-    listTitle: 'Cơ sở nào cần hợp đồng thu gom chất thải y tế',
+    highlights: [
+      {
+        title: 'Hợp đồng rõ ràng',
+        text: 'Hai bên ký hợp đồng thu gom, ghi rõ loại chất thải, lịch thu gom và cách bàn giao.',
+      },
+      {
+        title: 'Lịch định kỳ',
+        text: 'Thu gom theo lịch đã thống nhất. Cần thu thêm thì gọi để hẹn.',
+      },
+      {
+        title: 'Biên bản mỗi lần',
+        text: 'Mỗi lần thu gom có biên bản bàn giao ghi loại và khối lượng chất thải.',
+      },
+      {
+        title: 'Báo giá theo khối lượng',
+        text: 'Không áp một mức chung: báo giá theo khối lượng ước tính và lịch thu gom của cơ sở.',
+      },
+    ],
+    listTitle: 'Cơ sở nào cần hợp đồng thu gom chất thải y tế?',
     list: [
       'Phòng khám đa khoa, phòng khám chuyên khoa',
       'Nha khoa',
@@ -262,13 +341,23 @@ export const LOCAL_PAGES = [
       'Nhà thuốc có tiêm chích',
       'Spa, thẩm mỹ viện có dùng kim tiêm, ống thuốc, chai lọ y tế',
     ],
-    listNote: 'Kim tiêm, bông băng dính máu, chai lọ thuốc cần được thu gom riêng, không bỏ chung rác sinh hoạt. Cơ sở phát sinh loại chất thải này nên có đơn vị thu gom theo hợp đồng.',
+    listNote:
+      'Kim tiêm, bông băng dính máu, chai lọ thuốc cần được thu gom riêng, không bỏ chung với rác sinh hoạt. Cơ sở phát sinh loại chất thải này nên có đơn vị thu gom theo hợp đồng.',
     stepsTitle: 'Quy trình thu gom',
     steps: [
-      { title: 'Liên hệ', text: 'Gọi 087.678.9252, nhắn Zalo hoặc gửi form Nhận báo giá: loại hình cơ sở, địa chỉ, khối lượng ước tính.' },
-      { title: 'Báo giá', text: 'Chúng tôi báo giá theo khối lượng và lịch thu gom phù hợp với cơ sở.' },
+      {
+        title: 'Liên hệ',
+        text: 'Gọi 087.678.9252, nhắn Zalo hoặc gửi biểu mẫu “Nhận báo giá”, cho biết loại hình cơ sở, địa chỉ, khối lượng ước tính.',
+      },
+      {
+        title: 'Báo giá',
+        text: 'Chúng tôi báo giá theo khối lượng và lịch thu gom phù hợp với cơ sở.',
+      },
       { title: 'Ký hợp đồng', text: 'Hai bên ký hợp đồng thu gom và thống nhất lịch định kỳ.' },
-      { title: 'Thu gom và bàn giao', text: 'Đến thu gom theo lịch, mỗi lần có biên bản bàn giao ghi loại và khối lượng chất thải.' },
+      {
+        title: 'Thu gom và bàn giao',
+        text: 'Đến thu gom theo lịch, mỗi lần có biên bản bàn giao ghi loại và khối lượng chất thải.',
+      },
     ],
     faq: [
       {
@@ -277,7 +366,7 @@ export const LOCAL_PAGES = [
       },
       {
         q: 'Giá thu gom chất thải y tế là bao nhiêu?',
-        a: 'Chúng tôi báo giá theo khối lượng ước tính và lịch thu gom của từng cơ sở, không áp một mức chung. Gửi form Nhận báo giá hoặc gọi để được báo giá.',
+        a: 'Chúng tôi báo giá theo khối lượng ước tính và lịch thu gom của từng cơ sở, không áp một mức chung. Gửi biểu mẫu “Nhận báo giá” hoặc gọi để được báo giá.',
       },
       {
         q: 'Sau mỗi lần thu gom, cơ sở nhận được giấy tờ gì?',

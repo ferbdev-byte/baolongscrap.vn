@@ -1,0 +1,9 @@
+/* All fx/ effect styles in one place so they ride in the layout's CSS file (no extra blocking request per page). */
+@import './fx-dai-chu.css';
+@import './fx-dem-so.css';
+@import './fx-anh-bay.css';
+@import './fx-buoc.css';
+@import './fx-dai-logo.css';
+@import './fx-ban-do.css';
+@import './fx-con-tro.css';
+@import './fx-chuyen-trang.css';

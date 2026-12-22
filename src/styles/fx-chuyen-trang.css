@@ -1,0 +1,28 @@
+/* Page change (fx/ChuyenTrang.js): the old page fades up and out, the new one rises in, about 0.6 s.
+   The header (when on screen, class ct-dau) and the phone call bar keep still. */
+@media (prefers-reduced-motion: no-preference) {
+  .ct-dau .dau {
+    view-transition-name: dau;
+  }
+  .day {
+    view-transition-name: day;
+  }
+  ::view-transition-old(root) {
+    animation: ct-di 0.24s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+  ::view-transition-new(root) {
+    animation: ct-den 0.5s cubic-bezier(0.2, 0.75, 0.2, 1) 0.06s both;
+  }
+}
+@keyframes ct-di {
+  to {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+}
+@keyframes ct-den {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
