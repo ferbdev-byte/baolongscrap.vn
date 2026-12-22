@@ -103,7 +103,7 @@ export const LOCAL_PAGES = [
       },
       {
         q: 'Thông tin trong tài liệu có bị lộ không?',
-        a: 'Tài liệu được niêm phong, tiêu hủy bằng cách băm nhỏ dưới giám sát camera, và chúng tôi cam kết bảo mật thông tin khách hàng.',
+        a: 'Tài liệu được niêm phong, rồi băm nhỏ dưới giám sát camera. Chúng tôi cam kết bảo mật thông tin khách hàng.',
       },
       {
         q: 'Bảo Long Scrap có đến tận cơ quan nhận tài liệu không?',

@@ -12,7 +12,7 @@ export const metadata = {
   title: 'Tư vấn tiêu hủy tài liệu và chất thải y tế',
   alternates: { canonical: '/blog' },
   description:
-    'Kiến thức tiêu hủy tài liệu bảo mật, thu gom chất thải y tế và phá dỡ công trình tại Rạch Giá, An Giang: quy trình, quy định, cách phân loại từ Bảo Long Scrap.',
+    'Kiến thức tiêu hủy tài liệu bảo mật, thu gom chất thải y tế, phá dỡ tại Rạch Giá, An Giang: quy trình, quy định, cách phân loại từ Bảo Long Scrap.',
 };
 
 export const revalidate = 300; // Cached 5 min: a change made in tracking reaches the page within that time
