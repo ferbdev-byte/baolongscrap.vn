@@ -44,7 +44,7 @@ describe('BanDo', () => {
     serveAndHydrate();
     expect(error).not.toHaveBeenCalled();
     expect(host.querySelector('h2')).toHaveTextContent(
-      'Thu mua tại Rạch Giá và khắp tỉnh An Giang'
+      'Phục vụ tại Rạch Giá và khắp tỉnh An Giang'
     );
     const svg = host.querySelector('svg');
     expect(svg).toHaveAttribute('role', 'img');

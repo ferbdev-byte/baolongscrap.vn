@@ -26,7 +26,7 @@ export const META = {
   // Kiên Giang stays in the description because people still search by it.
   title: `Hồ sơ năng lực ${COMPANY.name}, tiêu hủy tài liệu An Giang`,
   shareTitle: `Hồ sơ năng lực ${COMPANY.name}`,
-  description: `${COMPANY.name} tiêu hủy tài liệu bảo mật, thu gom chất thải y tế theo hợp đồng, phá dỡ và thu mua phế liệu tại Rạch Giá, An Giang (Kiên Giang cũ). Gọi ${COMPANY.phoneDisplay}.`,
+  description: `${COMPANY.name} tiêu hủy tài liệu bảo mật, thu gom chất thải y tế, phá dỡ, thu mua phế liệu tại Rạch Giá, An Giang (Kiên Giang cũ). Gọi ${COMPANY.phoneDisplay}.`,
   shareDescription: `Tiêu hủy tài liệu, thu gom chất thải y tế tại Rạch Giá, An Giang (Kiên Giang cũ). ${upper(word(LOCAL_PAGES.length))} nhóm dịch vụ, thu gom tận nơi, có biên bản.`,
   h1: `Hồ sơ năng lực ${COMPANY.name}, đơn vị tiêu hủy tài liệu và thu gom chất thải y tế tại Rạch Giá, An Giang (Kiên Giang cũ)`,
 };

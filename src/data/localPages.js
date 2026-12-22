@@ -50,8 +50,8 @@ export const LOCAL_PAGES = [
     description:
       'Dịch vụ tiêu hủy tài liệu, hồ sơ giấy bảo mật tại An Giang và Kiên Giang: thu gom tận nơi, tiêu hủy có biên bản. Gọi Bảo Long Scrap 087.678.9252.',
     eyebrow: 'Tiêu hủy tài liệu',
-    h1: 'Tiêu hủy tài liệu bảo mật tại An Giang',
-    lead: 'Hồ sơ hết hạn lưu trữ, chứng từ cũ hay tài liệu mật nếu bỏ đi không đúng cách có thể làm lộ thông tin. Bảo Long Scrap thu gom tận nơi, tiêu hủy tài liệu bảo mật và lập biên bản tiêu hủy cho cơ quan, bệnh viện, trường học và doanh nghiệp tại An Giang và Kiên Giang.',
+    h1: 'Tiêu hủy tài liệu, hồ sơ bảo mật tại An Giang (Kiên Giang cũ)',
+    lead: 'Hồ sơ hết hạn lưu trữ, chứng từ cũ hay tài liệu mật nếu bỏ đi không đúng cách có thể làm lộ thông tin. Bảo Long Scrap thu gom tận nơi, niêm phong, băm nhỏ dưới giám sát camera và lập biên bản tiêu hủy cho cơ quan, bệnh viện, trường học và doanh nghiệp tại An Giang, kể cả Kiên Giang cũ.',
     serviceName: 'Tiêu hủy tài liệu bảo mật',
     areaServed: ['An Giang', 'Kiên Giang'],
     highlights: [
@@ -78,6 +78,8 @@ export const LOCAL_PAGES = [
       'Bệnh viện, cơ sở y tế: hồ sơ bệnh án hết giá trị',
       'Trường học: hồ sơ, sổ sách cũ',
       'Doanh nghiệp, ngân hàng: chứng từ kế toán và hồ sơ tài chính hết hạn',
+      'Phòng nhân sự: hồ sơ nhân viên, hợp đồng lao động cũ',
+      'Văn phòng: giấy tờ in hỏng, bản nháp có thông tin khách hàng',
     ],
     listNote:
       'Nếu bạn chưa chắc tài liệu nào được phép tiêu hủy, hãy xem phần lưu ý bên dưới hoặc gọi để chúng tôi tư vấn.',
@@ -119,13 +121,28 @@ export const LOCAL_PAGES = [
         q: 'Tài liệu nào được phép tiêu hủy?',
         a: 'Chỉ tài liệu đã hết giá trị và đã qua thủ tục xác định giá trị theo quy định. Xem bài về quy định tiêu hủy hồ sơ bên dưới hoặc gọi để được tư vấn.',
       },
+      {
+        q: 'Chứng từ kế toán lưu bao lâu thì được tiêu hủy?',
+        a: 'Theo Nghị định 174/2016/NĐ-CP, chứng từ dùng trực tiếp để ghi sổ, sổ kế toán và báo cáo tài chính năm lưu ít nhất 10 năm; tài liệu chỉ dùng cho quản lý, điều hành lưu ít nhất 5 năm. Hết hạn và có quyết định tiêu hủy thì mới giao tiêu hủy.',
+      },
+      {
+        q: 'Biên bản tiêu hủy tài liệu ghi những gì?',
+        a: 'Biên bản ghi đơn vị giao tài liệu, loại tài liệu, khối lượng, thời gian và cách tiêu hủy, có chữ ký của hai bên. Đơn vị bạn giữ biên bản này cùng hồ sơ tiêu hủy. Xem mẫu biên bản trong bài viết bên dưới.',
+      },
+      {
+        q: 'Tự đốt hoặc bán giấy vụn thay cho tiêu hủy có được không?',
+        a: 'Bán giấy vụn thì tài liệu còn nguyên chữ, thông tin dễ lộ ra ngoài. Tự đốt gây khói bụi và không có biên bản để chứng minh tài liệu đã bị tiêu hủy. Giao cho đơn vị tiêu hủy có biên bản thì đơn vị bạn có giấy tờ lưu lại.',
+      },
     ],
     relatedPosts: [
       'mau-bien-ban-tieu-huy-tai-lieu-het-gia-tri-moi-nhat-2025',
       'quy-dinh-ve-tieu-huy-ho-so-cap-nhat-moi-nhat-huong-dan-thuc-hien',
+      'danh-muc-tai-lieu-ke-toan-tieu-huy-theo-quy-dinh-2025',
+      'quy-trinh-tieu-huy-ho-so-benh-an-het-gia-tri-theo-quy-dinh-bo-y-te',
+      'tieu-huy-ho-so-het-han-truong-hoc-benh-vien-an-giang',
       'hau-truong-tieu-huy-tai-lieu-mat-bao-ve-du-lieu-toi-uu',
     ],
-    relatedPages: ['thu-mua-phe-lieu-rach-gia', 'thu-mua-pha-do-thanh-ly-an-giang'],
+    relatedPages: ['thu-gom-chat-thai-y-te-an-giang', 'thu-mua-pha-do-thanh-ly-an-giang'],
   },
   {
     slug: 'thu-gom-chat-thai-y-te-an-giang',
@@ -135,7 +152,7 @@ export const LOCAL_PAGES = [
       'Thu gom chất thải y tế theo hợp đồng cho phòng khám, nha khoa, nhà thuốc, spa tại An Giang, Kiên Giang. Báo giá theo khối lượng. Gọi 087.678.9252.',
     eyebrow: 'Chất thải y tế',
     h1: 'Thu gom chất thải y tế cho phòng khám, nha khoa tại An Giang',
-    lead: 'Bảo Long Scrap thu gom chất thải y tế theo hợp đồng cho phòng khám, nha khoa, bệnh viện, nhà thuốc có tiêm chích và spa thẩm mỹ tại An Giang, kể cả khu vực Kiên Giang cũ. Lịch thu gom định kỳ, có biên bản bàn giao mỗi lần, báo giá theo khối lượng.',
+    lead: 'Kim tiêm, bông băng dính máu, chai lọ thuốc là chất thải y tế nguy hại, phải thu gom riêng. Bảo Long Scrap thu gom, vận chuyển chất thải y tế theo hợp đồng cho phòng khám, nha khoa, bệnh viện, nhà thuốc có tiêm chích và spa thẩm mỹ tại An Giang, kể cả Kiên Giang cũ. Lịch định kỳ, có biên bản bàn giao mỗi lần.',
     serviceName: 'Thu gom chất thải y tế',
     areaServed: ['An Giang', 'Kiên Giang', 'Rạch Giá'],
     formTypes: [
@@ -215,9 +232,24 @@ export const LOCAL_PAGES = [
         q: 'Công ty thu gom ở những khu vực nào?',
         a: 'Các địa phương thuộc tỉnh An Giang, kể cả Kiên Giang cũ. Nơi xa trung tâm thì gọi trước để hẹn lịch phù hợp.',
       },
+      {
+        q: 'Chất thải y tế nguy hại gồm những gì?',
+        a: 'Theo Thông tư 20/2021/TT-BYT, có hai nhóm: chất thải lây nhiễm (kim tiêm, vật sắc nhọn, bông băng gạc dính máu, dịch) và chất thải nguy hại không lây nhiễm (hóa chất, thuốc hết hạn, thiết bị vỡ có thủy ngân). Cả hai nhóm phải để riêng, không bỏ chung rác sinh hoạt.',
+      },
+      {
+        q: 'Cơ sở cần phân loại chất thải y tế thế nào trước khi bàn giao?',
+        a: 'Thông tư 20/2021/TT-BYT quy định túi, thùng theo màu: màu vàng đựng chất thải lây nhiễm, màu đen đựng chất thải nguy hại không lây nhiễm, màu xanh đựng rác thông thường, màu trắng đựng chất thải tái chế. Vật sắc nhọn bỏ vào hộp cứng riêng.',
+      },
+      {
+        q: 'Phòng khám có hồ sơ bệnh án cũ cần hủy thì liên hệ ở đâu?',
+        a: 'Bảo Long Scrap có dịch vụ tiêu hủy tài liệu bảo mật, có biên bản tiêu hủy, dùng cho hồ sơ bệnh án và chứng từ hết hạn. Xem trang tiêu hủy tài liệu hoặc gọi 087.678.9252 để hẹn lịch.',
+      },
     ],
-    relatedPosts: [],
-    relatedPages: ['tieu-huy-tai-lieu-an-giang', 'thu-mua-phe-lieu-rach-gia'],
+    relatedPosts: [
+      'quy-trinh-tieu-huy-ho-so-benh-an-het-gia-tri-theo-quy-dinh-bo-y-te',
+      'tieu-huy-ho-so-het-han-truong-hoc-benh-vien-an-giang',
+    ],
+    relatedPages: ['tieu-huy-tai-lieu-an-giang', 'thu-mua-pha-do-thanh-ly-an-giang'],
   },
   {
     slug: 'thu-mua-pha-do-thanh-ly-an-giang',

@@ -1,6 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 import { AREAS_NOTE, COMPANY, LOCAL_PAGES, getLocalPage } from '../localPages';
+import businessData from '../businessData.json';
+import siteMetadata from '../../utils/siteMetaData';
 
 const APP = path.join(__dirname, '..', '..', 'app');
 
@@ -48,7 +50,9 @@ describe('local service pages', () => {
 
   it('say nothing the site does not state the same way everywhere (no prices, hours or certificates)', () => {
     const everything = JSON.stringify(LOCAL_PAGES) + AREAS_NOTE;
-    expect(everything).not.toMatch(/ISO|giờ làm việc|\d+\s?(đ|đồng|k\/kg|VNĐ|vnđ)\b|24\/7|chứng nhận|giấy phép/i);
+    expect(everything).not.toMatch(
+      /ISO|giờ làm việc|\d+\s?(đ|đồng|k\/kg|VNĐ|vnđ)\b|24\/7|chứng nhận|giấy phép/i
+    );
     // the owner removed bank-asset buying from the pages (10/11/2026)
     expect(everything).not.toMatch(/tài sản ngân hàng|ngân hàng thanh lý/i);
     expect(JSON.stringify(LOCAL_PAGES.map(page => page.relatedPosts))).not.toContain('ngan-hang');
@@ -57,6 +61,39 @@ describe('local service pages', () => {
       const form = fs.readFileSync(path.join(APP, '..', 'components', 'Contact', file), 'utf8');
       expect(form).not.toMatch(/tài sản thanh lý/i);
     }
+  });
+
+  // the owner moved the SEO focus to document shredding and hazardous waste (22/12/2026); the scrap page stays, ranked #1 on Maps
+  it('lead with the two focus services and leave the scrap page as it was', () => {
+    expect(LOCAL_PAGES.slice(0, 2).map(page => page.slug)).toEqual([
+      'tieu-huy-tai-lieu-an-giang',
+      'thu-gom-chat-thai-y-te-an-giang',
+    ]);
+    const scrap = getLocalPage('thu-mua-phe-lieu-rach-gia');
+    expect(scrap.title).toBe('Thu mua phế liệu Rạch Giá (Kiên Giang cũ)');
+    expect(scrap.h1).toBe('Thu mua phế liệu tại Rạch Giá, An Giang (Kiên Giang cũ)');
+
+    const home = fs.readFileSync(path.join(APP, 'page.js'), 'utf8');
+    const h1 = home.match(/<Hero\s+title="([^"]+)"/)[1];
+    for (const text of [siteMetadata.title, siteMetadata.description, h1]) {
+      expect(text).not.toMatch(/phế liệu/i);
+      expect(text).toMatch(/tài liệu/i);
+      expect(text).toMatch(/chất thải/i);
+    }
+  });
+
+  it('never say the company treats or destroys hazardous waste (that needs a licence the site does not show)', () => {
+    const form = fs.readFileSync(
+      path.join(APP, '..', 'components', 'Site', 'ContactForm.js'),
+      'utf8'
+    );
+    const home = fs.readFileSync(path.join(APP, 'page.js'), 'utf8');
+    const everything = [LOCAL_PAGES, businessData, siteMetadata]
+      .map(item => JSON.stringify(item))
+      .concat(form, home)
+      .join('\n');
+    expect(everything).not.toMatch(/(xử lý|tiêu hủy|tiêu huỷ|đốt)[^.,;\n]{0,20}chất thải/i);
+    expect(everything).not.toMatch(/chất thải[^.,;\n]{0,30}(xử lý|tiêu hủy|tiêu huỷ)/i);
   });
 
   it('use the company details the whole site uses', () => {
