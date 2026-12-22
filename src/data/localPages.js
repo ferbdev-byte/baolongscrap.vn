@@ -46,9 +46,9 @@ export const LOCAL_PAGES = [
   {
     slug: 'tieu-huy-tai-lieu-an-giang',
     footerLabel: 'Tiêu hủy tài liệu An Giang',
-    title: 'Tiêu hủy tài liệu An Giang (Kiên Giang cũ)',
+    title: 'Tiêu hủy tài liệu, hồ sơ An Giang, Rạch Giá',
     description:
-      'Dịch vụ tiêu hủy tài liệu, hồ sơ giấy bảo mật tại An Giang và Kiên Giang: thu gom tận nơi, tiêu hủy có biên bản. Gọi Bảo Long Scrap 087.678.9252.',
+      'Tiêu hủy tài liệu, hồ sơ, chứng từ bảo mật tại An Giang, Kiên Giang cũ: thu gom tận nơi, niêm phong, băm nhỏ dưới camera, có biên bản. Gọi 087.678.9252.',
     eyebrow: 'Tiêu hủy tài liệu',
     h1: 'Tiêu hủy tài liệu, hồ sơ bảo mật tại An Giang (Kiên Giang cũ)',
     lead: 'Hồ sơ hết hạn lưu trữ, chứng từ cũ hay tài liệu mật nếu bỏ đi không đúng cách có thể làm lộ thông tin. Bảo Long Scrap thu gom tận nơi, niêm phong, băm nhỏ dưới giám sát camera và lập biên bản tiêu hủy cho cơ quan, bệnh viện, trường học và doanh nghiệp tại An Giang, kể cả Kiên Giang cũ.',
@@ -127,7 +127,7 @@ export const LOCAL_PAGES = [
       },
       {
         q: 'Biên bản tiêu hủy tài liệu ghi những gì?',
-        a: 'Biên bản ghi đơn vị giao tài liệu, loại tài liệu, khối lượng, thời gian và cách tiêu hủy, có chữ ký của hai bên. Đơn vị bạn giữ biên bản này cùng hồ sơ tiêu hủy. Xem mẫu biên bản trong bài viết bên dưới.',
+        a: 'Biên bản tiêu hủy thường ghi bên giao, bên nhận, loại và khối lượng tài liệu, thời gian, cách tiêu hủy và chữ ký hai bên. Đơn vị bạn giữ biên bản cùng hồ sơ tiêu hủy. Xem mẫu biên bản trong bài viết bên dưới.',
       },
       {
         q: 'Tự đốt hoặc bán giấy vụn thay cho tiêu hủy có được không?',
@@ -147,11 +147,11 @@ export const LOCAL_PAGES = [
   {
     slug: 'thu-gom-chat-thai-y-te-an-giang',
     footerLabel: 'Thu gom chất thải y tế',
-    title: 'Thu gom chất thải y tế An Giang, Kiên Giang',
+    title: 'Thu gom rác thải y tế An Giang, Kiên Giang',
     description:
-      'Thu gom chất thải y tế theo hợp đồng cho phòng khám, nha khoa, nhà thuốc, spa tại An Giang, Kiên Giang. Báo giá theo khối lượng. Gọi 087.678.9252.',
+      'Thu gom, vận chuyển chất thải y tế theo hợp đồng cho phòng khám, nha khoa, spa tại An Giang, Kiên Giang cũ. Có biên bản bàn giao. Gọi 087.678.9252.',
     eyebrow: 'Chất thải y tế',
-    h1: 'Thu gom chất thải y tế cho phòng khám, nha khoa tại An Giang',
+    h1: 'Thu gom chất thải y tế theo hợp đồng cho phòng khám, nha khoa tại An Giang (Kiên Giang cũ)',
     lead: 'Kim tiêm, bông băng dính máu, chai lọ thuốc là chất thải y tế nguy hại, phải thu gom riêng. Bảo Long Scrap thu gom, vận chuyển chất thải y tế theo hợp đồng cho phòng khám, nha khoa, bệnh viện, nhà thuốc có tiêm chích và spa thẩm mỹ tại An Giang, kể cả Kiên Giang cũ. Lịch định kỳ, có biên bản bàn giao mỗi lần.',
     serviceName: 'Thu gom chất thải y tế',
     areaServed: ['An Giang', 'Kiên Giang', 'Rạch Giá'],

@@ -73,8 +73,8 @@ export default function Home() {
   return (
     <>
       <Hero
-        title="Thu mua phế liệu, tiêu hủy tài liệu tại Rạch Giá, Kiên Giang và An Giang"
-        lead="Sắt thép, đồng, nhôm, inox và hàng thanh lý. Thu gom tận nơi miễn phí, báo giá miễn phí theo loại và khối lượng."
+        title="Tiêu hủy tài liệu bảo mật và thu gom chất thải y tế tại Rạch Giá, An Giang"
+        lead="Hồ sơ, chứng từ, tài liệu mật được niêm phong, băm nhỏ dưới camera, có biên bản tiêu hủy. Chất thải y tế thu gom theo hợp đồng, có biên bản bàn giao mỗi lần."
         stamp
         pile
       >

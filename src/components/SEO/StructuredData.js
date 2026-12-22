@@ -90,6 +90,7 @@ const OrganizationStructuredData = () => {
         itemOffered: {
           '@type': 'Service',
           name: page.serviceName,
+          description: page.description,
           url: `${COMPANY.siteUrl}/${page.slug}`,
         },
       })),

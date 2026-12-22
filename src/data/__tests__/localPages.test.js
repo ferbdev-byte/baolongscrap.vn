@@ -78,7 +78,7 @@ describe('local service pages', () => {
     for (const text of [siteMetadata.title, siteMetadata.description, h1]) {
       expect(text).not.toMatch(/phế liệu/i);
       expect(text).toMatch(/tài liệu/i);
-      expect(text).toMatch(/chất thải/i);
+      expect(text).toMatch(/chất thải|rác/i);
     }
   });
 
