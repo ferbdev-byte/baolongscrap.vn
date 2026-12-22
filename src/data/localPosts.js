@@ -69,7 +69,7 @@ Với bệnh viện, phòng khám, công ty còn [thu gom, xử lý chất thả
     slug: 'chung-tu-ke-toan-luu-tru-bao-lau-thi-duoc-huy',
     title: 'Chứng Từ Kế Toán Lưu Trữ Bao Lâu Thì Được Hủy?',
     description:
-      'Chứng từ kế toán lưu ít nhất 5 năm, 10 năm hay vĩnh viễn, tính từ ngày nào, và hết hạn thì lập hội đồng, biên bản tiêu hủy ra sao theo Nghị định 174/2016.',
+      'Chứng từ kế toán lưu ít nhất 5 năm, 10 năm hay vĩnh viễn, tính từ ngày nào. Hết hạn thì lập hội đồng và biên bản tiêu hủy theo Nghị định 174/2016/NĐ-CP.',
     image: '/anh/may-bam.webp',
     author: 'Bảo Long Scrap',
     tags: ['tieu huy giay', 'chung tu ke toan'],

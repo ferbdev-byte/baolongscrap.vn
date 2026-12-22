@@ -37,7 +37,10 @@ const LOCAL_SLUGS = LOCAL_POSTS.map(post => post.slug);
 describe('repo posts (localPosts.js)', () => {
   it('come after the tracking posts, and a tracking post with the same slug wins', async () => {
     const same = { ...row(LOCAL_SLUGS[0]), title: 'from tracking' };
-    fetchTrackingContent.mockResolvedValueOnce({ posts: [row('thu-hoi-pin-cu'), same], prices: [] });
+    fetchTrackingContent.mockResolvedValueOnce({
+      posts: [row('thu-hoi-pin-cu'), same],
+      prices: [],
+    });
     const blogs = await getAllBlogs();
     expect(slugs(blogs)).toEqual(['thu-hoi-pin-cu', LOCAL_SLUGS[0], ...LOCAL_SLUGS.slice(1)]);
     expect(blogs[1].title).toBe('from tracking');
