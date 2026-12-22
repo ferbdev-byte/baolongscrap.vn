@@ -7,11 +7,10 @@ import '@/src/styles/trang-phu.css';
 const jobPositions = [
   {
     id: 1,
-    title: 'Nhân viên nam lao động phổ thông',
+    title: 'Nhân viên lao động phổ thông',
     department: 'Kho vận',
     location: 'An Giang',
     type: 'Toàn thời gian',
-    deadline: '31/12/2025',
     urgent: true,
     description: `Mô tả công việc:
 - Phân loại, bốc xếp và xử lý phế liệu tại kho bãi.
@@ -19,7 +18,7 @@ const jobPositions = [
 - Sắp xếp hàng hóa trong kho gọn gàng, đảm bảo an toàn lao động.
 
 Yêu cầu ứng viên:
-- Nam, có sức khỏe tốt, chịu khó, thật thà.
+- Có sức khỏe tốt, chịu khó, thật thà.
 - Không yêu cầu kinh nghiệm hay bằng cấp.
 - Có tinh thần trách nhiệm và sẵn sàng làm việc nhóm.
 
@@ -30,16 +29,14 @@ Quyền lợi:
   },
   {
     id: 2,
-    title: 'Nam kế toán kiêm hành chính văn phòng',
+    title: 'Kế toán kiêm hành chính văn phòng',
     department: 'Văn phòng',
     location: 'An Giang',
     type: 'Toàn thời gian',
-    deadline: '31/12/2025',
     urgent: true,
-    description: `Công ty đang cần tuyển 01 Nam nhân sự cho vị trí Kế toán kiêm Hành chính Văn phòng, phù hợp với ứng viên mong muốn làm việc trong môi trường ổn định, chuyên nghiệp và có cơ hội gắn bó lâu dài.
+    description: `Công ty đang cần tuyển 01 nhân sự cho vị trí Kế toán kiêm Hành chính Văn phòng, phù hợp với ứng viên mong muốn làm việc trong môi trường ổn định, chuyên nghiệp và có cơ hội gắn bó lâu dài.
 
 Yêu cầu ứng viên:
-- Nam, độ tuổi từ 25 đến 35
 - Trung thực, có tinh thần trách nhiệm cao trong công việc
 - Nhanh nhẹn, chủ động, biết sắp xếp công việc hợp lý
 - Đặc biệt cẩn thận, kỹ tính, tỉ mỉ trong xử lý chứng từ, số liệu và công việc hành chính
