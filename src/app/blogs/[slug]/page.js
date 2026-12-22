@@ -211,7 +211,7 @@ export default async function BlogPage({ params }) {
         </ul>
       </section>
 
-      <ContactBand title="Cần bán phế liệu hoặc tiêu hủy tài liệu?" />
+      <ContactBand title="Cần tiêu hủy tài liệu hoặc thu gom chất thải y tế?" />
     </div>
   );
 }

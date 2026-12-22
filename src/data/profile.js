@@ -24,11 +24,11 @@ export const COORDINATES = `${dms(COMPANY.lat)}B · ${dms(COMPANY.lng)}Đ`;
 export const META = {
   // short enough to show whole in search results; it already names the company, so the site template is skipped.
   // Kiên Giang stays in the description because people still search by it.
-  title: `Hồ sơ năng lực ${COMPANY.name}, thu mua phế liệu An Giang`,
+  title: `Hồ sơ năng lực ${COMPANY.name}, tiêu hủy tài liệu An Giang`,
   shareTitle: `Hồ sơ năng lực ${COMPANY.name}`,
-  description: `${COMPANY.name} thu mua phế liệu, tiêu hủy tài liệu, phá dỡ và thu gom chất thải y tế tại Rạch Giá, An Giang (Kiên Giang cũ). Gọi ${COMPANY.phoneDisplay}.`,
-  shareDescription: `Thu mua phế liệu tại Rạch Giá, An Giang (Kiên Giang cũ). ${upper(word(LOCAL_PAGES.length))} nhóm dịch vụ, thu gom tận nơi, có biên bản.`,
-  h1: `Hồ sơ năng lực ${COMPANY.name}, đơn vị thu mua phế liệu tại Rạch Giá, An Giang (Kiên Giang cũ)`,
+  description: `${COMPANY.name} tiêu hủy tài liệu bảo mật, thu gom chất thải y tế theo hợp đồng, phá dỡ và thu mua phế liệu tại Rạch Giá, An Giang (Kiên Giang cũ). Gọi ${COMPANY.phoneDisplay}.`,
+  shareDescription: `Tiêu hủy tài liệu, thu gom chất thải y tế tại Rạch Giá, An Giang (Kiên Giang cũ). ${upper(word(LOCAL_PAGES.length))} nhóm dịch vụ, thu gom tận nơi, có biên bản.`,
+  h1: `Hồ sơ năng lực ${COMPANY.name}, đơn vị tiêu hủy tài liệu và thu gom chất thải y tế tại Rạch Giá, An Giang (Kiên Giang cũ)`,
 };
 
 // Photos the site did not have yet (public/ho-so), same shape as PHOTOS
@@ -64,7 +64,7 @@ export const STATS = [
   {
     value: String(LOCAL_PAGES.length),
     label: 'Nhóm dịch vụ',
-    note: 'Phế liệu, tài liệu, phá dỡ, chất thải y tế',
+    note: 'Tài liệu, chất thải y tế, phá dỡ, phế liệu',
   },
   {
     value: String(PARTNERS.length),
@@ -76,7 +76,7 @@ export const STATS = [
 ];
 
 export const INTRO = [
-  `${COMPANY.legalName} thành lập năm ${COMPANY.foundingYear}, văn phòng đặt tại Rạch Giá. Chúng tôi làm ${word(LOCAL_PAGES.length)} việc: thu mua phế liệu, tiêu hủy tài liệu bảo mật, thu mua phá dỡ cùng hàng thanh lý và thu gom chất thải y tế theo hợp đồng.`,
+  `${COMPANY.legalName} thành lập năm ${COMPANY.foundingYear}, văn phòng đặt tại Rạch Giá. Chúng tôi làm ${word(LOCAL_PAGES.length)} việc: tiêu hủy tài liệu bảo mật, thu gom chất thải y tế theo hợp đồng, thu mua phá dỡ cùng hàng thanh lý và thu mua phế liệu.`,
   'Ở đâu chúng tôi cũng làm theo một cách: đến tận nơi, báo giá theo loại và khối lượng, chốt số rõ ràng, thanh toán nhanh. Việc nào cần biên bản thì có biên bản.',
 ];
 
@@ -87,7 +87,7 @@ export const STRENGTHS = [
   },
   {
     title: `${upper(word(LOCAL_PAGES.length))} dịch vụ`,
-    text: 'Thu mua phế liệu, tiêu hủy tài liệu bảo mật, phá dỡ và hàng thanh lý, thu gom chất thải y tế theo hợp đồng.',
+    text: 'Tiêu hủy tài liệu bảo mật, thu gom chất thải y tế theo hợp đồng, phá dỡ và hàng thanh lý, thu mua phế liệu.',
   },
   {
     title: 'Xe cẩu, xe nâng, kho bãi',

@@ -49,7 +49,7 @@ export async function generateMetadata({ params }) {
       currentSlug === 'all'
         ? 'Tất cả bài viết'
         : `${allBlogs.filter(blog => (blog.tags || []).some(t => slug(t) === currentSlug)).length} bài viết về ${tag}`
-    } của Bảo Long Scrap, đơn vị thu mua phế liệu và tiêu hủy tài liệu tại Rạch Giá, An Giang.`,
+    } của Bảo Long Scrap, đơn vị tiêu hủy tài liệu và thu gom chất thải y tế tại Rạch Giá, An Giang.`,
     alternates: { canonical: `/categories/${params.slug}` },
     // Tag pages are short lists of links: keep them out of the index, let crawlers follow to the posts
     robots: { index: false, follow: true },

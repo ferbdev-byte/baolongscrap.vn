@@ -44,88 +44,6 @@ export const AREAS_NOTE =
 
 export const LOCAL_PAGES = [
   {
-    slug: 'thu-mua-phe-lieu-rach-gia',
-    footerLabel: 'Thu mua phế liệu Rạch Giá',
-    // Rạch Giá is in An Giang since the 2025 merger (the H1 says so); the old name stays: people still search "Kiên Giang"
-    title: 'Thu mua phế liệu Rạch Giá (Kiên Giang cũ)',
-    description:
-      'Thu mua phế liệu tại Rạch Giá, Kiên Giang (nay thuộc An Giang): sắt, thép, đồng, nhôm, inox. Thu gom tận nơi miễn phí, thanh toán nhanh. Gọi 087.678.9252.',
-    eyebrow: 'Thu mua phế liệu',
-    h1: 'Thu mua phế liệu tại Rạch Giá, An Giang (Kiên Giang cũ)',
-    lead: 'Bảo Long Scrap có văn phòng tại Khu Nam An Hòa, phường Rạch Giá. Chúng tôi thu mua phế liệu của hộ kinh doanh, xưởng, công trình và doanh nghiệp tại Rạch Giá và khu vực Kiên Giang cũ (nay thuộc tỉnh An Giang), thu gom tận nơi miễn phí và thanh toán nhanh, minh bạch.',
-    serviceName: 'Thu mua phế liệu',
-    areaServed: ['Rạch Giá', 'An Giang', 'Kiên Giang'],
-    highlights: [
-      {
-        title: 'Thu gom tận nơi',
-        text: 'Không thu phí vận chuyển khi chúng tôi đến thu gom tại Rạch Giá và các khu vực phục vụ.',
-      },
-      {
-        title: 'Thanh toán nhanh',
-        text: 'Chốt khối lượng và giá rõ ràng, thanh toán nhanh chóng và minh bạch.',
-      },
-      {
-        title: 'Báo giá miễn phí',
-        text: 'Giá phế liệu thay đổi theo thị trường nên chúng tôi báo giá trực tiếp theo loại và khối lượng.',
-      },
-      {
-        title: 'Văn phòng tại Rạch Giá',
-        text: 'Địa chỉ cố định tại Khu Nam An Hòa. Gọi trước để hẹn lịch làm việc hoặc thu gom.',
-      },
-    ],
-    listTitle: 'Chúng tôi thu mua những loại phế liệu nào?',
-    list: [
-      'Sắt, thép phế liệu',
-      'Đồng, nhôm',
-      'Inox',
-      'Hàng thanh lý của doanh nghiệp và xưởng sản xuất',
-    ],
-    listNote:
-      'Không thấy loại bạn muốn bán trong danh sách? Gọi hoặc nhắn Zalo, chúng tôi cho biết ngay có nhận hay không.',
-    stepsTitle: 'Quy trình thu mua',
-    steps: [
-      {
-        title: 'Liên hệ',
-        text: 'Gọi 087.678.9252 hoặc nhắn Zalo, cho biết loại phế liệu, khối lượng ước tính và địa điểm.',
-      },
-      { title: 'Báo giá', text: 'Chúng tôi báo giá miễn phí theo loại và khối lượng.' },
-      { title: 'Thu gom', text: 'Hẹn lịch và đến thu gom tận nơi, không thu phí vận chuyển.' },
-      { title: 'Thanh toán', text: 'Chốt khối lượng và thanh toán nhanh, minh bạch.' },
-    ],
-    faq: [
-      {
-        q: 'Bảo Long Scrap có đến tận nơi thu mua phế liệu không?',
-        a: 'Có. Chúng tôi thu gom tận nơi miễn phí tại Rạch Giá và các địa phương thuộc An Giang, kể cả Kiên Giang cũ. Gọi hoặc nhắn Zalo 087.678.9252 để hẹn lịch.',
-      },
-      {
-        q: 'Giá thu mua phế liệu hôm nay là bao nhiêu?',
-        a: 'Giá thay đổi theo thị trường, loại phế liệu và khối lượng nên chúng tôi không niêm yết một mức cố định. Bạn gọi hoặc nhắn Zalo, chúng tôi báo giá miễn phí ngay.',
-      },
-      {
-        q: 'Thanh toán như thế nào?',
-        a: 'Sau khi hai bên thống nhất khối lượng và giá, chúng tôi thanh toán nhanh và minh bạch. Hình thức thanh toán được trao đổi khi báo giá.',
-      },
-      {
-        q: 'Tôi ở Kiên Giang cũ thì Bảo Long Scrap có thu mua không?',
-        a: 'Có. Tỉnh Kiên Giang đã hợp nhất vào tỉnh An Giang và văn phòng của chúng tôi nằm tại phường Rạch Giá. Chúng tôi thu gom tại các địa phương thuộc Kiên Giang cũ; nơi xa trung tâm thì gọi trước để hẹn lịch.',
-      },
-      {
-        q: 'Cần chuẩn bị thông tin gì để được báo giá phế liệu?',
-        a: 'Bạn cho biết loại phế liệu, khối lượng ước tính và địa điểm. Có thể gọi hoặc mô tả qua Zalo 087.678.9252, chúng tôi báo giá miễn phí.',
-      },
-      {
-        q: 'Ngoài phế liệu, công ty còn làm dịch vụ nào?',
-        a: 'Chúng tôi còn tiêu hủy tài liệu bảo mật có biên bản, thu mua phá dỡ công trình và hàng thanh lý. Xem các trang dịch vụ liên quan bên dưới.',
-      },
-    ],
-    relatedPosts: [
-      'toi-uu-chi-phi-van-hanh-xanh-bien-phe-lieu-thanh-loi-nhuan',
-      'toi-uu-chi-phi-van-hanh-xanh-giai-phap-tu-bao-long-scrap',
-      'chuyen-ly-ky-vat-pham-gia-tri-thoat-khoi-bai-phe-lieu-tai-viet-nam',
-    ],
-    relatedPages: ['tieu-huy-tai-lieu-an-giang', 'thu-mua-pha-do-thanh-ly-an-giang'],
-  },
-  {
     slug: 'tieu-huy-tai-lieu-an-giang',
     footerLabel: 'Tiêu hủy tài liệu An Giang',
     title: 'Tiêu hủy tài liệu An Giang (Kiên Giang cũ)',
@@ -208,93 +126,6 @@ export const LOCAL_PAGES = [
       'hau-truong-tieu-huy-tai-lieu-mat-bao-ve-du-lieu-toi-uu',
     ],
     relatedPages: ['thu-mua-phe-lieu-rach-gia', 'thu-mua-pha-do-thanh-ly-an-giang'],
-  },
-  {
-    slug: 'thu-mua-pha-do-thanh-ly-an-giang',
-    footerLabel: 'Thu mua phá dỡ, thanh lý',
-    title: 'Thu mua phá dỡ An Giang (Kiên Giang cũ)',
-    description:
-      'Thu mua phá dỡ nhà cũ, công trình xây dựng và hàng thanh lý của doanh nghiệp tại An Giang, Kiên Giang. Gọi Bảo Long Scrap 087.678.9252.',
-    eyebrow: 'Phá dỡ và thanh lý',
-    h1: 'Thu mua phá dỡ và hàng thanh lý tại An Giang',
-    lead: 'Công trình cũ xuống cấp, nhà cần giải phóng mặt bằng hay lô hàng thanh lý cần xử lý nhanh? Bảo Long Scrap nhận phá dỡ, thu mua xác nhà, công trình xây dựng và hàng thanh lý cho cá nhân và doanh nghiệp tại An Giang và Kiên Giang.',
-    serviceName: 'Thu mua phá dỡ và hàng thanh lý',
-    areaServed: ['An Giang', 'Kiên Giang'],
-    highlights: [
-      {
-        title: 'Phá dỡ trọn gói',
-        text: 'Giải pháp phá dỡ toàn diện cho công trình cần giải phóng mặt bằng.',
-      },
-      {
-        title: 'Thu mua xác nhà',
-        text: 'Thu mua vật liệu từ nhà và công trình cũ sau khi phá dỡ.',
-      },
-      { title: 'Hàng thanh lý', text: 'Thu mua hàng thanh lý của doanh nghiệp.' },
-      {
-        title: 'Báo giá miễn phí',
-        text: 'Trao đổi và báo giá trực tiếp theo hiện trạng công trình hoặc lô hàng.',
-      },
-    ],
-    listTitle: 'Chúng tôi nhận những việc nào?',
-    list: [
-      'Phá dỡ toàn bộ hoặc một phần công trình cũ, xuống cấp, mất an toàn hoặc không còn phù hợp mục đích sử dụng',
-      'Phá dỡ nhà ở: nhà mặt phố, nhà liền kề, nhà trong hẻm nhỏ',
-      'Phá dỡ nhà kho, nhà xưởng, trường học và bệnh viện cũ',
-      'Phá dỡ đường bê tông, khoan cắt bê tông, đập đầu cọc',
-      'Giải phóng mặt bằng cho dự án xây dựng',
-      'Thu mua xác nhà và vật liệu từ công trình phá dỡ',
-      'Thu mua hàng thanh lý của doanh nghiệp',
-    ],
-    listNote:
-      'Mô tả ngắn công trình hoặc lô hàng của bạn qua Zalo, chúng tôi phản hồi hướng xử lý và báo giá.',
-    stepsTitle: 'Cách làm việc',
-    steps: [
-      {
-        title: 'Liên hệ',
-        text: 'Gọi 087.678.9252 hoặc nhắn Zalo, cho biết vị trí, quy mô và hiện trạng công trình hoặc hàng thanh lý.',
-      },
-      {
-        title: 'Tư vấn và báo giá',
-        text: 'Chúng tôi trao đổi phương án xử lý và báo giá miễn phí.',
-      },
-      {
-        title: 'Thực hiện',
-        text: 'Phá dỡ hoặc thu gom theo phương án đã thống nhất, chú ý an toàn và môi trường xung quanh.',
-      },
-      { title: 'Bàn giao', text: 'Hoàn tất, thanh toán và bàn giao mặt bằng hoặc kho hàng.' },
-    ],
-    faq: [
-      {
-        q: 'Bảo Long Scrap có nhận phá dỡ trọn gói không?',
-        a: 'Có. Chúng tôi cung cấp giải pháp phá dỡ toàn diện cho công trình xây dựng cũ. Liên hệ để được tư vấn phương án phù hợp với công trình của bạn.',
-      },
-      {
-        q: 'Báo giá phá dỡ và thu mua thanh lý như thế nào?',
-        a: 'Mỗi công trình và lô hàng có hiện trạng khác nhau nên chúng tôi trao đổi trực tiếp rồi báo giá, miễn phí.',
-      },
-      {
-        q: 'Cần cung cấp thông tin gì để được báo giá phá dỡ hoặc thanh lý?',
-        a: 'Vị trí, quy mô và hiện trạng công trình hoặc lô hàng thanh lý. Bạn có thể mô tả ngắn qua Zalo 087.678.9252, chúng tôi phản hồi hướng xử lý và báo giá miễn phí.',
-      },
-      {
-        q: 'Sau khi phá dỡ, xác nhà và vật liệu được xử lý thế nào?',
-        a: 'Chúng tôi thu mua xác nhà và vật liệu từ công trình sau khi phá dỡ, rồi bàn giao mặt bằng cho bạn theo phương án đã thống nhất.',
-      },
-      {
-        q: 'Nhà trong hẻm nhỏ, xe cơ giới không vào được thì có phá dỡ được không?',
-        a: 'Được. Với công trình nằm sâu trong hẻm mà xe cơ giới không vào được, chúng tôi phá dỡ thủ công. Công trình ngoài mặt đường thì dùng máy móc, thiết bị chuyên dụng.',
-      },
-      {
-        q: 'Phá dỡ có ảnh hưởng đến nhà bên cạnh không?',
-        a: 'Chúng tôi đặt an toàn lên hàng đầu: công trình được che chắn bằng bạt và lưới để vật liệu không văng sang nhà xung quanh, đồng thời hạn chế tiếng ồn và bụi trong lúc thi công.',
-      },
-      {
-        q: 'Công ty phục vụ những khu vực nào?',
-        a: 'Các địa phương thuộc tỉnh An Giang, kể cả Kiên Giang cũ. Với địa điểm xa trung tâm, gọi để hẹn lịch phù hợp.',
-      },
-    ],
-    relatedPosts: ['pha-do-cong-trinh', 'hotel-anhdao'],
-    relatedPages: ['thu-mua-phe-lieu-rach-gia', 'tieu-huy-tai-lieu-an-giang'],
   },
   {
     slug: 'thu-gom-chat-thai-y-te-an-giang',
@@ -387,6 +218,175 @@ export const LOCAL_PAGES = [
     ],
     relatedPosts: [],
     relatedPages: ['tieu-huy-tai-lieu-an-giang', 'thu-mua-phe-lieu-rach-gia'],
+  },
+  {
+    slug: 'thu-mua-pha-do-thanh-ly-an-giang',
+    footerLabel: 'Thu mua phá dỡ, thanh lý',
+    title: 'Thu mua phá dỡ An Giang (Kiên Giang cũ)',
+    description:
+      'Thu mua phá dỡ nhà cũ, công trình xây dựng và hàng thanh lý của doanh nghiệp tại An Giang, Kiên Giang. Gọi Bảo Long Scrap 087.678.9252.',
+    eyebrow: 'Phá dỡ và thanh lý',
+    h1: 'Thu mua phá dỡ và hàng thanh lý tại An Giang',
+    lead: 'Công trình cũ xuống cấp, nhà cần giải phóng mặt bằng hay lô hàng thanh lý cần xử lý nhanh? Bảo Long Scrap nhận phá dỡ, thu mua xác nhà, công trình xây dựng và hàng thanh lý cho cá nhân và doanh nghiệp tại An Giang và Kiên Giang.',
+    serviceName: 'Thu mua phá dỡ và hàng thanh lý',
+    areaServed: ['An Giang', 'Kiên Giang'],
+    highlights: [
+      {
+        title: 'Phá dỡ trọn gói',
+        text: 'Giải pháp phá dỡ toàn diện cho công trình cần giải phóng mặt bằng.',
+      },
+      {
+        title: 'Thu mua xác nhà',
+        text: 'Thu mua vật liệu từ nhà và công trình cũ sau khi phá dỡ.',
+      },
+      { title: 'Hàng thanh lý', text: 'Thu mua hàng thanh lý của doanh nghiệp.' },
+      {
+        title: 'Báo giá miễn phí',
+        text: 'Trao đổi và báo giá trực tiếp theo hiện trạng công trình hoặc lô hàng.',
+      },
+    ],
+    listTitle: 'Chúng tôi nhận những việc nào?',
+    list: [
+      'Phá dỡ toàn bộ hoặc một phần công trình cũ, xuống cấp, mất an toàn hoặc không còn phù hợp mục đích sử dụng',
+      'Phá dỡ nhà ở: nhà mặt phố, nhà liền kề, nhà trong hẻm nhỏ',
+      'Phá dỡ nhà kho, nhà xưởng, trường học và bệnh viện cũ',
+      'Phá dỡ đường bê tông, khoan cắt bê tông, đập đầu cọc',
+      'Giải phóng mặt bằng cho dự án xây dựng',
+      'Thu mua xác nhà và vật liệu từ công trình phá dỡ',
+      'Thu mua hàng thanh lý của doanh nghiệp',
+    ],
+    listNote:
+      'Mô tả ngắn công trình hoặc lô hàng của bạn qua Zalo, chúng tôi phản hồi hướng xử lý và báo giá.',
+    stepsTitle: 'Cách làm việc',
+    steps: [
+      {
+        title: 'Liên hệ',
+        text: 'Gọi 087.678.9252 hoặc nhắn Zalo, cho biết vị trí, quy mô và hiện trạng công trình hoặc hàng thanh lý.',
+      },
+      {
+        title: 'Tư vấn và báo giá',
+        text: 'Chúng tôi trao đổi phương án xử lý và báo giá miễn phí.',
+      },
+      {
+        title: 'Thực hiện',
+        text: 'Phá dỡ hoặc thu gom theo phương án đã thống nhất, chú ý an toàn và môi trường xung quanh.',
+      },
+      { title: 'Bàn giao', text: 'Hoàn tất, thanh toán và bàn giao mặt bằng hoặc kho hàng.' },
+    ],
+    faq: [
+      {
+        q: 'Bảo Long Scrap có nhận phá dỡ trọn gói không?',
+        a: 'Có. Chúng tôi cung cấp giải pháp phá dỡ toàn diện cho công trình xây dựng cũ. Liên hệ để được tư vấn phương án phù hợp với công trình của bạn.',
+      },
+      {
+        q: 'Báo giá phá dỡ và thu mua thanh lý như thế nào?',
+        a: 'Mỗi công trình và lô hàng có hiện trạng khác nhau nên chúng tôi trao đổi trực tiếp rồi báo giá, miễn phí.',
+      },
+      {
+        q: 'Cần cung cấp thông tin gì để được báo giá phá dỡ hoặc thanh lý?',
+        a: 'Vị trí, quy mô và hiện trạng công trình hoặc lô hàng thanh lý. Bạn có thể mô tả ngắn qua Zalo 087.678.9252, chúng tôi phản hồi hướng xử lý và báo giá miễn phí.',
+      },
+      {
+        q: 'Sau khi phá dỡ, xác nhà và vật liệu được xử lý thế nào?',
+        a: 'Chúng tôi thu mua xác nhà và vật liệu từ công trình sau khi phá dỡ, rồi bàn giao mặt bằng cho bạn theo phương án đã thống nhất.',
+      },
+      {
+        q: 'Nhà trong hẻm nhỏ, xe cơ giới không vào được thì có phá dỡ được không?',
+        a: 'Được. Với công trình nằm sâu trong hẻm mà xe cơ giới không vào được, chúng tôi phá dỡ thủ công. Công trình ngoài mặt đường thì dùng máy móc, thiết bị chuyên dụng.',
+      },
+      {
+        q: 'Phá dỡ có ảnh hưởng đến nhà bên cạnh không?',
+        a: 'Chúng tôi đặt an toàn lên hàng đầu: công trình được che chắn bằng bạt và lưới để vật liệu không văng sang nhà xung quanh, đồng thời hạn chế tiếng ồn và bụi trong lúc thi công.',
+      },
+      {
+        q: 'Công ty phục vụ những khu vực nào?',
+        a: 'Các địa phương thuộc tỉnh An Giang, kể cả Kiên Giang cũ. Với địa điểm xa trung tâm, gọi để hẹn lịch phù hợp.',
+      },
+    ],
+    relatedPosts: ['pha-do-cong-trinh', 'hotel-anhdao'],
+    relatedPages: ['thu-mua-phe-lieu-rach-gia', 'tieu-huy-tai-lieu-an-giang'],
+  },
+  {
+    slug: 'thu-mua-phe-lieu-rach-gia',
+    footerLabel: 'Thu mua phế liệu Rạch Giá',
+    // Rạch Giá is in An Giang since the 2025 merger (the H1 says so); the old name stays: people still search "Kiên Giang"
+    title: 'Thu mua phế liệu Rạch Giá (Kiên Giang cũ)',
+    description:
+      'Thu mua phế liệu tại Rạch Giá, Kiên Giang (nay thuộc An Giang): sắt, thép, đồng, nhôm, inox. Thu gom tận nơi miễn phí, thanh toán nhanh. Gọi 087.678.9252.',
+    eyebrow: 'Thu mua phế liệu',
+    h1: 'Thu mua phế liệu tại Rạch Giá, An Giang (Kiên Giang cũ)',
+    lead: 'Bảo Long Scrap có văn phòng tại Khu Nam An Hòa, phường Rạch Giá. Chúng tôi thu mua phế liệu của hộ kinh doanh, xưởng, công trình và doanh nghiệp tại Rạch Giá và khu vực Kiên Giang cũ (nay thuộc tỉnh An Giang), thu gom tận nơi miễn phí và thanh toán nhanh, minh bạch.',
+    serviceName: 'Thu mua phế liệu',
+    areaServed: ['Rạch Giá', 'An Giang', 'Kiên Giang'],
+    highlights: [
+      {
+        title: 'Thu gom tận nơi',
+        text: 'Không thu phí vận chuyển khi chúng tôi đến thu gom tại Rạch Giá và các khu vực phục vụ.',
+      },
+      {
+        title: 'Thanh toán nhanh',
+        text: 'Chốt khối lượng và giá rõ ràng, thanh toán nhanh chóng và minh bạch.',
+      },
+      {
+        title: 'Báo giá miễn phí',
+        text: 'Giá phế liệu thay đổi theo thị trường nên chúng tôi báo giá trực tiếp theo loại và khối lượng.',
+      },
+      {
+        title: 'Văn phòng tại Rạch Giá',
+        text: 'Địa chỉ cố định tại Khu Nam An Hòa. Gọi trước để hẹn lịch làm việc hoặc thu gom.',
+      },
+    ],
+    listTitle: 'Chúng tôi thu mua những loại phế liệu nào?',
+    list: [
+      'Sắt, thép phế liệu',
+      'Đồng, nhôm',
+      'Inox',
+      'Hàng thanh lý của doanh nghiệp và xưởng sản xuất',
+    ],
+    listNote:
+      'Không thấy loại bạn muốn bán trong danh sách? Gọi hoặc nhắn Zalo, chúng tôi cho biết ngay có nhận hay không.',
+    stepsTitle: 'Quy trình thu mua',
+    steps: [
+      {
+        title: 'Liên hệ',
+        text: 'Gọi 087.678.9252 hoặc nhắn Zalo, cho biết loại phế liệu, khối lượng ước tính và địa điểm.',
+      },
+      { title: 'Báo giá', text: 'Chúng tôi báo giá miễn phí theo loại và khối lượng.' },
+      { title: 'Thu gom', text: 'Hẹn lịch và đến thu gom tận nơi, không thu phí vận chuyển.' },
+      { title: 'Thanh toán', text: 'Chốt khối lượng và thanh toán nhanh, minh bạch.' },
+    ],
+    faq: [
+      {
+        q: 'Bảo Long Scrap có đến tận nơi thu mua phế liệu không?',
+        a: 'Có. Chúng tôi thu gom tận nơi miễn phí tại Rạch Giá và các địa phương thuộc An Giang, kể cả Kiên Giang cũ. Gọi hoặc nhắn Zalo 087.678.9252 để hẹn lịch.',
+      },
+      {
+        q: 'Giá thu mua phế liệu hôm nay là bao nhiêu?',
+        a: 'Giá thay đổi theo thị trường, loại phế liệu và khối lượng nên chúng tôi không niêm yết một mức cố định. Bạn gọi hoặc nhắn Zalo, chúng tôi báo giá miễn phí ngay.',
+      },
+      {
+        q: 'Thanh toán như thế nào?',
+        a: 'Sau khi hai bên thống nhất khối lượng và giá, chúng tôi thanh toán nhanh và minh bạch. Hình thức thanh toán được trao đổi khi báo giá.',
+      },
+      {
+        q: 'Tôi ở Kiên Giang cũ thì Bảo Long Scrap có thu mua không?',
+        a: 'Có. Tỉnh Kiên Giang đã hợp nhất vào tỉnh An Giang và văn phòng của chúng tôi nằm tại phường Rạch Giá. Chúng tôi thu gom tại các địa phương thuộc Kiên Giang cũ; nơi xa trung tâm thì gọi trước để hẹn lịch.',
+      },
+      {
+        q: 'Cần chuẩn bị thông tin gì để được báo giá phế liệu?',
+        a: 'Bạn cho biết loại phế liệu, khối lượng ước tính và địa điểm. Có thể gọi hoặc mô tả qua Zalo 087.678.9252, chúng tôi báo giá miễn phí.',
+      },
+      {
+        q: 'Ngoài phế liệu, công ty còn làm dịch vụ nào?',
+        a: 'Chúng tôi còn tiêu hủy tài liệu bảo mật có biên bản, thu mua phá dỡ công trình và hàng thanh lý. Xem các trang dịch vụ liên quan bên dưới.',
+      },
+    ],
+    relatedPosts: [
+      'toi-uu-chi-phi-van-hanh-xanh-bien-phe-lieu-thanh-loi-nhuan',
+      'toi-uu-chi-phi-van-hanh-xanh-giai-phap-tu-bao-long-scrap',
+      'chuyen-ly-ky-vat-pham-gia-tri-thoat-khoi-bai-phe-lieu-tai-viet-nam',
+    ],
+    relatedPages: ['tieu-huy-tai-lieu-an-giang', 'thu-mua-pha-do-thanh-ly-an-giang'],
   },
 ];
 

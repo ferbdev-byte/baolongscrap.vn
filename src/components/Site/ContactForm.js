@@ -62,7 +62,7 @@ export default function ContactForm() {
               {page.footerLabel}
             </option>
           ))}
-          <option value="Xử lý chất thải nguy hại">Xử lý chất thải nguy hại</option>
+          <option value="Chất thải nguy hại khác">Chất thải nguy hại khác</option>
           <option value="Việc khác">Việc khác</option>
         </select>
       </label>

@@ -9,7 +9,7 @@ export const metadata = {
   title: 'Liên hệ và báo giá',
   alternates: { canonical: '/contact' },
   description:
-    'Liên hệ Bảo Long Scrap tại Rạch Giá, An Giang để được báo giá thu mua phế liệu, tiêu hủy tài liệu và phá dỡ. Gọi hoặc nhắn Zalo 087.678.9252.',
+    'Liên hệ Bảo Long Scrap tại Rạch Giá, An Giang để được báo giá tiêu hủy tài liệu, thu gom chất thải y tế và phá dỡ. Gọi hoặc nhắn Zalo 087.678.9252.',
 };
 
 const mapUrl = `https://www.google.com/maps/search/?api=1&query=${COMPANY.lat},${COMPANY.lng}`;
@@ -26,7 +26,7 @@ export default function Contact() {
       />
 
       <Hero
-        title={`Liên hệ ${COMPANY.name}: báo giá thu mua phế liệu và tiêu hủy tài liệu`}
+        title={`Liên hệ ${COMPANY.name}: báo giá tiêu hủy tài liệu và thu gom chất thải y tế`}
         lead="Gọi hoặc nhắn Zalo để được báo giá nhanh. Ngoài giờ làm việc, hãy gửi lời nhắn ở cuối trang."
         crumbs={
           <nav className="vet" aria-label="Đường dẫn">

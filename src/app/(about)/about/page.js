@@ -7,10 +7,10 @@ import Hero from '@/src/components/Site/Hero';
 import ContactBand from '@/src/components/Site/ContactBand';
 
 export const metadata = {
-  title: 'Giới thiệu công ty phế liệu tại An Giang',
+  title: 'Giới thiệu công ty tiêu hủy tài liệu',
   alternates: { canonical: '/about' },
   description:
-    'Bảo Long Scrap thu mua phế liệu và tiêu hủy tài liệu tại Rạch Giá, An Giang: dịch vụ chuyên nghiệp, an toàn, thân thiện với môi trường. Gọi 087.678.9252.',
+    'Bảo Long Scrap tiêu hủy tài liệu bảo mật có biên bản, thu gom chất thải y tế theo hợp đồng tại Rạch Giá, An Giang (Kiên Giang cũ). Gọi 087.678.9252.',
 };
 
 // Facts the site already states elsewhere (company data, footer hours, the four service pages): nothing new is claimed here
@@ -32,14 +32,14 @@ export default function About() {
       <PageStructuredData
         type="AboutPage"
         path="/about"
-        name="Giới thiệu công ty phế liệu tại An Giang | Bảo Long Scrap"
+        name="Giới thiệu công ty tiêu hủy tài liệu | Bảo Long Scrap"
         description={metadata.description}
         crumb="Giới thiệu"
       />
 
       <Hero
-        title={`Giới thiệu ${COMPANY.name}: thu mua phế liệu và tiêu hủy tài liệu tại An Giang`}
-        lead={`${COMPANY.name} thành lập năm ${COMPANY.foundingYear} ở Rạch Giá. Chúng tôi thu mua phế liệu, tiêu hủy tài liệu, phá dỡ, thanh lý và thu gom chất thải y tế khắp tỉnh An Giang.`}
+        title={`Giới thiệu ${COMPANY.name}: tiêu hủy tài liệu và thu gom chất thải y tế tại An Giang`}
+        lead={`${COMPANY.name} thành lập năm ${COMPANY.foundingYear} ở Rạch Giá. Chúng tôi tiêu hủy tài liệu, thu gom chất thải y tế, nhận phá dỡ, thanh lý và thu mua phế liệu khắp tỉnh An Giang.`}
         stamp
         crumbs={
           <nav className="vet" aria-label="Đường dẫn">

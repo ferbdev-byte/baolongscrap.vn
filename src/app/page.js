@@ -41,7 +41,7 @@ const FACTS = [
   [
     'Dịch vụ',
     String(LOCAL_PAGES.length),
-    'Thu mua phế liệu, tiêu hủy tài liệu, phá dỡ và thanh lý, thu gom chất thải y tế.',
+    'Tiêu hủy tài liệu, thu gom chất thải y tế, phá dỡ và thanh lý, thu mua phế liệu.',
   ],
   [
     'Đối tác đang cộng tác',
@@ -59,11 +59,14 @@ const FACTS = [
 const STEPS = [
   [
     'Liên hệ',
-    `Gọi ${COMPANY.phoneDisplay} hoặc nhắn Zalo, cho biết loại phế liệu, khối lượng ước tính và địa điểm.`,
+    `Gọi ${COMPANY.phoneDisplay} hoặc nhắn Zalo, cho biết loại tài liệu hay chất thải, khối lượng ước tính và địa điểm.`,
   ],
   ['Báo giá', 'Chúng tôi báo giá miễn phí theo loại và khối lượng.'],
-  ['Thu gom', 'Hẹn lịch và đến thu gom tận nơi, không thu phí vận chuyển.'],
-  ['Thanh toán', 'Chốt khối lượng và thanh toán nhanh, minh bạch.'],
+  ['Thu gom', 'Hẹn lịch và đến tận nơi. Tài liệu được niêm phong trước khi đưa về nhà máy.'],
+  [
+    'Biên bản',
+    'Tài liệu băm nhỏ dưới giám sát camera, có biên bản tiêu hủy. Chất thải y tế có biên bản bàn giao mỗi lần.',
+  ],
 ];
 
 export default function Home() {
@@ -86,11 +89,13 @@ export default function Home() {
         <div className="trong">
           <div className="xanh-dau">
             <p className="xanh-cau">
-              Bạn gọi, chúng tôi đến tận nơi. Chốt khối lượng, giá rõ ràng, thanh toán nhanh.
+              Bạn gọi, chúng tôi đến tận nơi. Tài liệu có biên bản tiêu hủy, chất thải y tế có biên
+              bản bàn giao.
             </p>
             <p>
-              {COMPANY.name} có văn phòng tại Khu Nam An Hòa, phường Rạch Giá. Chúng tôi mua phế
-              liệu của hộ kinh doanh, xưởng, công trình và doanh nghiệp.
+              {COMPANY.name} có văn phòng tại Khu Nam An Hòa, phường Rạch Giá. Chúng tôi tiêu hủy
+              tài liệu cho cơ quan, bệnh viện, trường học, doanh nghiệp và thu gom chất thải y tế
+              cho phòng khám, nha khoa, bệnh viện.
             </p>
           </div>
           <FactList facts={FACTS} />
@@ -106,8 +111,8 @@ export default function Home() {
         <div className="khu-dau">
           <h2 className="tieu">Bốn dịch vụ tại Rạch Giá, An Giang</h2>
           <p className="tieu-phu">
-            Thu gom tận nơi, báo giá miễn phí cho hộ kinh doanh, cơ quan và doanh nghiệp tại An
-            Giang, kể cả khu vực Kiên Giang cũ.
+            Thu gom tận nơi, báo giá miễn phí cho cơ quan, bệnh viện, phòng khám và doanh nghiệp tại
+            An Giang, kể cả khu vực Kiên Giang cũ.
           </p>
         </div>
         <ul className="dv-ds">
@@ -136,8 +141,8 @@ export default function Home() {
 
       <section className="khu sau" id="quy-trinh">
         <div className="khu-dau">
-          <h2 className="tieu">Bán phế liệu qua bốn bước</h2>
-          <p className="tieu-phu">Từ cuộc gọi đầu tiên tới lúc nhận tiền.</p>
+          <h2 className="tieu">Làm việc qua bốn bước</h2>
+          <p className="tieu-phu">Từ cuộc gọi đầu tiên tới lúc nhận biên bản.</p>
         </div>
         <BuocKe steps={STEPS} />
       </section>
