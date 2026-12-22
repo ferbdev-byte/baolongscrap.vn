@@ -1,4 +1,3 @@
-import '@/src/styles/fx-ban-do.css';
 import BanDoSong from './BanDoSong';
 
 // Map markup from the approved demo (ban-do-an-giang.svg, styles moved to fx-ban-do.css). Ids are bd- prefixed.

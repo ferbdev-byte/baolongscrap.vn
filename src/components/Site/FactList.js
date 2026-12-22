@@ -2,7 +2,6 @@
 import { useEffect, useRef } from 'react';
 import { cheDoChuyenDong } from './fx/chuyenDong';
 import { coSo, soLuc } from './fx/demSo';
-import '@/src/styles/fx-dem-so.css';
 
 /**
  * Facts on the green band: rows rise in once when scrolled to. The classes are set on the DOM after hydration,

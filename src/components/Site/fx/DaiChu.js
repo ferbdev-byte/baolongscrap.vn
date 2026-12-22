@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 import { cheDoChuyenDong } from './chuyenDong';
-import '@/src/styles/fx-dai-chu.css';
 
 const WORDS = [
   'Thu mua sắt thép',

@@ -2,7 +2,6 @@
 
 import { useEffect } from 'react';
 import { cheDoChuyenDong } from './chuyenDong';
-import '@/src/styles/fx-anh-bay.css';
 
 const kep = v => (v < -1 ? -1 : v > 1 ? 1 : v);
 

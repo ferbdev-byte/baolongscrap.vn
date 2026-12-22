@@ -2,7 +2,6 @@
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { cheDoChuyenDong } from './chuyenDong';
-import '@/src/styles/fx-con-tro.css';
 
 const kep = v => Math.max(-1, Math.min(1, v));
 

@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import useHeavyReady from '@/src/hooks/useHeavyReady';
 import { cheDoChuyenDong } from './chuyenDong';
 import { buocSang } from './buocSang';
-import '@/src/styles/fx-buoc.css';
 
 const BuocVat = dynamic(() => import('./BuocVat'), { ssr: false });
 

@@ -3,7 +3,6 @@
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { cheDoChuyenDong } from './chuyenDong';
-import '@/src/styles/fx-dai-logo.css';
 
 const SPEED = 36; // px per second
 // shortcut: 4 static copies cover screens up to ~3500 px (one copy of 7 logos is ~1200 px at most); measure and add copies if more partners shrink or wider screens matter.

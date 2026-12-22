@@ -1,4 +1,10 @@
 import Image from 'next/image';
+import '@/src/styles/fx-dai-chu.css';
+import '@/src/styles/fx-dem-so.css';
+import '@/src/styles/fx-anh-bay.css';
+import '@/src/styles/fx-buoc.css';
+import '@/src/styles/fx-dai-logo.css';
+import '@/src/styles/fx-ban-do.css';
 import Link from 'next/link';
 import Hero from '@/src/components/Site/Hero';
 import BrandName from '@/src/components/Site/BrandName';

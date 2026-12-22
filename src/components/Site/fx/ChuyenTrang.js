@@ -2,7 +2,6 @@
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 import { cheDoChuyenDong } from './chuyenDong';
-import '@/src/styles/fx-chuyen-trang.css';
 
 /** Path to open with a view transition for this click on link a, or null to leave the click to the browser and Next. */
 export function duongChuyen(e, a, here) {
