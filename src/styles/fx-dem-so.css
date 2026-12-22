@@ -1,0 +1,15 @@
+/* Count-up on the green band: the real number stays in the DOM (transparent, so its width and line breaks never change)
+   and the counting value is painted over it; the "/ ''" alt text keeps screen readers on the real number. */
+.so-hang b.dem {
+  position: relative;
+  color: transparent;
+}
+.so-hang b.dem::after {
+  content: attr(data-so);
+  content: attr(data-so) / '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--chanh);
+  white-space: nowrap;
+}
