@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react';
  * the drawn hook (.hoi) goes over the A, measured once the font is in and again on every resize.
  * Screen readers get the real name from aria-label. The scrap pile lands on the [data-ran] words and the hook.
  */
-export default function BrandName() {
+export default function BrandName({ className = '' }) {
   const line = useRef(null);
 
   useEffect(() => {
@@ -34,7 +34,12 @@ export default function BrandName() {
   }, []);
 
   return (
-    <p className="ten-lon chu-anh" data-ran role="img" aria-label="Bảo Long Scrap">
+    <p
+      className={`ten-lon chu-anh ${className}`.trim()}
+      data-ran
+      role="img"
+      aria-label="Bảo Long Scrap"
+    >
       <span className="d" data-chu="BAO LONG" aria-hidden="true" ref={line}>
         BAO LONG
         <i className="hoi" data-ran-hop />
