@@ -46,7 +46,7 @@ const FACTS = [
   [
     'Đối tác đang cộng tác',
     String(PARTNERS.length),
-    'Bệnh viện, siêu thị, khu nghỉ dưỡng và doanh nghiệp. Danh sách ở bên dưới.',
+    'Bốn bệnh viện và ba doanh nghiệp. Danh sách ở bên dưới.',
   ],
   ['Giờ làm việc', '8:00–17:00', 'Thứ 2 đến thứ 7.'],
   [

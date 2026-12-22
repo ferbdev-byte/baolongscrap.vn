@@ -1597,7 +1597,8 @@ address a,
     gap: 28px var(--le);
   }
   .doi-ds li {
-    grid-template-columns: 48px 1fr auto;
+    /* long sector labels wrap instead of squeezing the name column at 360 px */
+    grid-template-columns: 48px 1fr fit-content(30%);
   }
   .doi-logo {
     width: 44px;

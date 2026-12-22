@@ -39,7 +39,7 @@ export const PARTNERS = [
   {
     slug: 'hoa-binh-rach-gia',
     name: 'Hòa Bình Rạch Giá Resort',
-    sector: 'Nghỉ dưỡng',
+    sector: 'Khách sạn, nghỉ dưỡng',
     w: 2446,
     h: 1688,
     photo: 'may-ep',
