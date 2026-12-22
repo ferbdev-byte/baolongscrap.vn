@@ -48,7 +48,7 @@ export const LOCAL_PAGES = [
     footerLabel: 'Tiêu hủy tài liệu An Giang',
     title: 'Tiêu hủy tài liệu, hồ sơ An Giang, Rạch Giá',
     description:
-      'Tiêu hủy tài liệu, hồ sơ, chứng từ bảo mật tại An Giang, Kiên Giang cũ: thu gom tận nơi, niêm phong, băm nhỏ dưới camera, có biên bản. Gọi 087.678.9252.',
+      'Tiêu hủy tài liệu, hồ sơ bảo mật tại An Giang (Kiên Giang cũ): thu gom tận nơi, niêm phong, băm nhỏ có camera giám sát, có biên bản. Gọi 087.678.9252.',
     eyebrow: 'Tiêu hủy tài liệu',
     h1: 'Tiêu hủy tài liệu, hồ sơ bảo mật tại An Giang (Kiên Giang cũ)',
     lead: 'Hồ sơ hết hạn lưu trữ, chứng từ cũ hay tài liệu mật nếu bỏ đi không đúng cách có thể làm lộ thông tin. Bảo Long Scrap thu gom tận nơi, niêm phong, băm nhỏ dưới giám sát camera và lập biên bản tiêu hủy cho cơ quan, bệnh viện, trường học và doanh nghiệp tại An Giang, kể cả Kiên Giang cũ.',
@@ -123,7 +123,7 @@ export const LOCAL_PAGES = [
       },
       {
         q: 'Chứng từ kế toán lưu bao lâu thì được tiêu hủy?',
-        a: 'Theo Nghị định 174/2016/NĐ-CP, chứng từ dùng trực tiếp để ghi sổ, sổ kế toán và báo cáo tài chính năm lưu ít nhất 10 năm; tài liệu chỉ dùng cho quản lý, điều hành lưu ít nhất 5 năm. Hết hạn và có quyết định tiêu hủy thì mới giao tiêu hủy.',
+        a: 'Theo Nghị định 174/2016/NĐ-CP, chứng từ dùng trực tiếp để ghi sổ, sổ kế toán và báo cáo tài chính năm lưu ít nhất 10 năm; tài liệu chỉ dùng cho quản lý, điều hành lưu ít nhất 5 năm. Một số tài liệu phải lưu vĩnh viễn. Hết hạn và có quyết định tiêu hủy thì mới giao tiêu hủy.',
       },
       {
         q: 'Biên bản tiêu hủy tài liệu ghi những gì?',
@@ -131,7 +131,7 @@ export const LOCAL_PAGES = [
       },
       {
         q: 'Tự đốt hoặc bán giấy vụn thay cho tiêu hủy có được không?',
-        a: 'Bán giấy vụn thì tài liệu còn nguyên chữ, thông tin dễ lộ ra ngoài. Tự đốt gây khói bụi và không có biên bản để chứng minh tài liệu đã bị tiêu hủy. Giao cho đơn vị tiêu hủy có biên bản thì đơn vị bạn có giấy tờ lưu lại.',
+        a: 'Bán giấy vụn thì tài liệu còn nguyên chữ, thông tin dễ lộ ra ngoài. Tự đốt gây khói bụi và không có biên bản để chứng minh tài liệu đã bị tiêu hủy. Giao cho bên tiêu hủy có lập biên bản thì đơn vị bạn có giấy tờ lưu lại.',
       },
     ],
     relatedPosts: [
@@ -149,10 +149,10 @@ export const LOCAL_PAGES = [
     footerLabel: 'Thu gom chất thải y tế',
     title: 'Thu gom rác thải y tế An Giang, Kiên Giang',
     description:
-      'Thu gom, vận chuyển chất thải y tế theo hợp đồng cho phòng khám, nha khoa, spa tại An Giang, Kiên Giang cũ. Có biên bản bàn giao. Gọi 087.678.9252.',
+      'Thu gom, vận chuyển chất thải y tế theo hợp đồng cho phòng khám, nha khoa, spa tại An Giang (Kiên Giang cũ). Có biên bản bàn giao. Gọi 087.678.9252.',
     eyebrow: 'Chất thải y tế',
     h1: 'Thu gom chất thải y tế theo hợp đồng cho phòng khám, nha khoa tại An Giang (Kiên Giang cũ)',
-    lead: 'Kim tiêm, bông băng dính máu, chai lọ thuốc là chất thải y tế nguy hại, phải thu gom riêng. Bảo Long Scrap thu gom, vận chuyển chất thải y tế theo hợp đồng cho phòng khám, nha khoa, bệnh viện, nhà thuốc có tiêm chích và spa thẩm mỹ tại An Giang, kể cả Kiên Giang cũ. Lịch định kỳ, có biên bản bàn giao mỗi lần.',
+    lead: 'Kim tiêm, vật sắc nhọn, bông băng dính máu là chất thải y tế nguy hại, phải thu gom riêng. Bảo Long Scrap thu gom, vận chuyển chất thải y tế theo hợp đồng cho phòng khám, nha khoa, bệnh viện, nhà thuốc có tiêm chích và spa thẩm mỹ tại An Giang, kể cả Kiên Giang cũ. Lịch định kỳ, có biên bản bàn giao mỗi lần.',
     serviceName: 'Thu gom chất thải y tế',
     areaServed: ['An Giang', 'Kiên Giang', 'Rạch Giá'],
     formTypes: [
@@ -234,7 +234,7 @@ export const LOCAL_PAGES = [
       },
       {
         q: 'Chất thải y tế nguy hại gồm những gì?',
-        a: 'Theo Thông tư 20/2021/TT-BYT, có hai nhóm: chất thải lây nhiễm (kim tiêm, vật sắc nhọn, bông băng gạc dính máu, dịch) và chất thải nguy hại không lây nhiễm (hóa chất, thuốc hết hạn, thiết bị vỡ có thủy ngân). Cả hai nhóm phải để riêng, không bỏ chung rác sinh hoạt.',
+        a: 'Theo Thông tư 20/2021/TT-BYT, có hai nhóm: chất thải lây nhiễm (kim tiêm, vật sắc nhọn, bông băng gạc dính máu, dịch sinh học) và chất thải nguy hại không lây nhiễm (hóa chất thải bỏ, thuốc gây độc tế bào, thiết bị vỡ có thủy ngân). Cả hai nhóm phải để riêng, không bỏ chung rác sinh hoạt.',
       },
       {
         q: 'Cơ sở cần phân loại chất thải y tế thế nào trước khi bàn giao?',
@@ -242,7 +242,7 @@ export const LOCAL_PAGES = [
       },
       {
         q: 'Phòng khám có hồ sơ bệnh án cũ cần hủy thì liên hệ ở đâu?',
-        a: 'Bảo Long Scrap có dịch vụ tiêu hủy tài liệu bảo mật, có biên bản tiêu hủy, dùng cho hồ sơ bệnh án và chứng từ hết hạn. Xem trang tiêu hủy tài liệu hoặc gọi 087.678.9252 để hẹn lịch.',
+        a: 'Bảo Long Scrap tiêu hủy hồ sơ bệnh án, chứng từ hết hạn và lập biên bản tiêu hủy. Xem trang tiêu hủy tài liệu hoặc gọi 087.678.9252 để hẹn lịch.',
       },
     ],
     relatedPosts: [

@@ -41,7 +41,7 @@ export const metadata = {
     'tiêu hủy tài liệu An Giang',
     'hủy tài liệu mật',
     'thu gom chất thải y tế An Giang',
-    'chất thải nguy hại',
+    'chất thải y tế nguy hại',
     'Bảo Long Scrap',
   ],
   authors: [{ name: 'Bảo Long Scrap' }],

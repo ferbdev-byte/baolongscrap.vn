@@ -98,8 +98,8 @@ export default function Home() {
             </p>
             <p>
               {COMPANY.name} có văn phòng tại Khu Nam An Hòa, phường Rạch Giá. Chúng tôi tiêu hủy
-              tài liệu cho cơ quan, bệnh viện, trường học, doanh nghiệp và thu gom chất thải y tế
-              cho phòng khám, nha khoa, bệnh viện.
+              tài liệu cho cơ quan, trường học, bệnh viện và doanh nghiệp. Với phòng khám, nha khoa,
+              chúng tôi thu gom chất thải y tế theo hợp đồng.
             </p>
           </div>
           <FactList facts={FACTS} />

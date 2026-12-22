@@ -4,7 +4,7 @@ const siteMetadata = {
   author: 'Bảo Long Scrap',
   headerTitle: 'Next.js Blog',
   description:
-    'Tiêu hủy tài liệu, hồ sơ bảo mật có biên bản và thu gom chất thải y tế theo hợp đồng tại Rạch Giá, An Giang, Kiên Giang cũ. Gọi 087.678.9252.',
+    'Tiêu hủy tài liệu, hồ sơ bảo mật có biên bản và thu gom chất thải y tế theo hợp đồng tại Rạch Giá, An Giang (Kiên Giang cũ). Gọi 087.678.9252.',
   language: 'vi',
   theme: 'system', // system, dark or light
   siteUrl: 'https://baolongscrap.vn', // your website URL

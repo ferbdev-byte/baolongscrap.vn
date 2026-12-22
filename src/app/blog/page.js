@@ -9,7 +9,7 @@ import { getAllBlogs } from '@/src/utils/getBlogs';
 import '../../styles/blog.css';
 
 export const metadata = {
-  title: 'Tư vấn tiêu hủy tài liệu và chất thải y tế',
+  title: 'Tư vấn hủy tài liệu, thu gom rác y tế',
   alternates: { canonical: '/blog' },
   description:
     'Kiến thức tiêu hủy tài liệu bảo mật, thu gom chất thải y tế, phá dỡ tại Rạch Giá, An Giang: quy trình, quy định, cách phân loại từ Bảo Long Scrap.',
@@ -28,7 +28,7 @@ export default async function BlogPage() {
       <PageStructuredData
         type="CollectionPage"
         path="/blog"
-        name="Tư vấn tiêu hủy tài liệu và chất thải y tế | Bảo Long Scrap"
+        name="Tư vấn hủy tài liệu, thu gom rác y tế | Bảo Long Scrap"
         description={metadata.description}
         crumb="Tư vấn"
       />
