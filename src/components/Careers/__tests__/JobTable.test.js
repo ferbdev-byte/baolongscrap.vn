@@ -21,7 +21,6 @@ const JOBS = [
     department: 'Văn phòng',
     location: 'An Giang',
     type: 'Toàn thời gian',
-    deadline: '31/12/2025',
     urgent: false,
     description: 'Yêu cầu ứng viên:\n- Trung thực',
   },
@@ -97,5 +96,13 @@ describe('openings table on /careers', () => {
       ['#application-form', 'Bốc xếp'],
       ['#application-form', 'Kế toán'],
     ]);
+  });
+
+  it('prints a deadline only for a posting that has one', () => {
+    serveAndHydrate();
+    const notes = [...host.querySelectorAll('.viec-mo')].map(
+      m => m.querySelector('.viec-han')?.textContent ?? null
+    );
+    expect(notes).toEqual(['Tuyển gấpHạn nộp: 31/12/2025', null]);
   });
 });

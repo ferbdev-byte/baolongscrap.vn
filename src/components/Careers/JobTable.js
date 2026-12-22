@@ -64,10 +64,12 @@ export default function JobTable({ jobs }) {
                 <span className="nut viec-xem">Xem và ứng tuyển</span>
               </summary>
               <div className="viec-mo">
-                <p className="viec-han">
-                  {job.urgent && <span className="tuyen-gap">Tuyển gấp</span>}
-                  Hạn nộp: {job.deadline}
-                </p>
+                {(job.urgent || job.deadline) && (
+                  <p className="viec-han">
+                    {job.urgent && <span className="tuyen-gap">Tuyển gấp</span>}
+                    {job.deadline && `Hạn nộp: ${job.deadline}`}
+                  </p>
+                )}
                 <JobDescription text={job.description} />
                 <a className="nut nut-chanh" href="#application-form" data-vi-tri={job.title}>
                   Ứng tuyển vị trí này
