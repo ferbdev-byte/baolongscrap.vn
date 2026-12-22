@@ -62,10 +62,14 @@ const STEPS = [
     `Gọi ${COMPANY.phoneDisplay} hoặc nhắn Zalo, cho biết loại tài liệu hay chất thải, khối lượng ước tính và địa điểm.`,
   ],
   ['Báo giá', 'Chúng tôi báo giá miễn phí theo loại và khối lượng.'],
-  ['Thu gom', 'Hẹn lịch và đến tận nơi. Tài liệu được niêm phong trước khi đưa về nhà máy.'],
   [
-    'Biên bản',
-    'Tài liệu băm nhỏ dưới giám sát camera, có biên bản tiêu hủy. Chất thải y tế có biên bản bàn giao mỗi lần.',
+    'Thu gom',
+    'Hẹn lịch và đến tận nơi. Tài liệu được niêm phong, chất thải y tế thu theo lịch định kỳ.',
+  ],
+  // the step's 3D object is a stack of money (BuocVat), so this step stays "Thanh toán"
+  [
+    'Thanh toán',
+    'Xong việc, bạn nhận biên bản tiêu hủy tài liệu hoặc biên bản bàn giao chất thải, rồi thanh toán theo báo giá.',
   ],
 ];
 
