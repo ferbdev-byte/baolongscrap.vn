@@ -34,35 +34,14 @@ export default function BrandName() {
   }, []);
 
   return (
-    <>
-      <svg
-        width="0"
-        height="0"
-        style={{ position: 'absolute' }}
-        aria-hidden="true"
-        focusable="false"
-      >
-        <filter id="hai-tong" colorInterpolationFilters="sRGB">
-          <feColorMatrix
-            type="matrix"
-            values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0"
-          />
-          <feComponentTransfer>
-            <feFuncR type="table" tableValues="0.043 0.063 0.32 0.831" />
-            <feFuncG type="table" tableValues="0.184 0.251 0.52 0.937" />
-            <feFuncB type="table" tableValues="0.114 0.157 0.25 0.361" />
-          </feComponentTransfer>
-        </filter>
-      </svg>
-      <p className="ten-lon chu-anh" data-ran role="img" aria-label="Bảo Long Scrap">
-        <span className="d" data-chu="BAO LONG" aria-hidden="true" ref={line}>
-          BAO LONG
-          <i className="hoi" data-ran-hop />
-        </span>
-        <span className="d" data-chu="SCRAP" aria-hidden="true">
-          SCRAP
-        </span>
-      </p>
-    </>
+    <p className="ten-lon chu-anh" data-ran role="img" aria-label="Bảo Long Scrap">
+      <span className="d" data-chu="BAO LONG" aria-hidden="true" ref={line}>
+        BAO LONG
+        <i className="hoi" data-ran-hop />
+      </span>
+      <span className="d" data-chu="SCRAP" aria-hidden="true">
+        SCRAP
+      </span>
+    </p>
   );
 }

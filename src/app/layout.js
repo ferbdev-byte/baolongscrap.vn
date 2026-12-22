@@ -117,6 +117,26 @@ export default function RootLayout({ children }) {
         <a className="bo-qua" href="#noi-dung">
           Chuyển đến nội dung chính
         </a>
+        {/* Two-tone photo filter of the big BAO LONG SCRAP words (.chu-anh); here once so any page's copy finds it */}
+        <svg
+          width="0"
+          height="0"
+          style={{ position: 'absolute' }}
+          aria-hidden="true"
+          focusable="false"
+        >
+          <filter id="hai-tong" colorInterpolationFilters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0"
+            />
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues="0.043 0.063 0.32 0.831" />
+              <feFuncG type="table" tableValues="0.184 0.251 0.52 0.937" />
+              <feFuncB type="table" tableValues="0.114 0.157 0.25 0.361" />
+            </feComponentTransfer>
+          </filter>
+        </svg>
         <SiteHeader />
 
         {/* No Suspense here: it made every page stream, so a missing post answered 200 instead of 404 */}

@@ -376,19 +376,32 @@ ol {
 .chu-anh .d:first-child {
   padding-top: 0.26em;
 }
-.chu-anh .hoi {
+/* Ể in a big word (careers): the font's own hook floats like a question mark too, so Ê carries the same drawn hook,
+   at the top right of the circumflex. Placed in em on the letter itself: no script needed. */
+.co-hoi {
+  position: relative;
+}
+.co-hoi .hoi {
+  left: 0.4em;
+  top: -0.2em;
+  background: currentColor;
+}
+.chu-anh .hoi,
+.co-hoi .hoi {
   position: absolute;
-  /* over the A until the script measures it */
-  left: 0.92em;
-  top: 0.1em;
   width: 0.19em;
   height: 0.225em;
-  background: #1c5a38;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M4.2 8.2C4.2 4.2 7 2.2 10.4 2.2c3.6 0 6 2.3 6 5.4 0 3.3-3 4.6-5 5.6v4.6' fill='none' stroke='%23000' stroke-width='4.2' stroke-linecap='square'/%3E%3C/svg%3E")
     center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M4.2 8.2C4.2 4.2 7 2.2 10.4 2.2c3.6 0 6 2.3 6 5.4 0 3.3-3 4.6-5 5.6v4.6' fill='none' stroke='%23000' stroke-width='4.2' stroke-linecap='square'/%3E%3C/svg%3E")
     center / contain no-repeat;
   pointer-events: none;
+}
+.chu-anh .hoi {
+  /* over the A until the script measures it */
+  left: 0.92em;
+  top: 0.1em;
+  background: #1c5a38;
 }
 @supports (-webkit-background-clip: text) or (background-clip: text) {
   .chu-anh .d {
