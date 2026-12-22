@@ -39,7 +39,7 @@ describe('/careers server HTML', () => {
 
   it('sends every posting, the FAQ and the real phone number in the HTML', () => {
     expect(page).toHaveTextContent('Phối hợp với các bộ phận để đảm bảo công việc');
-    expect(page).toHaveTextContent('Hỗ trợ ăn trưa và cấp phát đầy đủ đồ bảo hộ lao động.');
+    expect(page).toHaveTextContent('Cấp phát đầy đủ đồ bảo hộ lao động.');
     expect(page.querySelectorAll('.hoi-ds details')).toHaveLength(6);
     expect(page).toHaveTextContent('087.678.9252');
     expect(page.querySelector('a[href="tel:+84876789252"]')).not.toBeNull();

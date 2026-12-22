@@ -36,7 +36,7 @@ const jobPositions = [
         'Quyền lợi',
         [
           'Lương thỏa thuận xứng đáng với năng suất.',
-          'Hỗ trợ ăn trưa và cấp phát đầy đủ đồ bảo hộ lao động.',
+          'Cấp phát đầy đủ đồ bảo hộ lao động.',
           'Môi trường làm việc thoải mái, anh em đồng nghiệp hòa đồng.',
         ],
       ],
@@ -120,7 +120,7 @@ const officeWork = [
 
 const reasons = [
   ['Không cần kinh nghiệm', 'Vị trí ở kho: không yêu cầu kinh nghiệm hay bằng cấp.'],
-  ['Ăn trưa và đồ bảo hộ', 'Vị trí ở kho: hỗ trợ ăn trưa và cấp phát đầy đủ đồ bảo hộ lao động.'],
+  ['Đồ bảo hộ lao động', 'Vị trí ở kho: cấp phát đầy đủ đồ bảo hộ lao động.'],
   [
     'Có người hướng dẫn',
     'Vị trí ở kho: được đào tạo chi tiết khi vận hành máy. Vị trí văn phòng: được hướng dẫn và hỗ trợ trong quá trình làm việc.',
@@ -163,8 +163,8 @@ const faq = [
   ],
   ['Có gửi CV qua email được không?', <>Được. Gửi CV qua email {mail}.</>],
   [
-    'Có hỗ trợ ăn trưa và đồ bảo hộ không?',
-    'Có, với vị trí nhân viên lao động phổ thông: hỗ trợ ăn trưa và cấp phát đầy đủ đồ bảo hộ lao động.',
+    'Có cấp đồ bảo hộ không?',
+    'Có, với vị trí nhân viên lao động phổ thông: cấp phát đầy đủ đồ bảo hộ lao động.',
   ],
   [
     'Làm việc ở đâu, giờ nào?',
