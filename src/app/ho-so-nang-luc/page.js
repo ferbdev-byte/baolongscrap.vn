@@ -31,8 +31,8 @@ const SHARE_IMAGE = {
   alt: COMPANY.name,
 };
 
-// The PDF copy stays off until the owner confirms the profile's missing fields and the file is in public/ho-so/
-const PDF_READY = false;
+// Public 12-page PDF (company name, tax code, address, phone only); set false to hide the button again
+const PDF_READY = true;
 
 export const metadata = {
   title: { absolute: META.title }, // the title already names the company, so the site template is skipped
@@ -447,7 +447,7 @@ export default function CapabilityProfile() {
             Gửi email
           </a>
           {PDF_READY && (
-            <a className="nut" href="/ho-so/ho-so-nang-luc.pdf" download>
+            <a className="nut" href="/ho-so/ho-so-nang-luc-bao-long-scrap.pdf" download>
               Tải bản PDF
             </a>
           )}

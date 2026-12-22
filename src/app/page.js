@@ -4,6 +4,11 @@ import Hero from '@/src/components/Site/Hero';
 import BrandName from '@/src/components/Site/BrandName';
 import FactList from '@/src/components/Site/FactList';
 import ContactBand from '@/src/components/Site/ContactBand';
+import DaiChu from '@/src/components/Site/fx/DaiChu';
+import AnhBay from '@/src/components/Site/fx/AnhBay';
+import BuocKe from '@/src/components/Site/fx/BuocKe';
+import DaiLogo from '@/src/components/Site/fx/DaiLogo';
+import BanDo from '@/src/components/Site/fx/BanDo';
 import { COMPANY, LOCAL_PAGES } from '@/src/data/localPages';
 import { PARTNERS } from '@/src/data/partners';
 import { PHOTOS, YARD } from '@/src/data/photos';
@@ -75,6 +80,7 @@ export default function Home() {
           {COMPANY.streetAddress}
         </p>
       </Hero>
+      <DaiChu />
 
       <section className="xanh sau" id="so-lieu">
         <div className="trong">
@@ -125,21 +131,15 @@ export default function Home() {
             );
           })}
         </ul>
+        <AnhBay />
       </section>
 
-      <section className="khu sau">
+      <section className="khu sau" id="quy-trinh">
         <div className="khu-dau">
           <h2 className="tieu">Bán phế liệu qua bốn bước</h2>
           <p className="tieu-phu">Từ cuộc gọi đầu tiên tới lúc nhận tiền.</p>
         </div>
-        <ol className="buoc-ds">
-          {STEPS.map(([name, text]) => (
-            <li key={name}>
-              <b>{name}</b>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
+        <BuocKe steps={STEPS} />
       </section>
 
       <section className="khu sau" id="doi-tac">
@@ -147,6 +147,7 @@ export default function Home() {
           <h2 className="tieu">Đối tác đang cộng tác</h2>
           <p className="tieu-phu">{PARTNERS.length} đơn vị ở Rạch Giá và khu vực Kiên Giang cũ.</p>
         </div>
+        <DaiLogo partners={PARTNERS} />
         <ul className="doi-ds">
           {PARTNERS.map(partner => {
             const photo = PHOTOS[partner.photo];
@@ -202,6 +203,8 @@ export default function Home() {
           );
         })}
       </div>
+
+      <BanDo />
 
       <ContactBand />
     </>

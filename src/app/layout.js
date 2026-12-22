@@ -8,6 +8,8 @@ import AnalyticsProvider from '@/src/components/Analytics/AnalyticsProvider';
 import SiteHeader from '@/src/components/Site/SiteHeader';
 import SiteFooter from '@/src/components/Site/SiteFooter';
 import CallBar from '@/src/components/Site/CallBar';
+import ConTro from '@/src/components/Site/fx/ConTro';
+import ChuyenTrang from '@/src/components/Site/fx/ChuyenTrang';
 import siteMetadata from '../utils/siteMetaData';
 import LazyScriptLoader from '@/src/components/Shared/LazyScriptLoader';
 import {
@@ -124,6 +126,8 @@ export default function RootLayout({ children }) {
 
         <SiteFooter />
         <CallBar />
+        <ConTro />
+        <ChuyenTrang />
 
         <PerformanceMonitor />
         <ServiceWorkerRegistration />
