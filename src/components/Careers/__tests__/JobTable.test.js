@@ -13,7 +13,7 @@ const JOBS = [
     type: 'Toàn thời gian',
     deadline: '31/12/2025',
     urgent: true,
-    description: 'Mô tả công việc:\n- Bốc xếp',
+    lists: [['Mô tả công việc', ['Bốc xếp']]],
   },
   {
     id: 2,
@@ -22,19 +22,25 @@ const JOBS = [
     location: 'An Giang',
     type: 'Toàn thời gian',
     urgent: false,
-    description: 'Yêu cầu ứng viên:\n- Trung thực',
+    intro: 'Công ty đang cần tuyển 01 nhân sự.',
+    lists: [['Yêu cầu ứng viên', ['Trung thực']]],
+    cvByEmail: true,
   },
 ];
 
 let host;
 let root;
-const buttons = () => [...host.querySelectorAll('.loc button')];
+const buttons = () => [...host.querySelectorAll('.vt-loc button')];
 const pressed = () =>
   buttons().map(
     b => `${b.firstChild.textContent} ${b.lastChild.textContent} ${b.getAttribute('aria-pressed')}`
   );
 const shown = () =>
-  [...host.querySelectorAll('.viec-ds > li')].filter(li => !li.hidden).map(li => li.firstChild.id);
+  [...host.querySelectorAll('.vt-ds > li')]
+    .filter(li => !li.hasAttribute('inert'))
+    .map(li => li.id);
+const expanded = () =>
+  [...host.querySelectorAll('.vt-mo')].map(b => b.getAttribute('aria-expanded'));
 const click = name =>
   act(() =>
     buttons()
@@ -61,32 +67,56 @@ afterEach(() => {
   jest.restoreAllMocks();
 });
 
-describe('openings table on /careers', () => {
-  it('sends every row with "Tất cả" pressed and hydrates without a mismatch', () => {
+describe('openings on /careers', () => {
+  it('sends every row and posting with "Tất cả" pressed and hydrates without a mismatch', () => {
     const error = jest.spyOn(console, 'error');
     serveAndHydrate();
     expect(error).not.toHaveBeenCalled();
     expect(pressed()).toEqual(['Tất cả 2 true', 'Kho vận 1 false', 'Văn phòng 1 false']);
     expect(shown()).toEqual(['jd-1', 'jd-2']);
-    expect([...host.querySelectorAll('summary .viec-ten')].map(el => el.textContent)).toEqual([
+    expect([...host.querySelectorAll('.vt-ten')].map(el => el.textContent)).toEqual([
       'Bốc xếp',
       'Kế toán',
     ]);
+    expect(host).toHaveTextContent('Công ty đang cần tuyển 01 nhân sự.');
+    expect([...host.querySelectorAll('.vt-nhan')].map(el => el.textContent)).toEqual([
+      'Mô tả công việc',
+      'Yêu cầu ứng viên',
+    ]);
   });
 
-  it('hides the other departments after a click, and "Tất cả" brings them back', () => {
+  it('folds the other departments away after a click, and "Tất cả" brings them back', () => {
     serveAndHydrate();
+    const error = jest.spyOn(console, 'error');
     click('Văn phòng');
+    expect(error).not.toHaveBeenCalled(); // React takes inert="" without a warning
     expect(shown()).toEqual(['jd-2']);
+    expect(host.querySelector('#jd-1')).toHaveClass('vt-an');
     expect(pressed()).toEqual(['Tất cả 2 false', 'Kho vận 1 false', 'Văn phòng 1 true']);
+    expect(host.querySelector('.vt-bao')).toHaveTextContent(
+      'Đang hiện 1 vị trí, bộ phận Văn phòng'
+    );
     click('Tất cả');
     expect(shown()).toEqual(['jd-1', 'jd-2']);
+    expect(host.querySelector('.vt-bao')).toHaveTextContent(/^Đang hiện 2 vị trí$/);
+  });
+
+  it('a row button opens and closes its posting', () => {
+    serveAndHydrate();
+    expect(expanded()).toEqual(['false', 'false']);
+    const second = host.querySelectorAll('.vt-mo')[1];
+    expect(second).toHaveAttribute('aria-controls', 'vt-ct-2');
+    act(() => second.click());
+    expect(expanded()).toEqual(['false', 'true']);
+    expect(host.querySelector('#jd-2')).toHaveClass('mo');
+    act(() => second.click());
+    expect(expanded()).toEqual(['false', 'false']);
   });
 
   it('opens the posting an old link points at, and only that one', () => {
     window.location.hash = '#jd-2';
     serveAndHydrate();
-    expect([...host.querySelectorAll('details')].map(d => d.open)).toEqual([false, true]);
+    expect(expanded()).toEqual(['false', 'true']);
   });
 
   it('gives each posting a link to the form that names its position', () => {
@@ -96,13 +126,17 @@ describe('openings table on /careers', () => {
       ['#application-form', 'Bốc xếp'],
       ['#application-form', 'Kế toán'],
     ]);
+    expect(host.querySelector('#jd-2 a[href^="mailto:"]')).toHaveTextContent(
+      'info@baolongscrap.vn'
+    );
+    expect(host.querySelector('#jd-1 a[href^="mailto:"]')).toBeNull();
   });
 
   it('prints a deadline only for a posting that has one', () => {
     serveAndHydrate();
-    const notes = [...host.querySelectorAll('.viec-mo')].map(
-      m => m.querySelector('.viec-han')?.textContent ?? null
+    const notes = [...host.querySelectorAll('.vt-phu')].map(
+      m => m.querySelector('.vt-han')?.textContent ?? null
     );
-    expect(notes).toEqual(['Tuyển gấpHạn nộp: 31/12/2025', null]);
+    expect(notes).toEqual(['Hạn nộp: 31/12/2025', null]);
   });
 });
