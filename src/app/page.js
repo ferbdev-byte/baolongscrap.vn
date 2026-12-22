@@ -31,7 +31,7 @@ const ROWS = {
     'pha-do',
   ],
   'thu-gom-chat-thai-y-te-an-giang': [
-    'Thu gom theo hợp đồng cho phòng khám, nha khoa, bệnh viện, nhà thuốc. Lịch định kỳ, có biên bản bàn giao mỗi lần.',
+    'Thu gom, xử lý chất thải y tế nguy hại theo hợp đồng cho bệnh viện, phòng khám, nha khoa, nhà thuốc. Có biên bản bàn giao mỗi lần.',
     'y-te',
   ],
 };
@@ -41,7 +41,7 @@ const FACTS = [
   [
     'Dịch vụ',
     String(LOCAL_PAGES.length),
-    'Tiêu hủy tài liệu, thu gom chất thải y tế, phá dỡ và thanh lý, thu mua phế liệu.',
+    'Tiêu hủy tài liệu, thu gom và xử lý chất thải y tế, phá dỡ và thanh lý, thu mua phế liệu.',
   ],
   [
     'Đối tác đang cộng tác',
@@ -77,8 +77,8 @@ export default function Home() {
   return (
     <>
       <Hero
-        title="Tiêu hủy tài liệu bảo mật và thu gom chất thải y tế tại Rạch Giá, An Giang"
-        lead="Hồ sơ, chứng từ, tài liệu mật được niêm phong, băm nhỏ dưới camera, có biên bản tiêu hủy. Chất thải y tế thu gom theo hợp đồng, có biên bản bàn giao mỗi lần."
+        title="Tiêu hủy tài liệu bảo mật, thu gom và xử lý chất thải y tế nguy hại tại Rạch Giá, An Giang"
+        lead="Hồ sơ, chứng từ, tài liệu mật được niêm phong, băm nhỏ dưới camera, có biên bản tiêu hủy. Chất thải y tế nguy hại của bệnh viện, phòng khám được thu gom, xử lý theo hợp đồng, có biên bản bàn giao mỗi lần."
         stamp
         pile
       >
@@ -98,8 +98,8 @@ export default function Home() {
             </p>
             <p>
               {COMPANY.name} có văn phòng tại Khu Nam An Hòa, phường Rạch Giá. Chúng tôi tiêu hủy
-              tài liệu cho cơ quan, trường học, bệnh viện và doanh nghiệp. Với phòng khám, nha khoa,
-              chúng tôi thu gom chất thải y tế theo hợp đồng.
+              tài liệu cho cơ quan, trường học, bệnh viện và doanh nghiệp. Với bệnh viện, phòng
+              khám, nha khoa, chúng tôi thu gom và xử lý chất thải y tế nguy hại theo hợp đồng.
             </p>
           </div>
           <FactList facts={FACTS} />

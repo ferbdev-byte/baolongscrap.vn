@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js';
 import GithubSlugger from 'github-slugger';
 import { fetchTrackingContent } from '@/src/lib/trackingContent';
 import { isHiddenPost, POST_META_FIXES } from '@/src/data/hiddenPosts';
+import { LOCAL_POSTS } from '@/src/data/localPosts';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
@@ -49,9 +50,11 @@ async function readBlogRows() {
 }
 
 export async function getAllBlogs() {
+  const rows = (await readBlogRows()) || [];
+  // Repo posts after the source's own; a post with the same slug in tracking or Supabase wins
+  const merged = rows.concat(LOCAL_POSTS.filter(post => !rows.some(row => row.slug === post.slug)));
   // Hidden here, once, so every page, the sitemap and rss leave them out whichever source answered
-  const blogs = (await readBlogRows())?.filter(blog => !isHiddenPost(blog.slug));
-  if (!blogs) return [];
+  const blogs = merged.filter(blog => !isHiddenPost(blog.slug));
 
   return blogs.map(blog => {
     // Xử lý ảnh vì Contentlayer cũ trả về object image { filePath, blurhashDataUrl, width, height }
