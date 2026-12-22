@@ -4,13 +4,12 @@ import { useEffect, useRef } from 'react';
 import { cheDoChuyenDong } from './chuyenDong';
 
 const WORDS = [
-  'Thu mua sắt thép',
-  'Đồng',
-  'Nhôm',
-  'Inox',
   'Tiêu hủy tài liệu',
-  'Phá dỡ',
+  'Hồ sơ mật',
+  'Chứng từ cũ',
   'Chất thải y tế',
+  'Phá dỡ',
+  'Sắt thép',
 ];
 // shortcut: 3 static copies cover screens up to ~4500 px (one copy is ~57em, font caps at 40 px); measure and add copies if wider screens matter.
 const COPIES = [0, 1, 2];

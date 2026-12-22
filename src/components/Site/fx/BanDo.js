@@ -11,7 +11,7 @@ export default function BanDo() {
   return (
     <section className="khu sau" id="khu-vuc">
       <div className="khu-dau">
-        <h2 className="tieu">Thu mua tại Rạch Giá và khắp tỉnh An Giang</h2>
+        <h2 className="tieu">Phục vụ tại Rạch Giá và khắp tỉnh An Giang</h2>
         <p className="tieu-phu">
           Văn phòng ở Khu Nam An Hòa, phường Rạch Giá. Chúng tôi đến các địa phương trong tỉnh, kể
           cả Kiên Giang cũ. Nơi xa trung tâm thì gọi trước để hẹn lịch.

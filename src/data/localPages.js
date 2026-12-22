@@ -44,96 +44,14 @@ export const AREAS_NOTE =
 
 export const LOCAL_PAGES = [
   {
-    slug: 'thu-mua-phe-lieu-rach-gia',
-    footerLabel: 'Thu mua phế liệu Rạch Giá',
-    // Rạch Giá is in An Giang since the 2025 merger (the H1 says so); the old name stays: people still search "Kiên Giang"
-    title: 'Thu mua phế liệu Rạch Giá (Kiên Giang cũ)',
-    description:
-      'Thu mua phế liệu tại Rạch Giá, Kiên Giang (nay thuộc An Giang): sắt, thép, đồng, nhôm, inox. Thu gom tận nơi miễn phí, thanh toán nhanh. Gọi 087.678.9252.',
-    eyebrow: 'Thu mua phế liệu',
-    h1: 'Thu mua phế liệu tại Rạch Giá, An Giang (Kiên Giang cũ)',
-    lead: 'Bảo Long Scrap có văn phòng tại Khu Nam An Hòa, phường Rạch Giá. Chúng tôi thu mua phế liệu của hộ kinh doanh, xưởng, công trình và doanh nghiệp tại Rạch Giá và khu vực Kiên Giang cũ (nay thuộc tỉnh An Giang), thu gom tận nơi miễn phí và thanh toán nhanh, minh bạch.',
-    serviceName: 'Thu mua phế liệu',
-    areaServed: ['Rạch Giá', 'An Giang', 'Kiên Giang'],
-    highlights: [
-      {
-        title: 'Thu gom tận nơi',
-        text: 'Không thu phí vận chuyển khi chúng tôi đến thu gom tại Rạch Giá và các khu vực phục vụ.',
-      },
-      {
-        title: 'Thanh toán nhanh',
-        text: 'Chốt khối lượng và giá rõ ràng, thanh toán nhanh chóng và minh bạch.',
-      },
-      {
-        title: 'Báo giá miễn phí',
-        text: 'Giá phế liệu thay đổi theo thị trường nên chúng tôi báo giá trực tiếp theo loại và khối lượng.',
-      },
-      {
-        title: 'Văn phòng tại Rạch Giá',
-        text: 'Địa chỉ cố định tại Khu Nam An Hòa. Gọi trước để hẹn lịch làm việc hoặc thu gom.',
-      },
-    ],
-    listTitle: 'Chúng tôi thu mua những loại phế liệu nào?',
-    list: [
-      'Sắt, thép phế liệu',
-      'Đồng, nhôm',
-      'Inox',
-      'Hàng thanh lý của doanh nghiệp và xưởng sản xuất',
-    ],
-    listNote:
-      'Không thấy loại bạn muốn bán trong danh sách? Gọi hoặc nhắn Zalo, chúng tôi cho biết ngay có nhận hay không.',
-    stepsTitle: 'Quy trình thu mua',
-    steps: [
-      {
-        title: 'Liên hệ',
-        text: 'Gọi 087.678.9252 hoặc nhắn Zalo, cho biết loại phế liệu, khối lượng ước tính và địa điểm.',
-      },
-      { title: 'Báo giá', text: 'Chúng tôi báo giá miễn phí theo loại và khối lượng.' },
-      { title: 'Thu gom', text: 'Hẹn lịch và đến thu gom tận nơi, không thu phí vận chuyển.' },
-      { title: 'Thanh toán', text: 'Chốt khối lượng và thanh toán nhanh, minh bạch.' },
-    ],
-    faq: [
-      {
-        q: 'Bảo Long Scrap có đến tận nơi thu mua phế liệu không?',
-        a: 'Có. Chúng tôi thu gom tận nơi miễn phí tại Rạch Giá và các địa phương thuộc An Giang, kể cả Kiên Giang cũ. Gọi hoặc nhắn Zalo 087.678.9252 để hẹn lịch.',
-      },
-      {
-        q: 'Giá thu mua phế liệu hôm nay là bao nhiêu?',
-        a: 'Giá thay đổi theo thị trường, loại phế liệu và khối lượng nên chúng tôi không niêm yết một mức cố định. Bạn gọi hoặc nhắn Zalo, chúng tôi báo giá miễn phí ngay.',
-      },
-      {
-        q: 'Thanh toán như thế nào?',
-        a: 'Sau khi hai bên thống nhất khối lượng và giá, chúng tôi thanh toán nhanh và minh bạch. Hình thức thanh toán được trao đổi khi báo giá.',
-      },
-      {
-        q: 'Tôi ở Kiên Giang cũ thì Bảo Long Scrap có thu mua không?',
-        a: 'Có. Tỉnh Kiên Giang đã hợp nhất vào tỉnh An Giang và văn phòng của chúng tôi nằm tại phường Rạch Giá. Chúng tôi thu gom tại các địa phương thuộc Kiên Giang cũ; nơi xa trung tâm thì gọi trước để hẹn lịch.',
-      },
-      {
-        q: 'Cần chuẩn bị thông tin gì để được báo giá phế liệu?',
-        a: 'Bạn cho biết loại phế liệu, khối lượng ước tính và địa điểm. Có thể gọi hoặc mô tả qua Zalo 087.678.9252, chúng tôi báo giá miễn phí.',
-      },
-      {
-        q: 'Ngoài phế liệu, công ty còn làm dịch vụ nào?',
-        a: 'Chúng tôi còn tiêu hủy tài liệu bảo mật có biên bản, thu mua phá dỡ công trình và hàng thanh lý. Xem các trang dịch vụ liên quan bên dưới.',
-      },
-    ],
-    relatedPosts: [
-      'toi-uu-chi-phi-van-hanh-xanh-bien-phe-lieu-thanh-loi-nhuan',
-      'toi-uu-chi-phi-van-hanh-xanh-giai-phap-tu-bao-long-scrap',
-      'chuyen-ly-ky-vat-pham-gia-tri-thoat-khoi-bai-phe-lieu-tai-viet-nam',
-    ],
-    relatedPages: ['tieu-huy-tai-lieu-an-giang', 'thu-mua-pha-do-thanh-ly-an-giang'],
-  },
-  {
     slug: 'tieu-huy-tai-lieu-an-giang',
     footerLabel: 'Tiêu hủy tài liệu An Giang',
-    title: 'Tiêu hủy tài liệu An Giang (Kiên Giang cũ)',
+    title: 'Tiêu hủy tài liệu, hồ sơ An Giang, Rạch Giá',
     description:
-      'Dịch vụ tiêu hủy tài liệu, hồ sơ giấy bảo mật tại An Giang và Kiên Giang: thu gom tận nơi, tiêu hủy có biên bản. Gọi Bảo Long Scrap 087.678.9252.',
+      'Tiêu hủy tài liệu, hồ sơ bảo mật tại An Giang (Kiên Giang cũ): thu gom tận nơi, niêm phong, băm nhỏ có camera giám sát, có biên bản. Gọi 087.678.9252.',
     eyebrow: 'Tiêu hủy tài liệu',
-    h1: 'Tiêu hủy tài liệu bảo mật tại An Giang',
-    lead: 'Hồ sơ hết hạn lưu trữ, chứng từ cũ hay tài liệu mật nếu bỏ đi không đúng cách có thể làm lộ thông tin. Bảo Long Scrap thu gom tận nơi, tiêu hủy tài liệu bảo mật và lập biên bản tiêu hủy cho cơ quan, bệnh viện, trường học và doanh nghiệp tại An Giang và Kiên Giang.',
+    h1: 'Tiêu hủy tài liệu, hồ sơ bảo mật tại An Giang (Kiên Giang cũ)',
+    lead: 'Hồ sơ hết hạn lưu trữ, chứng từ cũ hay tài liệu mật nếu bỏ đi không đúng cách có thể làm lộ thông tin. Bảo Long Scrap thu gom tận nơi, niêm phong, băm nhỏ dưới giám sát camera và lập biên bản tiêu hủy cho cơ quan, bệnh viện, trường học và doanh nghiệp tại An Giang, kể cả Kiên Giang cũ.',
     serviceName: 'Tiêu hủy tài liệu bảo mật',
     areaServed: ['An Giang', 'Kiên Giang'],
     highlights: [
@@ -160,6 +78,8 @@ export const LOCAL_PAGES = [
       'Bệnh viện, cơ sở y tế: hồ sơ bệnh án hết giá trị',
       'Trường học: hồ sơ, sổ sách cũ',
       'Doanh nghiệp, ngân hàng: chứng từ kế toán và hồ sơ tài chính hết hạn',
+      'Phòng nhân sự: hồ sơ nhân viên, hợp đồng lao động cũ',
+      'Văn phòng: giấy tờ in hỏng, bản nháp có thông tin khách hàng',
     ],
     listNote:
       'Nếu bạn chưa chắc tài liệu nào được phép tiêu hủy, hãy xem phần lưu ý bên dưới hoặc gọi để chúng tôi tư vấn.',
@@ -183,7 +103,7 @@ export const LOCAL_PAGES = [
       },
       {
         q: 'Thông tin trong tài liệu có bị lộ không?',
-        a: 'Tài liệu được niêm phong, tiêu hủy bằng cách băm nhỏ dưới giám sát camera, và chúng tôi cam kết bảo mật thông tin khách hàng.',
+        a: 'Tài liệu được niêm phong, rồi băm nhỏ dưới giám sát camera. Chúng tôi cam kết bảo mật thông tin khách hàng.',
       },
       {
         q: 'Bảo Long Scrap có đến tận cơ quan nhận tài liệu không?',
@@ -201,13 +121,135 @@ export const LOCAL_PAGES = [
         q: 'Tài liệu nào được phép tiêu hủy?',
         a: 'Chỉ tài liệu đã hết giá trị và đã qua thủ tục xác định giá trị theo quy định. Xem bài về quy định tiêu hủy hồ sơ bên dưới hoặc gọi để được tư vấn.',
       },
+      {
+        q: 'Chứng từ kế toán lưu bao lâu thì được tiêu hủy?',
+        a: 'Theo Nghị định 174/2016/NĐ-CP, chứng từ dùng trực tiếp để ghi sổ, sổ kế toán và báo cáo tài chính năm lưu ít nhất 10 năm; tài liệu chỉ dùng cho quản lý, điều hành lưu ít nhất 5 năm. Một số tài liệu phải lưu vĩnh viễn. Hết hạn và có quyết định tiêu hủy thì mới giao tiêu hủy.',
+      },
+      {
+        q: 'Biên bản tiêu hủy tài liệu ghi những gì?',
+        a: 'Biên bản tiêu hủy thường ghi bên giao, bên nhận, loại và khối lượng tài liệu, thời gian, cách tiêu hủy và chữ ký hai bên. Đơn vị bạn giữ biên bản cùng hồ sơ tiêu hủy. Xem mẫu biên bản trong bài viết bên dưới.',
+      },
+      {
+        q: 'Tự đốt hoặc bán giấy vụn thay cho tiêu hủy có được không?',
+        a: 'Bán giấy vụn thì tài liệu còn nguyên chữ, thông tin dễ lộ ra ngoài. Tự đốt gây khói bụi và không có biên bản để chứng minh tài liệu đã bị tiêu hủy. Giao cho bên tiêu hủy có lập biên bản thì đơn vị bạn có giấy tờ lưu lại.',
+      },
     ],
     relatedPosts: [
       'mau-bien-ban-tieu-huy-tai-lieu-het-gia-tri-moi-nhat-2025',
       'quy-dinh-ve-tieu-huy-ho-so-cap-nhat-moi-nhat-huong-dan-thuc-hien',
+      'danh-muc-tai-lieu-ke-toan-tieu-huy-theo-quy-dinh-2025',
+      'quy-trinh-tieu-huy-ho-so-benh-an-het-gia-tri-theo-quy-dinh-bo-y-te',
+      'tieu-huy-ho-so-het-han-truong-hoc-benh-vien-an-giang',
       'hau-truong-tieu-huy-tai-lieu-mat-bao-ve-du-lieu-toi-uu',
     ],
-    relatedPages: ['thu-mua-phe-lieu-rach-gia', 'thu-mua-pha-do-thanh-ly-an-giang'],
+    relatedPages: ['thu-gom-chat-thai-y-te-an-giang', 'thu-mua-pha-do-thanh-ly-an-giang'],
+  },
+  {
+    slug: 'thu-gom-chat-thai-y-te-an-giang',
+    footerLabel: 'Thu gom chất thải y tế',
+    title: 'Thu gom rác thải y tế An Giang, Kiên Giang',
+    description:
+      'Thu gom, vận chuyển chất thải y tế theo hợp đồng cho phòng khám, nha khoa, spa tại An Giang (Kiên Giang cũ). Có biên bản bàn giao. Gọi 087.678.9252.',
+    eyebrow: 'Chất thải y tế',
+    h1: 'Thu gom chất thải y tế theo hợp đồng cho phòng khám, nha khoa tại An Giang (Kiên Giang cũ)',
+    lead: 'Kim tiêm, vật sắc nhọn, bông băng dính máu là chất thải y tế nguy hại, phải thu gom riêng. Bảo Long Scrap thu gom, vận chuyển chất thải y tế theo hợp đồng cho phòng khám, nha khoa, bệnh viện, nhà thuốc có tiêm chích và spa thẩm mỹ tại An Giang, kể cả Kiên Giang cũ. Lịch định kỳ, có biên bản bàn giao mỗi lần.',
+    serviceName: 'Thu gom chất thải y tế',
+    areaServed: ['An Giang', 'Kiên Giang', 'Rạch Giá'],
+    formTypes: [
+      'Phòng khám',
+      'Nha khoa',
+      'Bệnh viện, trạm y tế',
+      'Nhà thuốc có tiêm chích',
+      'Spa, thẩm mỹ viện',
+      'Khác',
+    ],
+    highlights: [
+      {
+        title: 'Hợp đồng rõ ràng',
+        text: 'Hai bên ký hợp đồng thu gom, ghi rõ loại chất thải, lịch thu gom và cách bàn giao.',
+      },
+      {
+        title: 'Lịch định kỳ',
+        text: 'Thu gom theo lịch đã thống nhất. Cần thu thêm thì gọi để hẹn.',
+      },
+      {
+        title: 'Biên bản mỗi lần',
+        text: 'Mỗi lần thu gom có biên bản bàn giao ghi loại và khối lượng chất thải.',
+      },
+      {
+        title: 'Báo giá theo khối lượng',
+        text: 'Không áp một mức chung: báo giá theo khối lượng ước tính và lịch thu gom của cơ sở.',
+      },
+    ],
+    listTitle: 'Cơ sở nào cần hợp đồng thu gom chất thải y tế?',
+    list: [
+      'Phòng khám đa khoa, phòng khám chuyên khoa',
+      'Nha khoa',
+      'Bệnh viện, trạm y tế, phòng xét nghiệm',
+      'Nhà thuốc có tiêm chích',
+      'Spa, thẩm mỹ viện có dùng kim tiêm, ống thuốc, chai lọ y tế',
+    ],
+    listNote:
+      'Kim tiêm, bông băng dính máu, chai lọ thuốc cần được thu gom riêng, không bỏ chung với rác sinh hoạt. Cơ sở phát sinh loại chất thải này nên có đơn vị thu gom theo hợp đồng.',
+    stepsTitle: 'Quy trình thu gom',
+    steps: [
+      {
+        title: 'Liên hệ',
+        text: 'Gọi 087.678.9252, nhắn Zalo hoặc gửi biểu mẫu “Nhận báo giá”, cho biết loại hình cơ sở, địa chỉ, khối lượng ước tính.',
+      },
+      {
+        title: 'Báo giá',
+        text: 'Chúng tôi báo giá theo khối lượng và lịch thu gom phù hợp với cơ sở.',
+      },
+      { title: 'Ký hợp đồng', text: 'Hai bên ký hợp đồng thu gom và thống nhất lịch định kỳ.' },
+      {
+        title: 'Thu gom và bàn giao',
+        text: 'Đến thu gom theo lịch, mỗi lần có biên bản bàn giao ghi loại và khối lượng chất thải.',
+      },
+    ],
+    faq: [
+      {
+        q: 'Phòng khám nhỏ, nha khoa một ghế có cần hợp đồng thu gom không?',
+        a: 'Có. Cơ sở nào phát sinh chất thải y tế như kim tiêm, bông băng, chai lọ thuốc cũng nên thu gom riêng qua đơn vị có hợp đồng, dù khối lượng ít. Gọi hoặc nhắn Zalo 087.678.9252 để được tư vấn.',
+      },
+      {
+        q: 'Giá thu gom chất thải y tế là bao nhiêu?',
+        a: 'Chúng tôi báo giá theo khối lượng ước tính và lịch thu gom của từng cơ sở, không áp một mức chung. Gửi biểu mẫu “Nhận báo giá” hoặc gọi để được báo giá.',
+      },
+      {
+        q: 'Sau mỗi lần thu gom, cơ sở nhận được giấy tờ gì?',
+        a: 'Mỗi lần thu gom có biên bản bàn giao ghi loại và khối lượng chất thải. Hợp đồng và các chứng từ khác được trao đổi cụ thể khi ký.',
+      },
+      {
+        q: 'Bao lâu thu gom một lần?',
+        a: 'Tùy khối lượng phát sinh của cơ sở. Hai bên thống nhất lịch định kỳ trong hợp đồng; khi cần thu gom thêm, cơ sở gọi để hẹn.',
+      },
+      {
+        q: 'Spa, thẩm mỹ viện có cần thu gom chất thải y tế không?',
+        a: 'Có, nếu cơ sở dùng kim tiêm, ống thuốc, chai lọ y tế hay bông băng dính máu. Những thứ này cần thu gom riêng như ở phòng khám.',
+      },
+      {
+        q: 'Công ty thu gom ở những khu vực nào?',
+        a: 'Các địa phương thuộc tỉnh An Giang, kể cả Kiên Giang cũ. Nơi xa trung tâm thì gọi trước để hẹn lịch phù hợp.',
+      },
+      {
+        q: 'Chất thải y tế nguy hại gồm những gì?',
+        a: 'Theo Thông tư 20/2021/TT-BYT, có hai nhóm: chất thải lây nhiễm (kim tiêm, vật sắc nhọn, bông băng gạc dính máu, dịch sinh học) và chất thải nguy hại không lây nhiễm (hóa chất thải bỏ, thuốc gây độc tế bào, thiết bị vỡ có thủy ngân). Cả hai nhóm phải để riêng, không bỏ chung rác sinh hoạt.',
+      },
+      {
+        q: 'Cơ sở cần phân loại chất thải y tế thế nào trước khi bàn giao?',
+        a: 'Thông tư 20/2021/TT-BYT quy định túi, thùng theo màu: màu vàng đựng chất thải lây nhiễm, màu đen đựng chất thải nguy hại không lây nhiễm, màu xanh đựng rác thông thường, màu trắng đựng chất thải tái chế. Vật sắc nhọn bỏ vào hộp cứng riêng.',
+      },
+      {
+        q: 'Phòng khám có hồ sơ bệnh án cũ cần hủy thì liên hệ ở đâu?',
+        a: 'Bảo Long Scrap tiêu hủy hồ sơ bệnh án, chứng từ hết hạn và lập biên bản tiêu hủy. Xem trang tiêu hủy tài liệu hoặc gọi 087.678.9252 để hẹn lịch.',
+      },
+    ],
+    relatedPosts: [
+      'quy-trinh-tieu-huy-ho-so-benh-an-het-gia-tri-theo-quy-dinh-bo-y-te',
+      'tieu-huy-ho-so-het-han-truong-hoc-benh-vien-an-giang',
+    ],
+    relatedPages: ['tieu-huy-tai-lieu-an-giang', 'thu-mua-pha-do-thanh-ly-an-giang'],
   },
   {
     slug: 'thu-mua-pha-do-thanh-ly-an-giang',
@@ -297,96 +339,86 @@ export const LOCAL_PAGES = [
     relatedPages: ['thu-mua-phe-lieu-rach-gia', 'tieu-huy-tai-lieu-an-giang'],
   },
   {
-    slug: 'thu-gom-chat-thai-y-te-an-giang',
-    footerLabel: 'Thu gom chất thải y tế',
-    title: 'Thu gom chất thải y tế An Giang, Kiên Giang',
+    slug: 'thu-mua-phe-lieu-rach-gia',
+    footerLabel: 'Thu mua phế liệu Rạch Giá',
+    // Rạch Giá is in An Giang since the 2025 merger (the H1 says so); the old name stays: people still search "Kiên Giang"
+    title: 'Thu mua phế liệu Rạch Giá (Kiên Giang cũ)',
     description:
-      'Thu gom chất thải y tế theo hợp đồng cho phòng khám, nha khoa, nhà thuốc, spa tại An Giang, Kiên Giang. Báo giá theo khối lượng. Gọi 087.678.9252.',
-    eyebrow: 'Chất thải y tế',
-    h1: 'Thu gom chất thải y tế cho phòng khám, nha khoa tại An Giang',
-    lead: 'Bảo Long Scrap thu gom chất thải y tế theo hợp đồng cho phòng khám, nha khoa, bệnh viện, nhà thuốc có tiêm chích và spa thẩm mỹ tại An Giang, kể cả khu vực Kiên Giang cũ. Lịch thu gom định kỳ, có biên bản bàn giao mỗi lần, báo giá theo khối lượng.',
-    serviceName: 'Thu gom chất thải y tế',
-    areaServed: ['An Giang', 'Kiên Giang', 'Rạch Giá'],
-    formTypes: [
-      'Phòng khám',
-      'Nha khoa',
-      'Bệnh viện, trạm y tế',
-      'Nhà thuốc có tiêm chích',
-      'Spa, thẩm mỹ viện',
-      'Khác',
-    ],
+      'Thu mua phế liệu tại Rạch Giá, Kiên Giang (nay thuộc An Giang): sắt, thép, đồng, nhôm, inox. Thu gom tận nơi miễn phí, thanh toán nhanh. Gọi 087.678.9252.',
+    eyebrow: 'Thu mua phế liệu',
+    h1: 'Thu mua phế liệu tại Rạch Giá, An Giang (Kiên Giang cũ)',
+    lead: 'Bảo Long Scrap có văn phòng tại Khu Nam An Hòa, phường Rạch Giá. Chúng tôi thu mua phế liệu của hộ kinh doanh, xưởng, công trình và doanh nghiệp tại Rạch Giá và khu vực Kiên Giang cũ (nay thuộc tỉnh An Giang), thu gom tận nơi miễn phí và thanh toán nhanh, minh bạch.',
+    serviceName: 'Thu mua phế liệu',
+    areaServed: ['Rạch Giá', 'An Giang', 'Kiên Giang'],
     highlights: [
       {
-        title: 'Hợp đồng rõ ràng',
-        text: 'Hai bên ký hợp đồng thu gom, ghi rõ loại chất thải, lịch thu gom và cách bàn giao.',
+        title: 'Thu gom tận nơi',
+        text: 'Không thu phí vận chuyển khi chúng tôi đến thu gom tại Rạch Giá và các khu vực phục vụ.',
       },
       {
-        title: 'Lịch định kỳ',
-        text: 'Thu gom theo lịch đã thống nhất. Cần thu thêm thì gọi để hẹn.',
+        title: 'Thanh toán nhanh',
+        text: 'Chốt khối lượng và giá rõ ràng, thanh toán nhanh chóng và minh bạch.',
       },
       {
-        title: 'Biên bản mỗi lần',
-        text: 'Mỗi lần thu gom có biên bản bàn giao ghi loại và khối lượng chất thải.',
+        title: 'Báo giá miễn phí',
+        text: 'Giá phế liệu thay đổi theo thị trường nên chúng tôi báo giá trực tiếp theo loại và khối lượng.',
       },
       {
-        title: 'Báo giá theo khối lượng',
-        text: 'Không áp một mức chung: báo giá theo khối lượng ước tính và lịch thu gom của cơ sở.',
+        title: 'Văn phòng tại Rạch Giá',
+        text: 'Địa chỉ cố định tại Khu Nam An Hòa. Gọi trước để hẹn lịch làm việc hoặc thu gom.',
       },
     ],
-    listTitle: 'Cơ sở nào cần hợp đồng thu gom chất thải y tế?',
+    listTitle: 'Chúng tôi thu mua những loại phế liệu nào?',
     list: [
-      'Phòng khám đa khoa, phòng khám chuyên khoa',
-      'Nha khoa',
-      'Bệnh viện, trạm y tế, phòng xét nghiệm',
-      'Nhà thuốc có tiêm chích',
-      'Spa, thẩm mỹ viện có dùng kim tiêm, ống thuốc, chai lọ y tế',
+      'Sắt, thép phế liệu',
+      'Đồng, nhôm',
+      'Inox',
+      'Hàng thanh lý của doanh nghiệp và xưởng sản xuất',
     ],
     listNote:
-      'Kim tiêm, bông băng dính máu, chai lọ thuốc cần được thu gom riêng, không bỏ chung với rác sinh hoạt. Cơ sở phát sinh loại chất thải này nên có đơn vị thu gom theo hợp đồng.',
-    stepsTitle: 'Quy trình thu gom',
+      'Không thấy loại bạn muốn bán trong danh sách? Gọi hoặc nhắn Zalo, chúng tôi cho biết ngay có nhận hay không.',
+    stepsTitle: 'Quy trình thu mua',
     steps: [
       {
         title: 'Liên hệ',
-        text: 'Gọi 087.678.9252, nhắn Zalo hoặc gửi biểu mẫu “Nhận báo giá”, cho biết loại hình cơ sở, địa chỉ, khối lượng ước tính.',
+        text: 'Gọi 087.678.9252 hoặc nhắn Zalo, cho biết loại phế liệu, khối lượng ước tính và địa điểm.',
       },
-      {
-        title: 'Báo giá',
-        text: 'Chúng tôi báo giá theo khối lượng và lịch thu gom phù hợp với cơ sở.',
-      },
-      { title: 'Ký hợp đồng', text: 'Hai bên ký hợp đồng thu gom và thống nhất lịch định kỳ.' },
-      {
-        title: 'Thu gom và bàn giao',
-        text: 'Đến thu gom theo lịch, mỗi lần có biên bản bàn giao ghi loại và khối lượng chất thải.',
-      },
+      { title: 'Báo giá', text: 'Chúng tôi báo giá miễn phí theo loại và khối lượng.' },
+      { title: 'Thu gom', text: 'Hẹn lịch và đến thu gom tận nơi, không thu phí vận chuyển.' },
+      { title: 'Thanh toán', text: 'Chốt khối lượng và thanh toán nhanh, minh bạch.' },
     ],
     faq: [
       {
-        q: 'Phòng khám nhỏ, nha khoa một ghế có cần hợp đồng thu gom không?',
-        a: 'Có. Cơ sở nào phát sinh chất thải y tế như kim tiêm, bông băng, chai lọ thuốc cũng nên thu gom riêng qua đơn vị có hợp đồng, dù khối lượng ít. Gọi hoặc nhắn Zalo 087.678.9252 để được tư vấn.',
+        q: 'Bảo Long Scrap có đến tận nơi thu mua phế liệu không?',
+        a: 'Có. Chúng tôi thu gom tận nơi miễn phí tại Rạch Giá và các địa phương thuộc An Giang, kể cả Kiên Giang cũ. Gọi hoặc nhắn Zalo 087.678.9252 để hẹn lịch.',
       },
       {
-        q: 'Giá thu gom chất thải y tế là bao nhiêu?',
-        a: 'Chúng tôi báo giá theo khối lượng ước tính và lịch thu gom của từng cơ sở, không áp một mức chung. Gửi biểu mẫu “Nhận báo giá” hoặc gọi để được báo giá.',
+        q: 'Giá thu mua phế liệu hôm nay là bao nhiêu?',
+        a: 'Giá thay đổi theo thị trường, loại phế liệu và khối lượng nên chúng tôi không niêm yết một mức cố định. Bạn gọi hoặc nhắn Zalo, chúng tôi báo giá miễn phí ngay.',
       },
       {
-        q: 'Sau mỗi lần thu gom, cơ sở nhận được giấy tờ gì?',
-        a: 'Mỗi lần thu gom có biên bản bàn giao ghi loại và khối lượng chất thải. Hợp đồng và các chứng từ khác được trao đổi cụ thể khi ký.',
+        q: 'Thanh toán như thế nào?',
+        a: 'Sau khi hai bên thống nhất khối lượng và giá, chúng tôi thanh toán nhanh và minh bạch. Hình thức thanh toán được trao đổi khi báo giá.',
       },
       {
-        q: 'Bao lâu thu gom một lần?',
-        a: 'Tùy khối lượng phát sinh của cơ sở. Hai bên thống nhất lịch định kỳ trong hợp đồng; khi cần thu gom thêm, cơ sở gọi để hẹn.',
+        q: 'Tôi ở Kiên Giang cũ thì Bảo Long Scrap có thu mua không?',
+        a: 'Có. Tỉnh Kiên Giang đã hợp nhất vào tỉnh An Giang và văn phòng của chúng tôi nằm tại phường Rạch Giá. Chúng tôi thu gom tại các địa phương thuộc Kiên Giang cũ; nơi xa trung tâm thì gọi trước để hẹn lịch.',
       },
       {
-        q: 'Spa, thẩm mỹ viện có cần thu gom chất thải y tế không?',
-        a: 'Có, nếu cơ sở dùng kim tiêm, ống thuốc, chai lọ y tế hay bông băng dính máu. Những thứ này cần thu gom riêng như ở phòng khám.',
+        q: 'Cần chuẩn bị thông tin gì để được báo giá phế liệu?',
+        a: 'Bạn cho biết loại phế liệu, khối lượng ước tính và địa điểm. Có thể gọi hoặc mô tả qua Zalo 087.678.9252, chúng tôi báo giá miễn phí.',
       },
       {
-        q: 'Công ty thu gom ở những khu vực nào?',
-        a: 'Các địa phương thuộc tỉnh An Giang, kể cả Kiên Giang cũ. Nơi xa trung tâm thì gọi trước để hẹn lịch phù hợp.',
+        q: 'Ngoài phế liệu, công ty còn làm dịch vụ nào?',
+        a: 'Chúng tôi còn tiêu hủy tài liệu bảo mật có biên bản, thu mua phá dỡ công trình và hàng thanh lý. Xem các trang dịch vụ liên quan bên dưới.',
       },
     ],
-    relatedPosts: [],
-    relatedPages: ['tieu-huy-tai-lieu-an-giang', 'thu-mua-phe-lieu-rach-gia'],
+    relatedPosts: [
+      'toi-uu-chi-phi-van-hanh-xanh-bien-phe-lieu-thanh-loi-nhuan',
+      'toi-uu-chi-phi-van-hanh-xanh-giai-phap-tu-bao-long-scrap',
+      'chuyen-ly-ky-vat-pham-gia-tri-thoat-khoi-bai-phe-lieu-tai-viet-nam',
+    ],
+    relatedPages: ['tieu-huy-tai-lieu-an-giang', 'thu-mua-pha-do-thanh-ly-an-giang'],
   },
 ];
 

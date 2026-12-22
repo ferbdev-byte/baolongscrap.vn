@@ -9,10 +9,10 @@ import { getAllBlogs } from '@/src/utils/getBlogs';
 import '../../styles/blog.css';
 
 export const metadata = {
-  title: 'Tư vấn tiêu hủy tài liệu và phế liệu',
+  title: 'Tư vấn hủy tài liệu, thu gom rác y tế',
   alternates: { canonical: '/blog' },
   description:
-    'Kiến thức thu mua phế liệu, tiêu hủy tài liệu bảo mật và phá dỡ công trình tại Rạch Giá, An Giang: quy trình, quy định, cách phân loại từ Bảo Long Scrap.',
+    'Kiến thức tiêu hủy tài liệu bảo mật, thu gom chất thải y tế, phá dỡ tại Rạch Giá, An Giang: quy trình, quy định, cách phân loại từ Bảo Long Scrap.',
 };
 
 export const revalidate = 300; // Cached 5 min: a change made in tracking reaches the page within that time
@@ -28,13 +28,13 @@ export default async function BlogPage() {
       <PageStructuredData
         type="CollectionPage"
         path="/blog"
-        name="Tư vấn tiêu hủy tài liệu và phế liệu | Bảo Long Scrap"
+        name="Tư vấn hủy tài liệu, thu gom rác y tế | Bảo Long Scrap"
         description={metadata.description}
         crumb="Tư vấn"
       />
       <Hero
-        title="Tư vấn thu mua phế liệu và tiêu hủy tài liệu"
-        lead="Bài viết về thu mua phế liệu, tiêu hủy tài liệu và phá dỡ công trình: quy trình, quy định, cách phân loại."
+        title="Tư vấn tiêu hủy tài liệu và thu gom chất thải y tế"
+        lead="Bài viết về tiêu hủy tài liệu, chất thải y tế, phá dỡ công trình và phế liệu: quy trình, quy định, cách phân loại."
         crumbs={
           <nav className="vet" aria-label="Đường dẫn">
             <Link href="/">Trang chủ</Link> / <span aria-current="page">Tư vấn</span>

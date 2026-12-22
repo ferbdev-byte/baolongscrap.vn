@@ -90,6 +90,7 @@ const OrganizationStructuredData = () => {
         itemOffered: {
           '@type': 'Service',
           name: page.serviceName,
+          description: page.description,
           url: `${COMPANY.siteUrl}/${page.slug}`,
         },
       })),
@@ -113,7 +114,8 @@ const WebsiteStructuredData = () => {
     name: 'Bảo Long Scrap',
     alternateName: ['Công ty TNHH Bảo Long Scrap', 'Bao Long Scrap'],
     url: 'https://baolongscrap.vn',
-    description: 'Dịch vụ tiêu hủy tài liệu và thu mua phế liệu chuyên nghiệp tại An Giang',
+    description:
+      'Tiêu hủy tài liệu bảo mật có biên bản, thu gom chất thải y tế theo hợp đồng tại An Giang, kể cả Kiên Giang cũ',
     publisher: { '@id': COMPANY.orgId },
     // No SearchAction: the site has no /search page, so the template pointed at a 404
   };

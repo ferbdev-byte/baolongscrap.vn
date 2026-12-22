@@ -1,10 +1,10 @@
 // please update required information
 const siteMetadata = {
-  title: 'Thu mua phế liệu, tiêu hủy tài liệu An Giang | Bảo Long Scrap',
+  title: 'Hủy tài liệu, thu gom rác y tế An Giang | Bảo Long Scrap',
   author: 'Bảo Long Scrap',
   headerTitle: 'Next.js Blog',
   description:
-    'Bán phế liệu hay cần hủy tài liệu ở An Giang, Rạch Giá, Kiên Giang cũ? Bảo Long Scrap thu gom tận nơi miễn phí, hủy có biên bản. Gọi 087.678.9252.',
+    'Tiêu hủy tài liệu, hồ sơ bảo mật có biên bản và thu gom chất thải y tế theo hợp đồng tại Rạch Giá, An Giang (Kiên Giang cũ). Gọi 087.678.9252.',
   language: 'vi',
   theme: 'system', // system, dark or light
   siteUrl: 'https://baolongscrap.vn', // your website URL

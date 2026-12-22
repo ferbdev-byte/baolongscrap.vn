@@ -177,14 +177,14 @@ describe('/categories/[slug]', () => {
     expect(await categoryMetadata(params('all'))).toEqual({
       title: 'Tất Cả Bài Viết',
       description:
-        'Tất cả bài viết của Bảo Long Scrap, đơn vị thu mua phế liệu và tiêu hủy tài liệu tại Rạch Giá, An Giang.',
+        'Tất cả bài viết của Bảo Long Scrap, đơn vị tiêu hủy tài liệu và thu gom chất thải y tế tại Rạch Giá, An Giang.',
       alternates: { canonical: '/categories/all' },
       robots: { index: false, follow: true },
     });
     expect(await categoryMetadata(params('tiêu-hủy-giấy'))).toEqual({
       title: 'Chủ Đề: tiêu hủy giấy',
       description:
-        '2 bài viết về tiêu hủy giấy của Bảo Long Scrap, đơn vị thu mua phế liệu và tiêu hủy tài liệu tại Rạch Giá, An Giang.',
+        '2 bài viết về tiêu hủy giấy của Bảo Long Scrap, đơn vị tiêu hủy tài liệu và thu gom chất thải y tế tại Rạch Giá, An Giang.',
       alternates: { canonical: `/categories/${encodeURIComponent('tiêu-hủy-giấy')}` },
       robots: { index: false, follow: true },
     });

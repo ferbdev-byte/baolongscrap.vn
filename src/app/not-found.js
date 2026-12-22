@@ -56,5 +56,5 @@ export default function NotFound() {
 export const metadata = {
   title: 'Trang không tồn tại (404)',
   description:
-    'Trang bạn đang tìm kiếm không tồn tại. Khám phá các dịch vụ thu mua phế liệu, tiêu hủy tài liệu chuyên nghiệp của Bảo Long Scrap.',
+    'Trang bạn đang tìm kiếm không tồn tại. Xem các dịch vụ tiêu hủy tài liệu, thu gom chất thải y tế của Bảo Long Scrap.',
 };
