@@ -1,8 +1,13 @@
-import BlogLayoutThree from '@/src/components/Blog/BlogLayoutThree';
-import Categories from '@/src/components/Blog/Categories';
+import Link from 'next/link';
 import GithubSlugger, { slug } from 'github-slugger';
 import { notFound } from 'next/navigation';
+import PostCards from '@/src/components/BlogSite/PostCards';
+import TopicNav from '@/src/components/BlogSite/TopicNav';
+import ContactBand from '@/src/components/Site/ContactBand';
+import Hero from '@/src/components/Site/Hero';
+import { sortBlogs } from '@/src/utils';
 import { getAllBlogs } from '@/src/utils/getBlogs';
+import '../../../styles/blog.css';
 
 const slugger = new GithubSlugger();
 
@@ -74,9 +79,6 @@ const CategoryPage = async ({ params }) => {
     notFound(); // Trả về trang 404 nếu danh mục không tồn tại
   }
 
-  // Sắp xếp danh mục
-  allCategories.sort();
-
   // Lọc blog theo danh mục
   const blogs = allBlogs.filter(blog => {
     if (!blog.isPublished) return false;
@@ -84,44 +86,34 @@ const CategoryPage = async ({ params }) => {
     return blog.tags.some(tag => slug(tag) === currentSlug);
   });
 
+  const all = currentSlug === 'all';
+  const name = all ? 'Tất cả bài viết' : tagName(allBlogs, currentSlug).replace(/-/g, ' ');
+
   return (
-    <article className="mt-12 flex flex-col text-foreground dark:text-foreground">
-      {/* Enhanced header with modern design */}
-      <div className="px-5 sm:px-10 md:px-24 sxl:px-32 flex flex-col">
-        <div className="relative">
-          <h1 className="mt-6 font-bold text-3xl md:text-5xl lg:text-6xl bg-gradient-to-r from-primary to-primary-hover bg-clip-text text-transparent">
-            {/* the # is decoration: keep it out of the heading text that search and screen readers read */}
-            <span aria-hidden="true">#</span>
-            {currentSlug === 'all' ? 'Tất cả bài viết' : tagName(allBlogs, currentSlug)}
-          </h1>
-          <div className="absolute -top-2 -left-2 w-16 h-16 bg-gradient-to-br from-primary/20 to-primary-hover/20 rounded-full blur-xl"></div>
-        </div>
-        <p className="mt-4 text-lg text-muted-foreground max-w-2xl">
-          Khám phá những bài viết chất lượng về{' '}
-          {currentSlug === 'all' ? 'tất cả chủ đề' : tagName(allBlogs, currentSlug)} được tuyển chọn
-          kỹ lưỡng
+    // div, not main: the root layout already has the page's one <main>
+    <div className="bv">
+      <Hero
+        title={all ? name : `Chủ đề: ${name}`}
+        lead={`${blogs.length} bài viết${all ? '' : ` về ${name}`}, bài mới nhất trước.`}
+        crumbs={
+          <nav className="vet" aria-label="Đường dẫn">
+            <Link href="/">Trang chủ</Link> / <Link href="/blog">Blog</Link> /{' '}
+            <span aria-current="page">{name}</span>
+          </nav>
+        }
+      >
+        <p className="ten-lon mot-dong" aria-hidden="true">
+          <span>Chủ</span> <span>đề</span>
         </p>
-      </div>
+      </Hero>
 
-      {/* Main Content Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 md:gap-12 mt-8 sm:mt-12 md:mt-16 px-5 sm:px-10 md:px-24 sxl:px-32 mb-24">
-        {/* Left Sidebar for Categories */}
-        <div className="lg:col-span-1">
-          <Categories categories={allCategories} currentSlug={currentSlug} />
-        </div>
+      <section className="khu">
+        <TopicNav posts={allBlogs} current={currentSlug} />
+        <PostCards posts={sortBlogs(blogs)} priority />
+      </section>
 
-        {/* Right Content for Blog Grid */}
-        <div className="lg:col-span-3">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8">
-            {blogs.map((blog, index) => (
-              <article key={index} className="relative h-full">
-                <BlogLayoutThree blog={blog} />
-              </article>
-            ))}
-          </div>
-        </div>
-      </div>
-    </article>
+      <ContactBand />
+    </div>
   );
 };
 

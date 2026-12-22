@@ -1,29 +1,25 @@
-'use client';
-import { useEffect } from 'react';
-import Head from 'next/head';
+import Link from 'next/link';
+import RedocViewer from './RedocViewer';
+
+export const metadata = {
+  title: 'Tài liệu API',
+  alternates: { canonical: '/api-docs' },
+};
 
 export default function ApiDocs() {
-  useEffect(() => {
-    const script = document.createElement('script');
-    script.src = 'https://cdn.redoc.ly/redoc/latest/bundles/redoc.standalone.js';
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      if (document.body.contains(script)) {
-        document.body.removeChild(script);
-      }
-    };
-  }, []);
-
   return (
-    <div className="bg-white min-h-screen pt-24 pb-12">
-      <Head>
-        <title>API Documentation - Baolong Scrap</title>
-      </Head>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <redoc spec-url="/openapi.yaml"></redoc>
+    <section className="khu api-docs">
+      <nav className="vet" aria-label="Đường dẫn">
+        <Link href="/">Trang chủ</Link> / <span aria-current="page">Tài liệu API</span>
+      </nav>
+      <div className="khu-dau">
+        <h1 className="tieu">Tài liệu API</h1>
+        <p className="tieu-phu">
+          Mô tả các API của website theo chuẩn OpenAPI. Có thể tải tệp gốc:{' '}
+          <a href="/openapi.yaml">openapi.yaml</a>.
+        </p>
       </div>
-    </div>
+      <RedocViewer />
+    </section>
   );
 }

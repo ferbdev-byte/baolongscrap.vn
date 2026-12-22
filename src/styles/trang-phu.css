@@ -1,0 +1,243 @@
+/*
+ * Careers, privacy policy and 404: only what these three pages need beyond site.css.
+ * Every rule sits under .tp, the root element of each of the three pages, so nothing here reaches another page.
+ */
+
+/* room for the marks above Ể and the dot under Ụ in the big word */
+.tp .ten-lon {
+  margin-top: 0.3em;
+  padding-bottom: 0.12em;
+}
+/* a page ending on the light background gets the same air before the footer as one ending on a green band */
+.tp > .khu:last-child {
+  padding-bottom: clamp(72px, 11vh, 128px);
+}
+.tp .bai-phu p + p {
+  margin-top: 10px;
+}
+
+/* Careers: a filter by department, then the openings as a ruled table; a row opens on its posting */
+.tp .loc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+.tp .loc .nut {
+  gap: 8px;
+}
+.tp .loc .nut[aria-pressed='true'] {
+  background: var(--xanh);
+  border-color: var(--xanh);
+  color: var(--giay);
+}
+.tp .loc .nut span {
+  font-weight: 400;
+  opacity: 0.75;
+}
+.tp .viec-cot,
+.tp .viec-ds summary,
+.tp .viec-mo {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) 14rem;
+  gap: 8px var(--le);
+}
+.tp .viec-cot {
+  padding-bottom: 10px;
+  font-size: 0.875rem;
+  color: var(--mo);
+}
+.tp .viec-ds {
+  border-top: 1px solid var(--xanh);
+}
+.tp .viec-ds > li {
+  border-bottom: 1px solid var(--ke);
+}
+.tp .viec-ds summary {
+  align-items: center;
+  padding: 18px 0;
+  cursor: pointer;
+  list-style: none;
+  transition:
+    background-color 0.25s,
+    padding 0.25s;
+}
+.tp .viec-ds summary::-webkit-details-marker {
+  display: none;
+}
+@media (hover: hover) {
+  .tp .viec-ds summary:hover {
+    background: var(--giay);
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+.tp .viec-ten {
+  font-weight: 600;
+  font-size: clamp(1.25rem, 0.9rem + 1vw, 1.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.tp .viec-xem {
+  justify-self: end;
+}
+.tp .viec-xem::after {
+  content: '+';
+  content: '+' / '';
+  margin-left: 12px;
+  font-weight: 400;
+  font-size: 1.4rem;
+}
+.tp details[open] .viec-xem::after {
+  content: '\2013';
+  content: '\2013' / '';
+}
+.tp .viec-mo {
+  grid-template-rows: auto 1fr;
+  row-gap: 0;
+  padding: 6px 0 36px;
+}
+.tp .viec-mo .viec-ta {
+  grid-column: 1 / 4;
+  grid-row: 1 / 3;
+  max-width: 62ch;
+}
+.tp .viec-han,
+.tp .viec-mo > .nut {
+  grid-column: 4 / 6;
+}
+.tp .viec-mo > .nut {
+  grid-row: 2;
+  justify-self: start;
+  align-self: start;
+  margin-top: 20px;
+}
+.tp .tuyen-gap {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: var(--chanh);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+.tp .viec-ta h3 {
+  margin-bottom: 4px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.tp .viec-ta > * + h3 {
+  margin-top: 26px;
+}
+.tp .viec-ta > * + p {
+  margin-top: 16px;
+}
+.tp .viec-ta li {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--ke);
+}
+
+/* Application form on the green band (.mau). Grid items keep their content's width by default: the long position
+   names and the file picker would push the form past a phone screen */
+.tp .mau label,
+.tp .mau :is(input, select) {
+  min-width: 0;
+}
+/* the browser's own file picker, its button drawn like .nut-chanh */
+.tp .mau input[type='file'] {
+  padding: 6px;
+  cursor: pointer;
+}
+.tp .mau input[type='file']::file-selector-button {
+  min-height: 34px;
+  margin-right: 14px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--chanh);
+  color: var(--xanh);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tp .goi h2 + p {
+  margin-top: 12px;
+}
+.tp .goi-y {
+  margin-top: -8px;
+  color: #c3d2c8;
+  font-size: 0.9375rem;
+}
+/* Privacy policy: one ruled row per section, its title in the first column */
+.tp .muc-ds {
+  border-top: 1px solid var(--xanh);
+}
+.tp .muc {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 10px var(--le);
+  padding: 24px 0 28px;
+  border-bottom: 1px solid var(--ke);
+}
+.tp .muc h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.tp .muc ul {
+  max-width: 68ch;
+}
+.tp .muc li + li {
+  margin-top: 12px;
+}
+
+@media (max-width: 860px) {
+  /* these buttons are not the call bar's Call and Zalo, so phones keep them */
+  .tp .bai .nut-hang {
+    display: flex;
+    grid-column: 1 / -1;
+  }
+  .tp .muc {
+    grid-template-columns: 1fr;
+  }
+  /* a job row stacks: title, then department, place and type on one line, then the action */
+  .tp .viec-cot {
+    display: none;
+  }
+  .tp .viec-ds summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+  }
+  .tp .viec-ten {
+    flex: 1 0 100%;
+    margin-bottom: 4px;
+  }
+  .tp .viec-o {
+    color: var(--mo);
+  }
+  .tp .viec-o + .viec-o::before {
+    content: '\00b7';
+    content: '\00b7' / '';
+    margin: 0 8px;
+  }
+  .tp .viec-xem {
+    flex: 1 0 100%;
+    margin-top: 12px;
+  }
+  .tp .viec-mo {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+  .tp .viec-mo .viec-ta,
+  .tp .viec-han,
+  .tp .viec-mo > .nut {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .tp .viec-mo .viec-ta {
+    margin-top: 18px;
+  }
+}

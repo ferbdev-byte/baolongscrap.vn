@@ -1,17 +1,41 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import {
-  ArrowUpRight,
-  CheckCircle2,
-  ChevronDown,
-  MapPin,
-  MessageCircle,
-  Phone,
-} from 'lucide-react';
-import { Reveal, RevealItem } from '@/src/components/UI/Reveal';
-import IconTile from '@/src/components/UI/IconTile';
+import Hero from '@/src/components/Site/Hero';
 import BaoGiaForm from '@/src/components/LocalPage/BaoGiaForm';
 import { getAllBlogs } from '@/src/utils/getBlogs';
 import { AREAS_NOTE, COMPANY, getLocalPage } from '@/src/data/localPages';
+import { PHOTOS } from '@/src/data/photos';
+
+// Per page: the big word under the hero, whether scrap falls on it (only where the service is metal),
+// a wide photo under the hero when a sharp enough one exists, and the photo beside the list
+const LOOK = {
+  'thu-mua-phe-lieu-rach-gia': {
+    word: ['Phế', 'liệu'],
+    pile: true,
+    cover: ['xe-cau', 'Xe cẩu bốc sắt thép phế liệu trước kho.'],
+    side: 'lon-nhom',
+  },
+  'tieu-huy-tai-lieu-an-giang': {
+    word: ['Tiêu', 'hủy'],
+    cover: ['camera', 'Màn hình camera nhìn vào buồng băm tài liệu.'],
+    side: 'may-bam',
+  },
+  'thu-mua-pha-do-thanh-ly-an-giang': {
+    word: ['Phá', 'dỡ'],
+    pile: true,
+    cover: ['hoang-hon', 'Kho ở Rạch Giá lúc hoàng hôn.'],
+    side: 'pha-do',
+  },
+  'thu-gom-chat-thai-y-te-an-giang': { word: ['Y', 'tế'], side: 'y-te' },
+};
+
+// A colour bar per kind of metal in a list; anything else gets the lime one
+const BARS = [
+  [/sắt|thép/i, 'thoi thoi-sat'],
+  [/đồng|nhôm/i, 'thoi thoi-dong'],
+  [/inox/i, 'thoi thoi-inox'],
+];
+const barClass = item => BARS.find(([re]) => re.test(item))?.[1] ?? 'thoi';
 
 // A page's own openGraph replaces the site-wide one, so the share image is repeated here (same image and size as layout.js)
 const SHARE_IMAGE = {
@@ -98,6 +122,9 @@ export default async function LocalServicePage({ page }) {
     .filter(Boolean);
   const otherPages = page.relatedPages.map(getLocalPage).filter(Boolean);
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${COMPANY.lat},${COMPANY.lng}`;
+  const look = LOOK[page.slug];
+  const cover = look.cover && PHOTOS[look.cover[0]];
+  const side = PHOTOS[look.side];
 
   return (
     <>
@@ -106,226 +133,181 @@ export default async function LocalServicePage({ page }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData(page)) }}
       />
 
-      <div className="min-h-screen">
-        {/* Hero */}
-        <section className="section pb-10">
-          {/* Shown from the server, no JS fade-in: the H1 is the LCP element */}
-          <div className="mx-auto max-w-4xl space-y-6 pt-10 text-center md:pt-16">
-            <span className="eyebrow">{page.eyebrow}</span>
-            <h1 className="heading-lg md:text-6xl">{page.h1}</h1>
-            <p className="lead mx-auto max-w-3xl">{page.lead}</p>
-            <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row">
-              <a href={`tel:${COMPANY.phoneTel}`} className="btn btn-cta btn-lg">
-                <Phone className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                Gọi ngay: {COMPANY.phoneDisplay}
-              </a>
-              <a
-                href={COMPANY.zalo}
-                className="btn btn-outline btn-lg"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <MessageCircle className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                Nhắn Zalo
-              </a>
-            </div>
-          </div>
-        </section>
+      <Hero
+        title={page.h1}
+        lead={page.lead}
+        pile={look.pile}
+        crumbs={
+          <nav className="vet" aria-label="Đường dẫn">
+            <Link href="/">Trang chủ</Link> / <span aria-current="page">{page.eyebrow}</span>
+          </nav>
+        }
+      >
+        <p className="ten-lon mot-dong" data-ran aria-hidden="true">
+          <span>{look.word[0]}</span> <span>{look.word[1]}</span>
+        </p>
+      </Hero>
 
-        {/* Highlights */}
-        <section className="section pt-0">
-          <Reveal stagger className="mx-auto grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {page.highlights.map(item => (
-              <RevealItem key={item.title}>
-                <div className="glass h-full space-y-3 p-6">
-                  <IconTile icon={CheckCircle2} />
-                  <h2 className="font-jakarta text-lg font-bold text-foreground">{item.title}</h2>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-                </div>
-              </RevealItem>
+      {cover && (
+        <figure className="mo-anh">
+          <Image
+            src={cover.src}
+            width={cover.w}
+            height={cover.h}
+            alt={cover.alt}
+            sizes="(max-width: 1520px) 100vw, 1520px"
+          />
+          <figcaption>{look.cover[1]}</figcaption>
+        </figure>
+      )}
+
+      <section className="khu">
+        <div className="khu-dau">
+          <h2 className="tieu">Cách chúng tôi làm việc</h2>
+        </div>
+        <ul className="cam-luoi">
+          {page.highlights.map(item => (
+            <li key={item.title}>
+              <b>{item.title}</b>
+              {item.text}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="khu mua">
+        <div>
+          <h2 className="tieu">{page.listTitle}</h2>
+          <ul className={page.list.some(item => item.length > 60) ? 'mua-ds dai' : 'mua-ds'}>
+            {page.list.map(item => (
+              <li key={item}>
+                <span className={barClass(item)} aria-hidden="true" />
+                {item}
+              </li>
             ))}
-          </Reveal>
-        </section>
+          </ul>
+          {page.listNote && <p className="tieu-phu">{page.listNote}</p>}
+        </div>
+        <Image
+          src={side.src}
+          width={side.w}
+          height={side.h}
+          alt={side.alt}
+          sizes="(max-width: 860px) 100vw, 44vw"
+        />
+      </section>
 
-        {/* What we take / who needs it */}
-        <section className="section pt-0">
-          <Reveal className="mx-auto max-w-4xl space-y-6">
-            <h2 className="heading-lg !text-3xl md:!text-4xl">{page.listTitle}</h2>
-            <ul className="space-y-3">
-              {page.list.map(item => (
-                <li key={item} className="flex items-start gap-3 text-foreground/85">
-                  <CheckCircle2
-                    className="mt-1 h-5 w-5 flex-shrink-0 text-primary"
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                  <span className="leading-relaxed">{item}</span>
-                </li>
-              ))}
-            </ul>
-            {page.listNote && <p className="text-muted-foreground">{page.listNote}</p>}
-          </Reveal>
-        </section>
-
-        {/* Steps */}
-        <section className="section pt-0">
-          <Reveal className="mx-auto max-w-4xl space-y-8">
-            <h2 className="heading-lg !text-3xl md:!text-4xl">{page.stepsTitle}</h2>
-            <ol className="space-y-4">
-              {page.steps.map((step, index) => (
-                <li key={step.title} className="glass flex items-start gap-5 p-5 md:p-6">
-                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-primary font-bold text-primary-foreground shadow-[var(--glow)]">
-                    {index + 1}
-                  </span>
-                  <div>
-                    <h3 className="font-jakarta text-lg font-bold text-foreground">{step.title}</h3>
-                    <p className="mt-1 leading-relaxed text-muted-foreground">{step.text}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            {page.note && (
-              <div className="rounded-2xl border border-primary/30 bg-primary/[0.06] p-5 md:p-6">
-                <h3 className="font-jakarta text-lg font-bold text-foreground">{page.noteTitle}</h3>
-                <p className="mt-2 leading-relaxed text-foreground/85">{page.note}</p>
-              </div>
-            )}
-          </Reveal>
-        </section>
-
-        {/* Area and office */}
-        <section className="section pt-0">
-          <Reveal className="glass mx-auto max-w-4xl space-y-5 p-6 md:p-8">
-            <h2 className="heading-lg !text-3xl md:!text-4xl">Khu vực phục vụ và văn phòng</h2>
-            <p className="leading-relaxed text-foreground/85">{AREAS_NOTE}</p>
-            <address className="flex items-start gap-3 not-italic text-foreground/85">
-              <MapPin
-                className="mt-1 h-5 w-5 flex-shrink-0 text-primary"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-              <span>
-                <strong className="text-foreground">{COMPANY.legalName}</strong>
-                <br />
-                {COMPANY.streetAddress}
-                <br />
-                Hotline{' '}
-                <a className="text-primary" href={`tel:${COMPANY.phoneTel}`}>
-                  {COMPANY.phoneDisplay}
-                </a>
-                {' · '}
-                <a className="text-primary" href={`mailto:${COMPANY.email}`}>
-                  {COMPANY.email}
-                </a>
-              </span>
-            </address>
-            <a href={mapUrl} className="btn btn-outline" rel="noopener noreferrer" target="_blank">
-              Chỉ đường
-              <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-            </a>
-          </Reveal>
-        </section>
-
-        {/* FAQ */}
-        <section className="section pt-0">
-          <Reveal className="mx-auto max-w-4xl space-y-6">
-            <h2 className="heading-lg !text-3xl md:!text-4xl">Câu hỏi thường gặp</h2>
-            <div className="space-y-3">
-              {page.faq.map(item => (
-                <details key={item.q} className="glass group p-5 md:p-6">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-jakarta text-lg font-semibold text-foreground">
-                    {item.q}
-                    <ChevronDown
-                      className="h-5 w-5 flex-shrink-0 text-primary transition-transform group-open:rotate-180"
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                  </summary>
-                  <p className="mt-3 leading-relaxed text-foreground/85">{item.a}</p>
-                </details>
-              ))}
-            </div>
-          </Reveal>
-        </section>
-
-        {/* Related posts and pages */}
-        {(posts.length > 0 || otherPages.length > 0) && (
-          <section className="section pt-0">
-            <Reveal className="mx-auto max-w-4xl space-y-8">
-              {posts.length > 0 && (
-                <div className="space-y-4">
-                  <h2 className="heading-lg !text-3xl md:!text-4xl">Bài viết nên đọc</h2>
-                  <ul className="space-y-2">
-                    {posts.map(blog => (
-                      <li key={blog._raw.flattenedPath}>
-                        <Link
-                          href={`/blogs/${blog._raw.flattenedPath}`}
-                          className="text-primary underline-offset-4 hover:underline"
-                        >
-                          {blog.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {otherPages.length > 0 && (
-                <div className="space-y-4">
-                  <h2 className="font-jakarta text-xl font-bold text-foreground">
-                    Dịch vụ khác của Bảo Long Scrap
-                  </h2>
-                  <ul className="flex flex-wrap gap-3">
-                    {otherPages.map(other => (
-                      <li key={other.slug}>
-                        <Link href={`/${other.slug}`} className="btn btn-outline">
-                          {other.footerLabel}
-                          <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </Reveal>
-          </section>
+      <section className="khu">
+        <div className="khu-dau">
+          <h2 className="tieu">{page.stepsTitle}</h2>
+        </div>
+        <ol className="buoc-ds" style={{ '--cot': page.steps.length }}>
+          {page.steps.map(step => (
+            <li key={step.title}>
+              <b>{step.title}</b>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        {page.note && (
+          <div className="ghi-chu">
+            <h3>{page.noteTitle}</h3>
+            <p>{page.note}</p>
+          </div>
         )}
+      </section>
 
-        {/* Final CTA */}
-        <section className="section pt-0">
-          <Reveal className="glass relative mx-auto max-w-5xl overflow-hidden px-6 py-12 text-center md:px-12">
-            <div className="pointer-events-none absolute left-1/2 top-0 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/30 blur-[90px]" />
-            <div className="relative space-y-5">
-              <h2 className="heading-lg !text-3xl md:!text-4xl">
-                Cần báo giá {page.serviceName.toLowerCase()}?
-              </h2>
-              <p className="lead">
-                Gọi, nhắn Zalo hoặc gửi form bên dưới. Chúng tôi báo giá theo khối lượng.
-              </p>
-              <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <a href={`tel:${COMPANY.phoneTel}`} className="btn btn-cta btn-lg">
-                  <Phone className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                  Gọi {COMPANY.phoneDisplay}
-                </a>
-                <a
-                  href={COMPANY.zalo}
-                  className="btn btn-outline btn-lg"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <MessageCircle className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                  Nhắn Zalo
-                </a>
-              </div>
-              <BaoGiaForm
-                serviceName={page.serviceName}
-                slug={page.slug}
-                types={page.formTypes || []}
-                phone={COMPANY.phoneDisplay}
-              />
+      <section className="khu vung">
+        <div>
+          <h2 className="tieu">Khu vực phục vụ và văn phòng</h2>
+          <p className="tieu-phu">{AREAS_NOTE}</p>
+        </div>
+        <address>
+          <b>{COMPANY.legalName}</b>
+          {COMPANY.streetAddress}
+          <br />
+          Điện thoại <a href={`tel:${COMPANY.phoneIntl}`}>{COMPANY.phoneDisplay}</a>,{' '}
+          <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+          <br />
+          Thứ 2 đến thứ 7, 8:00 đến 17:00
+          <br />
+          <a className="nut" href={mapUrl} rel="noopener noreferrer" target="_blank">
+            Chỉ đường
+          </a>
+        </address>
+      </section>
+
+      <section className="khu">
+        <div className="khu-dau">
+          <h2 className="tieu">Câu hỏi thường gặp</h2>
+        </div>
+        <div className="hoi-ds">
+          {page.faq.map(item => (
+            <details key={item.q}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {(otherPages.length > 0 || posts.length > 0) && (
+        <section className="khu lq">
+          {otherPages.length > 0 && (
+            <div>
+              <h2>Dịch vụ khác của {COMPANY.name}</h2>
+              <ul>
+                {otherPages.map(other => (
+                  <li key={other.slug}>
+                    <Link href={`/${other.slug}`}>{other.footerLabel}</Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </Reveal>
+          )}
+          {posts.length > 0 && (
+            <div>
+              <h2>Bài viết nên đọc</h2>
+              <ul>
+                {posts.map(blog => (
+                  <li key={blog._raw.flattenedPath}>
+                    <Link href={`/blogs/${blog._raw.flattenedPath}`}>{blog.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
-      </div>
+      )}
+
+      <section className="goi" id="bao-gia">
+        <div className="trong">
+          <h2>Cần báo giá {page.serviceName.toLowerCase()}?</h2>
+          <a className="goi-so" href={`tel:${COMPANY.phoneIntl}`}>
+            {COMPANY.phoneDisplay}
+          </a>
+          <p>Gọi, nhắn Zalo hoặc gửi mẫu bên dưới. Chúng tôi báo giá theo khối lượng.</p>
+          <div className="nut-hang">
+            <a
+              className="nut nut-chanh"
+              href={COMPANY.zalo}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Nhắn Zalo
+            </a>
+          </div>
+          <BaoGiaForm
+            serviceName={page.serviceName}
+            slug={page.slug}
+            types={page.formTypes || []}
+            phone={COMPANY.phoneDisplay}
+          />
+          <p className="goi-ho-so">
+            Cần hồ sơ năng lực để làm hợp đồng? <Link href="/ho-so-nang-luc">Xem tại đây</Link>
+          </p>
+        </div>
+      </section>
     </>
   );
 }

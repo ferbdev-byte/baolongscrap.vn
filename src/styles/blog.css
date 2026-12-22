@@ -1,0 +1,392 @@
+/*
+ * Blog list (/blog), topic pages (/categories/...) and posts (/blogs/...) in the look of site.css:
+ * a ruled grid of cards, a paper column for reading.
+ * Every rule starts with .bv, the root of those pages, so nothing here reaches another page.
+ */
+
+/* Topics: a row of links, underlined like the header menu */
+.bv .bv-chude {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 22px;
+  margin-bottom: 28px;
+}
+.bv .bv-chude span {
+  color: var(--mo);
+}
+.bv .bv-chude a {
+  padding: 6px 0;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.25s;
+}
+.bv .bv-chude a:hover,
+.bv .bv-chude a[aria-current='page'] {
+  background-size: 100% 1.5px;
+}
+.bv .bv-chude a[aria-current='page'] {
+  font-weight: 600;
+}
+
+/* Posts: cards in a ruled grid, three a row, then two, then one */
+.bv .bv-luoi {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--xanh);
+}
+/* page colour under each card: the page's column rules (quarters) would cross these thirds */
+.bv .bv-luoi li {
+  position: relative;
+  padding: 20px 20px 26px;
+  border-right: 1px solid var(--ke);
+  border-bottom: 1px solid var(--ke);
+  background: var(--nen);
+  transition: background-color 0.25s;
+}
+.bv .bv-luoi li:nth-child(3n),
+.bv .bv-luoi li:last-child {
+  border-right: 0;
+}
+.bv .bv-luoi li:hover,
+.bv .bv-luoi li:focus-within {
+  background: var(--giay);
+}
+/* the box has its shape before the photo arrives: no layout shift */
+.bv .bv-luoi img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--giay);
+}
+.bv .bv-luoi time {
+  display: block;
+  margin-top: 16px;
+  color: var(--mo);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.bv .bv-luoi :is(h2, h3) {
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1rem + 0.45vw, 1.4rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.bv .bv-luoi a {
+  text-decoration: none;
+}
+/* the whole card opens the post */
+.bv .bv-luoi a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.bv .bv-luoi li:hover a {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.15em;
+}
+.bv .bv-luoi p {
+  margin-top: 8px;
+  overflow: hidden;
+  color: var(--mo);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.bv .bv-rong {
+  color: var(--mo);
+}
+
+/* Post: title, a cover the full width of the page, then the contents beside a paper column for reading */
+.bv .bv-bai {
+  --dem: clamp(18px, 4vw, 48px);
+  /* the breadcrumb comes straight under the site header, as on pages with a hero */
+  padding-top: 0;
+}
+.bv .bv-dau {
+  max-width: 64rem;
+}
+.bv .bv-dau h1 {
+  padding-top: clamp(20px, 4vh, 48px);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 1.25rem + 2vw, 3.1rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.bv .bv-ngay {
+  margin-top: 14px;
+  color: var(--mo);
+  font-size: 0.9375rem;
+}
+/* the box has its size before the photo arrives: no layout shift */
+.bv .bv-bia {
+  position: relative;
+  margin-top: clamp(28px, 5vh, 48px);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--giay);
+}
+.bv .bv-bia img {
+  object-fit: cover;
+}
+.bv .bv-than {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 var(--le);
+  align-items: start;
+  margin-top: clamp(28px, 5vh, 48px);
+}
+
+/* Contents: beside the text on wide screens, a closed question-list row above it on small ones */
+.bv .bv-muc {
+  position: sticky;
+  top: 24px;
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+}
+.bv .bv-muc-gon {
+  display: none;
+  max-width: calc(50ch + 2 * var(--dem));
+}
+.bv .bv-muc-ben {
+  padding-top: 14px;
+  border-top: 1px solid var(--xanh);
+  font-size: 0.9375rem;
+}
+.bv .bv-muc-ben p {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.bv .bv-muc li {
+  padding: 5px 0;
+}
+.bv .bv-muc .bv-muc-con {
+  padding-left: 1.1em;
+}
+.bv .bv-muc a {
+  text-decoration: none;
+}
+.bv .bv-muc-ben a {
+  color: var(--mo);
+}
+.bv .bv-muc a:hover {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* paper under the text: the page's column rules never run through a paragraph.
+   The 0 of Be Vietnam Pro is wide: at 17px, 50ch holds about 68 characters of Vietnamese text a line (measured). */
+.bv .bv-giay {
+  grid-column: 2 / 5;
+  max-width: calc(50ch + 2 * var(--dem));
+  padding: var(--dem);
+  background: var(--giay);
+  border-radius: 8px;
+}
+
+/* Post body */
+.bv .bv-noi {
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+.bv .bv-noi > * + * {
+  margin-top: 1.1em;
+}
+.bv .bv-noi h2 {
+  margin-top: 2.2em;
+  font-weight: 600;
+  font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.85rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.bv .bv-noi h3 {
+  margin-top: 1.8em;
+  font-weight: 600;
+  font-size: clamp(1.18rem, 1.05rem + 0.45vw, 1.4rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.bv .bv-noi h4 {
+  margin-top: 1.6em;
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+.bv .bv-noi :is(h2, h3, h4) {
+  scroll-margin-top: 20px;
+  text-wrap: balance;
+}
+.bv .bv-noi :is(h2, h3, h4) + * {
+  margin-top: 0.6em;
+}
+.bv .bv-noi > :first-child {
+  margin-top: 0;
+}
+.bv .bv-noi :is(strong, b) {
+  font-weight: 600;
+}
+.bv .bv-noi a,
+.bv .bv-the a {
+  color: var(--xanh);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.bv .bv-noi a:hover,
+.bv .bv-the a:hover {
+  text-decoration-thickness: 2px;
+}
+.bv .bv-noi ul {
+  padding-left: 1.4em;
+  list-style: disc;
+}
+.bv .bv-noi ol {
+  padding-left: 1.6em;
+  list-style: decimal;
+}
+.bv .bv-noi li + li,
+.bv .bv-noi li > * + * {
+  margin-top: 0.4em;
+}
+.bv .bv-noi li::marker {
+  color: var(--mo);
+}
+.bv .bv-noi img {
+  margin-inline: auto;
+  border-radius: 6px;
+}
+.bv .bv-noi :is(iframe, video) {
+  max-width: 100%;
+}
+.bv .bv-noi blockquote {
+  padding: 14px 20px;
+  background: var(--nen);
+  border-left: 4px solid var(--chanh);
+  border-radius: 0 8px 8px 0;
+}
+.bv .bv-noi blockquote > * + * {
+  margin-top: 0.6em;
+}
+.bv .bv-noi code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--ngoc);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+.bv .bv-noi pre {
+  overflow-x: auto;
+  padding: 16px 18px;
+  border-radius: 6px;
+  background: var(--xanh);
+  color: #e8efe9;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.bv .bv-noi pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+/* a wide table scrolls inside the column; the page never scrolls sideways */
+.bv .bv-bang {
+  overflow-x: auto;
+}
+.bv .bv-noi table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+.bv .bv-noi :is(th, td) {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ke);
+  text-align: left;
+  vertical-align: top;
+}
+.bv .bv-noi th {
+  font-weight: 600;
+  border-bottom-color: var(--xanh);
+}
+.bv .bv-noi hr {
+  margin-block: 2em;
+  border: 0;
+  border-top: 1px solid var(--ke);
+}
+
+/* After the body: the post's topics, share buttons */
+.bv .bv-the {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ke);
+  color: var(--mo);
+  font-size: 0.9375rem;
+}
+.bv .bv-chia {
+  margin-top: 16px;
+}
+/* the buttons were drawn for a dark page; give their rims a line that shows on paper */
+.bv .bv-chia button {
+  border-color: var(--ke);
+}
+.bv .bv-danh-gia {
+  margin-top: 32px;
+}
+
+@media (min-width: 768px) {
+  .bv .bv-bia {
+    aspect-ratio: 21 / 9;
+  }
+}
+@media (max-width: 1080px) {
+  .bv .bv-luoi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bv .bv-luoi li:nth-child(3n) {
+    border-right: 1px solid var(--ke);
+  }
+  .bv .bv-luoi li:nth-child(2n),
+  .bv .bv-luoi li:last-child {
+    border-right: 0;
+  }
+  .bv .bv-than {
+    display: block;
+  }
+  .bv .bv-muc {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    margin-bottom: 24px;
+  }
+  .bv .bv-muc-gon {
+    display: block;
+  }
+  .bv .bv-muc-ben {
+    display: none;
+  }
+  .bv .bv-muc ol {
+    padding-bottom: 16px;
+  }
+}
+@media (max-width: 560px) {
+  .bv .bv-luoi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bv .bv-luoi li {
+    padding: 18px 0 22px;
+  }
+  .bv .bv-luoi li:nth-child(n) {
+    border-right: 0;
+  }
+  /* the paper runs to the screen edges: a full line of text on a phone */
+  .bv .bv-giay {
+    margin-right: calc(-1 * var(--le));
+    margin-left: calc(-1 * var(--le));
+    border-radius: 0;
+  }
+}

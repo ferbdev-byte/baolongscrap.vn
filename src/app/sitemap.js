@@ -22,14 +22,20 @@ export default async function sitemap() {
     (max, item) => (!max || item.lastModified > max ? item.lastModified : max),
     undefined
   );
-  const routes = ['', '/blog', '/about', '/contact', '/careers', '/chinh-sach-bao-mat'].map(
-    route => ({
-      url: `${siteMetadata.siteUrl}${route}`,
-      ...(newestPost && (route === '' || route === '/blog') && { lastModified: newestPost }),
-      changeFrequency: 'monthly',
-      priority: route === '' ? 1.0 : 0.7,
-    })
-  );
+  const routes = [
+    '',
+    '/blog',
+    '/ho-so-nang-luc',
+    '/about',
+    '/contact',
+    '/careers',
+    '/chinh-sach-bao-mat',
+  ].map(route => ({
+    url: `${siteMetadata.siteUrl}${route}`,
+    ...(newestPost && (route === '' || route === '/blog') && { lastModified: newestPost }),
+    changeFrequency: 'monthly',
+    priority: route === '' ? 1.0 : 0.7,
+  }));
 
   const localUrls = LOCAL_PAGES.map(page => ({
     url: `${siteMetadata.siteUrl}/${page.slug}`,

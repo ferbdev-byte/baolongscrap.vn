@@ -10,6 +10,8 @@ const staticUrls = [
     lastmod: '2025-05-06T04:56:20+00:00',
     priority: '0.80',
   },
+  // new page, no stored edit date, so no lastmod
+  { loc: 'https://baolongscrap.vn/ho-so-nang-luc', priority: '0.80' },
   {
     loc: 'https://baolongscrap.vn/categories/tieu-huy-giay',
     lastmod: '2025-05-06T04:56:20+00:00',
