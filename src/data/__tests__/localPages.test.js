@@ -82,7 +82,9 @@ describe('local service pages', () => {
     }
   });
 
-  it('never say the company treats or destroys hazardous waste (that needs a licence the site does not show)', () => {
+  // the owner confirmed a licence for medical hazardous waste only (23/12/2026): "xử lý" is allowed for medical waste,
+  // never for industrial waste, never "tiêu hủy/đốt", and the licence number stays off until the owner gives it
+  it('say "xử lý" only for medical waste, and no licence number or industrial waste', () => {
     const form = fs.readFileSync(
       path.join(APP, '..', 'components', 'Site', 'ContactForm.js'),
       'utf8'
@@ -92,8 +94,13 @@ describe('local service pages', () => {
       .map(item => JSON.stringify(item))
       .concat(form, home)
       .join('\n');
-    expect(everything).not.toMatch(/(xử lý|tiêu hủy|tiêu huỷ|đốt)[^.,;\n]{0,20}chất thải/i);
-    expect(everything).not.toMatch(/chất thải[^.,;\n]{0,30}(xử lý|tiêu hủy|tiêu huỷ)/i);
+    expect(everything).not.toMatch(/(tiêu hủy|tiêu huỷ|đốt)[^.,;\n]{0,20}chất thải/i);
+    expect(everything).not.toMatch(/chất thải[^.,;\n]{0,30}(tiêu hủy|tiêu huỷ)/i);
+    const treated = everything.match(/xử lý[^.;\n]{0,12}(chất|rác) thải[^.;\n]{0,10}/gi);
+    expect(treated.length).toBeGreaterThan(0);
+    for (const phrase of treated) expect(phrase).toMatch(/y tế/i);
+    expect(everything).not.toMatch(/công nghiệp|dầu nhớt|ắc quy|giấy phép số|số giấy phép/i);
+    expect(form).toContain('Xử lý chất thải y tế nguy hại');
   });
 
   it('use the company details the whole site uses', () => {

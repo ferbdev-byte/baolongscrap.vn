@@ -147,13 +147,13 @@ export const LOCAL_PAGES = [
   {
     slug: 'thu-gom-chat-thai-y-te-an-giang',
     footerLabel: 'Thu gom chất thải y tế',
-    title: 'Thu gom rác thải y tế An Giang, Kiên Giang',
+    title: 'Thu gom, xử lý rác thải y tế An Giang',
     description:
-      'Thu gom, vận chuyển chất thải y tế theo hợp đồng cho phòng khám, nha khoa, spa tại An Giang (Kiên Giang cũ). Có biên bản bàn giao. Gọi 087.678.9252.',
+      'Thu gom, vận chuyển, xử lý chất thải y tế nguy hại cho bệnh viện, phòng khám, nha khoa tại An Giang, Kiên Giang cũ. Có biên bản bàn giao. Gọi 087.678.9252.',
     eyebrow: 'Chất thải y tế',
-    h1: 'Thu gom chất thải y tế theo hợp đồng cho phòng khám, nha khoa tại An Giang (Kiên Giang cũ)',
-    lead: 'Kim tiêm, vật sắc nhọn, bông băng dính máu là chất thải y tế nguy hại, phải thu gom riêng. Bảo Long Scrap thu gom, vận chuyển chất thải y tế theo hợp đồng cho phòng khám, nha khoa, bệnh viện, nhà thuốc có tiêm chích và spa thẩm mỹ tại An Giang, kể cả Kiên Giang cũ. Lịch định kỳ, có biên bản bàn giao mỗi lần.',
-    serviceName: 'Thu gom chất thải y tế',
+    h1: 'Thu gom, xử lý chất thải y tế nguy hại cho bệnh viện, phòng khám tại An Giang (Kiên Giang cũ)',
+    lead: 'Kim tiêm và vật sắc nhọn đã dùng là chất thải y tế nguy hại, phải thu gom riêng. Bảo Long Scrap thu gom, vận chuyển và xử lý chất thải y tế nguy hại theo hợp đồng cho bệnh viện, phòng khám, nha khoa, nhà thuốc có tiêm chích và spa thẩm mỹ tại An Giang, kể cả Kiên Giang cũ. Lịch định kỳ, có biên bản bàn giao mỗi lần.',
+    serviceName: 'Thu gom, xử lý chất thải y tế nguy hại',
     areaServed: ['An Giang', 'Kiên Giang', 'Rạch Giá'],
     formTypes: [
       'Phòng khám',
@@ -187,10 +187,10 @@ export const LOCAL_PAGES = [
       'Nha khoa',
       'Bệnh viện, trạm y tế, phòng xét nghiệm',
       'Nhà thuốc có tiêm chích',
-      'Spa, thẩm mỹ viện có dùng kim tiêm, ống thuốc, chai lọ y tế',
+      'Spa, thẩm mỹ viện có dùng kim tiêm, chai lọ thuốc',
     ],
     listNote:
-      'Kim tiêm, bông băng dính máu, chai lọ thuốc cần được thu gom riêng, không bỏ chung với rác sinh hoạt. Cơ sở phát sinh loại chất thải này nên có đơn vị thu gom theo hợp đồng.',
+      'Kim tiêm, vật sắc nhọn, chai lọ thuốc và chai lọ dịch truyền phải để riêng, không bỏ chung với rác sinh hoạt. Cơ sở phát sinh loại chất thải này nên có đơn vị thu gom theo hợp đồng.',
     stepsTitle: 'Quy trình thu gom',
     steps: [
       {
@@ -210,7 +210,7 @@ export const LOCAL_PAGES = [
     faq: [
       {
         q: 'Phòng khám nhỏ, nha khoa một ghế có cần hợp đồng thu gom không?',
-        a: 'Có. Cơ sở nào phát sinh chất thải y tế như kim tiêm, bông băng, chai lọ thuốc cũng nên thu gom riêng qua đơn vị có hợp đồng, dù khối lượng ít. Gọi hoặc nhắn Zalo 087.678.9252 để được tư vấn.',
+        a: 'Có. Cơ sở nào phát sinh chất thải y tế như kim tiêm, vật sắc nhọn, chai lọ thuốc cũng nên thu gom riêng qua đơn vị có hợp đồng, dù khối lượng ít. Gọi hoặc nhắn Zalo 087.678.9252 để được tư vấn.',
       },
       {
         q: 'Giá thu gom chất thải y tế là bao nhiêu?',
@@ -226,7 +226,7 @@ export const LOCAL_PAGES = [
       },
       {
         q: 'Spa, thẩm mỹ viện có cần thu gom chất thải y tế không?',
-        a: 'Có, nếu cơ sở dùng kim tiêm, ống thuốc, chai lọ y tế hay bông băng dính máu. Những thứ này cần thu gom riêng như ở phòng khám.',
+        a: 'Có, nếu cơ sở dùng kim tiêm, vật sắc nhọn, chai lọ thuốc hay chai lọ dịch truyền. Những thứ này cần thu gom riêng như ở phòng khám.',
       },
       {
         q: 'Công ty thu gom ở những khu vực nào?',
@@ -234,11 +234,11 @@ export const LOCAL_PAGES = [
       },
       {
         q: 'Chất thải y tế nguy hại gồm những gì?',
-        a: 'Theo Thông tư 20/2021/TT-BYT, có hai nhóm: chất thải lây nhiễm (kim tiêm, vật sắc nhọn, bông băng gạc dính máu, dịch sinh học) và chất thải nguy hại không lây nhiễm (hóa chất thải bỏ, thuốc gây độc tế bào, thiết bị vỡ có thủy ngân). Cả hai nhóm phải để riêng, không bỏ chung rác sinh hoạt.',
+        a: 'Theo Điều 4 Thông tư 20/2021/TT-BYT, có hai nhóm: chất thải lây nhiễm và chất thải nguy hại không lây nhiễm. Kim tiêm, vật sắc nhọn đã dùng thuộc nhóm lây nhiễm sắc nhọn. Vỏ chai, lọ đựng thuốc gây độc tế bào hoặc có cảnh báo nguy hại thuộc nhóm không lây nhiễm.',
       },
       {
         q: 'Cơ sở cần phân loại chất thải y tế thế nào trước khi bàn giao?',
-        a: 'Thông tư 20/2021/TT-BYT quy định túi, thùng theo màu: màu vàng đựng chất thải lây nhiễm, màu đen đựng chất thải nguy hại không lây nhiễm, màu xanh đựng rác thông thường, màu trắng đựng chất thải tái chế. Vật sắc nhọn bỏ vào hộp cứng riêng.',
+        a: 'Điều 6 Thông tư 20/2021/TT-BYT quy định túi, thùng theo màu: màu vàng đựng chất thải lây nhiễm, màu đen đựng chất thải nguy hại không lây nhiễm, màu xanh đựng rác thông thường, màu trắng đựng chất thải tái chế. Kim tiêm, vật sắc nhọn bỏ vào hộp kháng thủng màu vàng.',
       },
       {
         q: 'Phòng khám có hồ sơ bệnh án cũ cần hủy thì liên hệ ở đâu?',

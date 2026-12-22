@@ -27,9 +27,12 @@ const isHiddenPost = slug => HIDDEN_POSTS.some(post => post.slug === slug);
 // Title/description fixes for posts whose stored ones are wrong; the site never writes back to tracking.
 // Every word comes from the post body itself.
 const POST_META_FIXES = {
+  // B214b: the licence covers medical hazardous waste only; the plant and wastewater details in the stored body are
+  // unconfirmed, so title and snippet name medical waste (replacement body drafted for the owner to post in tracking)
   'quy-trinh-xu-ly-chat-thai-nguy-hai': {
+    title: 'Quy Trình Xử Lý Chất Thải Y Tế Nguy Hại',
     description:
-      'Quy trình xử lý chất thải nguy hại: ổn định hóa rắn, xử lý nước thải theo mẻ, tách dầu bằng tuyển nổi và tái chế. Bài viết của Bảo Long Scrap.',
+      'Chất thải y tế nguy hại của bệnh viện, phòng khám: phân loại tại nơi phát sinh, thu gom, lưu giữ rồi bàn giao để xử lý theo hợp đồng. Gọi 087.678.9252.',
   },
   'rac-thai-nhua': {
     title: 'Rác Thải Nhựa Tăng Cao Đến Năm 2050',

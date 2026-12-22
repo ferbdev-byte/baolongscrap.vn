@@ -115,7 +115,7 @@ const WebsiteStructuredData = () => {
     alternateName: ['Công ty TNHH Bảo Long Scrap', 'Bao Long Scrap'],
     url: 'https://baolongscrap.vn',
     description:
-      'Tiêu hủy tài liệu bảo mật có biên bản, thu gom chất thải y tế theo hợp đồng tại An Giang, kể cả Kiên Giang cũ',
+      'Tiêu hủy tài liệu bảo mật có biên bản, thu gom và xử lý chất thải y tế nguy hại theo hợp đồng tại An Giang, kể cả Kiên Giang cũ',
     publisher: { '@id': COMPANY.orgId },
     // No SearchAction: the site has no /search page, so the template pointed at a 404
   };
