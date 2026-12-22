@@ -70,7 +70,7 @@ export default function Home() {
   return (
     <>
       <Hero
-        title="Thu mua phế liệu Rạch Giá, Kiên Giang và An Giang"
+        title="Thu mua phế liệu, tiêu hủy tài liệu tại Rạch Giá, Kiên Giang và An Giang"
         lead="Sắt thép, đồng, nhôm, inox và hàng thanh lý. Thu gom tận nơi miễn phí, báo giá miễn phí theo loại và khối lượng."
         stamp
         pile

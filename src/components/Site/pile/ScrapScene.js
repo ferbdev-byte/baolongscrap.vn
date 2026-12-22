@@ -64,6 +64,7 @@ function merge(list) {
   return b;
 }
 
+const lighten = hex => (hex === '#104028' ? '#3f8a5e' : hex);
 const v2 = points => points.map(([x, y]) => new Vector2(x, y));
 const metal = (metalness, roughness) =>
   new MeshStandardMaterial({ color: 0xffffff, metalness, roughness, side: DoubleSide });
@@ -190,7 +191,8 @@ function studio(rd) {
   return target;
 }
 
-export default function ScrapScene() {
+// dark: on the footer's green band the logo-green pieces would vanish, so they take a lighter green
+export default function ScrapScene({ dark = false }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -353,7 +355,9 @@ export default function ScrapScene() {
           tre: i * (1.9 / n) + rng() * 0.25,
           q: new Quaternion().setFromEuler(new Euler(rng() * 6.3, rng() * 6.3, rng() * 6.3)),
           w: new Vector3(rng() - 0.5, rng() - 0.5, rng() - 0.5).multiplyScalar(7),
-          mau: colours[Math.floor(rng() * colours.length)],
+          mau: dark
+            ? lighten(colours[Math.floor(rng() * colours.length)])
+            : colours[Math.floor(rng() * colours.length)],
           cham: 0,
           rolling: 0, // frames spent rolling off an edge
           vroll: 0,
@@ -596,7 +600,7 @@ export default function ScrapScene() {
       env.dispose();
       rd.dispose();
     };
-  }, []);
+  }, [dark]);
 
   return <canvas ref={ref} className="canh" aria-hidden="true" />;
 }

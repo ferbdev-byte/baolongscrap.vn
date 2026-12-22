@@ -376,19 +376,33 @@ ol {
 .chu-anh .d:first-child {
   padding-top: 0.26em;
 }
-.chu-anh .hoi {
+/* Ể in a big word (careers): the font's own hook floats like a question mark too, so Ê carries the same drawn hook,
+   at the top right of the circumflex. Placed in em on the letter itself: no script needed. */
+.co-hoi {
+  position: relative;
+}
+.co-hoi .hoi {
+  /* as the demo: foot of the hook level with the top of the circumflex, 0.07em right of the letter's middle */
+  left: 0.38em;
+  top: -0.11em;
+  background: currentColor;
+}
+.chu-anh .hoi,
+.co-hoi .hoi {
   position: absolute;
-  /* over the A until the script measures it */
-  left: 0.92em;
-  top: 0.1em;
   width: 0.19em;
   height: 0.225em;
-  background: #1c5a38;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M4.2 8.2C4.2 4.2 7 2.2 10.4 2.2c3.6 0 6 2.3 6 5.4 0 3.3-3 4.6-5 5.6v4.6' fill='none' stroke='%23000' stroke-width='4.2' stroke-linecap='square'/%3E%3C/svg%3E")
     center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cpath d='M4.2 8.2C4.2 4.2 7 2.2 10.4 2.2c3.6 0 6 2.3 6 5.4 0 3.3-3 4.6-5 5.6v4.6' fill='none' stroke='%23000' stroke-width='4.2' stroke-linecap='square'/%3E%3C/svg%3E")
     center / contain no-repeat;
   pointer-events: none;
+}
+.chu-anh .hoi {
+  /* over the A until the script measures it */
+  left: 0.92em;
+  top: 0.1em;
+  background: #1c5a38;
 }
 @supports (-webkit-background-clip: text) or (background-clip: text) {
   .chu-anh .d {
@@ -814,52 +828,333 @@ ol {
   margin-bottom: 4px;
 }
 
-/* Footer */
+/* Footer v2 (approved demo, h4-cuoi.css): deep green band, the page's 4-column grid. Call for a quote + open now |
+   office + directions | small map; then Services, Company, social, back to top; the legal line; last the big name
+   in two-tone photos on the dark band, scrap piling on it. Motion (map ripple, open dot) only without reduced motion
+   and while the footer is on screen (.nghi, set by OpenStatus). */
 .cuoi {
+  background: var(--xanh);
+  color: #e8efe9;
+  overflow: hidden;
+}
+/* a page ending on a green band (service pages, home): one band with the footer, a faint line between */
+main:has(.goi:last-child) + .cuoi {
+  border-top: 1px solid rgba(232, 239, 233, 0.16);
+}
+.cuoi :focus-visible {
+  outline-color: var(--chanh);
+}
+.cuoi-trong {
   max-width: var(--max);
-  width: 100%;
   margin: 0 auto;
-  padding: 56px var(--le) 40px;
+  padding: clamp(64px, 9vh, 112px) var(--le) 0;
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 32px var(--le);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 var(--le);
 }
-.cuoi h2 {
-  font-size: 1rem;
+.cuoi-nhan {
+  margin-bottom: 14px;
+  color: #c3d2c8;
+  font-size: 0.9375rem;
   font-weight: 600;
-  margin-bottom: 12px;
 }
-.cuoi li {
-  margin: 6px 0;
+/* the number as wide as two columns (cqi): 6.81em wide, measured in Chrome */
+.cuoi-goi {
+  grid-column: 1 / 3;
+  container-type: inline-size;
 }
-.cuoi a {
+.cuoi-so {
+  display: inline-block;
+  color: var(--chanh);
+  font-weight: 800;
+  font-size: min(7.5rem, 14.4cqi);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cuoi-so:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.08em;
+}
+.cuoi-trang {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 1.55em;
+  margin-top: 20px;
+  font-weight: 600;
+}
+/* room kept until the visitor's clock is read: nothing shifts */
+.cuoi-trang:not(.mo):not(.dong) {
+  visibility: hidden;
+}
+.cuoi-trang i {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #7f978a;
+}
+.cuoi-trang.mo i {
+  background: var(--chanh);
+}
+.cuoi-gio {
+  margin-top: 6px;
+  max-width: 46ch;
+  color: #c3d2c8;
+}
+.cuoi-goi .nut-hang {
+  margin-top: 26px;
+}
+.cuoi .nut:not(.nut-chanh) {
+  border-color: rgba(232, 239, 233, 0.42);
+  color: #e8efe9;
+}
+.cuoi-vp address {
+  font-style: normal;
+}
+.cuoi-vp .nut {
+  margin: 20px 0 16px;
+}
+.cuoi-thu {
+  display: block;
+  width: fit-content;
+  text-underline-offset: 3px;
+}
+.cuoi-ban-do {
+  justify-self: end;
+  width: 100%;
+  max-width: 340px;
+}
+.bdn {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.bdn-tinh {
+  fill: rgba(232, 239, 233, 0.1);
+  stroke: rgba(232, 239, 233, 0.62);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.bdn-cham {
+  fill: var(--chanh);
+  stroke: var(--xanh);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.bdn-song {
+  fill: none;
+  stroke: var(--chanh);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.bdn-ten {
+  fill: #e8efe9;
+  font:
+    600 19px/1 var(--font-bvp),
+    system-ui,
+    sans-serif;
+}
+/* link row: a rule over each column, on the page grid */
+.cuoi-cot {
+  margin-top: clamp(56px, 8vh, 88px);
+  padding-top: 22px;
+  border-top: 1px solid rgba(232, 239, 233, 0.18);
+}
+.cuoi-cot li {
+  margin: 8px 0;
+}
+.cuoi-cot a {
   text-decoration: none;
 }
-.cuoi a:hover {
+.cuoi-cot li a:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.cuoi-gioi {
-  margin-top: 14px;
-  max-width: 34ch;
-  color: var(--mo);
-}
-.cuoi-mxh {
+.cuoi-mxh ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 20px;
-  margin-top: 12px;
+  gap: 12px;
+}
+.cuoi-mxh li {
+  margin: 0;
 }
 .cuoi-mxh a {
-  display: inline-block;
-  padding: 6px 0;
-  font-weight: 600;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid rgba(232, 239, 233, 0.42);
+  border-radius: 50%;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.cuoi-mxh a:hover {
+  background: var(--chanh);
+  border-color: var(--chanh);
+  color: var(--xanh);
+}
+.cuoi-mxh svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+/* the word Zalo is cut out of the bubble: any smaller and it cannot be read */
+.cuoi-mxh .zl {
+  width: 30px;
+  height: 30px;
+}
+.cuoi-len-o {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+.cuoi-len svg {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .cuoi-phap {
   grid-column: 1 / -1;
-  padding-top: 20px;
-  border-top: 1px solid var(--ke);
+  margin-top: clamp(40px, 6vh, 64px);
   font-size: 0.875rem;
-  color: var(--mo);
+  color: #c3d2c8;
+}
+/* The big name with the pile: the frame runs into both gutters like the first screen's; room for the pile is kept
+   from the server, so nothing shifts when the scene starts (cqi = the frame's content width) */
+.cuoi-dong {
+  grid-column: 1 / -1;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  container-type: inline-size;
+  margin: clamp(28px, 4vh, 48px) calc(-1 * var(--le)) 0;
+  padding: clamp(150px, 17vw, 270px) var(--le) clamp(12px, 1.8vw, 28px);
+}
+/* BAO LONG SCRAP on one line across the content width: 8.95em wide in Be Vietnam Pro 800 */
+.cuoi .chu-anh.ten-cuoi {
+  margin: 0;
+  padding: 0;
+  font-size: calc(100cqi / 8.95);
+  white-space: nowrap;
+}
+.cuoi .ten-cuoi .d {
+  display: inline-block;
+}
+.cuoi .ten-cuoi .d + .d {
+  margin-left: 0.24em;
+}
+.cuoi .ten-cuoi .d:first-child {
+  padding-top: 0.26em;
+}
+.cuoi .chu-anh .hoi {
+  background: #e3ebd5;
+}
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .cuoi .chu-anh .d {
+    filter: url(#hai-tong-toi) drop-shadow(0 2px 0 rgba(3, 20, 11, 0.35));
+  }
+  .cuoi .chu-anh .d::after {
+    -webkit-text-stroke-color: rgba(232, 239, 233, 0.42);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bdn-song {
+    animation: bdn-lan 3.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  }
+  .bdn-song-2 {
+    animation-delay: -1.6s;
+  }
+  .cuoi-trang.mo i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--chanh);
+    animation: cuoi-nhip 2.4s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  }
+  .cuoi.nghi .bdn-song,
+  .cuoi.nghi .cuoi-trang i::after,
+  .cuoi.nghi .chu-anh .d {
+    animation-play-state: paused;
+  }
+}
+@keyframes bdn-lan {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(5);
+    opacity: 0;
+  }
+}
+@keyframes cuoi-nhip {
+  from {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+@media (max-width: 860px) {
+  .cuoi-trong {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cuoi-goi {
+    grid-column: 1 / -1;
+  }
+  .cuoi-vp,
+  .cuoi-ban-do {
+    margin-top: 48px;
+  }
+  .cuoi-cot {
+    margin-top: 44px;
+  }
+  /* two lines: BAO LONG (5.27em) / SCRAP */
+  .cuoi .chu-anh.ten-cuoi {
+    white-space: normal;
+    font-size: calc(100cqi / 5.3);
+  }
+  .cuoi .ten-cuoi .d {
+    display: block;
+  }
+  .cuoi .ten-cuoi .d + .d {
+    margin-left: 0;
+  }
+}
+@media (max-width: 480px) {
+  .cuoi-trong {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cuoi-ban-do {
+    justify-self: start;
+    max-width: 300px;
+  }
+  .cuoi-cot {
+    margin-top: 36px;
+  }
+  .cuoi-len-o {
+    justify-content: flex-start;
+  }
 }
 
 /* Call bar, phones only */
@@ -1317,12 +1612,6 @@ address a,
   .lq,
   .mau {
     grid-template-columns: 1fr;
-  }
-  .cuoi {
-    grid-template-columns: 1fr 1fr;
-  }
-  .cuoi > div:first-child {
-    grid-column: 1 / -1;
   }
   .day {
     display: flex;

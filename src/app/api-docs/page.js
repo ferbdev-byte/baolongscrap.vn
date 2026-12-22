@@ -4,6 +4,8 @@ import RedocViewer from './RedocViewer';
 export const metadata = {
   title: 'Tài liệu API',
   alternates: { canonical: '/api-docs' },
+  // a technical page for developers, not an answer to a search
+  robots: { index: false, follow: true },
 };
 
 export default function ApiDocs() {

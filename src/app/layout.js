@@ -119,6 +119,38 @@ export default function RootLayout({ children }) {
         <a className="bo-qua" href="#noi-dung">
           Chuyển đến nội dung chính
         </a>
+        {/* Two-tone photo filters of the big BAO LONG SCRAP words (.chu-anh): home hero and every page's footer */}
+        <svg
+          width="0"
+          height="0"
+          style={{ position: 'absolute' }}
+          aria-hidden="true"
+          focusable="false"
+        >
+          <filter id="hai-tong" colorInterpolationFilters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0"
+            />
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues="0.043 0.063 0.32 0.831" />
+              <feFuncG type="table" tableValues="0.184 0.251 0.52 0.937" />
+              <feFuncB type="table" tableValues="0.114 0.157 0.25 0.361" />
+            </feComponentTransfer>
+          </filter>
+          {/* the same on the footer's dark band: #1C5A38 to #E3F58A */}
+          <filter id="hai-tong-toi" colorInterpolationFilters="sRGB">
+            <feColorMatrix
+              type="matrix"
+              values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0"
+            />
+            <feComponentTransfer>
+              <feFuncR type="table" tableValues="0.110 0.247 0.553 0.890" />
+              <feFuncG type="table" tableValues="0.353 0.490 0.725 0.961" />
+              <feFuncB type="table" tableValues="0.220 0.290 0.333 0.541" />
+            </feComponentTransfer>
+          </filter>
+        </svg>
         <SiteHeader />
 
         {/* No Suspense here: it made every page stream, so a missing post answered 200 instead of 404 */}

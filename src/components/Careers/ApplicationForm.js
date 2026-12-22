@@ -141,21 +141,29 @@ export default function ApplicationForm({ positions }) {
           <option value="Khác">Vị trí khác</option>
         </select>
       </label>
+      {/* The browser's own picker speaks the browser's language ("Choose file"): it stays, see-through, over a
+          Vietnamese button and file name, so a click, Tab and the "required" bubble still land on the real input */}
       <label className="rong">
         <span>
           Đính kèm CV <span aria-hidden="true">*</span>
         </span>
-        <input
-          name="cv"
-          type="file"
-          required
-          accept=".pdf,.doc,.docx"
-          onChange={handleFileChange}
-          aria-describedby={hintId}
-        />
+        <span className="tep">
+          <input
+            name="cv"
+            type="file"
+            required
+            accept=".pdf,.doc,.docx"
+            onChange={handleFileChange}
+            aria-describedby={hintId}
+          />
+          <span className="tep-hien" aria-hidden="true">
+            <span className="nut nut-chanh">Chọn tệp CV</span>
+            <span className="tep-ten">{formData.cv?.name || 'Chưa chọn tệp'}</span>
+          </span>
+        </span>
       </label>
       <p className="rong goi-y" id={hintId}>
-        Hỗ trợ PDF, DOC, DOCX (Tối đa 5MB)
+        Hỗ trợ PDF, DOC, DOCX (tối đa 5 MB)
       </p>
 
       {submitError && (
@@ -166,7 +174,7 @@ export default function ApplicationForm({ positions }) {
       <div className="rong" role="status">
         {submitSuccess && (
           <div className="mau-xong">
-            <p>Gửi Hồ Sơ Thành Công!</p>
+            <p>Gửi hồ sơ thành công!</p>
             <p>
               Cảm ơn bạn đã ứng tuyển. Khối nhân sự sẽ xem xét và phản hồi trong thời gian sớm nhất.
             </p>
@@ -175,7 +183,7 @@ export default function ApplicationForm({ positions }) {
       </div>
 
       <button type="submit" disabled={isSubmitting} className="nut nut-chanh">
-        {isSubmitting ? 'Đang gửi...' : 'Nộp Hồ Sơ'}
+        {isSubmitting ? 'Đang gửi...' : 'Nộp hồ sơ'}
       </button>
     </form>
   );

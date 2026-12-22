@@ -12,7 +12,7 @@ describe('contact form on /contact', () => {
   it('turns the fields into the body /api/contact takes', () => {
     expect(lienHeBody(ok)).toEqual({
       name: 'Anh Minh',
-      phone: '0900 000 001',
+      phone: '0900000001',
       email: '',
       service: 'Thu mua phế liệu',
       message: 'Có khoảng 300 kg sắt vụn cần bán.\nGửi từ form Liên hệ, trang /contact',
@@ -26,6 +26,16 @@ describe('contact form on /contact', () => {
     expect(lienHeBody({ ...ok, email: 'khong-phai-email' }).error).toMatch(/email/i);
     expect(lienHeBody({ ...ok, noiDung: '  ' }).error).toMatch(/nội dung/);
     expect(lienHeBody({ ...ok, sdt: '+84 900 000 001', email: 'a@b.vn' }).error).toBeUndefined();
+  });
+
+  it('sends any phone it accepts in a form /api/contact takes too', () => {
+    // the API's own check, src/app/api/contact/route.js
+    const api = /^[0-9+\s.()-]{8,15}$/;
+    for (const sdt of ['+84 (90) 000-0001', '090.000.0000', '(+84) 912 345 678', '0912-345-678']) {
+      const b = lienHeBody({ ...ok, sdt });
+      expect(b.error).toBeUndefined();
+      expect(b.phone).toMatch(api);
+    }
   });
 
   it('keeps the name on one short line and the message within 2000 characters', () => {

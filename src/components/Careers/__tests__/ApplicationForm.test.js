@@ -68,7 +68,7 @@ describe('application form on /careers', () => {
       expect($(`[name=${name}]`)).toHaveAccessibleName(label);
     }
     expect($('[name=cv]')).toHaveAttribute('accept', '.pdf,.doc,.docx');
-    expect($('[name=cv]')).toHaveAccessibleDescription('Hỗ trợ PDF, DOC, DOCX (Tối đa 5MB)');
+    expect($('[name=cv]')).toHaveAccessibleDescription('Hỗ trợ PDF, DOC, DOCX (tối đa 5 MB)');
     expect([...host.querySelectorAll('option')].map(o => o.value)).toEqual([
       '',
       ...POSITIONS,
@@ -90,7 +90,7 @@ describe('application form on /careers', () => {
       position: 'Kế toán',
       cv: expect.any(File),
     });
-    expect($('[role=status]')).toHaveTextContent('Gửi Hồ Sơ Thành Công!');
+    expect($('[role=status]')).toHaveTextContent('Gửi hồ sơ thành công!');
     expect($('[name=name]')).toHaveValue('');
   });
 
@@ -111,6 +111,26 @@ describe('application form on /careers', () => {
       expect($('[name=name]')).toHaveValue('Nguyễn Văn A');
     }
   );
+
+  it('the CV picker reads in Vietnamese and names the chosen file; the real input stays labelled and reachable', () => {
+    const cv = $('[name=cv]');
+    expect(host).not.toHaveTextContent(/Choose file|No file chosen/);
+    expect($('.tep-hien')).toHaveTextContent('Chọn tệp CV');
+    expect($('.tep-ten')).toHaveTextContent('Chưa chọn tệp');
+    expect(cv).toHaveAccessibleName('Đính kèm CV');
+    expect(cv).not.toHaveAttribute('tabindex');
+    act(() => {
+      Object.defineProperty(cv, 'files', {
+        value: [new File(['x'], 'ho-so-nguyen-van-a.pdf', { type: 'application/pdf' })],
+      });
+      cv.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    expect($('.tep-ten')).toHaveTextContent('ho-so-nguyen-van-a.pdf');
+  });
+
+  it('the submit button is in sentence case', () => {
+    expect($('button[type=submit]')).toHaveTextContent(/^Nộp hồ sơ$/);
+  });
 
   it('an "Ứng tuyển vị trí này" link picks its position', () => {
     act(() => $('a[data-vi-tri]').click());

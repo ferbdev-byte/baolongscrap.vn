@@ -34,7 +34,7 @@ Quyền lợi:
     location: 'An Giang',
     type: 'Toàn thời gian',
     urgent: true,
-    description: `Công ty đang cần tuyển 01 nhân sự cho vị trí Kế toán kiêm Hành chính Văn phòng, phù hợp với ứng viên mong muốn làm việc trong môi trường ổn định, chuyên nghiệp và có cơ hội gắn bó lâu dài.
+    description: `Công ty đang cần tuyển 01 nhân sự cho vị trí kế toán kiêm hành chính văn phòng, phù hợp với ứng viên mong muốn làm việc trong môi trường ổn định, chuyên nghiệp và có cơ hội gắn bó lâu dài.
 
 Yêu cầu ứng viên:
 - Trung thực, có tinh thần trách nhiệm cao trong công việc
@@ -111,8 +111,13 @@ export default function CareersPage() {
           </div>
         </div>
         <div className="bai-duoi">
+          {/* Ê plus a drawn hook: the font's own Ể hook floats loose at this size */}
           <p className="ten-lon" aria-hidden="true">
-            Tuyển dụng
+            Tuy
+            <span className="co-hoi">
+              ê<i className="hoi" />
+            </span>
+            n dụng
           </p>
         </div>
       </section>
