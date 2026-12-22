@@ -7,6 +7,8 @@ import { slug } from 'github-slugger';
 import PostBody from '@/src/components/BlogSite/PostBody';
 import PostCards from '@/src/components/BlogSite/PostCards';
 import ShareButtons from '@/src/components/Blog/Analytics/ShareButtons';
+import ViewCounter from '@/src/components/Blog/Analytics/ViewCounter';
+import LikeButton from '@/src/components/Blog/Analytics/LikeButton';
 import GoogleReviewButton from '@/src/components/UI/GoogleReviewButton';
 import ContactBand from '@/src/components/Site/ContactBand';
 import { BlogStructuredData } from '@/src/components/SEO/StructuredData';
@@ -126,6 +128,10 @@ export default async function BlogPage({ params }) {
             )}
             {readingTime && ` · ${readingTime}`}
           </p>
+          {/* counts a view (POST /api/blogs/[slug]/view) as on the old page, and shows the total */}
+          <div className="bv-xem">
+            <ViewCounter slug={params.slug} title={blog.title} />
+          </div>
         </header>
 
         <div className="bv-bia">
@@ -170,6 +176,7 @@ export default async function BlogPage({ params }) {
               </p>
             )}
             <div className="bv-chia">
+              <LikeButton slug={params.slug} />
               <ShareButtons slug={params.slug} title={blog.title} description={blog.description} />
             </div>
             <div className="bv-danh-gia">

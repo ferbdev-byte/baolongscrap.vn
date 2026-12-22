@@ -38,7 +38,7 @@ export default function About() {
       />
 
       <Hero
-        title="Thu mua phế liệu và tiêu hủy tài liệu tại An Giang"
+        title={`Giới thiệu ${COMPANY.name}: thu mua phế liệu và tiêu hủy tài liệu tại An Giang`}
         lead={`${COMPANY.name} thành lập năm ${COMPANY.foundingYear} ở Rạch Giá. Chúng tôi thu mua phế liệu, tiêu hủy tài liệu, phá dỡ, thanh lý và thu gom chất thải y tế khắp tỉnh An Giang.`}
         stamp
         crumbs={

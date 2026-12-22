@@ -26,7 +26,7 @@ export default function Contact() {
       />
 
       <Hero
-        title="Liên hệ và nhận báo giá"
+        title={`Liên hệ ${COMPANY.name}: báo giá thu mua phế liệu và tiêu hủy tài liệu`}
         lead="Gọi hoặc nhắn Zalo để được báo giá nhanh. Ngoài giờ làm việc, hãy gửi lời nhắn ở cuối trang."
         crumbs={
           <nav className="vet" aria-label="Đường dẫn">

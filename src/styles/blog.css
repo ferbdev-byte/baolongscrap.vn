@@ -327,7 +327,15 @@
   color: var(--mo);
   font-size: 0.9375rem;
 }
+.bv .bv-xem {
+  margin-top: 8px;
+  color: var(--mo);
+}
 .bv .bv-chia {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
   margin-top: 16px;
 }
 /* the buttons were drawn for a dark page; give their rims a line that shows on paper */
