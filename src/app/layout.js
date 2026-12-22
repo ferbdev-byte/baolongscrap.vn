@@ -1,9 +1,7 @@
 import './globals.css';
 import '../styles/mobile-optimization.css';
 import '../styles/site.css';
-// fx styles live here and in page.js so Next merges them into the existing CSS files (one less blocking request each)
-import '../styles/fx-con-tro.css';
-import '../styles/fx-chuyen-trang.css';
+import '../styles/fx.css';
 import { Be_Vietnam_Pro } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';
