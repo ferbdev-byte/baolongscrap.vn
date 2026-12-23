@@ -4,6 +4,7 @@ import Hero from '@/src/components/Site/Hero';
 import BaoGiaForm from '@/src/components/LocalPage/BaoGiaForm';
 import { getAllBlogs } from '@/src/utils/getBlogs';
 import { AREAS_NOTE, COMPANY, getLocalPage } from '@/src/data/localPages';
+import { CREDENTIAL_ITEMS } from '@/src/data/credentials';
 import { PHOTOS } from '@/src/data/photos';
 
 // Per page: the big word under the hero, whether scrap falls on it (only where the service is metal),
@@ -216,6 +217,22 @@ export default async function LocalServicePage({ page }) {
           </div>
         )}
       </section>
+
+      {page.credentials && (
+        <section className="khu" id="chung-chi">
+          <div className="khu-dau">
+            <h2 className="tieu">Chứng chỉ và giấy phép</h2>
+          </div>
+          <ul className="cam-luoi">
+            {CREDENTIAL_ITEMS.map(item => (
+              <li key={item.title}>
+                <b>{item.title}</b>
+                {item.text}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="khu vung">
         <div>

@@ -1,6 +1,7 @@
 import { absoluteImageUrl } from '@/src/utils/seoMeta';
 import { COMPANY, LOCAL_PAGES } from '@/src/data/localPages';
 import businessData from '@/src/data/businessData.json';
+import { CREDENTIAL_SCHEMA } from '@/src/data/credentials';
 
 /**
  * Structured Data Component for SEO
@@ -82,6 +83,7 @@ const OrganizationStructuredData = () => {
       availableLanguage: 'Vietnamese',
     },
     areaServed: { '@type': 'AdministrativeArea', name: 'An Giang (gồm Kiên Giang cũ)' },
+    hasCredential: CREDENTIAL_SCHEMA,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Dịch vụ Bảo Long Scrap',

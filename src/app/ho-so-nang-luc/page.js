@@ -5,6 +5,7 @@ import CopperCoil from '@/src/components/Profile/CopperCoil';
 import Reveal from '@/src/components/Profile/Reveal';
 import BrandName from '@/src/components/Site/BrandName';
 import { COMPANY, LOCAL_PAGES, getLocalPage } from '@/src/data/localPages';
+import { CREDENTIAL_ITEMS } from '@/src/data/credentials';
 import { PARTNERS } from '@/src/data/partners';
 import {
   AREA,
@@ -344,6 +345,23 @@ export default function CapabilityProfile() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className="cam-ket" id="chung-chi" aria-labelledby="hs-cc">
+        <div className="khung">
+          <div className="phan-dau">
+            <Label n="Pháp lý">Giấy tờ</Label>
+            <h2 id="hs-cc">Chứng chỉ và giấy phép</h2>
+          </div>
+          <ul className="ck-luoi">
+            {CREDENTIAL_ITEMS.map(item => (
+              <li data-hien key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="cam-ket" aria-labelledby="hs-ck">

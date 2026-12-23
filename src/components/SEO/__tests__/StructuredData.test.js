@@ -51,6 +51,26 @@ describe('structured data', () => {
     expect(org.taxID).toBe('1702260628');
   });
 
+  it('Organization lists the credentials of the owner papers as valid schema.org nodes', () => {
+    const org = jsonLd(OrganizationStructuredData);
+    expect(org.hasCredential.map(c => c.name)).toEqual([
+      'Giấy phép môi trường',
+      'TCVN ISO 14001:2015',
+      'ISO/IEC 27001:2022',
+    ]);
+    for (const credential of org.hasCredential) {
+      expect(credential['@type']).toBe('EducationalOccupationalCredential');
+      for (const key of ['validFrom', 'validUntil'])
+        if (credential[key]) expect(credential[key]).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+    const [permit, iso14001, iso27001] = org.hasCredential;
+    expect(permit.identifier).toBe('804/GPMT-UBND');
+    expect(iso14001.identifier).toBe('HT.04.1525');
+    expect([iso14001.validFrom, iso14001.validUntil]).toEqual(['2024-03-28', '2027-03-27']);
+    // 27001: name only, no number, issuer or dates until the owner sends the certificate
+    expect(Object.keys(iso27001).sort()).toEqual(['@type', 'name']);
+  });
+
   // Owner 22/12/2026: 15+ years, 500+ tonnes/year, 1000+ customers were never true; no unsourced counts on the site
   it('site text carries no experience, tonnage or customer-count claims', () => {
     const SRC = path.join(__dirname, '..', '..', '..');

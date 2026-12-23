@@ -2,8 +2,10 @@
  * Local service pages (one per real service and area, not one clone per town).
  * Every fact here comes from this site's own pages: the address, hotline, services, "thu gom tận nơi miễn phí",
  * "thanh toán nhanh", "tiêu hủy có biên bản" and the process in the blog. Hours follow the footer shown on every page.
- * No prices, certificates or client names: the site does not state them, so they stay out until the owner confirms them.
+ * No prices or client names: the site does not state them, so they stay out until the owner confirms them.
+ * Certificates and the licence come only from credentials.js (the owner's papers).
  */
+import { ISO_14001, ISO_27001, PERMIT } from './credentials';
 
 export const COMPANY = {
   name: 'Bảo Long Scrap',
@@ -48,10 +50,11 @@ export const LOCAL_PAGES = [
     footerLabel: 'Tiêu hủy tài liệu An Giang',
     title: 'Tiêu hủy tài liệu, hồ sơ An Giang, Rạch Giá',
     description:
-      'Tiêu hủy tài liệu, hồ sơ bảo mật tại An Giang (Kiên Giang cũ): thu gom tận nơi, niêm phong, băm nhỏ có camera giám sát, có biên bản. Gọi 087.678.9252.',
+      'Tiêu hủy tài liệu bảo mật tại An Giang (Kiên Giang cũ): máy hủy giấy công nghiệp, TCVN ISO 14001:2015, thu gom tận nơi, có biên bản. Gọi 087.678.9252.',
     eyebrow: 'Tiêu hủy tài liệu',
     h1: 'Tiêu hủy tài liệu, hồ sơ bảo mật tại An Giang (Kiên Giang cũ)',
-    lead: 'Hồ sơ hết hạn lưu trữ, chứng từ cũ hay tài liệu mật nếu bỏ đi không đúng cách có thể làm lộ thông tin. Bảo Long Scrap thu gom tận nơi, niêm phong, băm nhỏ dưới giám sát camera và lập biên bản tiêu hủy cho cơ quan, bệnh viện, trường học và doanh nghiệp tại An Giang, kể cả Kiên Giang cũ.',
+    lead: `Hồ sơ hết hạn lưu trữ, chứng từ cũ hay tài liệu mật nếu bỏ đi không đúng cách có thể làm lộ thông tin. Bảo Long Scrap thu gom tận nơi, niêm phong, tiêu hủy bằng máy hủy giấy công nghiệp dưới giám sát camera và lập biên bản tiêu hủy cho cơ quan, bệnh viện, trường học và doanh nghiệp tại An Giang, kể cả Kiên Giang cũ. Công ty có chứng chỉ ${ISO_14001.name} và ${ISO_27001.name}.`,
+    credentials: true,
     serviceName: 'Tiêu hủy tài liệu bảo mật',
     areaServed: ['An Giang', 'Kiên Giang'],
     highlights: [
@@ -61,7 +64,7 @@ export const LOCAL_PAGES = [
       },
       {
         title: 'Niêm phong và giám sát',
-        text: 'Tài liệu được niêm phong, tiêu hủy dưới giám sát camera tại nhà máy.',
+        text: 'Tài liệu được niêm phong, tiêu hủy bằng máy hủy giấy công nghiệp dưới giám sát camera.',
       },
       {
         title: 'Thu gom tận nơi',
@@ -90,8 +93,14 @@ export const LOCAL_PAGES = [
         text: 'Gọi 087.678.9252 hoặc nhắn Zalo, cho biết loại tài liệu, khối lượng ước tính và địa điểm.',
       },
       { title: 'Thu gom tận nơi', text: 'Hẹn lịch và đến nhận tài liệu tại đơn vị của bạn.' },
-      { title: 'Niêm phong', text: 'Tài liệu được niêm phong trước khi đưa về nhà máy.' },
-      { title: 'Tiêu hủy', text: 'Tài liệu được băm nhỏ dưới giám sát camera.' },
+      {
+        title: 'Niêm phong',
+        text: 'Tài liệu được niêm phong trước khi đưa vào máy hủy giấy công nghiệp.',
+      },
+      {
+        title: 'Tiêu hủy',
+        text: 'Máy cắt tài liệu thành sợi, bề mặt dưới 2 cm, dưới giám sát camera.',
+      },
       { title: 'Lập biên bản', text: 'Chúng tôi lập biên bản tiêu hủy để bạn lưu hồ sơ.' },
     ],
     noteTitle: 'Lưu ý trước khi tiêu hủy',
@@ -111,7 +120,11 @@ export const LOCAL_PAGES = [
       },
       {
         q: 'Tài liệu được tiêu hủy bằng cách nào?',
-        a: 'Tài liệu được niêm phong trước khi đưa về nhà máy, sau đó băm nhỏ dưới giám sát camera. Xong việc, chúng tôi lập biên bản tiêu hủy để đơn vị bạn lưu hồ sơ.',
+        a: 'Tài liệu được niêm phong trước khi đưa vào máy hủy giấy công nghiệp, cắt thành sợi dưới 2 cm dưới giám sát camera. Giấy sau tiêu hủy được chở về công ty xử lý tiếp. Xong việc, chúng tôi lập biên bản tiêu hủy để đơn vị bạn lưu hồ sơ.',
+      },
+      {
+        q: 'Bảo Long Scrap có chứng chỉ và giấy phép gì?',
+        a: `Giấy phép môi trường số ${PERMIT.number} ký ngày ${PERMIT.date}; chứng chỉ ${ISO_14001.name} số ${ISO_14001.number}, hiệu lực từ ${ISO_14001.from} đến ${ISO_14001.to}; và ${ISO_27001.name}.`,
       },
       {
         q: 'Chi phí tiêu hủy tài liệu là bao nhiêu?',
@@ -153,6 +166,7 @@ export const LOCAL_PAGES = [
     eyebrow: 'Chất thải y tế',
     h1: 'Thu gom, xử lý chất thải y tế nguy hại cho bệnh viện, phòng khám tại An Giang (Kiên Giang cũ)',
     lead: 'Kim tiêm và vật sắc nhọn đã dùng là chất thải y tế nguy hại, phải thu gom riêng. Bảo Long Scrap thu gom, vận chuyển và xử lý chất thải y tế nguy hại theo hợp đồng cho bệnh viện, phòng khám, nha khoa, nhà thuốc có tiêm chích và spa thẩm mỹ tại An Giang, kể cả Kiên Giang cũ. Lịch định kỳ, có biên bản bàn giao mỗi lần.',
+    credentials: true,
     serviceName: 'Thu gom, xử lý chất thải y tế nguy hại',
     areaServed: ['An Giang', 'Kiên Giang', 'Rạch Giá'],
     formTypes: [
