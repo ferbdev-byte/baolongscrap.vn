@@ -83,6 +83,15 @@
   display: block;
   white-space: nowrap;
 }
+/* The name uses the home page's photo lettering (BrandName). It keeps three lines here, BAO / LONG / SCRAP, so
+   the stamp keeps its corner: the first line is narrowed until LONG drops under BAO. */
+.hs .ten-lon.chu-anh {
+  margin-top: 0;
+}
+.hs .chu-anh .d:first-child {
+  white-space: normal;
+  max-width: 3.7em;
+}
 .hs .tem {
   position: absolute;
   z-index: 2; /* over the name, which site.css lifts to z-index 1 */
