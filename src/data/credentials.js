@@ -19,7 +19,10 @@ export const ISO_14001 = {
     'thu mua phế liệu không nguy hại; tiêu hủy tài liệu dạng giấy, loại điện tử, loại nhạy cảm, mật đã hết thời gian lưu trữ như hồ sơ bệnh án, tài liệu ngân hàng, hồ sơ thi cử; tổ chức vệ sinh môi trường khu vực sau khi thu mua phế liệu',
 };
 
-export const ISO_27001 = { name: 'ISO/IEC 27001:2022', subject: 'Hệ thống quản lý an toàn thông tin' };
+export const ISO_27001 = {
+  name: 'ISO/IEC 27001:2022',
+  subject: 'Hệ thống quản lý an toàn thông tin',
+};
 
 /** The block shown on the two focus service pages and on the capability profile. */
 export const CREDENTIAL_ITEMS = [

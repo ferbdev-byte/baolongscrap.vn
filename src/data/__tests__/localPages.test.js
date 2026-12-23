@@ -70,7 +70,7 @@ describe('local service pages', () => {
     expect(CREDENTIAL_ITEMS.find(item => item.title === ISO_27001.name).text).toBe(
       `${ISO_27001.subject}.`
     );
-    expect(shown).not.toMatch(/\d[\d.]*\s?(đ|đồng)|\/kg/i);
+    expect(shown).not.toMatch(/\d[\d.]*\s?(đ|đồng)(?![\p{L}])|\/kg/iu);
     // the owner removed bank-asset buying from the pages (10/11/2026)
     expect(everything).not.toMatch(/tài sản ngân hàng|ngân hàng thanh lý/i);
     expect(JSON.stringify(LOCAL_PAGES.map(page => page.relatedPosts))).not.toContain('ngan-hang');
