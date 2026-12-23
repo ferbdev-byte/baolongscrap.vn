@@ -85,10 +85,10 @@ function Stamp() {
             </textPath>
           </text>
         </g>
-        <text className="tem-nho" x="100" y="94" textAnchor="middle">
+        <text className="tem-nho" x="100" y="85.5" textAnchor="middle">
           Thành lập
         </text>
-        <text className="tem-so" x="100" y="136" textAnchor="middle">
+        <text className="tem-so" x="100" y="127.5" textAnchor="middle">
           {COMPANY.foundingYear}
         </text>
       </svg>
