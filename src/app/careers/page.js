@@ -238,13 +238,13 @@ export default function CareersPage() {
                   </text>
                 </g>
               </g>
-              <text className="tem-nho" x="100" y="80" textAnchor="middle">
+              <text className="tem-nho" x="100" y="71" textAnchor="middle">
                 Đang tuyển
               </text>
-              <text className="tem-so" x="100" y="128" textAnchor="middle">
+              <text className="tem-so" x="100" y="119" textAnchor="middle">
                 {count}
               </text>
-              <text className="tem-nho" x="100" y="150" textAnchor="middle">
+              <text className="tem-nho" x="100" y="141" textAnchor="middle">
                 vị trí
               </text>
             </svg>

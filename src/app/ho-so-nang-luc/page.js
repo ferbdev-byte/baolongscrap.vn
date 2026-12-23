@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { PageStructuredData } from '@/src/components/SEO/StructuredData';
 import CopperCoil from '@/src/components/Profile/CopperCoil';
 import Reveal from '@/src/components/Profile/Reveal';
+import BrandName from '@/src/components/Site/BrandName';
 import { COMPANY, LOCAL_PAGES, getLocalPage } from '@/src/data/localPages';
 import { PARTNERS } from '@/src/data/partners';
 import {
@@ -85,10 +86,10 @@ function Stamp() {
             </textPath>
           </text>
         </g>
-        <text className="tem-nho" x="100" y="94" textAnchor="middle">
+        <text className="tem-nho" x="100" y="85.5" textAnchor="middle">
           Thành lập
         </text>
-        <text className="tem-so" x="100" y="136" textAnchor="middle">
+        <text className="tem-so" x="100" y="127.5" textAnchor="middle">
           {COMPANY.foundingYear}
         </text>
       </svg>
@@ -116,11 +117,7 @@ export default function CapabilityProfile() {
         <div className="mo-chu">
           <Label n="Hồ sơ năng lực">Bản 12/2026</Label>
           <div className="mo-ten">
-            <p className="ten-lon" aria-hidden="true">
-              {COMPANY.name.split(' ').map(part => (
-                <span key={part}>{part}</span>
-              ))}
-            </p>
+            <BrandName />
             <Stamp />
           </div>
           <h1 id="hs-h1">{META.h1}</h1>
