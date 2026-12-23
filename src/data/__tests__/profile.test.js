@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import Profile, { metadata } from '@/src/app/ho-so-nang-luc/page';
 import { COMPANY, LOCAL_PAGES } from '@/src/data/localPages';
+import { ISO_14001, ISO_27001, PERMIT } from '@/src/data/credentials';
 import { PARTNERS } from '@/src/data/partners';
 import { OWN_PHOTOS, SERVICES } from '@/src/data/profile';
 
@@ -34,7 +35,8 @@ function readable() {
 
 // What the page must not claim until the owner confirms it
 const FORBIDDEN = [
-  /giấy phép|chứng nhận|chứng chỉ|\bISO\b/i, // licences, certificates
+  // licences and certificates beyond the owner's papers (credentials.js: the permit, ISO 14001, ISO/IEC 27001)
+  /giấy phép (xử lý|hành nghề|kinh doanh)|ISO[ /]?(IEC )?(9001|45001|22000|17025)/i,
   /hàng đầu/i,
   /tầm nhìn|sứ mệnh/i,
   /giám đốc|đại diện theo pháp luật|người ký/i,
@@ -51,8 +53,30 @@ const FORBIDDEN = [
 
 describe('capability profile page', () => {
   it('claims nothing unconfirmed', () => {
-    const text = readable();
+    // the dates on the owner's papers are the only full dates allowed
+    const text = readable().replaceAll(
+      new RegExp(`${PERMIT.date}|${ISO_14001.from}|${ISO_14001.to}`, 'g'),
+      ''
+    );
     for (const rule of FORBIDDEN) expect(text).not.toMatch(rule);
+  });
+
+  it('shows the certificates and permit from the owner papers, and the industrial paper shredder', () => {
+    const text = readable();
+    const section = doc.querySelector('#chung-chi');
+    expect(section.querySelector('h2').textContent).toBe('Chứng chỉ và giấy phép');
+    for (const word of [
+      PERMIT.number,
+      ISO_14001.name,
+      ISO_14001.number,
+      ISO_14001.from,
+      ISO_14001.to,
+      ISO_27001.name,
+      'máy hủy giấy công nghiệp',
+      'dưới 2 cm',
+    ])
+      expect(text).toContain(word);
+    expect(text).not.toMatch(/nhà máy/i);
   });
 
   it('has one H1 and headings that never skip a level', () => {

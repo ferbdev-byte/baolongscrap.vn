@@ -5,7 +5,8 @@ import { PHOTOS } from './photos';
 /**
  * Content of the capability profile page (/ho-so-nang-luc). Company facts and counts come from COMPANY and the
  * lists (services, partners), so the page cannot drift from the rest of the site. Not shown until the owner confirms
- * them: who signs, vision and mission, a medical-waste licence, staff or vehicle numbers, tonnage, business
+ * them: who signs, vision and mission, a medical-waste licence number (the certificates and environmental permit
+ * on the page come from credentials.js), staff or vehicle numbers, tonnage, business
  * registration details and capital, awards, the PDF copy (its button is in the page, behind PDF_READY).
  */
 
@@ -119,8 +120,8 @@ export const SERVICES = {
     name: 'Tiêu hủy tài liệu bảo mật',
     text: 'Hồ sơ hết hạn lưu trữ, chứng từ cũ hay tài liệu mật nếu bỏ đi không đúng cách có thể làm lộ thông tin. Chúng tôi thu gom tận nơi, tiêu hủy và lập biên bản tiêu hủy.',
     points: [
-      'Tài liệu được niêm phong trước khi đưa về nhà máy',
-      'Băm nhỏ dưới giám sát camera',
+      'Tài liệu được niêm phong trước khi đưa vào máy hủy giấy công nghiệp',
+      'Cắt thành sợi dưới 2 cm, dưới giám sát camera',
       'Có biên bản tiêu hủy để đơn vị lưu hồ sơ',
     ],
     photo: 'kien-giay',

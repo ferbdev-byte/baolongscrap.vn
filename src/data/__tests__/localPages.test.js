@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { AREAS_NOTE, COMPANY, LOCAL_PAGES, getLocalPage } from '../localPages';
+import { CREDENTIAL_ITEMS, ISO_14001, ISO_27001, PERMIT } from '../credentials';
 import businessData from '../businessData.json';
 import siteMetadata from '../../utils/siteMetaData';
 
@@ -48,11 +49,28 @@ describe('local service pages', () => {
     }
   });
 
-  it('say nothing the site does not state the same way everywhere (no prices, hours or certificates)', () => {
+  it('say nothing the site does not state the same way everywhere (no prices or hours; papers only as in credentials.js)', () => {
     const everything = JSON.stringify(LOCAL_PAGES) + AREAS_NOTE;
-    expect(everything).not.toMatch(
-      /ISO|giờ làm việc|\d+\s?(đ|đồng|k\/kg|VNĐ|vnđ)\b|24\/7|chứng nhận|giấy phép/i
+    expect(everything).not.toMatch(/giờ làm việc|\d+\s?(đ|đồng|k\/kg|VNĐ|vnđ)\b|24\/7/i);
+    // the owner's papers (23/12/2026) allow exactly these standards and this permit, nothing else
+    const standards = everything.match(/ISO[ /]?(IEC )?\d+/g).map(s => s.replace(/\s|\//g, ''));
+    for (const standard of standards) expect(['ISO14001', 'ISOIEC27001']).toContain(standard);
+    expect(everything.match(/\d+\/GPMT-[A-Z]+/g)).toEqual([PERMIT.number]);
+    expect(everything).not.toMatch(/nhà máy|nhỏ nhất thị trường/i);
+    // the blocks on the two focus pages and the profile show the papers word for word
+    expect(LOCAL_PAGES.filter(page => page.credentials).map(page => page.slug)).toEqual([
+      'tieu-huy-tai-lieu-an-giang',
+      'thu-gom-chat-thai-y-te-an-giang',
+    ]);
+    const shown = JSON.stringify(CREDENTIAL_ITEMS);
+    for (const text of [PERMIT.number, PERMIT.date, ISO_14001.number, ISO_14001.from, ISO_14001.to])
+      expect(shown).toContain(text);
+    expect(shown).toContain('dưới 2 cm');
+    // no certificate number was given for 27001, and old quote prices stay off
+    expect(CREDENTIAL_ITEMS.find(item => item.title === ISO_27001.name).text).toBe(
+      `${ISO_27001.subject}.`
     );
+    expect(shown).not.toMatch(/\d[\d.]*\s?(đ|đồng)|\/kg/i);
     // the owner removed bank-asset buying from the pages (10/11/2026)
     expect(everything).not.toMatch(/tài sản ngân hàng|ngân hàng thanh lý/i);
     expect(JSON.stringify(LOCAL_PAGES.map(page => page.relatedPosts))).not.toContain('ngan-hang');
@@ -83,7 +101,8 @@ describe('local service pages', () => {
   });
 
   // the owner confirmed a licence for medical hazardous waste only (23/12/2026): "xử lý" is allowed for medical waste,
-  // never for industrial waste, never "tiêu hủy/đốt", and the licence number stays off until the owner gives it
+  // never for industrial waste, never "tiêu hủy/đốt". Only the environmental permit number he sent (credentials.js) shows;
+  // "công nghiệp" is allowed for the paper shredder, not for waste
   it('say "xử lý" only for medical waste, and no licence number or industrial waste', () => {
     const form = fs.readFileSync(
       path.join(APP, '..', 'components', 'Site', 'ContactForm.js'),
@@ -99,7 +118,8 @@ describe('local service pages', () => {
     const treated = everything.match(/xử lý[^.;\n]{0,12}(chất|rác) thải[^.;\n]{0,10}/gi);
     expect(treated.length).toBeGreaterThan(0);
     for (const phrase of treated) expect(phrase).toMatch(/y tế/i);
-    expect(everything).not.toMatch(/công nghiệp|dầu nhớt|ắc quy|giấy phép số|số giấy phép/i);
+    expect(everything).not.toMatch(/(chất thải|rác)[^.;\n]{0,15}công nghiệp|dầu nhớt|ắc quy/i);
+    expect(everything).not.toMatch(/giấy phép (xử lý|hành nghề)|số giấy phép/i);
     expect(form).toContain('Xử lý chất thải y tế nguy hại');
   });
 
