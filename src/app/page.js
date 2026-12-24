@@ -13,8 +13,12 @@ import { COMPANY, LOCAL_PAGES } from '@/src/data/localPages';
 import { PARTNERS } from '@/src/data/partners';
 import { PHOTOS, YARD } from '@/src/data/photos';
 
-// Canonical is set per page: a root-layout canonical would point every route at the home page
-export const metadata = { alternates: { canonical: '/' } };
+// Canonical is set per page: a root-layout canonical would point every route at the home page.
+// The title carries both target searches word for word (24/12/2026); shares and RSS keep the branded siteMetadata.title.
+export const metadata = {
+  title: { absolute: 'Tiêu hủy tài liệu, xử lý chất thải y tế nguy hại An Giang' },
+  alternates: { canonical: '/' },
+};
 
 // One row per service page: a line of what it covers and a real photo
 const ROWS = {

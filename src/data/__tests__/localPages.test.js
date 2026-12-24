@@ -55,7 +55,8 @@ describe('local service pages', () => {
     // the owner's papers (23/12/2026) allow exactly these standards and this permit, nothing else
     const standards = everything.match(/ISO[ /]?(IEC )?\d+/g).map(s => s.replace(/\s|\//g, ''));
     for (const standard of standards) expect(['ISO14001', 'ISOIEC27001']).toContain(standard);
-    expect(everything.match(/\d+\/GPMT-[A-Z]+/g)).toEqual([PERMIT.number]);
+    // the number may repeat (an FAQ on each focus page), but no other permit number appears
+    expect([...new Set(everything.match(/\d+\/GPMT-[A-Z]+/g))]).toEqual([PERMIT.number]);
     expect(everything).not.toMatch(/nhà máy|nhỏ nhất thị trường/i);
     // the blocks on the two focus pages and the profile show the papers word for word
     expect(LOCAL_PAGES.filter(page => page.credentials).map(page => page.slug)).toEqual([
@@ -98,6 +99,19 @@ describe('local service pages', () => {
       expect(text).toMatch(/tài liệu/i);
       expect(text).toMatch(/chất thải|rác/i);
     }
+  });
+
+  // the two searches to rank for (24/12/2026), word for word, in the titles of the pages that target them
+  it('keep the two target searches in the titles of the home page and the two focus pages', () => {
+    expect(getLocalPage('tieu-huy-tai-lieu-an-giang').title).toMatch(/^Tiêu hủy tài liệu/);
+    expect(getLocalPage('thu-gom-chat-thai-y-te-an-giang').title).toMatch(
+      /^Xử lý chất thải y tế nguy hại/
+    );
+    const home = fs.readFileSync(path.join(APP, 'page.js'), 'utf8');
+    const title = home.match(/title: \{ absolute: '([^']+)' \}/)[1];
+    for (const phrase of ['Tiêu hủy tài liệu', 'xử lý chất thải y tế nguy hại', 'An Giang'])
+      expect(title).toContain(phrase);
+    expect([...title].length).toBeLessThanOrEqual(60);
   });
 
   // the owner confirmed a licence for medical hazardous waste only (23/12/2026): "xử lý" is allowed for medical waste,
