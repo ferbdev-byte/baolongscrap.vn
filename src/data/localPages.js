@@ -144,7 +144,7 @@ export const LOCAL_PAGES = [
       },
       {
         q: 'Bệnh viện giao hồ sơ bệnh án hết hạn lưu trữ để tiêu hủy được không?',
-        a: `Được. Tiêu hủy hồ sơ bệnh án hết thời gian lưu trữ nằm trong lĩnh vực của chứng chỉ ${ISO_14001.name} mà công ty được cấp. Bệnh viện cần có quyết định tiêu hủy trước khi giao. Chúng tôi niêm phong, hủy bằng máy hủy giấy công nghiệp và lập biên bản tiêu hủy. Xem bài về quy trình tiêu hủy hồ sơ bệnh án bên dưới.`,
+        a: `Được. Tiêu hủy hồ sơ bệnh án hết thời gian lưu trữ nằm trong lĩnh vực chứng chỉ ${ISO_14001.name} của công ty. Bệnh viện cần có quyết định tiêu hủy trước khi giao. Chúng tôi niêm phong, hủy bằng máy hủy giấy công nghiệp và lập biên bản. Xem bài về quy trình tiêu hủy hồ sơ bệnh án bên dưới.`,
       },
       {
         q: 'Biên bản tiêu hủy tài liệu ghi những gì?',
@@ -156,7 +156,7 @@ export const LOCAL_PAGES = [
       },
       {
         q: 'Nên thuê đơn vị tiêu hủy hay tự mua máy hủy giấy?',
-        a: 'Máy hủy giấy văn phòng hợp với lượng giấy nhỏ hằng ngày. Khi cần hủy cả kho hồ sơ một lần, hoặc cần biên bản để chứng minh tài liệu đã được hủy, giao cho đơn vị có máy hủy giấy công nghiệp sẽ đỡ công hơn và có giấy tờ lưu lại.',
+        a: 'Máy hủy giấy văn phòng hợp với lượng giấy nhỏ hằng ngày. Khi cần hủy cả kho hồ sơ một lần, thuê đơn vị có máy hủy giấy công nghiệp sẽ đỡ công hơn và có biên bản tiêu hủy để lưu.',
       },
     ],
     relatedPosts: [
