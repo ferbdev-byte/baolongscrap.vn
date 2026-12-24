@@ -250,7 +250,7 @@ export const LOCAL_PAGES = [
       },
       {
         q: 'Hợp đồng thu gom chất thải y tế gồm những nội dung gì?',
-        a: 'Hợp đồng ghi rõ loại chất thải, lịch thu gom định kỳ và cách bàn giao giữa hai bên. Cần thu gom thêm ngoài lịch thì cơ sở gọi để hẹn. Các điều khoản khác được thống nhất khi ký.',
+        a: 'Hợp đồng ghi rõ loại chất thải, lịch thu gom định kỳ và cách bàn giao giữa hai bên. Các điều khoản khác được thống nhất khi ký.',
       },
       {
         q: 'Bảo Long Scrap có giấy phép môi trường không?',
