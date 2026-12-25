@@ -1,4 +1,4 @@
-const { HIDDEN_POSTS, REMOVED_POSTS } = require('../hiddenPosts');
+const { HIDDEN_POSTS, REMOVED_POSTS, POST_META_FIXES } = require('../hiddenPosts');
 const nextConfig = require('../../../next.config.js');
 
 describe('post redirects', () => {
@@ -23,5 +23,28 @@ describe('post redirects', () => {
         statusCode: 301,
       })
     );
+  });
+});
+
+// B245: these four posts stopped aiming at the head terms of /tieu-huy-tai-lieu-an-giang
+describe('posts that used to compete with the document-destruction page', () => {
+  const slugs = [
+    'tieu-huy-ho-so-het-han-truong-hoc-benh-vien-an-giang',
+    'cong-ty-tieu-huy-tai-lieu-ho-so-giay-tai-kien-giang-bao-long-scrap',
+    'dich-vu-tieu-huy-tai-lieu-dinh-ky-cho-cac-truong-dai-hoc-cao-dang',
+    'nhung-tieu-chi-quan-trong-khi-chon-dich-vu-tieu-huy-tai-lieu-cho-truong-hoc',
+  ];
+  const HEAD_TERMS = /tiêu hủy (tài liệu|hồ sơ) (an|kiên) giang|dịch vụ tiêu hủy tài liệu/i;
+
+  it.each(slugs)('%s has its own title and description', slug => {
+    const { title, description } = POST_META_FIXES[slug];
+    expect(`${title} ${description}`).not.toMatch(HEAD_TERMS);
+    expect(title.length).toBeLessThanOrEqual(60);
+    expect(description.length).toBeLessThanOrEqual(155);
+  });
+
+  it('keeps every post live: none is hidden or redirected', () => {
+    const gone = new Set([...HIDDEN_POSTS, ...REMOVED_POSTS].map(post => post.slug));
+    slugs.forEach(slug => expect(gone.has(slug)).toBe(false));
   });
 });

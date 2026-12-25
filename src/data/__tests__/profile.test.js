@@ -6,7 +6,7 @@ import Profile, { metadata } from '@/src/app/ho-so-nang-luc/page';
 import { COMPANY, LOCAL_PAGES } from '@/src/data/localPages';
 import { ISO_14001, ISO_27001, PERMIT } from '@/src/data/credentials';
 import { PARTNERS } from '@/src/data/partners';
-import { OWN_PHOTOS, SERVICES } from '@/src/data/profile';
+import { OWN_PHOTOS, PROFILE_FAQ, SERVICES } from '@/src/data/profile';
 
 // a plain img keeps src and alt for the checks (next/image needs a Next render for priority images)
 jest.mock('next/image', () => {
@@ -77,6 +77,19 @@ describe('capability profile page', () => {
     ])
       expect(text).toContain(word);
     expect(text).not.toMatch(/nhà máy/i);
+  });
+
+  it('shows its questions and sends the same ones as FAQPage', () => {
+    const shown = [...doc.querySelectorAll('#hoi-dap details')].map(d => [
+      d.querySelector('summary').textContent,
+      d.querySelector('p').textContent,
+    ]);
+    expect(shown).toEqual(PROFILE_FAQ.map(item => [item.q, item.a]));
+    const graphs = [...doc.querySelectorAll('script[type="application/ld+json"]')].flatMap(
+      s => JSON.parse(s.textContent)['@graph'] ?? []
+    );
+    const faq = graphs.find(node => node['@type'] === 'FAQPage');
+    expect(faq.mainEntity.map(q => [q.name, q.acceptedAnswer.text])).toEqual(shown);
   });
 
   it('has one H1 and headings that never skip a level', () => {

@@ -134,7 +134,8 @@ const WebsiteStructuredData = () => {
 };
 
 // One page node plus its "Trang chủ > crumb" trail, for top-level pages such as /contact and /blog
-const PageStructuredData = ({ type, path, name, description, crumb }) => {
+// `faq` ([{ q, a }]) is optional: pass the same list the page shows, and a FAQPage node joins the graph
+const PageStructuredData = ({ type, path, name, description, crumb, faq }) => {
   const url = `${COMPANY.siteUrl}${path}`;
   const data = {
     '@context': 'https://schema.org',
@@ -158,6 +159,19 @@ const PageStructuredData = ({ type, path, name, description, crumb }) => {
           { '@type': 'ListItem', position: 2, name: crumb, item: url },
         ],
       },
+      ...(faq?.length
+        ? [
+            {
+              '@type': 'FAQPage',
+              '@id': `${url}#faq`,
+              mainEntity: faq.map(item => ({
+                '@type': 'Question',
+                name: item.q,
+                acceptedAnswer: { '@type': 'Answer', text: item.a },
+              })),
+            },
+          ]
+        : []),
     ],
   };
   return (
