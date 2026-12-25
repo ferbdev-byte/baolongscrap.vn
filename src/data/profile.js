@@ -1,4 +1,5 @@
 import { COMPANY, LOCAL_PAGES } from './localPages';
+import { ISO_14001, ISO_27001, PERMIT } from './credentials';
 import { PARTNERS } from './partners';
 import { PHOTOS } from './photos';
 
@@ -195,3 +196,28 @@ export const TEAM = {
 
 export const AREA =
   'Các địa phương thuộc tỉnh An Giang, kể cả Kiên Giang cũ. Nơi xa trung tâm thì gọi trước để hẹn lịch.';
+
+// B245: questions a visitor asks about the company itself. Every answer comes from the owner's papers (credentials.js),
+// AREA or COMPANY; no prices, no camera, no "nhà máy". Shown on the page and sent as FAQPage JSON-LD.
+export const PROFILE_FAQ = [
+  {
+    q: `${COMPANY.name} có giấy phép và chứng chỉ gì?`,
+    a: `Giấy phép môi trường số ${PERMIT.number} ký ngày ${PERMIT.date}; chứng chỉ ${ISO_14001.name} số ${ISO_14001.number} do ${ISO_14001.issuer} cấp, hiệu lực từ ${ISO_14001.from} đến ${ISO_14001.to}; và ${ISO_27001.name}.`,
+  },
+  {
+    q: `Chứng chỉ ${ISO_14001.name} của công ty áp dụng cho những việc nào?`,
+    a: `Lĩnh vực ghi trên chứng chỉ: ${ISO_14001.scope}.`,
+  },
+  {
+    q: 'Công ty xử lý loại chất thải nguy hại nào?',
+    a: 'Chất thải y tế nguy hại của bệnh viện và phòng khám, thu gom và xử lý theo hợp đồng. Công ty không làm chất thải nguy hại công nghiệp.',
+  },
+  {
+    q: 'Tài liệu được tiêu hủy bằng cách nào?',
+    a: `Bằng máy hủy giấy công nghiệp, cắt tài liệu thành sợi, bề mặt dưới 2 cm. Công ty có thể bố trí máy, nhân công và phương tiện vận chuyển tại địa điểm của khách hàng. Giấy sau tiêu hủy được chở về công ty và xử lý tiếp theo ${ISO_27001.name} và ${ISO_14001.name}.`,
+  },
+  {
+    q: 'Công ty phục vụ khu vực nào và liên hệ thế nào?',
+    a: `${AREA} Văn phòng ở ${COMPANY.streetAddress}. Gọi hoặc nhắn Zalo ${COMPANY.phoneDisplay}, làm việc thứ 2 đến thứ 7, từ 8:00 đến 17:00.`,
+  },
+];

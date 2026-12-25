@@ -48,9 +48,39 @@ const POST_META_FIXES = {
   'bao-long-scrap-tuyen-dung': { title: 'Tuyển Lao Động Phổ Thông Và Kế Toán Hành Chính' },
   // B144: the stored titles aimed at "thu mua phế liệu Kiên Giang / An Giang", the head terms of the local pages; a question angle
   // stops the post competing with /thu-mua-phe-lieu-rach-gia and the home page (slug and content unchanged)
-  'thu-mua-phe-lieu-kien-giang-nay-thuoc-an-giang': { title: 'Kiên Giang Nay Thuộc An Giang: Bán Phế Liệu Gọi Ai?' },
-  'phe-lieu-co-can-phan-loai-truoc-khi-ban-an-giang': { title: 'Phế Liệu Có Cần Phân Loại Trước Khi Bán?' },
+  'thu-mua-phe-lieu-kien-giang-nay-thuoc-an-giang': {
+    title: 'Kiên Giang Nay Thuộc An Giang: Bán Phế Liệu Gọi Ai?',
+  },
+  'phe-lieu-co-can-phan-loai-truoc-khi-ban-an-giang': {
+    title: 'Phế Liệu Có Cần Phân Loại Trước Khi Bán?',
+  },
   // B144: position ~8.7 but 2.6% CTR; title and snippet now say what the post holds (legal basis, steps, the form)
+  // B245: four posts aimed at the head terms of /tieu-huy-tai-lieu-an-giang ("tiêu hủy tài liệu / hồ sơ An Giang / Kiên Giang",
+  // "dịch vụ tiêu hủy tài liệu"), so Google split the score. Each now answers one question the post body already answers;
+  // slugs and bodies stay. linkToService adds one keyword link to the service page after the body (these bodies sit in tracking).
+  'tieu-huy-ho-so-het-han-truong-hoc-benh-vien-an-giang': {
+    title: 'Hồ Sơ Học Sinh Và Bệnh Án Hết Hạn: Làm Gì Trước Khi Hủy?',
+    description:
+      'Hồ sơ học sinh, bệnh án hết hạn lưu trữ: đơn vị cần lập danh mục, xét giá trị, có quyết định rồi mới giao hủy. Có biên bản. Gọi 087.678.9252.',
+  },
+  'cong-ty-tieu-huy-tai-lieu-ho-so-giay-tai-kien-giang-bao-long-scrap': {
+    title: 'Khi Nào Doanh Nghiệp Nên Giải Phóng Tài Liệu Giấy?',
+    description:
+      'Tài liệu giấy hết hạn, kho đầy, cần giữ bí mật hay sau giải thể: bốn lúc doanh nghiệp nên cân nhắc tiêu hủy. Gọi Bảo Long Scrap 087.678.9252.',
+    linkToService: true,
+  },
+  'dich-vu-tieu-huy-tai-lieu-dinh-ky-cho-cac-truong-dai-hoc-cao-dang': {
+    title: 'Trường Đại Học, Cao Đẳng Hủy Hồ Sơ Định Kỳ Thế Nào?',
+    description:
+      'Trường đại học, cao đẳng nên hủy hồ sơ hết hạn định kỳ ra sao: hồ sơ hành chính, học tập, thi cử và 5 bước thực hiện. Gọi 087.678.9252.',
+    linkToService: true,
+  },
+  'nhung-tieu-chi-quan-trong-khi-chon-dich-vu-tieu-huy-tai-lieu-cho-truong-hoc': {
+    title: 'Trường Học Nên Hỏi Gì Khi Chọn Nơi Hủy Hồ Sơ?',
+    description:
+      'Trường học cần hỏi gì khi chọn nơi hủy hồ sơ: kinh nghiệm, quy trình rõ ràng, hình thức tiêu hủy an toàn, hỗ trợ tại chỗ. Gọi 087.678.9252.',
+    linkToService: true,
+  },
   'mau-bien-ban-tieu-huy-tai-lieu-het-gia-tri-moi-nhat-2025': {
     title: 'Mẫu Biên Bản Tiêu Hủy Tài Liệu Hết Giá Trị Và 4 Bước Làm',
     description:

@@ -13,6 +13,7 @@ import {
   FACILITIES,
   INTRO,
   META,
+  PROFILE_FAQ,
   PROMISES,
   SERVICES,
   STATS,
@@ -112,6 +113,7 @@ export default function CapabilityProfile() {
         name={META.shareTitle}
         description={META.description}
         crumb="Hồ sơ năng lực"
+        faq={PROFILE_FAQ}
       />
 
       <section className="mo-dau" aria-labelledby="hs-h1">
@@ -403,6 +405,21 @@ export default function CapabilityProfile() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="khung" id="hoi-dap" aria-labelledby="hs-hd">
+        <div className="phan-dau">
+          <Label n="Hỏi đáp">Về công ty</Label>
+          <h2 id="hs-hd">Câu hỏi thường gặp</h2>
+        </div>
+        <div className="hoi-ds">
+          {PROFILE_FAQ.map(item => (
+            <details key={item.q}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
         </div>
       </section>
 

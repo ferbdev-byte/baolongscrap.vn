@@ -164,6 +164,16 @@ export default async function BlogPage({ params }) {
           <div className="bv-giay">
             <PostBody blog={blog} />
 
+            {blog.linkToService && (
+              <p>
+                Cần tiêu hủy tài liệu ở An Giang, kể cả vùng Kiên Giang cũ? Xem trang{' '}
+                <Link href="/tieu-huy-tai-lieu-an-giang">
+                  tiêu hủy tài liệu bảo mật tại An Giang
+                </Link>
+                .
+              </p>
+            )}
+
             {blog.tags.length > 0 && (
               <p className="bv-the">
                 Chủ đề:{' '}
