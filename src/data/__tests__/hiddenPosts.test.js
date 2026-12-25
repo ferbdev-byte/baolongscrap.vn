@@ -36,8 +36,13 @@ describe('posts that used to compete with the document-destruction page', () => 
   ];
   const HEAD_TERMS = /tiêu hủy (tài liệu|hồ sơ) (an|kiên) giang|dịch vụ tiêu hủy tài liệu/i;
 
-  it.each(slugs)('%s has its own title and description', slug => {
-    const { title, description } = POST_META_FIXES[slug];
+  const fixes = Object.entries(POST_META_FIXES).filter(([slug]) => slugs.includes(slug));
+
+  it('has a fix for each of the four', () => {
+    expect(fixes).toHaveLength(slugs.length);
+  });
+
+  it.each(fixes)('%s has its own title and description', (slug, { title, description }) => {
     expect(`${title} ${description}`).not.toMatch(HEAD_TERMS);
     expect(title.length).toBeLessThanOrEqual(60);
     expect(description.length).toBeLessThanOrEqual(155);
