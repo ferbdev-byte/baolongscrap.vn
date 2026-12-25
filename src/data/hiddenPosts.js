@@ -48,8 +48,12 @@ const POST_META_FIXES = {
   'bao-long-scrap-tuyen-dung': { title: 'Tuyển Lao Động Phổ Thông Và Kế Toán Hành Chính' },
   // B144: the stored titles aimed at "thu mua phế liệu Kiên Giang / An Giang", the head terms of the local pages; a question angle
   // stops the post competing with /thu-mua-phe-lieu-rach-gia and the home page (slug and content unchanged)
-  'thu-mua-phe-lieu-kien-giang-nay-thuoc-an-giang': { title: 'Kiên Giang Nay Thuộc An Giang: Bán Phế Liệu Gọi Ai?' },
-  'phe-lieu-co-can-phan-loai-truoc-khi-ban-an-giang': { title: 'Phế Liệu Có Cần Phân Loại Trước Khi Bán?' },
+  'thu-mua-phe-lieu-kien-giang-nay-thuoc-an-giang': {
+    title: 'Kiên Giang Nay Thuộc An Giang: Bán Phế Liệu Gọi Ai?',
+  },
+  'phe-lieu-co-can-phan-loai-truoc-khi-ban-an-giang': {
+    title: 'Phế Liệu Có Cần Phân Loại Trước Khi Bán?',
+  },
   // B144: position ~8.7 but 2.6% CTR; title and snippet now say what the post holds (legal basis, steps, the form)
   // B245: four posts aimed at the head terms of /tieu-huy-tai-lieu-an-giang ("tiêu hủy tài liệu / hồ sơ An Giang / Kiên Giang",
   // "dịch vụ tiêu hủy tài liệu"), so Google split the score. Each now answers one question the post body already answers;
