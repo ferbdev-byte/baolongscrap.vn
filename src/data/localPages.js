@@ -79,14 +79,14 @@ export const LOCAL_PAGES = [
     list: [
       'Cơ quan, đơn vị nhà nước: hồ sơ hết thời hạn lưu trữ',
       'Bệnh viện, cơ sở y tế: hồ sơ bệnh án hết giá trị',
-      'Trường học: hồ sơ, sổ sách cũ',
+      'Trường học: hồ sơ thi cử, sổ sách cũ',
       'Doanh nghiệp, ngân hàng: chứng từ kế toán và hồ sơ tài chính hết hạn',
       'Phòng nhân sự: hồ sơ nhân viên, hợp đồng lao động cũ',
       'Văn phòng: giấy tờ in hỏng, bản nháp có thông tin khách hàng',
     ],
     listNote:
       'Nếu bạn chưa chắc tài liệu nào được phép tiêu hủy, hãy xem phần lưu ý bên dưới hoặc gọi để chúng tôi tư vấn.',
-    stepsTitle: 'Quy trình tiêu hủy',
+    stepsTitle: 'Quy trình tiêu hủy tài liệu',
     steps: [
       {
         title: 'Liên hệ',
@@ -135,8 +135,16 @@ export const LOCAL_PAGES = [
         a: 'Chỉ tài liệu đã hết giá trị và đã qua thủ tục xác định giá trị theo quy định. Xem bài về quy định tiêu hủy hồ sơ bên dưới hoặc gọi để được tư vấn.',
       },
       {
+        q: 'Cần chuẩn bị gì trước khi giao tài liệu đi tiêu hủy?',
+        a: 'Đơn vị cần có quyết định tiêu hủy của người có thẩm quyền và danh sách tài liệu sẽ hủy. Khi gọi 087.678.9252, bạn cho biết loại tài liệu, khối lượng ước tính và địa điểm. Chúng tôi khảo sát và có thể bố trí máy, nhân công, phương tiện vận chuyển tại địa điểm của bạn.',
+      },
+      {
         q: 'Chứng từ kế toán lưu bao lâu thì được tiêu hủy?',
         a: 'Theo Nghị định 174/2016/NĐ-CP, chứng từ dùng trực tiếp để ghi sổ, sổ kế toán và báo cáo tài chính năm lưu ít nhất 10 năm; tài liệu chỉ dùng cho quản lý, điều hành lưu ít nhất 5 năm. Một số tài liệu phải lưu vĩnh viễn. Hết hạn và có quyết định tiêu hủy thì mới giao tiêu hủy.',
+      },
+      {
+        q: 'Bệnh viện giao hồ sơ bệnh án hết hạn lưu trữ để tiêu hủy được không?',
+        a: `Được. Tiêu hủy hồ sơ bệnh án hết thời gian lưu trữ nằm trong lĩnh vực chứng chỉ ${ISO_14001.name} của công ty. Bệnh viện cần có quyết định tiêu hủy trước khi giao. Chúng tôi niêm phong, hủy bằng máy hủy giấy công nghiệp và lập biên bản. Xem bài về quy trình tiêu hủy hồ sơ bệnh án bên dưới.`,
       },
       {
         q: 'Biên bản tiêu hủy tài liệu ghi những gì?',
@@ -146,10 +154,16 @@ export const LOCAL_PAGES = [
         q: 'Tự đốt hoặc bán giấy vụn thay cho tiêu hủy có được không?',
         a: 'Bán giấy vụn thì tài liệu còn nguyên chữ, thông tin dễ lộ ra ngoài. Tự đốt gây khói bụi và không có biên bản để chứng minh tài liệu đã bị tiêu hủy. Giao cho bên tiêu hủy có lập biên bản thì đơn vị bạn có giấy tờ lưu lại.',
       },
+      {
+        q: 'Nên thuê đơn vị tiêu hủy hay tự mua máy hủy giấy?',
+        a: 'Máy hủy giấy văn phòng hợp với lượng giấy nhỏ hằng ngày. Khi cần hủy cả kho hồ sơ một lần, thuê đơn vị có máy hủy giấy công nghiệp sẽ đỡ công hơn và có biên bản tiêu hủy để lưu.',
+      },
     ],
     relatedPosts: [
       'mau-bien-ban-tieu-huy-tai-lieu-het-gia-tri-moi-nhat-2025',
       'quy-dinh-ve-tieu-huy-ho-so-cap-nhat-moi-nhat-huong-dan-thuc-hien',
+      'chung-tu-ke-toan-luu-tru-bao-lau-thi-duoc-huy',
+      'tieu-huy-hoa-don-giay-ho-so-va-thoi-han',
       'danh-muc-tai-lieu-ke-toan-tieu-huy-theo-quy-dinh-2025',
       'quy-trinh-tieu-huy-ho-so-benh-an-het-gia-tri-theo-quy-dinh-bo-y-te',
       'tieu-huy-ho-so-het-han-truong-hoc-benh-vien-an-giang',
@@ -160,7 +174,7 @@ export const LOCAL_PAGES = [
   {
     slug: 'thu-gom-chat-thai-y-te-an-giang',
     footerLabel: 'Thu gom chất thải y tế',
-    title: 'Thu gom, xử lý rác thải y tế An Giang',
+    title: 'Xử lý chất thải y tế nguy hại An Giang',
     description:
       'Thu gom, vận chuyển, xử lý chất thải y tế nguy hại cho bệnh viện, phòng khám, nha khoa tại An Giang, Kiên Giang cũ. Có biên bản bàn giao. Gọi 087.678.9252.',
     eyebrow: 'Chất thải y tế',
@@ -205,7 +219,7 @@ export const LOCAL_PAGES = [
     ],
     listNote:
       'Kim tiêm, vật sắc nhọn, chai lọ thuốc và chai lọ dịch truyền phải để riêng, không bỏ chung với rác sinh hoạt. Cơ sở phát sinh loại chất thải này nên có đơn vị thu gom theo hợp đồng.',
-    stepsTitle: 'Quy trình thu gom',
+    stepsTitle: 'Quy trình thu gom chất thải y tế',
     steps: [
       {
         title: 'Liên hệ',
@@ -227,12 +241,20 @@ export const LOCAL_PAGES = [
         a: 'Có. Cơ sở nào phát sinh chất thải y tế như kim tiêm, vật sắc nhọn, chai lọ thuốc cũng nên thu gom riêng qua đơn vị có hợp đồng, dù khối lượng ít. Gọi hoặc nhắn Zalo 087.678.9252 để được tư vấn.',
       },
       {
-        q: 'Giá thu gom chất thải y tế là bao nhiêu?',
+        q: 'Giá thu gom rác thải y tế là bao nhiêu?',
         a: 'Chúng tôi báo giá theo khối lượng ước tính và lịch thu gom của từng cơ sở, không áp một mức chung. Gửi biểu mẫu “Nhận báo giá” hoặc gọi để được báo giá.',
       },
       {
         q: 'Sau mỗi lần thu gom, cơ sở nhận được giấy tờ gì?',
         a: 'Mỗi lần thu gom có biên bản bàn giao ghi loại và khối lượng chất thải. Hợp đồng và các chứng từ khác được trao đổi cụ thể khi ký.',
+      },
+      {
+        q: 'Hợp đồng thu gom chất thải y tế gồm những nội dung gì?',
+        a: 'Hợp đồng ghi rõ loại chất thải, lịch thu gom định kỳ và cách bàn giao giữa hai bên. Các điều khoản khác được thống nhất khi ký.',
+      },
+      {
+        q: 'Bảo Long Scrap có giấy phép môi trường không?',
+        a: `Có. Công ty có giấy phép môi trường số ${PERMIT.number} ký ngày ${PERMIT.date} và chứng chỉ ${ISO_14001.name} số ${ISO_14001.number}, hiệu lực đến ${ISO_14001.to}. Các giấy tờ này có trong hồ sơ năng lực của công ty.`,
       },
       {
         q: 'Bao lâu thu gom một lần?',

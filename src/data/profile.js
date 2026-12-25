@@ -27,9 +27,9 @@ export const META = {
   // Kiên Giang stays in the description because people still search by it.
   title: `Hồ sơ năng lực ${COMPANY.name}, tiêu hủy tài liệu An Giang`,
   shareTitle: `Hồ sơ năng lực ${COMPANY.name}`,
-  description: `${COMPANY.name} tiêu hủy tài liệu bảo mật, thu gom chất thải y tế, phá dỡ, thu mua phế liệu tại Rạch Giá, An Giang (Kiên Giang cũ). Gọi ${COMPANY.phoneDisplay}.`,
-  shareDescription: `Tiêu hủy tài liệu, thu gom chất thải y tế tại Rạch Giá, An Giang (Kiên Giang cũ). ${upper(word(LOCAL_PAGES.length))} nhóm dịch vụ, thu gom tận nơi, có biên bản.`,
-  h1: `Hồ sơ năng lực ${COMPANY.name}, đơn vị tiêu hủy tài liệu và thu gom chất thải y tế tại Rạch Giá, An Giang (Kiên Giang cũ)`,
+  description: `${COMPANY.name} tiêu hủy tài liệu bảo mật, xử lý chất thải y tế nguy hại, phá dỡ, thu mua phế liệu tại Rạch Giá, An Giang (Kiên Giang cũ). Gọi ${COMPANY.phoneDisplay}.`,
+  shareDescription: `Tiêu hủy tài liệu, xử lý chất thải y tế nguy hại tại Rạch Giá, An Giang (Kiên Giang cũ). ${upper(word(LOCAL_PAGES.length))} nhóm dịch vụ, thu gom tận nơi, có biên bản.`,
+  h1: `Hồ sơ năng lực ${COMPANY.name}, đơn vị tiêu hủy tài liệu, thu gom và xử lý chất thải y tế nguy hại tại Rạch Giá, An Giang (Kiên Giang cũ)`,
 };
 
 // Photos the site did not have yet (public/ho-so), same shape as PHOTOS
@@ -77,7 +77,7 @@ export const STATS = [
 ];
 
 export const INTRO = [
-  `${COMPANY.legalName} thành lập năm ${COMPANY.foundingYear}, văn phòng đặt tại Rạch Giá. Chúng tôi làm ${word(LOCAL_PAGES.length)} việc: tiêu hủy tài liệu bảo mật, thu gom chất thải y tế theo hợp đồng, thu mua phá dỡ cùng hàng thanh lý và thu mua phế liệu.`,
+  `${COMPANY.legalName} thành lập năm ${COMPANY.foundingYear}, văn phòng đặt tại Rạch Giá. Chúng tôi làm ${word(LOCAL_PAGES.length)} việc: tiêu hủy tài liệu bảo mật, thu gom và xử lý chất thải y tế nguy hại theo hợp đồng, thu mua phá dỡ cùng hàng thanh lý và thu mua phế liệu.`,
   'Ở đâu chúng tôi cũng làm theo một cách: đến tận nơi, báo giá theo loại và khối lượng, chốt số rõ ràng, thanh toán nhanh. Việc nào cần biên bản thì có biên bản.',
 ];
 
@@ -88,7 +88,7 @@ export const STRENGTHS = [
   },
   {
     title: `${upper(word(LOCAL_PAGES.length))} dịch vụ`,
-    text: 'Tiêu hủy tài liệu bảo mật, thu gom chất thải y tế theo hợp đồng, phá dỡ và hàng thanh lý, thu mua phế liệu.',
+    text: 'Tiêu hủy tài liệu bảo mật, thu gom và xử lý chất thải y tế nguy hại theo hợp đồng, phá dỡ và hàng thanh lý, thu mua phế liệu.',
   },
   {
     title: 'Xe cẩu, xe nâng, kho bãi',
@@ -137,8 +137,8 @@ export const SERVICES = {
     photo: 'pha-do',
   },
   'thu-gom-chat-thai-y-te-an-giang': {
-    name: 'Thu gom chất thải y tế',
-    text: 'Chúng tôi thu gom chất thải y tế theo hợp đồng cho phòng khám, nha khoa, bệnh viện, nhà thuốc có tiêm chích và spa thẩm mỹ.',
+    name: 'Thu gom, xử lý chất thải y tế nguy hại',
+    text: 'Chúng tôi thu gom, vận chuyển và xử lý chất thải y tế nguy hại theo hợp đồng cho phòng khám, nha khoa, bệnh viện, nhà thuốc có tiêm chích và spa thẩm mỹ.',
     points: ['Hợp đồng ghi rõ loại chất thải và lịch thu gom', 'Biên bản bàn giao mỗi lần thu gom'],
     photo: 'thung-y-te',
     jade: true,

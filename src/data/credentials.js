@@ -38,23 +38,29 @@ export const CREDENTIAL_ITEMS = [
   },
 ];
 
-/** schema.org hasCredential for the Organization node. */
+/**
+ * schema.org for the Organization node: the permit as hasCredential, the two ISO standards as hasCertification.
+ * schema.org defines validFrom/validUntil on neither EducationalOccupationalCredential nor its parents, but does
+ * define validFrom, expires, issuedBy and certificationIdentification on Certification (vocabulary read 24/12/2026).
+ */
 export const CREDENTIAL_SCHEMA = [
   {
     '@type': 'EducationalOccupationalCredential',
     name: PERMIT.name,
     credentialCategory: 'license',
     identifier: PERMIT.number,
-    validFrom: '2023-11-08',
+    dateCreated: '2023-11-08', // the day it was signed
   },
+];
+
+export const CERTIFICATION_SCHEMA = [
   {
-    '@type': 'EducationalOccupationalCredential',
+    '@type': 'Certification',
     name: ISO_14001.name,
-    credentialCategory: 'certificate',
-    identifier: ISO_14001.number,
-    recognizedBy: { '@type': 'Organization', name: ISO_14001.issuer },
+    certificationIdentification: ISO_14001.number,
+    issuedBy: { '@type': 'Organization', name: ISO_14001.issuer },
     validFrom: ISO_14001.validFrom,
-    validUntil: ISO_14001.validUntil,
+    expires: ISO_14001.validUntil,
   },
-  { '@type': 'EducationalOccupationalCredential', name: ISO_27001.name },
+  { '@type': 'Certification', name: ISO_27001.name },
 ];

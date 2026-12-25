@@ -303,7 +303,8 @@ export default function CapabilityProfile() {
         <div className="yt-trong">
           <Label n="06">Chất thải y tế</Label>
           <h2 id="hs-yt" data-hien>
-            Chất thải y tế được thu gom theo hợp đồng, đúng lịch, có biên bản bàn giao mỗi lần.
+            Chất thải y tế nguy hại được thu gom, xử lý theo hợp đồng, đúng lịch, có biên bản bàn
+            giao mỗi lần.
           </h2>
           <ul className="yt-y" data-hien>
             {MEDICAL.map(item => (
