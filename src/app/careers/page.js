@@ -184,7 +184,8 @@ export default function CareersPage() {
           <Link href="/">Trang chủ</Link> / <span aria-current="page">Tuyển dụng</span>
         </nav>
         <h1 className="ten-lon chu-anh td-chu" id="td-tieu">
-          <span className="sr-only">Tuyển dụng tại {COMPANY.name}</span>
+          {/* the space keeps the read-out heading from running "Scrap" into the big word */}
+          <span className="sr-only">Tuyển dụng tại {COMPANY.name}</span>{' '}
           {/* Ê plus a drawn hook: the font's own Ể hook floats loose at this size */}
           <span className="d" data-chu="TUYÊN" aria-hidden="true">
             TUY

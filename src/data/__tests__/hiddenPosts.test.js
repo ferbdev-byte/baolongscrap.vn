@@ -1,4 +1,9 @@
-const { HIDDEN_POSTS, REMOVED_POSTS, POST_META_FIXES } = require('../hiddenPosts');
+const {
+  HIDDEN_POSTS,
+  REMOVED_POSTS,
+  POST_META_FIXES,
+  rewriteOldPostLinks,
+} = require('../hiddenPosts');
 const nextConfig = require('../../../next.config.js');
 
 describe('post redirects', () => {
@@ -23,6 +28,30 @@ describe('post redirects', () => {
         statusCode: 301,
       })
     );
+  });
+});
+
+// SEO 28/12: the crawl followed 7 body links through a 301; they now point where the 301 lands
+describe('links to redirected posts inside a post body', () => {
+  it('point straight at the redirect target, absolute or relative, keeping the anchor', () => {
+    const body = [
+      '[a](https://baolongscrap.vn/blogs/cong-ty-tieu-huy-tai-lieu-uy-tin-tai-kien-giang)',
+      '[b](/blogs/quy-dinh-ve-tieu-huy-tai-lieu#buoc-1)',
+      '[c](https://www.baolongscrap.vn/blogs/hotel-anhdao)',
+    ].join('\n');
+    expect(rewriteOldPostLinks(body)).toBe(
+      [
+        '[a](/tieu-huy-tai-lieu-an-giang)',
+        '[b](/blogs/quy-dinh-ve-tieu-huy-ho-so-cap-nhat-moi-nhat-huong-dan-thuc-hien#buoc-1)',
+        '[c](/thu-mua-pha-do-thanh-ly-an-giang)',
+      ].join('\n')
+    );
+  });
+
+  it('leave live posts, longer slugs and missing bodies alone', () => {
+    const live = '[x](https://baolongscrap.vn/blogs/quy-dinh-ve-tieu-huy-tai-lieu-moi)';
+    expect(rewriteOldPostLinks(live)).toBe(live);
+    expect(rewriteOldPostLinks(undefined)).toBeUndefined();
   });
 });
 

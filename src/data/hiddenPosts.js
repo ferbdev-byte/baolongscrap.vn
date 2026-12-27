@@ -24,6 +24,18 @@ const REMOVED_POSTS = [
 
 const isHiddenPost = slug => HIDDEN_POSTS.some(post => post.slug === slug);
 
+// Post bodies (in tracking) still link to the old slugs above; each such link is pointed straight at the page the
+// 301 would land on, so readers and crawlers skip the redirect hop. The whole slug must match; other links stay.
+const OLD_POST_TARGETS = new Map(
+  [...HIDDEN_POSTS, ...REMOVED_POSTS].map(post => [post.slug, post.to])
+);
+const POST_LINK = /(?:https?:\/\/(?:www\.)?baolongscrap\.vn)?\/blogs\/([\w-]+)/g;
+
+const rewriteOldPostLinks = content =>
+  typeof content === 'string'
+    ? content.replace(POST_LINK, (link, slug) => OLD_POST_TARGETS.get(slug) ?? link)
+    : content;
+
 // Title/description fixes for posts whose stored ones are wrong; the site never writes back to tracking.
 // Every word comes from the post body itself.
 const POST_META_FIXES = {
@@ -33,6 +45,8 @@ const POST_META_FIXES = {
     title: 'Quy Trình Xử Lý Chất Thải Y Tế Nguy Hại',
     description:
       'Chất thải y tế nguy hại của bệnh viện, phòng khám: phân loại tại nơi phát sinh, thu gom, lưu giữ rồi bàn giao để xử lý theo hợp đồng. Gọi 087.678.9252.',
+    // SEO 28/12: the body links to no service page; linkToWaste adds one link to the medical-waste page after it
+    linkToWaste: true,
   },
   'rac-thai-nhua': {
     title: 'Rác Thải Nhựa Tăng Cao Đến Năm 2050',
@@ -62,6 +76,7 @@ const POST_META_FIXES = {
     title: 'Hồ Sơ Học Sinh Và Bệnh Án Hết Hạn: Làm Gì Trước Khi Hủy?',
     description:
       'Hồ sơ học sinh, bệnh án hết hạn lưu trữ: đơn vị cần lập danh mục, xét giá trị, có quyết định rồi mới giao hủy. Có biên bản. Gọi 087.678.9252.',
+    linkToService: true,
   },
   'cong-ty-tieu-huy-tai-lieu-ho-so-giay-tai-kien-giang-bao-long-scrap': {
     title: 'Khi Nào Doanh Nghiệp Nên Giải Phóng Tài Liệu Giấy?',
@@ -86,6 +101,31 @@ const POST_META_FIXES = {
     description:
       'Mẫu biên bản tiêu hủy tài liệu hết giá trị, các nội dung bắt buộc, cơ sở pháp lý và 4 bước từ lập hội đồng tới tổ chức tiêu hủy. Gọi 087.678.9252.',
   },
+  // SEO 28/12: 104 impressions at ~9.6 but 1 click. The stored title ran to 76 characters and was cut; it is trimmed
+  // to the same phrase plus the five steps the body lists (not a new angle: core-update watch runs to 05/01/2027).
+  // The stored snippet was the first sentence of the intro; this one names the steps and the area.
+  'quy-trinh-tieu-huy-ho-so-tai-lieu-dung-chuan-huong-dan-chi-tiet-tu-a-den-z': {
+    title: 'Quy Trình Tiêu Hủy Hồ Sơ Tài Liệu Đúng Chuẩn: 5 Bước',
+    description:
+      '5 bước tiêu hủy hồ sơ, tài liệu đúng chuẩn: kiểm kê, lập hội đồng, lập biên bản, tiêu hủy, lưu hồ sơ. Nhận hủy tại An Giang, gọi 087.678.9252.',
+    linkToService: true,
+  },
+  // SEO 28/12: shares "hủy tài liệu hết hạn lưu trữ" with /tieu-huy-tai-lieu-an-giang. The title stays until the core-update
+  // watch ends (05/01/2027); the cut-off intro snippet becomes the six steps the body's headings list, and the body
+  // (no link to any page) gets the link to the service page.
+  'huy-tai-lieu-het-han-luu-tru-theo-quy-dinh-cua-bo-noi-vu': {
+    description:
+      'Hủy tài liệu hết hạn lưu trữ ở cơ quan, tổ chức: lập danh mục, hội đồng xác định giá trị, thẩm định, quyết định hủy, tổ chức hủy và báo cáo kết quả.',
+    linkToService: true,
+  },
+  // SEO 28/12: medical-record posts whose bodies link to no service page
+  'quy-trinh-tieu-huy-ho-so-benh-an-het-gia-tri-theo-quy-dinh-bo-y-te': { linkToService: true },
 };
 
-module.exports = { HIDDEN_POSTS, REMOVED_POSTS, POST_META_FIXES, isHiddenPost };
+module.exports = {
+  HIDDEN_POSTS,
+  REMOVED_POSTS,
+  POST_META_FIXES,
+  isHiddenPost,
+  rewriteOldPostLinks,
+};

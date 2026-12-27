@@ -208,9 +208,10 @@ export const PROFILE_FAQ = [
     q: `Chứng chỉ ${ISO_14001.name} của công ty áp dụng cho những việc nào?`,
     a: `Lĩnh vực ghi trên chứng chỉ: ${ISO_14001.scope}.`,
   },
+  // SEO 28/12: owner rule (23/12) is "xử lý" only with "y tế", and nothing written about industrial waste
   {
-    q: 'Công ty xử lý loại chất thải nguy hại nào?',
-    a: 'Chất thải y tế nguy hại của bệnh viện và phòng khám, thu gom và xử lý theo hợp đồng. Công ty không làm chất thải nguy hại công nghiệp.',
+    q: 'Công ty xử lý chất thải y tế nguy hại cho những cơ sở nào?',
+    a: 'Bệnh viện, phòng khám, nha khoa, nhà thuốc có tiêm chích và spa thẩm mỹ: công ty thu gom, vận chuyển và xử lý chất thải y tế nguy hại theo hợp đồng, có biên bản bàn giao mỗi lần.',
   },
   {
     q: 'Tài liệu được tiêu hủy bằng cách nào?',
