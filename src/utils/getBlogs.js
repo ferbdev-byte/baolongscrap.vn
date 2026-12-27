@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import GithubSlugger from 'github-slugger';
 import { fetchTrackingContent } from '@/src/lib/trackingContent';
-import { isHiddenPost, POST_META_FIXES } from '@/src/data/hiddenPosts';
+import { isHiddenPost, POST_META_FIXES, rewriteOldPostLinks } from '@/src/data/hiddenPosts';
 import { LOCAL_POSTS } from '@/src/data/localPosts';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
@@ -65,16 +65,19 @@ export async function getAllBlogs() {
       height: 630,
     };
 
+    // links to redirected posts point straight at where the 301 lands
+    const content = rewriteOldPostLinks(blog.content);
+
     return {
       _id: blog.id,
       title: blog.title,
       description: blog.description,
       ...POST_META_FIXES[blog.slug],
-      content: blog.content,
-      toc: extractTOC(blog.content),
+      content,
+      toc: extractTOC(content),
       body: {
-        raw: blog.content,
-        code: blog.content, // Sẽ được parse bằng next-mdx-remote
+        raw: content,
+        code: content, // Sẽ được parse bằng next-mdx-remote
       },
       image: imageObj,
       author: blog.author || 'Admin',

@@ -235,6 +235,10 @@ export const LOCAL_PAGES = [
         text: 'Đến thu gom theo lịch, mỗi lần có biên bản bàn giao ghi loại và khối lượng chất thải.',
       },
     ],
+    // SEO 28/12 (brief in the weekly audit): what a quote depends on, for "giá thu gom rác thải y tế" and
+    // "hợp đồng thu gom rác thải y tế"; every point is already on this page (steps, highlights, quote form)
+    noteTitle: 'Báo giá thu gom chất thải y tế dựa vào gì?',
+    note: 'Chúng tôi không áp một mức giá chung cho mọi cơ sở. Báo giá dựa vào loại hình cơ sở (phòng khám, nha khoa, bệnh viện, nhà thuốc có tiêm chích, spa), địa chỉ, khối lượng chất thải ước tính và lịch thu gom định kỳ hai bên thống nhất trong hợp đồng. Gọi 087.678.9252, nhắn Zalo hoặc gửi biểu mẫu “Nhận báo giá” kèm các thông tin này. Cơ sở cần hồ sơ năng lực để làm hợp đồng có thể xem ở cuối trang.',
     faq: [
       {
         q: 'Phòng khám nhỏ, nha khoa một ghế có cần hợp đồng thu gom không?',

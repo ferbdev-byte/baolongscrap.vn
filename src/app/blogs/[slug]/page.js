@@ -174,6 +174,17 @@ export default async function BlogPage({ params }) {
               </p>
             )}
 
+            {blog.linkToWaste && (
+              <p>
+                Bệnh viện, phòng khám ở An Giang, kể cả vùng Kiên Giang cũ, cần thu gom chất thải
+                y tế theo hợp đồng? Xem trang{' '}
+                <Link href="/thu-gom-chat-thai-y-te-an-giang">
+                  thu gom, xử lý chất thải y tế nguy hại tại An Giang
+                </Link>
+                .
+              </p>
+            )}
+
             {blog.tags.length > 0 && (
               <p className="bv-the">
                 Chủ đề:{' '}
