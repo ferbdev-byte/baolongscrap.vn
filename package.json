@@ -121,7 +121,7 @@
     "zod": "^4.1.12"
   },
   "devDependencies": {
-    "@capacitor/cli": "^8.4.1",
+    "@capacitor/cli": "^8.7.2",
     "@commitlint/cli": "^20.1.0",
     "@commitlint/config-conventional": "^20.0.0",
     "@next/bundle-analyzer": "^13.5.11",
