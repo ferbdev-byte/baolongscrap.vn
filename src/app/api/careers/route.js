@@ -145,8 +145,8 @@ export async function POST(request) {
       );
     }
 
-    console.log('📋 New career application:', { name, email, phone, position });
-    console.log('📎 CV file:', cvFile ? `${cvFile.name} (${cvFile.size} bytes)` : 'No CV');
+    console.log('📋 New career application:', { position }); // no name/e-mail/phone in logs (personal data)
+    console.log('📎 CV file:', cvFile ? `${cvFile.size} bytes` : 'No CV');
 
     // Prepare CV attachment if provided
     let attachments = [];
@@ -158,7 +158,7 @@ export async function POST(request) {
           content: buffer,
         },
       ];
-      console.log('✅ CV attachment prepared:', cvFile.name);
+      console.log('✅ CV attachment prepared');
     }
 
     // Generate unique timestamp to prevent Gmail threading
