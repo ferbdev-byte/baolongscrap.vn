@@ -88,7 +88,7 @@ async function handlePost(request) {
       source: sourceOf(request),
     }, { timeoutMs: 55000 });
 
-    console.log('📥 Contact form submission:', { name, email, service });
+    console.log('📥 Contact form submission:', { service }); // no name/e-mail in logs (personal data)
 
     // 1️⃣ SAVE TO DATABASE via Supabase
     console.log('💾 Saving to Supabase database...');
